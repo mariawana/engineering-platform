@@ -830,9 +830,13 @@ function StudyHubWorkspace() {
 }
 
 
+
 const studyCurriculum = [
   {
-    field: 'Civil Engineering', icon: Building2, color: 'cyan', subjects: [
+    field: 'Civil Engineering',
+    icon: Building2,
+    color: 'cyan',
+    subjects: [
       ['Engineering Mechanics', 'Forces, equilibrium, motion and moments.', ['Force systems and vector resolution', 'Equilibrium of particles', 'Moments and couples', 'Friction', 'Centroids of lines and areas', 'Center of gravity and mass centers', 'Distributed loads and equivalent resultants', 'Frames and machines', 'Internal forces in members', 'Shear-force and bending-moment diagrams', 'Area moments of inertia', 'Principle of virtual work', 'Kinematics of particles', 'Kinetics of particles', 'Work and energy methods', 'Impulse and momentum', 'Rigid-body dynamics']],
       ['Strength of Materials', 'How solid materials respond to loads.', ['Stress and strain', 'Axial deformation', 'Torsion of circular shafts', 'Shear force and bending stress']],
       ['Structural Analysis', 'Methods for determining reactions and internal forces.', ['Support reactions', 'Trusses', 'Frames and machines', 'Shear-force and bending-moment diagrams', 'Deflection methods']],
@@ -852,9 +856,25 @@ const studyCurriculum = [
       ['Building Materials and Construction Technology', 'Properties, selection, testing, and construction use of common civil engineering materials.', ['Material properties and testing principles', 'Cement chemistry and types', 'Aggregates and grading', 'Fresh and hardened concrete', 'Concrete mix proportioning concepts', 'Concrete production, placement, and curing', 'Steel, timber, and masonry materials', 'Bituminous materials and asphalt mixtures', 'Non-destructive testing and quality control', 'Material durability, deterioration, and repair']],
       ['Construction Management and Project Controls', 'Planning, estimating, scheduling, procurement, quality, and site management.', ['Construction project delivery methods', 'Work breakdown structures and scope', 'Quantity takeoff and cost estimating', 'Construction equipment and productivity', 'Bar charts and network scheduling', 'Critical path method', 'Resource allocation and leveling', 'Earned value and cost control', 'Quality assurance and inspection', 'Site safety, risk, and contract administration']],
       ['Engineering Economics and Project Evaluation', 'Economic comparison and financial evaluation of engineering alternatives.', ['Time value of money', 'Simple and compound interest', 'Present worth and future worth', 'Annual worth and capital recovery', 'Rate of return methods', 'Benefit-cost analysis', 'Depreciation and replacement studies', 'Cost estimation and life-cycle costing', 'Sensitivity and risk analysis', 'Public infrastructure project evaluation']],
-      ['Disaster Risk Reduction and Resilient Infrastructure', 'Hazard assessment, risk reduction, and infrastructure resilience.', ['Hazards, exposure, vulnerability, and risk', 'Seismic hazards and site effects', 'Flood hazards and floodplain concepts', 'Landslide mechanisms and susceptibility', 'Wind hazards and structural response', 'Risk assessment and prioritization', 'Resilient infrastructure planning', 'Emergency response and continuity', 'Damage assessment and recovery', 'Climate adaptation and resilient design principles']]
+      ['Disaster Risk Reduction and Resilient Infrastructure', 'Hazard assessment, risk reduction, and infrastructure resilience.', ['Hazards, exposure, vulnerability, and risk', 'Seismic hazards and site effects', 'Flood hazards and floodplain concepts', 'Landslide mechanisms and susceptibility', 'Wind hazards and structural response', 'Risk assessment and prioritization', 'Resilient infrastructure planning', 'Emergency response and continuity', 'Damage assessment and recovery', 'Climate adaptation and resilient design principles']],
+
+      // SECOND SEMESTER
+      ['CE Project 2', 'Advanced civil engineering project development, implementation, documentation, and presentation.', ['Project planning and development', 'Problem identification and research', 'Review of related literature', 'Research methodology', 'Engineering design and analysis', 'Data collection and interpretation', 'Project implementation', 'Technical documentation', 'Project evaluation', 'Final presentation and defense']],
+
+      ['Quantity Surveying', 'Measurement, quantity takeoff, material estimation, and construction cost evaluation.', ['Introduction to quantity surveying', 'Construction drawings and specifications', 'Units and methods of measurement', 'Site preparation and earthwork estimation', 'Concrete quantity estimation', 'Formwork and reinforcement estimation', 'Masonry and finishing works', 'Roofing and structural works', 'Plumbing and electrical quantities', 'Bill of quantities preparation', 'Material takeoff', 'Construction cost estimation']],
+
+      ['Construction Method and Project Management', 'Construction methods, project planning, scheduling, resource management, and project control.', ['Principles of construction management', 'Construction project life cycle', 'Construction methods and techniques', 'Project organization', 'Project planning and scheduling', 'Critical path method (CPM)', 'Program evaluation and review technique (PERT)', 'Labor and resource management', 'Materials and equipment management', 'Construction site layout', 'Quality assurance and quality control', 'Construction contracts and procurement', 'Project monitoring and control', 'Project closeout']],
+
+      ['CE Correlation 2', 'Integrated application of civil engineering principles through comprehensive engineering problems.', ['Engineering mathematics review', 'Engineering mechanics', 'Strength of materials', 'Structural analysis', 'Reinforced concrete design', 'Steel design', 'Geotechnical engineering', 'Hydraulics and fluid mechanics', 'Transportation engineering', 'Construction engineering', 'Integrated civil engineering problems', 'Comprehensive problem solving']],
+
+      ['Advanced Construction Methods and Equipment', 'Modern construction methods, heavy equipment, productivity, equipment selection, and technology.', ['Advanced construction technologies', 'Modern construction methods', 'Heavy construction equipment', 'Earthmoving equipment', 'Excavation and foundation equipment', 'Concrete production and placement equipment', 'Lifting and material handling equipment', 'Road construction equipment', 'Equipment selection', 'Equipment cost analysis', 'Equipment productivity', 'Construction automation and robotics', 'Equipment maintenance and safety']],
+
+      ['Database Management in Construction', 'Database systems and digital information management for construction projects.', ['Introduction to database management systems', 'Construction information systems', 'Database models and architecture', 'Entity relationship diagrams', 'Relational database design', 'Tables, records, and relationships', 'SQL fundamentals', 'Data queries and manipulation', 'Construction project databases', 'Materials and inventory databases', 'Construction cost databases', 'Database security and backup', 'Construction data reporting']],
+
+            ['Construction Occupational Safety and Health', 'Construction workplace safety, hazard prevention, risk assessment, and occupational health.', ['Fundamentals of construction safety', 'Philippine OSH laws and regulations', 'Hazard identification', 'Risk assessment and control', 'Safety management systems', 'Personal protective equipment', 'Working at heights', 'Excavation and trenching safety', 'Electrical and fire safety', 'Scaffolding safety', 'Lifting and rigging safety', 'Construction equipment safety', 'Emergency preparedness and first aid', 'Accident investigation and reporting', 'Occupational health and workplace hygiene', 'Safety inspection and compliance']]
     ]
-  },
+  }, // IMPORTANT: comma separates engineering fields
+
   {
     field: 'Mechanical Engineering', icon: Cog, color: 'violet', subjects: [
       ['Engineering Mechanics', 'Statics and dynamics of mechanical systems.', ['Force systems and equilibrium', 'Kinematics of particles', 'Kinetics and work-energy', 'Impulse and momentum']],
@@ -1072,22 +1092,122 @@ const crossDisciplineTextbookLessons = {
   ]
 }
 
+
 function makeLesson(fieldName, subject, topic) {
   const curated = lessonDetails[topic]
   if (curated) return curated
+
+  const subjectName = subject[0]
+
+  const lessonGuides = {
+    'CE Project 2': {
+      principle: 'A civil engineering project must be based on a clearly defined problem, reliable technical information, appropriate methodology, and verifiable results.',
+      formulas: ['Project completion (%) = (Completed work / Total planned work) × 100', 'Schedule variance = Earned Value − Planned Value'],
+      example: 'A project team plans 20 activities and completes 15. Completion = (15 / 20) × 100 = 75%. The team should compare actual progress with the approved schedule and investigate delayed activities.'
+    },
+    'Quantity Surveying': {
+      principle: 'Quantity surveying measures construction work from drawings and specifications to establish material quantities, labor requirements, and project costs.',
+      formulas: ['Volume = Length × Width × Height', 'Cost = Quantity × Unit Rate', 'Total project cost = Σ (Quantity × Unit Rate)'],
+      example: 'A concrete slab measures 8 m × 5 m × 0.15 m. Volume = 8 × 5 × 0.15 = 6 m³. If the assumed concrete rate is ₱5,000/m³, estimated concrete cost = 6 × ₱5,000 = ₱30,000. This excludes reinforcement, formwork, labor, and other applicable costs.'
+    },
+    'Construction Method and Project Management': {
+      principle: 'Construction project management coordinates scope, time, cost, quality, resources, procurement, and risks throughout project execution.',
+      formulas: ['Total duration along a path = Sum of activity durations', 'Schedule variance = Earned Value − Planned Value', 'Cost variance = Earned Value − Actual Cost'],
+      example: 'Three sequential activities require 3, 5, and 2 days. Their total path duration is 3 + 5 + 2 = 10 days. If these activities form the critical path, a delay in any one can delay project completion.'
+    },
+    'CE Correlation 2': {
+      principle: 'Civil engineering correlation integrates mathematics, mechanics, structures, geotechnics, hydraulics, transportation, and construction into connected engineering solutions.',
+      formulas: ['Equilibrium: ΣFx = 0 and ΣFy = 0', 'Normal stress: σ = P/A', 'Flow continuity: Q = AV'],
+      example: 'A member carries an axial force of 60 kN over a cross-sectional area of 0.003 m². Stress = 60,000 / 0.003 = 20,000,000 Pa = 20 MPa. The result must be compared with the material properties and applicable design requirements.'
+    },
+    'Advanced Construction Methods and Equipment': {
+      principle: 'Construction equipment and methods are selected by considering site conditions, production requirements, equipment capacity, safety, operating cost, and productivity.',
+      formulas: ['Productivity = Output / Time', 'Equipment hourly cost = Ownership cost per hour + Operating cost per hour'],
+      example: 'An excavator moves 120 m³ of soil in 4 hours. Productivity = 120 / 4 = 30 m³/hour. Actual production should account for cycle time, operator efficiency, soil conditions, and equipment availability.'
+    },
+    'Database Management in Construction': {
+      principle: 'A construction database organizes project information into structured records so that drawings, materials, workers, costs, equipment, and project activities can be stored and retrieved consistently.',
+      formulas: ['Database relationship: Primary Key → Foreign Key', 'Query result = Records satisfying specified conditions'],
+      example: 'A materials table may contain material_id, material_name, quantity, and unit_cost. A SQL query such as SELECT material_name, quantity FROM Materials WHERE quantity < 50; retrieves materials with less than 50 units in stock.'
+    },
+    'Construction Occupational Safety and Health': {
+      principle: 'Construction occupational safety and health identifies hazards, evaluates risks, applies control measures, and monitors workplace conditions to prevent injuries and occupational illness.',
+      formulas: ['Risk score = Likelihood × Severity', 'Incident rate = (Number of incidents × Standard multiplier) / Total hours worked'],
+      example: 'A hazard has a likelihood score of 3 and severity score of 4 using an assumed 1–5 assessment scale. Risk score = 3 × 4 = 12. The organization should apply its risk matrix to determine the required controls and priority.'
+    }
+  }
+
+  const guide = lessonGuides[subjectName] || {}
+  const isQuantity = subjectName === 'Quantity Surveying'
+  const isDatabase = subjectName === 'Database Management in Construction'
+  const isSafety = subjectName === 'Construction Occupational Safety and Health'
+
   return {
-    definition: `${topic} is studied within ${subject[0]} in ${fieldName}. It concerns the principles, models, measurements, and engineering decisions used to understand this topic. The exact method depends on the physical system, applicable standards, material or equipment properties, and the assumptions stated in the problem.`,
-    concepts: [
-      `Identify the system and the engineering question addressed by ${topic.toLowerCase()}.`,
-      `Define all symbols, measured quantities, units, boundary conditions, and sign conventions before using a model.`,
-      `Select the governing principle or accepted method appropriate to ${subject[0]}; verify that its assumptions match the situation.`,
-      'Check dimensional consistency, limiting cases, uncertainty, and whether the result is physically reasonable.'
+    title: topic,
+    definition: `${topic} is an important area of ${subjectName} within ${fieldName}. It examines the engineering principles, procedures, technical methods, and practical decisions used to solve problems in professional engineering work. ${guide.principle || `The study of ${topic.toLowerCase()} requires understanding its fundamental concepts, governing principles, relevant calculations, and practical applications.`}`,
+
+    objectives: [
+      `Explain the fundamental principles of ${topic}.`,
+      `Identify important engineering terms, variables, units, and assumptions.`,
+      `Apply appropriate methods and calculations to engineering problems.`,
+      `Interpret results and relate them to actual engineering practice.`,
+      `Recognize relevant safety requirements, limitations, and standards.`
     ],
-    example: `Consider a basic ${topic.toLowerCase()} problem. First sketch or describe the system, list known and unknown quantities with units, state assumptions, and identify the governing relationship taught in ${subject[0]}. Substitute values only after checking that the selected relationship applies. Interpret the result in the context of the engineering system rather than treating the numerical answer alone as sufficient.`,
-    application: `${topic} informs engineering analysis, design, operation, inspection, or decision-making. Engineers apply it together with relevant codes, specifications, verified data, and discipline-specific safety requirements.`,
-    errors: ['Using a formula without checking its assumptions or range of validity.', 'Mixing units or omitting unit conversions.', 'Ignoring boundary conditions, sign conventions, or relevant losses.', 'Reporting a calculated value without checking plausibility or applicable standards.']
+
+    concepts: [
+      `Introduction: Understand the meaning, purpose, and scope of ${topic}.`,
+      `Fundamental principles: Study the physical, mathematical, technical, or management principles governing the subject.`,
+      `Engineering variables: Identify known quantities, unknown quantities, units, parameters, and assumptions.`,
+      `Methods and procedures: Select a suitable method based on the engineering problem and applicable requirements.`,
+      `Analysis and interpretation: Evaluate the result, check its accuracy, and explain its practical significance.`
+    ],
+
+    formulas: guide.formulas || [
+      'Identify the governing equation appropriate to the engineering problem.',
+      'Define each variable and use consistent units.',
+      'Check assumptions and applicable engineering standards before calculation.'
+    ],
+
+    example: guide.example || `Consider an engineering problem involving ${topic.toLowerCase()}. Begin by identifying the problem, drawing or describing the system, listing the known and unknown quantities, and stating assumptions. Select the appropriate engineering principle, perform the analysis using consistent units, and evaluate whether the result is reasonable. Explain how the result affects engineering design, construction, operation, or safety.`,
+
+    workedSolution: [
+      'Step 1 – Understand the problem: Identify what is given and what must be determined.',
+      'Step 2 – Identify the principle: Select the appropriate equation, procedure, or engineering method.',
+      'Step 3 – State assumptions: Record conditions and limitations that affect the solution.',
+      'Step 4 – Solve: Substitute the given values and show calculations with units.',
+      'Step 5 – Verify: Check dimensions, arithmetic, assumptions, and physical reasonableness.',
+      'Step 6 – Interpret: Explain what the answer means in actual engineering practice.'
+    ],
+
+    application: `${topic} is applied in professional civil engineering work involving planning, investigation, analysis, design, construction, inspection, project management, or operation. Engineers must use verified information, relevant Philippine regulations, applicable design codes, and professional judgment.`,
+
+    errors: [
+      'Memorizing a formula without understanding when it applies.',
+      'Mixing measurement units or forgetting unit conversions.',
+      'Ignoring assumptions, limitations, and boundary conditions.',
+      'Using incomplete or unreliable project information.',
+      'Skipping calculations or failing to verify the final answer.',
+      'Ignoring safety requirements and applicable engineering standards.'
+    ],
+
+    reviewQuestions: [
+      `What is ${topic}, and why is it important in ${subjectName}?`,
+      `What fundamental principles govern ${topic}?`,
+      'What information and assumptions are needed before solving a related problem?',
+      'How is this topic applied in actual engineering projects?',
+      'What common mistakes should engineers avoid?'
+    ],
+
+    studyNote: isQuantity
+      ? 'Always distinguish net quantities, gross quantities, allowances, and wastage. Confirm dimensions from drawings and specifications.'
+      : isDatabase
+      ? 'Practice database design, primary keys, foreign keys, relationships, and SQL using sample construction project records.'
+      : isSafety
+      ? 'Use the applicable Philippine OSH requirements and site-specific risk assessment. A calculated risk score does not replace professional safety judgment.'
+      : 'Use the applicable engineering codes, standards, verified data, and assumptions for every design or calculation.'
   }
 }
+
 
 const engineeringBooks = {
   'Civil Engineering': [

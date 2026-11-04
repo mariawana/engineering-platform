@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { extractStudyText } from '../lib/studyFileExtractor'
 import { generateStudySet, askEngineeringAI } from '../lib/studyHubAI'
+import { UploadCloud, FolderOpen } from "lucide-react";
 
 export default function StudyHubAI({ supabase, userId, discipline = 'General Engineering' }) {
   const [tab, setTab] = useState('Create study set')
@@ -70,7 +71,38 @@ export default function StudyHubAI({ supabase, userId, discipline = 'General Eng
     <div className="flex flex-wrap gap-2">{['Create study set','My study sets','Engineering AI','Study'].map(x => <button key={x} onClick={() => { setTab(x); if (x === 'My study sets') loadSets().catch(e => setError(e.message)) }} className={`rounded-lg border px-3 py-2 text-sm ${tab===x?'border-cyan-400 bg-cyan-400/10 text-cyan-300':'border-white/10 text-slate-400'}`}>{x}</button>)}</div>
     {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">{error}</p>}{notice && <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-300">{notice}</p>}
     {tab==='Create study set' && <div className="grid gap-4 rounded-xl border border-white/10 bg-slate-900/60 p-4 md:grid-cols-2">
-      <label className="space-y-2 text-sm">Source file (PDF, PPTX, DOCX, TXT, MD, CSV)<input type="file" accept=".pdf,.pptx,.docx,.txt,.md,.csv" onChange={e=>prepareFile(e.target.files?.[0])} className="block w-full text-xs text-slate-400" /></label>
+
+<label className="block space-y-3 text-sm">
+  <span className="font-semibold text-slate-200">
+    Upload Study Materials
+  </span>
+
+  <span className="flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-cyan-400/30 bg-slate-900/60 px-5 py-8 text-center transition hover:border-cyan-400 hover:bg-cyan-400/5">
+    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-400">
+      <UploadCloud size={30} />
+    </span>
+    <span className="font-semibold text-white">
+      Drop your study materials here
+    </span>
+    <span className="text-xs text-slate-400">
+      PDF, PPTX, DOCX, TXT, MD or CSV
+    </span>
+    <span className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950">
+      <FolderOpen size={18} />
+      Choose File
+    </span>
+    <span className="text-xs text-slate-500">
+      Click to browse your device
+    </span>
+  </span>
+
+  <input
+    type="file"
+    accept=".pdf,.pptx,.docx,.txt,.md,.csv"
+    onChange={e => prepareFile(e.target.files?.[0])}
+    className="sr-only"
+  />
+</label>
       <label className="space-y-2 text-sm">Study set title<input value={title} onChange={e=>setTitle(e.target.value)} className="w-full rounded-lg border border-white/10 bg-slate-950 p-2" /></label>
       <label className="space-y-2 text-sm">Subject<input value={subject} onChange={e=>setSubject(e.target.value)} placeholder="e.g. Engineering Mechanics" className="w-full rounded-lg border border-white/10 bg-slate-950 p-2" /></label>
       <label className="space-y-2 text-sm">Resource type<select value={kind} onChange={e=>setKind(e.target.value)} className="w-full rounded-lg border border-white/10 bg-slate-950 p-2"><option value="quiz">Quiz</option><option value="exam">Practice exam</option><option value="flashcards">Flashcards</option><option value="reviewer">Reviewer</option></select></label>
