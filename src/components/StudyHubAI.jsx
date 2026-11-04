@@ -38,35 +38,70 @@ export default function StudyHubAI({
     setSets(data || [])
   }
 
-  async function prepareFile(selected) {
-    setFile(selected)
-    setError('')
-    setNotice('')
-    setSourceText('')
+  
+async function prepareFile(selected) {
+  setFile(selected)
+  setError('')
+  setNotice('')
+  setSourceText('')
 
-    if (!selected) return
+  if (!selected) return
 
-    setBusy(true)
+  setBusy(true)
 
-    try {
-      const extracted = await extractStudyText(selected)
+  try {
+    const extracted = await extractStudyText(selected)
 
-      if (!extracted?.trim()) {
-        throw new Error('No readable text was found in this file.')
-      }
-
-      setSourceText(extracted)
-      setTitle(selected.name.replace(/\.[^.]+$/, ''))
-      setNotice(
-        `Extracted ${extracted.length.toLocaleString()} characters from ${selected.name}.`
-      )
-    } catch (e) {
-      setError(e.message || 'Unable to read this file.')
-      setFile(null)
-    } finally {
-      setBusy(false)
+    if (!extracted?.trim()) {
+      throw new Error('No readable text was found in this file.')
     }
+
+    setSourceText(extracted)
+    setTitle(selected.name.replace(/\.[^.]+$/, ''))
+
+    if (!supabase || !userId) {
+      throw new Error('Please sign in to save materials.')
+    }
+
+    const bucket = 'study-materials'
+    const safeName = selected.name.replace(/[^a-zA-Z0-9._-]/g, '_')
+    const storagePath = `${userId}/${Date.now()}-${Math.random().toString(36).slice(2, 9)}-${safeName}`
+
+    const { error: storageError } = await supabase.storage
+      .from(bucket)
+      .upload(storagePath, selected, {
+        contentType: selected.type || 'application/octet-stream',
+        upsert: false
+      })
+
+    if (storageError) throw storageError
+
+    const { error: recordError } = await supabase
+      .from('study_materials')
+      .insert({
+        user_id: userId,
+        file_name: selected.name,
+        storage_path: storagePath,
+        category: discipline,
+        size_bytes: selected.size,
+        mime_type: selected.type || 'application/octet-stream'
+      })
+
+    if (recordError) {
+      await supabase.storage.from(bucket).remove([storagePath])
+      throw recordError
+    }
+
+    setNotice(
+      `${selected.name} extracted and saved to My Materials. ${extracted.length.toLocaleString()} characters ready.`
+    )
+
+  } catch (e) {
+    setError(e.message || 'Unable to process or save this file.')
+  } finally {
+    setBusy(false)
   }
+}
 
   async function createSet() {
     if (!sourceText.trim()) {
@@ -85,14 +120,16 @@ export default function StudyHubAI({
 
     try {
       const generated = await generateStudySet({
-        text: sourceText,
-        title: title || file?.name || 'Study set',
-        subject,
-        type: kind,
-        difficulty,
-        count,
-        discipline
-      })
+  topic: title || file?.name || subject || 'Uploaded study material',
+  sourceText,
+  content: sourceText,
+  title: title || file?.name || 'Study set',
+  subject,
+  type: kind,
+  difficulty,
+  count,
+  discipline
+})
 
       const content =
         typeof generated === 'string'

@@ -1794,7 +1794,7 @@ function MaterialsWorkspace() {
   const [deletingId, setDeletingId] = useState(null)
   const categories = ['General Engineering', ...fields.map(field => field.name)]
   const bucket = 'study-materials'
-  const allowed = /\.(pdf|ppt|pptx|doc|docx|xls|xlsx|txt|csv)$/i
+  const allowed = /\.(pdf|ppt|pptx|doc|docx|xls|xlsx|txt|md|csv)$/i
   const maxFileSize = 20 * 1024 * 1024
 
   async function loadMaterials(id) {
@@ -1935,7 +1935,7 @@ function MaterialsWorkspace() {
           <Upload size={32} className="text-cyan-300" />
           <span className="font-semibold text-white">{uploading ? 'Uploading files...' : 'Choose files to upload'}</span>
           <span className="text-xs text-slate-400">PDF, PPT, PPTX, DOC, DOCX, XLS, XLSX, TXT, CSV · Max 20 MB each</span>
-          <input type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.txt,.csv" onChange={uploadFiles} disabled={uploading || !userId} className="hidden" />
+          <input type="file" multiple accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.txt,.md,.csv" onChange={uploadFiles} disabled={uploading || !userId} className="hidden" />
         </label>
         {error && <p role="alert" className="rounded-xl border border-red-400/20 bg-red-400/5 p-3 text-xs text-red-300">{error}</p>}
         {notice && <p role="status" className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-3 text-xs text-cyan-200">{notice}</p>}
