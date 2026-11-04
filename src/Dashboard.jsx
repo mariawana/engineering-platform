@@ -3433,8 +3433,7 @@ function App() {
     : []
 
   return (
-    <div className="min-h-screen bg-[#080d18] text-slate-200 md:flex">
-      <style>{`
+<div className="min-h-screen w-full overflow-x-hidden bg-[#080d18] text-slate-200 md:flex">      <style>{`
         .field-input {
           width: 100%;
           border: 1px solid rgba(255,255,255,.1);
@@ -3452,11 +3451,11 @@ function App() {
         <button aria-label="Close menu overlay" onClick={() => setMobileMenuOpen(false)} className="fixed inset-0 z-30 bg-black/60 md:hidden" />
       )}
 
-      <aside className={`${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} fixed inset-y-0 left-0 z-40 flex w-72 flex-col border-r border-white/10 bg-[#0b1220] p-4 transition-transform md:static md:z-auto md:translate-x-0 ${sidebarOpen ? 'md:w-64' : 'md:w-20'}`}>
-        <div className="mb-8 flex items-center justify-between gap-2 px-2 py-4">
+<aside className={`${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} fixed inset-y-0 left-0 z-40 flex h-[100dvh] w-72 flex-col overflow-y-auto overscroll-contain touch-pan-y border-r border-white/10 bg-[#0b1220] p-4 transition-transform md:static md:z-auto md:h-screen md:translate-x-0 ${sidebarOpen ? 'md:w-64' : 'md:w-20'}`}>        <div className="mb-8 flex items-center justify-between gap-2 px-2 py-4">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="rounded-xl bg-cyan-400/15 p-2 text-cyan-300"><HardHat size={26} /></div>
-            {(sidebarOpen || mobileMenuOpen) && (
+<div className="rounded-xl bg-cyan-400/15 p-2 text-cyan-300">
+  <HardHat size={26} />
+</div>            {(sidebarOpen || mobileMenuOpen) && (
               <div className="min-w-0">
                 <h1 className="font-bold tracking-widest text-white">ENGINEERING HUB</h1>
                 <p className="text-[10px] tracking-widest text-cyan-400">ALL ENGINEERING FIELDS</p>
@@ -3522,9 +3521,7 @@ function App() {
             )}
 
             <button aria-label="Notifications" onClick={() => navigate('Notifications')} className="relative rounded-xl border border-white/10 p-2 text-slate-400 hover:text-cyan-300"><Bell size={18} />{unreadNotifications > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-cyan-400 px-1 text-[9px] font-bold text-slate-950">{unreadNotifications > 9 ? '9+' : unreadNotifications}</span>}</button>
-            <button onClick={() => navigate('My Profile')} title="My Profile" className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-400 font-bold text-slate-950 shadow-lg shadow-cyan-400/10">
-              {profile.full_name.trim() ? profile.full_name.trim().charAt(0).toUpperCase() : 'E'}
-            </button>
+            
           </div>
         </header>
 
