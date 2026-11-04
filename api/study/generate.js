@@ -41,20 +41,22 @@ export default async function handler(req, res) {
     });
   }
 
-  if (
-    !String(topic || content || sourceText).trim()
-  ) {
+  if (!String(topic || content || sourceText).trim()) {
     return res.status(400).json({
       error: "Please provide a topic or study material."
     });
   }
 
-  const model =
-    process.env.GEMINI_MODEL || "gemini-3.8-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
 
   const material = String(
     sourceText || content || topic
   ).slice(0, 50000);
+
+  const safeCount = Math.min(
+    Math.max(Number(count) || 10, 1),
+    30
+  );
 
   const prompts = {
     reviewer: `
@@ -70,11 +72,11 @@ Include:
 - Common mistakes
 - Review questions with answers
 
-Make the explanations clear and student-friendly.
+Make explanations clear and student-friendly.
 `,
 
     quiz: `
-Create ${Math.min(Math.max(Number(count) || 10, 1), 30)} quiz questions.
+Create ${safeCount} quiz questions.
 
 Include a balanced mixture of:
 - Multiple choice
@@ -159,7 +161,7 @@ IMPORTANT:
 - Do not fabricate information missing from
   the source material.
 - State assumptions when necessary.
-- Organize the output using headings and lists.
+- Organize output using headings and lists.
 - Make the result useful for independent studying.
 `;
 
@@ -173,17 +175,23 @@ IMPORTANT:
         },
         body: JSON.stringify({
           systemInstruction: {
-            parts: [{
-              text: "You are StudyHub AI, a reliable engineering education assistant."
-            }]
+            parts: [
+              {
+                text: "You are StudyHub AI, a reliable engineering education assistant."
+              }
+            ]
           },
-          contents: [{
-            role: "user",
-            parts: [{
-              text: prompt
-            }]
-          }],
-                    generationConfig: {
+          contents: [
+            {
+              role: "user",
+              parts: [
+                {
+                  text: prompt
+                }
+              ]
+            }
+          ],
+          generationConfig: {
             temperature: 0.7,
             maxOutputTokens: 8192
           }
