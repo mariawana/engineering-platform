@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { extractStudyText } from '../lib/studyFileExtractor'
 import { generateStudySet, askEngineeringAI } from '../lib/studyHubAI'
 import { UploadCloud, FolderOpen } from "lucide-react";
-
 export default function StudyHubAI({ supabase, userId, discipline = 'General Engineering' }) {
   const [tab, setTab] = useState('Create study set')
   const [file, setFile] = useState(null)
