@@ -40,14 +40,41 @@ export async function generateStudySet(options = {}) {
   }
 
   if (typeof result === 'string') {
-    try {
-      result = JSON.parse(result)
-    } catch {
-      throw new Error(
-        'The generated study set is not valid JSON. Please try again.'
-      )
+  let cleaned = result
+    .replace(/```json/gi, '')
+    .replace(/```/g, '')
+    .trim()
+
+  try {
+    result = JSON.parse(cleaned)
+  } catch {
+    const startObject = cleaned.indexOf('{')
+    const startArray = cleaned.indexOf('[')
+
+    let start = -1
+
+    if (startObject === -1) start = startArray
+    else if (startArray === -1) start = startObject
+    else start = Math.min(startObject, startArray)
+
+    if (start !== -1) {
+      const endObject = cleaned.lastIndexOf('}')
+      const endArray = cleaned.lastIndexOf(']')
+      const end = Math.max(endObject, endArray)
+
+      if (end > start) {
+        try {
+          result = JSON.parse(cleaned.slice(start, end + 1))
+        } catch {
+          throw new Error('Gemini returned an incomplete study set. Please try again.')
+        }
+      } else {
+        throw new Error('Gemini returned incomplete JSON. Please try again.')
+      }
+    } else {
+      throw new Error('Gemini did not return structured study data. Please try again.')
     }
   }
-
+}
   return result
 }

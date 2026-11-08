@@ -429,21 +429,28 @@ function FieldWorkspace({ field, onBack, onOpenModule }) {
     </section>
   )
 }
-function evaluateEquation(expression, x) {
-  const input = String(expression ?? '').trim();
+
+function evaluateEquation(sourceExpression, x) {
+  if (typeof sourceExpression !== 'string') {
+    throw new Error('Equation parser expected text. Enter an equation such as x^2 - 9 = 0.');
+  }
+
+  const input = sourceExpression.trim().toLowerCase();
 
   if (!input) {
     throw new Error('Enter an equation.');
   }
 
-  // Keep unknown characters as tokens so they produce a useful error.
   const tokens = input.match(
-    /(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[a-zA-Zπ]+|[+\-*/^()]|[^\s]/gi
-  ) || [];
+    /(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?|[a-zA-Z]+|[+\-*/^()]|./g
+  );
 
-  if (!tokens.length) {
+  if (!tokens) {
     throw new Error('Enter a valid mathematical expression.');
   }
+
+  const t = tokens.map(token => token.trim()).filter(Boolean);
+  let pos = 0;
 
   const functions = {
     sin: value => Math.sin(value * Math.PI / 180),
@@ -456,45 +463,35 @@ function evaluateEquation(expression, x) {
     exp: Math.exp
   };
 
-  let position = 0;
+  function expression() {
+    let value = term();
 
-  const peek = () => tokens[position];
-  const consume = () => tokens[position++];
-
-  function parseExpression() {
-    let value = parseTerm();
-
-    while (peek() === '+' || peek() === '-') {
-      const operator = consume();
-      const right = parseTerm();
-      value = operator === '+' ? value + right : value - right;
+    while (t[pos] === '+' || t[pos] === '-') {
+      const op = t[pos++];
+      const next = term();
+      value = op === '+' ? value + next : value - next;
     }
 
     return value;
   }
 
-  function startsPrimary(token) {
-    if (token == null) return false;
-    return (
-      token === '(' ||
-      /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(token) ||
-      /^[a-zA-Zπ]+$/.test(token)
-    );
-  }
+  function term() {
+    let value = unary();
 
-  function parseTerm() {
-    let value = parseUnary();
+    while (pos < t.length) {
+      const op = t[pos];
 
-    while (position < tokens.length) {
-      const operator = peek();
-
-      if (operator === '*' || operator === '/') {
-        consume();
-        const right = parseUnary();
-        value = operator === '*' ? value * right : value / right;
-      } else if (startsPrimary(operator)) {
-        // Supports implicit multiplication: 2x, 2(x + 1), and (x + 1)(x - 1).
-        value *= parseUnary();
+      if (op === '*' || op === '/') {
+        pos++;
+        const next = unary();
+        value = op === '*' ? value * next : value / next;
+      } else if (
+        op === '(' ||
+        /^[a-zA-Z]/.test(op || '') ||
+        /^\d/.test(op || '.') ||
+        op === '.'
+      ) {
+        value *= unary();
       } else {
         break;
       }
@@ -503,90 +500,88 @@ function evaluateEquation(expression, x) {
     return value;
   }
 
-  function parseUnary() {
-    if (peek() === '+') {
-      consume();
-      return parseUnary();
+  function unary() {
+    if (t[pos] === '+') {
+      pos++;
+      return unary();
     }
 
-    if (peek() === '-') {
-      consume();
-      return -parseUnary();
+    if (t[pos] === '-') {
+      pos++;
+      return -unary();
     }
 
-    return parsePower();
+    return power();
   }
 
-  function parsePower() {
-    const base = parsePrimary();
+  function power() {
+    let value = primary();
 
-    if (peek() === '^') {
-      consume();
-      return base ** parseUnary();
+    if (t[pos] === '^') {
+      pos++;
+      value = value ** unary();
     }
 
-    return base;
+    return value;
   }
 
-  function parsePrimary() {
-    const token = consume();
+  function primary() {
+    const token = t[pos++];
 
-    if (token == null) {
-      throw new Error('The equation is incomplete.');
+    if (!token) {
+      throw new Error('Incomplete expression.');
     }
 
     if (token === '(') {
-      const value = parseExpression();
+      const value = expression();
 
-      if (consume() !== ')') {
+      if (t[pos++] !== ')') {
         throw new Error('Missing closing parenthesis.');
       }
 
       return value;
     }
 
-    if (/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(token)) {
+    if (/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(token)) {
       return Number(token);
     }
 
-    const name = token.toLowerCase();
+    if (token === 'x') return x;
+    if (token === 'pi') return Math.PI;
+    if (token === 'e') return Math.E;
 
-    if (name === 'x') return x;
-    if (name === 'pi' || name === 'π') return Math.PI;
-    if (name === 'e') return Math.E;
-
-    if (Object.prototype.hasOwnProperty.call(functions, name)) {
-      if (consume() !== '(') {
-        throw new Error(`${name} requires parentheses, e.g. ${name}(x).`);
+    if (Object.prototype.hasOwnProperty.call(functions, token)) {
+      if (t[pos++] !== '(') {
+        throw new Error(`${token} requires parentheses.`);
       }
 
-      const argument = parseExpression();
+      const argument = expression();
 
-      if (consume() !== ')') {
-        throw new Error('Missing closing parenthesis in function.');
+      if (t[pos++] !== ')') {
+        throw new Error('Missing closing parenthesis.');
       }
 
-      return functions[name](argument);
+      return functions[token](argument);
     }
 
-    throw new Error(`Unsupported symbol: ${token}`);
+    throw new Error(`Unsupported name: ${token}. Use x, pi, e, or a supported function such as sin(x), cos(x), sqrt(x), log(x), ln(x), abs(x), or exp(x).`);
   }
 
-  const result = parseExpression();
+  const result = expression();
 
-  if (position !== tokens.length) {
-    throw new Error(`Unexpected symbol: ${peek()}`);
-  }
-
-  if (!Number.isFinite(result)) {
-    throw new Error('The expression produced an undefined or non-finite value.');
+  if (pos !== t.length || !Number.isFinite(result)) {
+    throw new Error('Invalid or undefined expression.');
   }
 
   return result;
 }
 
 function solveNumerically(equation, initialGuess, tolerance, maxIterations) {
-  const parts = equation.split('=');
+  if (typeof equation !== 'string') {
+    throw new Error('Enter the equation as text, for example: x^2 - 9 = 0.');
+  }
+
+  const parts = equation.trim().split('=');
 
   if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) {
     throw new Error('Enter an equation with exactly one equals sign.');
@@ -733,7 +728,7 @@ function CalculatorWorkspace() {
   setSolveResult(null);
   setSolveError('');
 
-  const equation = String(solveEquationInput ?? '').trim();
+  const equation = typeof solveEquationInput === 'string' ? solveEquationInput.trim() : '';
   const guess = Number(initialGuess);
   const tolerance = Number(solveTolerance);
   const iterations = Number(maxIterations);
@@ -799,7 +794,6 @@ function CalculatorWorkspace() {
       {tab === 'Unit Converter' && (
         <div className="grid gap-4 lg:grid-cols-[1.3fr_0.7fr]">
           <Panel className="space-y-5 p-5 sm:p-6">
-
             <div><label className={labelClass}>Measurement type</label><select value={category} onChange={e => changeCategory(e.target.value)} className={inputClass}>{Object.keys(conversionUnits).map(item => <option key={item}>{item}</option>)}</select></div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div><label className={labelClass}>Value</label><input type="number" value={value} onChange={e => setValue(e.target.value)} className={inputClass} /></div>
@@ -813,10 +807,8 @@ function CalculatorWorkspace() {
       )}
 
       {tab === 'Scientific' && (
-        <Panel className="space-y-5 p-5 sm:p-6">
-          <div><label className={labelClass}>Operation</label><select value={sciOperation} onChange={e => setSciOperation(e.target.value)} className={inputClass}><optgroup label="Trigonometry (degrees)"><option value="sin">Sine</option><option value="cos">Cosine</option><option value="tan">Tangent</option></optgroup><optgroup label="Scientific functions"><option value="sqrt">Square root</option><option value="square">Square</option><option value="log">Base-10 logarithm</option><option value="ln">Natural logarithm</option></optgroup><optgroup label="Two-number operations"><option value="add">Addition</option><option value="subtract">Subtraction</option><option value="multiply">Multiplication</option><option value="divide">Division</option><option value="power">Power (xʸ)</option></optgroup></select></div>
-          <div className="grid gap-4 sm:grid-cols-2"><div><label className={labelClass}>{sciNeedsB ? 'First number (x)' : 'Number / angle in degrees'}</label><input type="number" value={sciA} onChange={e => setSciA(e.target.value)} placeholder="Enter a number" className={inputClass} /></div>{sciNeedsB && <div><label className={labelClass}>Second number (y)</label><input type="number" value={sciB} onChange={e => setSciB(e.target.value)} placeholder="Enter a number" className={inputClass} /> </div>}</div>
-          <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-5"><p className="text-sm text-cyan-300">Result</p><p className="mt-2 break-all text-3xl font-bold text-white">{sciValid ? fmt(sciResult) : 'Enter valid input'}</p><p className="mt-2 text-xs text-slate-400">Trigonometric inputs are interpreted in degrees. Division by zero and invalid logarithm or square-root inputs are not accepted.</p></div>
+        <div className="space-y-4">
+          <Panel className="space-y-5 p-5 sm:p-6">
           <div className="border-t border-white/10 pt-5">
   <div className="mb-4">
     <div className="flex flex-wrap items-center gap-2">
@@ -826,7 +818,7 @@ function CalculatorWorkspace() {
       </span>
     </div>
     <p className="mt-1 text-sm text-slate-400">
-      Find a numerical root of an equation using Newton-Raphson with Secant fallback.
+      Find a numerical root using Newton-Raphson with Secant fallback. Use x as the unknown and write functions with parentheses, such as sin(x).
     </p>
   </div>
 
@@ -941,7 +933,14 @@ function CalculatorWorkspace() {
     )}
   </div>
 </div>
-        </Panel>
+          </Panel>
+          <Panel className="space-y-5 p-5 sm:p-6">
+
+          <div><label className={labelClass}>Operation</label><select value={sciOperation} onChange={e => setSciOperation(e.target.value)} className={inputClass}><optgroup label="Trigonometry (degrees)"><option value="sin">Sine</option><option value="cos">Cosine</option><option value="tan">Tangent</option></optgroup><optgroup label="Scientific functions"><option value="sqrt">Square root</option><option value="square">Square</option><option value="log">Base-10 logarithm</option><option value="ln">Natural logarithm</option></optgroup><optgroup label="Two-number operations"><option value="add">Addition</option><option value="subtract">Subtraction</option><option value="multiply">Multiplication</option><option value="divide">Division</option><option value="power">Power (xʸ)</option></optgroup></select></div>
+          <div className="grid gap-4 sm:grid-cols-2"><div><label className={labelClass}>{sciNeedsB ? 'First number (x)' : 'Number / angle in degrees'}</label><input type="number" value={sciA} onChange={e => setSciA(e.target.value)} placeholder="Enter a number" className={inputClass} /></div>{sciNeedsB && <div><label className={labelClass}>Second number (y)</label><input type="number" value={sciB} onChange={e => setSciB(e.target.value)} placeholder="Enter a number" className={inputClass} /> </div>}</div>
+          <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-5"><p className="text-sm text-cyan-300">Result</p><p className="mt-2 break-all text-3xl font-bold text-white">{sciValid ? fmt(sciResult) : 'Enter valid input'}</p><p className="mt-2 text-xs text-slate-400">Trigonometric inputs are interpreted in degrees. Division by zero and invalid logarithm or square-root inputs are not accepted.</p></div>
+          </Panel>
+        </div>
       )}
 
       {tab === 'Construction' && (
@@ -2113,6 +2112,9 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const [view, setView] = useState('subjects')
   const [completed, setCompleted] = useState(() => { try { return JSON.parse(localStorage.getItem('engineering-hub-study-completed') || '[]') } catch { return [] } })
   const [saved, setSaved] = useState(() => { try { return JSON.parse(localStorage.getItem('engineering-hub-study-saved') || '[]') } catch { return [] } })
+  const [progressUserId, setProgressUserId] = useState(null)
+  const [progressLoading, setProgressLoading] = useState(true)
+  const [progressError, setProgressError] = useState('')
   const currentField = studyCurriculum.find(item => item.field === fieldName) || studyCurriculum[0]
   const currentSubject = currentField.subjects[subjectIndex] || currentField.subjects[0]
   const currentTopic = currentSubject[2][topicIndex] || currentSubject[2][0]
@@ -2127,12 +2129,147 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const previousTopic = topicIndex > 0 ? currentSubject[2][topicIndex - 1] : null
   const nextTopic = topicIndex < totalInSubject - 1 ? currentSubject[2][topicIndex + 1] : null
 
+  useEffect(() => {
+    let active = true
+
+    async function loadLessonProgress() {
+      setProgressLoading(true)
+      setProgressError('')
+
+      const { data: { user }, error: authError } = await supabase.auth.getUser()
+      if (!active) return
+
+      if (authError || !user) {
+        setProgressUserId(null)
+        setProgressError('Sign in to sync lesson progress across devices. Your current browser progress is still available.')
+        setProgressLoading(false)
+        return
+      }
+
+      setProgressUserId(user.id)
+
+      const { data, error } = await supabase
+        .from('engineering_lesson_progress')
+        .select('field_name, subject, topic, completed')
+        .eq('user_id', user.id)
+
+      if (!active) return
+
+      if (error) {
+        setProgressError(`Unable to load saved lesson progress: ${error.message}`)
+        setProgressLoading(false)
+        return
+      }
+
+      const serverCompleted = (data || [])
+        .filter(item => item.completed)
+        .map(item => `${item.field_name}::${item.subject}::${item.topic}`)
+      const localCompleted = (() => {
+        try {
+          const value = JSON.parse(localStorage.getItem('engineering-hub-study-completed') || '[]')
+          return Array.isArray(value) ? value : []
+        } catch {
+          return []
+        }
+      })()
+      const mergedCompleted = [...new Set([...serverCompleted, ...localCompleted])]
+
+      // Migrate completed lessons previously saved only in this browser.
+      const missingLocalProgress = localCompleted.filter(key => !serverCompleted.includes(key))
+      if (missingLocalProgress.length) {
+        const rows = missingLocalProgress.map(key => {
+          const [field_name, subject, ...topicParts] = key.split('::')
+          return {
+            user_id: user.id,
+            field_name,
+            subject,
+            topic: topicParts.join('::'),
+            completed: true,
+            completed_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          }
+        }).filter(row => row.field_name && row.subject && row.topic)
+
+        if (rows.length) {
+          const { error: migrationError } = await supabase
+            .from('engineering_lesson_progress')
+            .upsert(rows, { onConflict: 'user_id,field_name,subject,topic' })
+
+          if (!active) return
+          if (migrationError) {
+            setProgressError(`Progress loaded, but older browser progress could not be synced: ${migrationError.message}`)
+          }
+        }
+      }
+
+      setCompleted(mergedCompleted)
+      localStorage.setItem('engineering-hub-study-completed', JSON.stringify(mergedCompleted))
+      setProgressLoading(false)
+    }
+
+    loadLessonProgress()
+    return () => { active = false }
+  }, [])
+
   function changeField(name) { setFieldName(name); setSubjectIndex(0); setTopicIndex(0); setSubLessonIndex(0); setView('subjects'); setSearch('') }
   function openSubject(index) { setSubjectIndex(index); setTopicIndex(0); setSubLessonIndex(0); setView('topics') }
-  function openTopic(index) { setTopicIndex(index); setSubLessonIndex(0); setView('lesson') }
-  function toggleComplete() {
-    const next = completed.includes(topicKey) ? completed.filter(item => item !== topicKey) : [...completed, topicKey]
-    setCompleted(next); localStorage.setItem('engineering-hub-study-completed', JSON.stringify(next))
+
+  async function saveTopicProgress(key, isCompleted) {
+    const [field_name, subject, ...topicParts] = key.split('::')
+    const topic = topicParts.join('::')
+    if (!field_name || !subject || !topic) return false
+
+    const now = new Date().toISOString()
+    if (!progressUserId) {
+      setProgressError('Progress is saved in this browser. Sign in to sync it across devices.')
+      return true
+    }
+
+    const { error } = await supabase
+      .from('engineering_lesson_progress')
+      .upsert({
+        user_id: progressUserId,
+        field_name,
+        subject,
+        topic,
+        completed: isCompleted,
+        last_opened_at: now,
+        completed_at: isCompleted ? now : null,
+        updated_at: now
+      }, { onConflict: 'user_id,field_name,subject,topic' })
+
+    if (error) {
+      setProgressError(`Could not save lesson progress: ${error.message}`)
+      return false
+    }
+
+    setProgressError('')
+    return true
+  }
+
+  function openTopic(index) {
+    const topic = currentSubject[2][index]
+    const key = `${fieldName}::${currentSubject[0]}::${topic}`
+    setTopicIndex(index)
+    setSubLessonIndex(0)
+    setView('lesson')
+    saveTopicProgress(key, completed.includes(key))
+  }
+
+  async function toggleComplete() {
+    const wasCompleted = completed.includes(topicKey)
+    const next = wasCompleted
+      ? completed.filter(item => item !== topicKey)
+      : [...completed, topicKey]
+
+    setCompleted(next)
+    localStorage.setItem('engineering-hub-study-completed', JSON.stringify(next))
+
+    const success = await saveTopicProgress(topicKey, !wasCompleted)
+    if (!success) {
+      setCompleted(completed)
+      localStorage.setItem('engineering-hub-study-completed', JSON.stringify(completed))
+    }
   }
   function toggleSaved() {
     const next = saved.includes(topicKey) ? saved.filter(item => item !== topicKey) : [...saved, topicKey]
@@ -2145,7 +2282,8 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
       <Panel className="mb-5 p-5">
         <div className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs uppercase tracking-wider text-cyan-300">Curriculum progress</p><p className="mt-1 text-2xl font-bold text-white">{completed.filter(item => allTopics.includes(item)).length} / {allTopics.length} topics completed</p></div><p className="text-3xl font-bold text-cyan-300">{progress}%</p></div>
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-violet-400 transition-all" style={{ width: `${progress}%` }} /></div>
-        <p className="mt-2 text-xs text-slate-500">Progress and saved topics are stored in this browser.</p>
+        <p className="mt-2 text-xs text-slate-500">{progressLoading ? 'Loading your saved progress...' : progressUserId ? 'Your lesson progress is synced to your account across devices.' : 'Progress is saved in this browser. Sign in to sync across devices.'}</p>
+        {progressError && <p className="mt-2 text-xs text-amber-300">{progressError}</p>}
       </Panel>
       {!embedded && <div className="mb-5 flex flex-wrap gap-2">{studyCurriculum.map(field => { const Icon = field.icon; return <button key={field.field} onClick={() => changeField(field.field)} className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium ${fieldName === field.field ? 'border-cyan-400 bg-cyan-400/10 text-cyan-200' : 'border-white/10 bg-[#101827] text-slate-400 hover:border-white/20'}`}><Icon size={15}/>{field.field.replace(' Engineering','')}</button> })}</div>}
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="text-lg font-semibold text-white">{fieldName}</h2><p className="text-sm text-slate-400">{currentField.subjects.length} subject areas · {currentField.subjects.reduce((sum, item) => sum + item[2].length, 0)} topics</p></div><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search subjects or topics..." className="field-input sm:max-w-xs" /></div>
