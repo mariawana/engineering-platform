@@ -429,6 +429,224 @@ function FieldWorkspace({ field, onBack, onOpenModule }) {
     </section>
   )
 }
+function evaluateEquation(expression, x) {
+  const input = String(expression ?? '').trim();
+
+  if (!input) {
+    throw new Error('Enter an equation.');
+  }
+
+  // Keep unknown characters as tokens so they produce a useful error.
+  const tokens = input.match(
+    /(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[a-zA-Zπ]+|[+\-*/^()]|[^\s]/gi
+  ) || [];
+
+  if (!tokens.length) {
+    throw new Error('Enter a valid mathematical expression.');
+  }
+
+  const functions = {
+    sin: value => Math.sin(value * Math.PI / 180),
+    cos: value => Math.cos(value * Math.PI / 180),
+    tan: value => Math.tan(value * Math.PI / 180),
+    sqrt: Math.sqrt,
+    log: Math.log10,
+    ln: Math.log,
+    abs: Math.abs,
+    exp: Math.exp
+  };
+
+  let position = 0;
+
+  const peek = () => tokens[position];
+  const consume = () => tokens[position++];
+
+  function parseExpression() {
+    let value = parseTerm();
+
+    while (peek() === '+' || peek() === '-') {
+      const operator = consume();
+      const right = parseTerm();
+      value = operator === '+' ? value + right : value - right;
+    }
+
+    return value;
+  }
+
+  function startsPrimary(token) {
+    if (token == null) return false;
+    return (
+      token === '(' ||
+      /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(token) ||
+      /^[a-zA-Zπ]+$/.test(token)
+    );
+  }
+
+  function parseTerm() {
+    let value = parseUnary();
+
+    while (position < tokens.length) {
+      const operator = peek();
+
+      if (operator === '*' || operator === '/') {
+        consume();
+        const right = parseUnary();
+        value = operator === '*' ? value * right : value / right;
+      } else if (startsPrimary(operator)) {
+        // Supports implicit multiplication: 2x, 2(x + 1), and (x + 1)(x - 1).
+        value *= parseUnary();
+      } else {
+        break;
+      }
+    }
+
+    return value;
+  }
+
+  function parseUnary() {
+    if (peek() === '+') {
+      consume();
+      return parseUnary();
+    }
+
+    if (peek() === '-') {
+      consume();
+      return -parseUnary();
+    }
+
+    return parsePower();
+  }
+
+  function parsePower() {
+    const base = parsePrimary();
+
+    if (peek() === '^') {
+      consume();
+      return base ** parseUnary();
+    }
+
+    return base;
+  }
+
+  function parsePrimary() {
+    const token = consume();
+
+    if (token == null) {
+      throw new Error('The equation is incomplete.');
+    }
+
+    if (token === '(') {
+      const value = parseExpression();
+
+      if (consume() !== ')') {
+        throw new Error('Missing closing parenthesis.');
+      }
+
+      return value;
+    }
+
+    if (/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(token)) {
+      return Number(token);
+    }
+
+    const name = token.toLowerCase();
+
+    if (name === 'x') return x;
+    if (name === 'pi' || name === 'π') return Math.PI;
+    if (name === 'e') return Math.E;
+
+    if (Object.prototype.hasOwnProperty.call(functions, name)) {
+      if (consume() !== '(') {
+        throw new Error(`${name} requires parentheses, e.g. ${name}(x).`);
+      }
+
+      const argument = parseExpression();
+
+      if (consume() !== ')') {
+        throw new Error('Missing closing parenthesis in function.');
+      }
+
+      return functions[name](argument);
+    }
+
+    throw new Error(`Unsupported symbol: ${token}`);
+  }
+
+  const result = parseExpression();
+
+  if (position !== tokens.length) {
+    throw new Error(`Unexpected symbol: ${peek()}`);
+  }
+
+  if (!Number.isFinite(result)) {
+    throw new Error('The expression produced an undefined or non-finite value.');
+  }
+
+  return result;
+}
+
+function solveNumerically(equation, initialGuess, tolerance, maxIterations) {
+  const parts = equation.split('=');
+
+  if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) {
+    throw new Error('Enter an equation with exactly one equals sign.');
+  }
+
+  const f = x =>
+    evaluateEquation(parts[0], x) - evaluateEquation(parts[1], x);
+
+  let x = initialGuess;
+  let previousX = x + Math.max(Math.abs(x) * 0.001, 0.001);
+  let previousF = f(previousX);
+  const history = [];
+
+  for (let iteration = 1; iteration <= maxIterations; iteration++) {
+    const fx = f(x);
+
+    if (!Number.isFinite(fx)) {
+      throw new Error('Undefined value encountered. Try another initial guess.');
+    }
+
+    history.push({ iteration, x, fx });
+
+    if (Math.abs(fx) <= tolerance) {
+      return { root: x, iterations: iteration - 1, error: Math.abs(fx), history };
+    }
+
+    const h = Math.max(Math.abs(x) * 1e-6, 1e-6);
+    const derivative = (f(x + h) - f(x - h)) / (2 * h);
+
+    let nextX;
+
+    if (Number.isFinite(derivative) && Math.abs(derivative) > 1e-12) {
+      nextX = x - fx / derivative;
+    } else {
+      const denominator = fx - previousF;
+
+      if (!Number.isFinite(denominator) || Math.abs(denominator) < 1e-12) {
+        throw new Error('Solver cannot converge. Try a different initial guess.');
+      }
+
+      nextX = x - fx * (x - previousX) / denominator;
+    }
+
+    previousX = x;
+    previousF = fx;
+    x = nextX;
+
+    if (!Number.isFinite(x) || Math.abs(x) > 1e12) {
+      throw new Error('Solution diverged. Try a different initial guess.');
+    }
+  }
+
+  const finalError = Math.abs(f(x));
+
+  if (finalError <= tolerance) {
+    return { root: x, iterations: maxIterations, error: finalError, history };
+  }
+
+  throw new Error('Maximum iterations reached without convergence.');
+}
 
 function CalculatorWorkspace() {
   const [tab, setTab] = useState('Unit Converter')
@@ -439,6 +657,12 @@ function CalculatorWorkspace() {
   const [sciA, setSciA] = useState('');
   const [sciB, setSciB] = useState('');
   const [sciOperation, setSciOperation] = useState('sin');
+  const [solveEquationInput, setSolveEquationInput] = useState('x^2 - 9 = 0');
+  const [initialGuess, setInitialGuess] = useState('2');
+  const [solveTolerance, setSolveTolerance] = useState('0.000001');
+  const [maxIterations, setMaxIterations] = useState('100');
+  const [solveResult, setSolveResult] = useState(null);
+  const [solveError, setSolveError] = useState('');
   const [length, setLength] = useState('');
   const [width, setWidth] = useState('');
   const [thickness, setThickness] = useState('');
@@ -467,6 +691,7 @@ function CalculatorWorkspace() {
   const [footingWidth, setFootingWidth] = useState('2');
   const [pipeDiameter, setPipeDiameter] = useState('0.2');
   const [flowVelocity, setFlowVelocity] = useState('2');
+  
 
   const tabs = ['Unit Converter', 'Scientific', 'Construction', 'Electrical', 'Mechanical', 'Beam Analysis', 'Truss Forces', 'Rebar Estimate', 'Soil Bearing', 'Pipe Flow'];
   const units = Object.keys(conversionUnits[category]);
@@ -504,6 +729,43 @@ function CalculatorWorkspace() {
   const sciNeedsB = ['power', 'divide', 'multiply', 'add', 'subtract'].includes(sciOperation);
   const sciValid = Number.isFinite(sciResult) && (!sciNeedsB || sciB.trim() !== '');
 
+  function handleShiftSolve() {
+  setSolveResult(null);
+  setSolveError('');
+
+  const equation = String(solveEquationInput ?? '').trim();
+  const guess = Number(initialGuess);
+  const tolerance = Number(solveTolerance);
+  const iterations = Number(maxIterations);
+
+  if (
+    !equation ||
+    !Number.isFinite(guess) ||
+    !Number.isFinite(tolerance) ||
+    tolerance <= 0 ||
+    !Number.isInteger(iterations) ||
+    iterations < 1 ||
+    iterations > 1000
+  ) {
+    setSolveError('Check your equation, initial guess, tolerance and iteration limit.');
+    return;
+  }
+
+  try {
+    const result = solveNumerically(
+      equation,
+      guess,
+      tolerance,
+      iterations
+    );
+
+    setSolveResult(result);
+  } catch (error) {
+    setSolveError(error.message || 'Unable to solve this equation.');
+  }
+}
+
+
   const concreteVolume = Number(length) * Number(width) * Number(thickness);
   const concreteWithWaste = concreteVolume * (1 + Number(waste) / 100);
   const constructionValid = [length, width, thickness, waste].every(v => v.trim() !== '') && [length, width, thickness, waste].every(v => Number.isFinite(Number(v))) && Number(length) > 0 && Number(width) > 0 && Number(thickness) > 0 && Number(waste) >= 0;
@@ -537,6 +799,7 @@ function CalculatorWorkspace() {
       {tab === 'Unit Converter' && (
         <div className="grid gap-4 lg:grid-cols-[1.3fr_0.7fr]">
           <Panel className="space-y-5 p-5 sm:p-6">
+
             <div><label className={labelClass}>Measurement type</label><select value={category} onChange={e => changeCategory(e.target.value)} className={inputClass}>{Object.keys(conversionUnits).map(item => <option key={item}>{item}</option>)}</select></div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div><label className={labelClass}>Value</label><input type="number" value={value} onChange={e => setValue(e.target.value)} className={inputClass} /></div>
@@ -554,6 +817,130 @@ function CalculatorWorkspace() {
           <div><label className={labelClass}>Operation</label><select value={sciOperation} onChange={e => setSciOperation(e.target.value)} className={inputClass}><optgroup label="Trigonometry (degrees)"><option value="sin">Sine</option><option value="cos">Cosine</option><option value="tan">Tangent</option></optgroup><optgroup label="Scientific functions"><option value="sqrt">Square root</option><option value="square">Square</option><option value="log">Base-10 logarithm</option><option value="ln">Natural logarithm</option></optgroup><optgroup label="Two-number operations"><option value="add">Addition</option><option value="subtract">Subtraction</option><option value="multiply">Multiplication</option><option value="divide">Division</option><option value="power">Power (xʸ)</option></optgroup></select></div>
           <div className="grid gap-4 sm:grid-cols-2"><div><label className={labelClass}>{sciNeedsB ? 'First number (x)' : 'Number / angle in degrees'}</label><input type="number" value={sciA} onChange={e => setSciA(e.target.value)} placeholder="Enter a number" className={inputClass} /></div>{sciNeedsB && <div><label className={labelClass}>Second number (y)</label><input type="number" value={sciB} onChange={e => setSciB(e.target.value)} placeholder="Enter a number" className={inputClass} /> </div>}</div>
           <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-5"><p className="text-sm text-cyan-300">Result</p><p className="mt-2 break-all text-3xl font-bold text-white">{sciValid ? fmt(sciResult) : 'Enter valid input'}</p><p className="mt-2 text-xs text-slate-400">Trigonometric inputs are interpreted in degrees. Division by zero and invalid logarithm or square-root inputs are not accepted.</p></div>
+          <div className="border-t border-white/10 pt-5">
+  <div className="mb-4">
+    <div className="flex flex-wrap items-center gap-2">
+      <h2 className="text-lg font-bold text-white">SHIFT SOLVE</h2>
+      <span className="rounded-md border border-cyan-400/30 bg-cyan-400/10 px-2 py-1 text-xs text-cyan-300">
+        Numerical Solver
+      </span>
+    </div>
+    <p className="mt-1 text-sm text-slate-400">
+      Find a numerical root of an equation using Newton-Raphson with Secant fallback.
+    </p>
+  </div>
+
+  <div className="space-y-4">
+    <div>
+      <label className={labelClass}>Equation</label>
+      <input
+        value={solveEquationInput}
+        onChange={e => setSolveEquationInput(e.target.value)}
+        placeholder="Example: x^2 - 9 = 0"
+        className={inputClass}
+      />
+    </div>
+
+    <div className="grid gap-3 sm:grid-cols-3">
+      <div>
+        <label className={labelClass}>Initial guess</label>
+        <input
+          type="number"
+          step="any"
+          value={initialGuess}
+          onChange={e => setInitialGuess(e.target.value)}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
+        <label className={labelClass}>Tolerance</label>
+        <input
+          type="number"
+          step="any"
+          min="0"
+          value={solveTolerance}
+          onChange={e => setSolveTolerance(e.target.value)}
+          className={inputClass}
+        />
+      </div>
+
+      <div>
+        <label className={labelClass}>Max iterations</label>
+        <input
+          type="number"
+          min="1"
+          max="1000"
+          value={maxIterations}
+          onChange={e => setMaxIterations(e.target.value)}
+          className={inputClass}
+        />
+      </div>
+    </div>
+
+    <button
+      type="button"
+      onClick={handleShiftSolve}
+      className="w-full rounded-xl bg-cyan-400 px-5 py-3 font-bold text-slate-950 transition hover:bg-cyan-300"
+    >
+      SHIFT SOLVE →
+    </button>
+
+    {solveError && (
+      <div className="rounded-xl border border-red-400/20 bg-red-400/5 p-4 text-sm text-red-300">
+        {solveError}
+      </div>
+    )}
+
+    {solveResult && (
+      <div className="space-y-4">
+        <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-5">
+          <p className="text-sm text-cyan-300">Numerical root</p>
+          <p className="mt-2 break-all text-3xl font-bold text-white">
+            x = {fmt(solveResult.root)}
+          </p>
+          <p className="mt-2 text-sm text-slate-400">
+            <span className="text-emerald-400">Converged</span>
+            {' · '}Iterations: {solveResult.iterations}
+            {' · '}Residual error: {solveResult.error.toExponential(4)}
+          </p>
+        </div>
+
+        <div>
+          <h3 className="mb-3 font-semibold text-white">Iteration history</h3>
+          <div className="max-h-64 overflow-auto rounded-xl border border-white/10">
+            <table className="w-full text-left text-sm">
+              <thead className="sticky top-0 bg-[#101827] text-slate-400">
+                <tr>
+                  <th className="p-3">Iteration</th>
+                  <th className="p-3">x</th>
+                  <th className="p-3">f(x)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {solveResult.history.map(item => (
+                  <tr key={item.iteration} className="border-t border-white/5">
+                    <td className="p-3 text-slate-400">{item.iteration}</td>
+                    <td className="p-3 text-white">{fmt(item.x)}</td>
+                    <td className="p-3 text-cyan-300">{item.fx.toExponential(4)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">
+          <p className="font-semibold text-white">Verification</p>
+          <p className="mt-2">
+            Substituting x = {fmt(solveResult.root)} into the equation
+            gives a residual of {solveResult.error.toExponential(4)}.
+          </p>
+        </div>
+      </div>
+    )}
+  </div>
+</div>
         </Panel>
       )}
 
@@ -624,9 +1011,11 @@ function CalculatorWorkspace() {
         return <Panel className="space-y-4 p-5"><h2 className="font-semibold text-white">Pipe flow rate from mean velocity</h2><p className="text-sm text-slate-400">For steady incompressible flow in a full circular pipe, Q = AV.</p><div className="grid gap-3 sm:grid-cols-2"><label className="text-sm text-slate-400">Internal diameter (m)<input type="number" min="0" step="any" value={pipeDiameter} onChange={e=>setPipeDiameter(e.target.value)} className="field-input mt-2"/></label><label className="text-sm text-slate-400">Mean velocity (m/s)<input type="number" min="0" step="any" value={flowVelocity} onChange={e=>setFlowVelocity(e.target.value)} className="field-input mt-2"/></label></div><div className="grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-white/5 p-4"><p className="text-xs text-slate-400">Flow rate</p><p className="text-2xl font-bold text-cyan-300">{valid?`${fmt(q)} m³/s`:'—'}</p><p className="text-sm text-slate-400">{valid?`${fmt(q*1000)} L/s`:'—'}</p></div><div className="rounded-xl bg-white/5 p-4"><p className="text-xs text-slate-400">Cross-sectional area</p><p className="text-2xl font-bold text-cyan-300">{valid?`${fmt(area)} m²`:'—'}</p></div></div><p className="text-xs text-slate-400">This calculates discharge only. It does not estimate friction losses, pump head, cavitation, or system capacity.</p></Panel>
       })()}
 
-      <p className="mt-5 text-xs leading-5 text-slate-500">Educational tools for preliminary calculations only. Verify formulas, assumptions, units and results with applicable standards and a qualified engineer before real-world use.</p>
+        <p className="mt-5 text-xs leading-5 text-slate-500">
+        Educational tools for preliminary calculations only. Verify formulas, assumptions, units and results with applicable standards and a qualified engineer before real-world use.
+      </p>
     </section>
-  )
+  );
 }
 
 const studyCards = [
