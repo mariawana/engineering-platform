@@ -4,7 +4,8 @@ import { extractStudyText } from '../lib/studyFileExtractor'
 import {
   UploadCloud, FolderOpen, FileText, BookOpen,
   Plus, CheckCircle2, X, Trash2, Trophy,
-  BarChart3, ClipboardCheck, Search
+  BarChart3, ClipboardCheck, Search, RotateCcw,
+  Eye, EyeOff
 } from 'lucide-react'
 
 const emptyQuestion = () => ({
@@ -23,6 +24,13 @@ function shuffleItems(items) {
   }
 
   return shuffled
+}
+
+function normalizeAnswer(value) {
+  return String(value ?? '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
 }
 
 function ReviewerDisplay({ content }) {
@@ -132,12 +140,15 @@ export default function StudyHubAI({
 
   const [questions, setQuestions] = useState([emptyQuestion()])
   const [cards, setCards] = useState([{ front: '', back: '' }])
+
   const [sets, setSets] = useState([])
   const [attempts, setAttempts] = useState([])
   const [current, setCurrent] = useState(null)
   const [studyItems, setStudyItems] = useState([])
   const [answers, setAnswers] = useState({})
   const [result, setResult] = useState(null)
+  const [showAnswerReview, setShowAnswerReview] = useState(false)
+
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -266,6 +277,7 @@ export default function StudyHubAI({
     setSubject('')
     setFile(null)
     setSourceText('')
+
     setReviewerOverview('')
     setReviewerObjectives('')
     setReviewerConcepts('')
@@ -273,10 +285,13 @@ export default function StudyHubAI({
     setReviewerExamples('')
     setReviewerPractice('')
     setReviewerAnswerKey('')
+
     setQuestions([emptyQuestion()])
     setCards([{ front: '', back: '' }])
+
     setAnswers({})
     setResult(null)
+    setShowAnswerReview(false)
     setError('')
     setNotice('')
   }
@@ -407,6 +422,8 @@ export default function StudyHubAI({
 
       setAnswers({})
       setResult(null)
+      setShowAnswerReview(false)
+
       await loadSets()
       setTab('Study')
       setNotice('Your study set was saved successfully.')
@@ -430,6 +447,7 @@ export default function StudyHubAI({
 
     setAnswers({})
     setResult(null)
+    setShowAnswerReview(false)
     setError('')
     setNotice('')
     setTab('Study')
@@ -458,6 +476,9 @@ export default function StudyHubAI({
     if (current?.id === id) {
       setCurrent(null)
       setStudyItems([])
+      setAnswers({})
+      setResult(null)
+      setShowAnswerReview(false)
     }
 
     await loadSets()
@@ -511,6 +532,8 @@ export default function StudyHubAI({
   }
 
   async function submitAnswers() {
+    if (result) return
+
     const unanswered = studyItems.some(
       (_, index) => answers[index] === undefined
     )
@@ -520,23 +543,26 @@ export default function StudyHubAI({
       return
     }
 
-    const normalize = value =>
-      String(value ?? '').trim().replace(/\s+/g, ' ').toLowerCase()
-
     const score = studyItems.reduce((total, item, index) => {
       return total + (
-        normalize(answers[index]) === normalize(item.answer) ? 1 : 0
+        normalizeAnswer(answers[index]) === normalizeAnswer(item.answer)
+          ? 1
+          : 0
       )
     }, 0)
 
     const finalResult = {
       score,
       total: studyItems.length,
-      percentage: Math.round(score / studyItems.length * 100)
+      percentage: studyItems.length
+        ? Math.round(score / studyItems.length * 100)
+        : 0
     }
 
     setResult(finalResult)
+    setShowAnswerReview(true)
     setError('')
+    setNotice('')
 
     if (current?.id && supabase && userId) {
       const { error } = await supabase
@@ -556,6 +582,19 @@ export default function StudyHubAI({
         setNotice('Your attempt and score were saved.')
       }
     }
+  }
+
+  function retakeAssessment() {
+    if (!current || !['quiz', 'exam'].includes(current.type)) return
+
+    const savedItems = current.content?.items || []
+
+    setStudyItems(shuffleItems(savedItems))
+    setAnswers({})
+    setResult(null)
+    setShowAnswerReview(false)
+    setError('')
+    setNotice('New attempt started! Questions have been randomized.')
   }
 
   function updateQuestion(index, changes) {
@@ -1294,15 +1333,21 @@ export default function StudyHubAI({
                 <>
                   <div className="flex justify-between text-xs text-slate-400">
                     <span>{studyItems.length} questions</span>
-                    <span>{Object.keys(answers).length}/{studyItems.length} answered</span>
+                    <span>
+                      {Object.keys(answers).length}/{studyItems.length} answered
+                    </span>
                   </div>
 
                   {studyItems.map((item, i) => {
                     const selected = answers[i]
-                    const isCorrect = selected === item.answer
+                    const isCorrect =
+                      normalizeAnswer(selected) === normalizeAnswer(item.answer)
 
                     return (
-                      <div key={i} className="space-y-3 border-b border-white/10 pb-4">
+                      <div
+                        key={i}
+                        className="space-y-3 border-b border-white/10 pb-4"
+                      >
                         <p className="font-medium text-white">
                           {i + 1}. {item.question}
                         </p>
@@ -1338,7 +1383,7 @@ export default function StudyHubAI({
                           )
                         })}
 
-                        {selected !== undefined && (
+                        {selected !== undefined && !result && (
                           <div className={`rounded-lg p-3 text-sm ${
                             isCorrect
                               ? 'bg-emerald-400/10 text-emerald-300'
@@ -1367,29 +1412,175 @@ export default function StudyHubAI({
 
                   {studyItems.length > 0 && (
                     <>
-                      <button
-                        onClick={submitAnswers}
-                        disabled={!!result || Object.keys(answers).length !== studyItems.length}
-                        className={`${buttonClass} print:hidden`}
-                      >
-                        <CheckCircle2 size={17} className="inline mr-2" />
-                        Finish {current.type === 'exam' ? 'exam' : 'quiz'}
-                      </button>
+                      {!result && (
+                        <button
+                          onClick={submitAnswers}
+                          disabled={!!result || Object.keys(answers).length !== studyItems.length}
+                          className={`${buttonClass} print:hidden`}
+                        >
+                          <CheckCircle2 size={17} className="inline mr-2" />
+                          Finish {current.type === 'exam' ? 'exam' : 'quiz'}
+                        </button>
+                      )}
 
                       {result && (
-                        <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4">
-                          <p className="text-sm text-slate-400">Final score</p>
-                          <p className="text-3xl font-bold text-white">
-                            {result.score}/{result.total}
-                          </p>
-                          <p className="text-cyan-300">
-                            {result.percentage}% correct
-                          </p>
-                          <p className="mt-2 text-sm text-slate-400">
-                            {result.percentage >= 75
-                              ? 'Good work! Keep reviewing.'
-                              : 'Keep practicing. Review the explanations and try again.'}
-                          </p>
+                        <div className="space-y-4">
+                          {/* Final score */}
+                          <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-5">
+                            <div className="flex items-center gap-2">
+                              <Trophy className="text-cyan-400" size={22} />
+                              <p className="font-semibold text-white">
+                                Assessment completed
+                              </p>
+                            </div>
+
+                            <p className="mt-3 text-sm text-slate-400">
+                              Final score
+                            </p>
+
+                            <p className="text-4xl font-bold text-white">
+                              {result.score}/{result.total}
+                            </p>
+
+                            <p className="mt-1 text-lg font-semibold text-cyan-300">
+                              {result.percentage}% correct
+                            </p>
+
+                            <p className="mt-2 text-sm text-slate-400">
+                              {result.percentage >= 75
+                                ? 'Good work! Keep reviewing to strengthen your understanding.'
+                                : 'Keep practicing. Review your mistakes and try again.'}
+                            </p>
+
+                            <div className="mt-4 grid grid-cols-2 gap-3">
+                              <div className="rounded-lg bg-emerald-400/10 p-3">
+                                <p className="text-xs text-slate-400">
+                                  Correct answers
+                                </p>
+                                <p className="text-xl font-bold text-emerald-300">
+                                  {result.score}
+                                </p>
+                              </div>
+
+                              <div className="rounded-lg bg-red-400/10 p-3">
+                                <p className="text-xs text-slate-400">
+                                  Incorrect answers
+                                </p>
+                                <p className="text-xl font-bold text-red-300">
+                                  {result.total - result.score}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Answer review toggle */}
+                          <button
+                            type="button"
+                            onClick={() => setShowAnswerReview(old => !old)}
+                            className="flex w-full items-center justify-center gap-2 rounded-lg border border-cyan-400/30 px-4 py-3 text-sm font-semibold text-cyan-300 hover:bg-cyan-400/10"
+                          >
+                            {showAnswerReview ? (
+                              <>
+                                <EyeOff size={16} />
+                                Hide Answer Review
+                              </>
+                            ) : (
+                              <>
+                                <Eye size={16} />
+                                Review All Answers
+                              </>
+                            )}
+                          </button>
+
+                          {/* Detailed answer review */}
+                          {showAnswerReview && (
+                            <div className="space-y-4">
+                              <h4 className="font-bold text-white">
+                                Answer Review
+                              </h4>
+
+                              {studyItems.map((item, index) => {
+                                const selected = answers[index]
+                                const correct =
+                                  normalizeAnswer(selected) ===
+                                  normalizeAnswer(item.answer)
+
+                                return (
+                                  <div
+                                    key={index}
+                                    className={`space-y-3 rounded-xl border p-4 ${
+                                      correct
+                                        ? 'border-emerald-400/30 bg-emerald-400/5'
+                                        : 'border-red-400/30 bg-red-400/5'
+                                    }`}
+                                  >
+                                    <div className="flex items-start justify-between gap-3">
+                                      <p className="font-semibold text-white">
+                                        Question {index + 1}
+                                      </p>
+
+                                      <span className={`shrink-0 text-xs font-semibold ${
+                                        correct
+                                          ? 'text-emerald-300'
+                                          : 'text-red-300'
+                                      }`}>
+                                        {correct ? 'Correct' : 'Incorrect'}
+                                      </span>
+                                    </div>
+
+                                    <p className="text-sm leading-6 text-slate-200">
+                                      {item.question}
+                                    </p>
+
+                                    <div className="space-y-2 text-sm">
+                                      <div className="rounded-lg bg-slate-950/60 p-3">
+                                        <p className="text-xs text-slate-500">
+                                          Your answer
+                                        </p>
+                                        <p className={
+                                          correct
+                                            ? 'text-emerald-300'
+                                            : 'text-red-300'
+                                        }>
+                                          {selected || 'No answer'}
+                                        </p>
+                                      </div>
+
+                                      <div className="rounded-lg bg-slate-950/60 p-3">
+                                        <p className="text-xs text-slate-500">
+                                          Correct answer
+                                        </p>
+                                        <p className="font-medium text-emerald-300">
+                                          {item.answer}
+                                        </p>
+                                      </div>
+                                    </div>
+
+                                    {item.explanation && (
+                                      <div className="rounded-lg border border-cyan-400/20 bg-cyan-400/5 p-3">
+                                        <p className="text-xs font-semibold text-cyan-300">
+                                          Explanation
+                                        </p>
+                                        <p className="mt-1 text-sm leading-6 text-slate-300">
+                                          {item.explanation}
+                                        </p>
+                                      </div>
+                                    )}
+                                  </div>
+                                )
+                              })}
+                            </div>
+                          )}
+
+                          {/* Retake */}
+                          <button
+                            type="button"
+                            onClick={retakeAssessment}
+                            className={`${buttonClass} w-full`}
+                          >
+                            <RotateCcw size={16} className="mr-2 inline" />
+                            Retake {current.type === 'exam' ? 'Exam' : 'Quiz'}
+                          </button>
                         </div>
                       )}
                     </>
