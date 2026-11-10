@@ -25,6 +25,93 @@ function shuffleItems(items) {
   return shuffled
 }
 
+function ReviewerDisplay({ content }) {
+  const reviewer = content?.reviewer || content?.content || ''
+
+  const sections = reviewer
+    .split(/\n-{5,}\n/)
+    .filter(section => section.trim())
+
+  if (!reviewer.trim()) {
+    return (
+      <p className="text-sm text-slate-500">
+        This reviewer has no content.
+      </p>
+    )
+  }
+
+  return (
+    <div className="space-y-4">
+      {sections.map((section, index) => {
+        const lines = section.trim().split('\n')
+        const heading = lines.shift()
+        const body = lines.join('\n').trim()
+
+        return (
+          <article
+            key={index}
+            className="overflow-hidden rounded-xl border border-white/10 bg-slate-900/70"
+          >
+            <div className="border-b border-cyan-400/20 bg-cyan-400/5 px-4 py-3">
+              <h3 className="font-bold tracking-wide text-cyan-300">
+                {heading}
+              </h3>
+            </div>
+
+            <div className="space-y-2 p-4">
+              {body.split('\n').map((line, lineIndex) => {
+                const trimmed = line.trim()
+
+                if (!trimmed) {
+                  return <div key={lineIndex} className="h-1" />
+                }
+
+                const isFormula =
+                  trimmed.includes('=') &&
+                  trimmed.length < 180
+
+                const isList =
+                  /^([-•*]|\d+[.)])\s/.test(trimmed)
+
+                if (isFormula) {
+                  return (
+                    <p
+                      key={lineIndex}
+                      className="rounded-lg border border-cyan-400/20 bg-slate-950 px-3 py-2 font-mono text-sm leading-6 text-cyan-200"
+                    >
+                      {trimmed}
+                    </p>
+                  )
+                }
+
+                if (isList) {
+                  return (
+                    <p
+                      key={lineIndex}
+                      className="pl-3 text-sm leading-7 text-slate-300"
+                    >
+                      {trimmed}
+                    </p>
+                  )
+                }
+
+                return (
+                  <p
+                    key={lineIndex}
+                    className="whitespace-pre-wrap text-sm leading-7 text-slate-300"
+                  >
+                    {trimmed}
+                  </p>
+                )
+              })}
+            </div>
+          </article>
+        )
+      })}
+    </div>
+  )
+}
+
 export default function StudyHubAI({
   supabase,
   userId,
@@ -1062,10 +1149,8 @@ export default function StudyHubAI({
               </div>
 
               {current.type === 'reviewer' ? (
-                <div className="whitespace-pre-wrap rounded-lg bg-slate-950/60 p-4 text-sm leading-7 text-slate-200">
-                  {current.content?.reviewer || current.content?.content || ''}
-                </div>
-              ) : current.type === 'flashcards' ? (
+  <ReviewerDisplay content={current.content} />
+) : current.type === 'flashcards' ? (
                 <div className="grid gap-3 sm:grid-cols-2">
                   {studyItems.map((item, i) => (
                     <details
