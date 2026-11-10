@@ -3,7 +3,8 @@ import { useState } from 'react'
 import { extractStudyText } from '../lib/studyFileExtractor'
 import {
   UploadCloud, FolderOpen, FileText, BookOpen,
-  Plus, CheckCircle2, X, Trash2
+  Plus, CheckCircle2, X, Trash2, Trophy,
+  BarChart3, ClipboardCheck
 } from 'lucide-react'
 
 const emptyQuestion = () => ({
@@ -45,6 +46,7 @@ export default function StudyHubAI({
   const [questions, setQuestions] = useState([emptyQuestion()])
   const [cards, setCards] = useState([{ front: '', back: '' }])
   const [sets, setSets] = useState([])
+  const [attempts, setAttempts] = useState([])
   const [current, setCurrent] = useState(null)
   const [studyItems, setStudyItems] = useState([])
   const [answers, setAnswers] = useState({})
@@ -59,6 +61,16 @@ export default function StudyHubAI({
   const buttonClass =
     'rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-slate-950 hover:bg-cyan-300 disabled:opacity-50'
 
+  const completedSetIds = new Set(
+    attempts
+      .filter(attempt => attempt.answers?.__studyhub_event === 'completion')
+      .map(attempt => attempt.study_set_id)
+  )
+
+  const currentCompleted = current
+    ? completedSetIds.has(current.id)
+    : false
+
   async function loadSets() {
     if (!supabase || !userId) return
 
@@ -69,7 +81,21 @@ export default function StudyHubAI({
       .order('created_at', { ascending: false })
 
     if (error) throw error
+
     setSets(data || [])
+  }
+
+  async function loadProgress() {
+    if (!supabase || !userId) return
+
+    const { data, error } = await supabase
+      .from('engineering_study_attempts')
+      .select('*')
+      .eq('user_id', userId)
+
+    if (error) throw error
+
+    setAttempts(data || [])
   }
 
   async function prepareFile(selected) {
@@ -274,6 +300,7 @@ export default function StudyHubAI({
 
       setAnswers({})
       setResult(null)
+
       await loadSets()
       setTab('Study')
       setNotice('Your study set was saved successfully.')
@@ -298,6 +325,7 @@ export default function StudyHubAI({
     setAnswers({})
     setResult(null)
     setError('')
+    setNotice('')
     setTab('Study')
   }
 
@@ -328,6 +356,43 @@ export default function StudyHubAI({
 
     await loadSets()
     setNotice('Study set deleted.')
+  }
+
+  async function markCompleted() {
+    if (!current?.id || !supabase || !userId) return
+
+    if (completedSetIds.has(current.id)) {
+      setNotice('This study set is already marked as completed.')
+      return
+    }
+
+    setBusy(true)
+    setError('')
+    setNotice('')
+
+    try {
+      const { error } = await supabase
+        .from('engineering_study_attempts')
+        .insert({
+          user_id: userId,
+          study_set_id: current.id,
+          score: 1,
+          total_items: 1,
+          answers: {
+            __studyhub_event: 'completion',
+            completion_type: current.type
+          }
+        })
+
+      if (error) throw error
+
+      await loadProgress()
+      setNotice('Study set marked as completed!')
+    } catch (e) {
+      setError(e.message || 'Unable to save completion.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   function selectAnswer(index, option) {
@@ -381,6 +446,7 @@ export default function StudyHubAI({
       if (error) {
         setError(`Score calculated, but saving failed: ${error.message}`)
       } else {
+        await loadProgress()
         setNotice('Your attempt and score were saved.')
       }
     }
@@ -398,6 +464,41 @@ export default function StudyHubAI({
     )
   }
 
+  function openProgress() {
+    setTab('Progress')
+    setError('')
+    setNotice('')
+
+    Promise.all([loadSets(), loadProgress()])
+      .catch(e => setError(e.message || 'Unable to load your progress.'))
+  }
+
+  const completionAttempts = attempts.filter(
+    attempt => attempt.answers?.__studyhub_event === 'completion'
+  )
+
+  const quizAttempts = attempts.filter(
+    attempt => attempt.answers?.__studyhub_event !== 'completion'
+  )
+
+  const completedIds = new Set(
+    completionAttempts.map(attempt => attempt.study_set_id)
+  )
+
+  const averageScore = quizAttempts.length
+    ? Math.round(
+        quizAttempts.reduce((total, attempt) => {
+          const totalItems = Number(attempt.total_items) || 0
+
+          return total + (
+            totalItems > 0
+              ? Number(attempt.score) / totalItems * 100
+              : 0
+          )
+        }, 0) / quizAttempts.length
+      )
+    : 0
+
   return (
     <section className="space-y-5 text-slate-200">
       <div>
@@ -412,13 +513,19 @@ export default function StudyHubAI({
       </div>
 
       <div className="flex flex-wrap gap-2">
-        {['Create study set', 'My study sets', 'Study'].map(x => (
+        {['Create study set', 'My study sets', 'Study', 'Progress'].map(x => (
           <button
             key={x}
             onClick={() => {
+              if (x === 'Progress') {
+                openProgress()
+                return
+              }
+
               setTab(x)
               setError('')
               setNotice('')
+
               if (x === 'My study sets') {
                 loadSets().catch(e => setError(e.message))
               }
@@ -767,6 +874,142 @@ export default function StudyHubAI({
         </div>
       )}
 
+      {tab === 'Progress' && (
+        <div className="space-y-5">
+          <div>
+            <div className="flex items-center gap-2">
+              <BarChart3 className="text-cyan-400" />
+              <h3 className="text-xl font-bold text-white">Learning Progress</h3>
+            </div>
+            <p className="mt-1 text-sm text-slate-400">
+              Your completed study sets and assessment performance.
+            </p>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/10 bg-slate-900/60 p-4">
+              <p className="text-sm text-slate-400">Completed study sets</p>
+              <p className="mt-2 text-3xl font-bold text-cyan-300">
+                {completedIds.size}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-slate-900/60 p-4">
+              <p className="text-sm text-slate-400">Quiz and exam attempts</p>
+              <p className="mt-2 text-3xl font-bold text-cyan-300">
+                {quizAttempts.length}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-white/10 bg-slate-900/60 p-4">
+              <p className="text-sm text-slate-400">Average score</p>
+              <p className="mt-2 text-3xl font-bold text-cyan-300">
+                {averageScore}%
+              </p>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-slate-900/60 p-4">
+            <div className="mb-3 flex items-center gap-2">
+              <ClipboardCheck className="text-cyan-400" size={18} />
+              <h4 className="font-semibold text-white">Study set completion</h4>
+            </div>
+
+            {sets.length ? (
+              <div className="space-y-1">
+                {sets.map(set => {
+                  const completed = completedIds.has(set.id)
+
+                  return (
+                    <div
+                      key={set.id}
+                      className="flex items-center justify-between gap-3 border-b border-white/5 py-3 last:border-0"
+                    >
+                      <div>
+                        <p className="text-sm font-medium text-white">{set.title}</p>
+                        <p className="text-xs capitalize text-slate-500">{set.type}</p>
+                      </div>
+
+                      <span className={`text-xs ${
+                        completed ? 'text-emerald-300' : 'text-slate-500'
+                      }`}>
+                        {completed ? 'Completed' : 'Not completed'}
+                      </span>
+                    </div>
+                  )
+                })}
+              </div>
+            ) : (
+              <p className="text-sm text-slate-500">No study sets available.</p>
+            )}
+          </div>
+
+          <div className="rounded-xl border border-white/10 bg-slate-900/60 p-4">
+            <div className="mb-3 flex items-center gap-2">
+              <Trophy className="text-cyan-400" size={18} />
+              <h4 className="font-semibold text-white">Quiz and exam history</h4>
+            </div>
+
+            {quizAttempts.length ? (
+              [...quizAttempts]
+                .sort((a, b) =>
+                  new Date(b.created_at || 0) - new Date(a.created_at || 0)
+                )
+                .map((attempt, index) => {
+                  const studySet = sets.find(
+                    set => set.id === attempt.study_set_id
+                  )
+
+                  const totalItems = Number(attempt.total_items) || 0
+                  const percentage = totalItems > 0
+                    ? Math.round(Number(attempt.score) / totalItems * 100)
+                    : 0
+
+                  return (
+                    <div
+                      key={attempt.id || index}
+                      className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 py-3 last:border-0"
+                    >
+                      <div>
+                        <p className="text-sm font-medium text-white">
+                          {studySet?.title || 'Study set'}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          {studySet?.type || 'Assessment'} ·
+                          {' '}{attempt.created_at
+                            ? new Date(attempt.created_at).toLocaleDateString()
+                            : 'Date unavailable'}
+                        </p>
+                      </div>
+
+                      <div className="text-right">
+                        <p className="font-semibold text-cyan-300">
+                          {attempt.score}/{attempt.total_items}
+                        </p>
+                        <p className="text-xs text-slate-400">{percentage}%</p>
+                      </div>
+                    </div>
+                  )
+                })
+            ) : (
+              <p className="text-sm text-slate-500">
+                No quiz or exam attempts yet.
+              </p>
+            )}
+          </div>
+
+          <button
+            onClick={() =>
+              Promise.all([loadSets(), loadProgress()])
+                .catch(e => setError(e.message))
+            }
+            className="rounded-lg border border-white/10 px-4 py-2 text-sm text-cyan-300"
+          >
+            Refresh progress
+          </button>
+        </div>
+      )}
+
       {tab === 'Study' && (
         <div className="space-y-4">
           {!current ? (
@@ -925,6 +1168,24 @@ export default function StudyHubAI({
                   )}
                 </>
               )}
+
+              <div className="border-t border-white/10 pt-4">
+                {currentCompleted ? (
+                  <p className="text-sm text-emerald-300">
+                    <CheckCircle2 size={16} className="mr-2 inline" />
+                    This study set is completed.
+                  </p>
+                ) : (
+                  <button
+                    onClick={markCompleted}
+                    disabled={busy}
+                    className={buttonClass}
+                  >
+                    <CheckCircle2 size={16} className="mr-2 inline" />
+                    {busy ? 'Saving...' : 'Mark as completed'}
+                  </button>
+                )}
+              </div>
             </div>
           )}
         </div>
