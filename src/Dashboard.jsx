@@ -4185,16 +4185,6 @@ function App() {
                 </div>
               </div>
 
-              <div className="mb-9 grid gap-4 sm:grid-cols-3">
-                {[
-                  { label: 'Engineering Fields', value: '07', icon: Layers },
-                  { label: 'Platform Modules', value: '06', icon: Activity },
-                  { label: 'Platform Access', value: 'Free prototype', icon: ChartNoAxesCombined }
-                ].map(item => {
-                  const Icon = item.icon
-                  return <Panel key={item.label} className="p-5"><div className="flex justify-between text-sm text-slate-500">{item.label}<Icon size={19} className="text-cyan-400" /></div><p className="mt-3 text-2xl font-bold text-white">{item.value}</p></Panel>
-                })}
-              </div>
 
               <div className="mb-5"><h2 className="text-xl font-bold text-white">Engineering fields</h2><p className="mt-1 text-sm text-slate-500">Choose your area of engineering.</p></div>
               <div className="mb-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
