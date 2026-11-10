@@ -2,9 +2,27 @@
 import { useState } from 'react'
 import { extractStudyText } from '../lib/studyFileExtractor'
 import {
-  UploadCloud, FolderOpen, FileText, Trash2,
-  BookOpen, Plus, CheckCircle2, X
+  UploadCloud, FolderOpen, FileText, BookOpen,
+  Plus, CheckCircle2, X, Trash2
 } from 'lucide-react'
+
+const emptyQuestion = () => ({
+  question: '',
+  options: ['', '', '', ''],
+  answer: '',
+  explanation: ''
+})
+
+function shuffleItems(items) {
+  const shuffled = [...items]
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+
+  return shuffled
+}
 
 export default function StudyHubAI({
   supabase,
@@ -16,21 +34,30 @@ export default function StudyHubAI({
   const [sourceText, setSourceText] = useState('')
   const [title, setTitle] = useState('')
   const [subject, setSubject] = useState('')
-  const [kind, setKind] = useState('quiz')
-  const [reviewer, setReviewer] = useState('')
-  const [questions, setQuestions] = useState([
-    { question: '', options: ['', '', '', ''], answer: '', explanation: '' }
-  ])
-  const [cards, setCards] = useState([
-    { front: '', back: '' }
-  ])
+  const [kind, setKind] = useState('reviewer')
+
+  const [reviewerOverview, setReviewerOverview] = useState('')
+  const [reviewerConcepts, setReviewerConcepts] = useState('')
+  const [reviewerFormulas, setReviewerFormulas] = useState('')
+  const [reviewerExamples, setReviewerExamples] = useState('')
+  const [reviewerPractice, setReviewerPractice] = useState('')
+
+  const [questions, setQuestions] = useState([emptyQuestion()])
+  const [cards, setCards] = useState([{ front: '', back: '' }])
   const [sets, setSets] = useState([])
   const [current, setCurrent] = useState(null)
+  const [studyItems, setStudyItems] = useState([])
   const [answers, setAnswers] = useState({})
   const [result, setResult] = useState(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
+
+  const inputClass =
+    'w-full rounded-lg border border-white/10 bg-slate-950 p-3 text-white outline-none focus:border-cyan-400'
+
+  const buttonClass =
+    'rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-slate-950 hover:bg-cyan-300 disabled:opacity-50'
 
   async function loadSets() {
     if (!supabase || !userId) return
@@ -68,8 +95,7 @@ export default function StudyHubAI({
 
       const bucket = 'study-materials'
       const safeName = selected.name.replace(/[^a-zA-Z0-9._-]/g, '_')
-      const storagePath =
-        `${userId}/${Date.now()}-${safeName}`
+      const storagePath = `${userId}/${Date.now()}-${safeName}`
 
       const { error: storageError } = await supabase.storage
         .from(bucket)
@@ -107,16 +133,42 @@ export default function StudyHubAI({
   }
 
   function resetEditor() {
-    setReviewer('')
-    setQuestions([
-      { question: '', options: ['', '', '', ''], answer: '', explanation: '' }
-    ])
+    setTitle('')
+    setSubject('')
+    setFile(null)
+    setSourceText('')
+    setReviewerOverview('')
+    setReviewerConcepts('')
+    setReviewerFormulas('')
+    setReviewerExamples('')
+    setReviewerPractice('')
+    setQuestions([emptyQuestion()])
     setCards([{ front: '', back: '' }])
     setAnswers({})
     setResult(null)
+    setError('')
+    setNotice('')
+  }
+
+  function buildReviewer() {
+    const sections = [
+      ['TOPIC OVERVIEW', reviewerOverview],
+      ['KEY CONCEPTS AND DEFINITIONS', reviewerConcepts],
+      ['IMPORTANT FORMULAS', reviewerFormulas],
+      ['WORKED EXAMPLES', reviewerExamples],
+      ['PRACTICE QUESTIONS AND ANSWERS', reviewerPractice]
+    ]
+
+    return sections
+      .filter(([, value]) => value.trim())
+      .map(([heading, value]) => `${heading}\n\n${value.trim()}`)
+      .join('\n\n----------------------------------------\n\n')
   }
 
   async function createSet() {
+    setError('')
+    setNotice('')
+
     if (!title.trim()) {
       setError('Please enter a study set title.')
       return
@@ -130,11 +182,14 @@ export default function StudyHubAI({
     let content
 
     if (kind === 'reviewer') {
-      if (!reviewer.trim()) {
-        setError('Please write your reviewer content.')
+      const reviewerContent = buildReviewer()
+
+      if (!reviewerContent) {
+        setError('Please complete at least one reviewer section.')
         return
       }
-      content = { reviewer: reviewer.trim() }
+
+      content = { reviewer: reviewerContent }
     } else if (kind === 'flashcards') {
       const validCards = cards.filter(
         card => card.front.trim() && card.back.trim()
@@ -152,25 +207,29 @@ export default function StudyHubAI({
         }))
       }
     } else {
-      const validQuestions = questions.filter(
-        q => q.question.trim()
-      )
+      const validQuestions = questions.filter(q => q.question.trim())
 
       if (!validQuestions.length) {
         setError('Please add at least one question.')
         return
       }
 
-      for (const q of validQuestions) {
-        const options = q.options.map(x => x.trim()).filter(Boolean)
+      for (let i = 0; i < validQuestions.length; i++) {
+        const q = validQuestions[i]
+        const options = q.options.map(x => x.trim())
 
-        if (options.length < 2) {
-          setError('Each question needs at least two answer choices.')
+        if (options.some(option => !option)) {
+          setError(`Question ${i + 1} needs all four answer choices.`)
+          return
+        }
+
+        if (new Set(options).size !== 4) {
+          setError(`Question ${i + 1} must have four different choices.`)
           return
         }
 
         if (!options.includes(q.answer.trim())) {
-          setError('The correct answer must match one of the choices.')
+          setError(`Choose the correct answer for Question ${i + 1}.`)
           return
         }
       }
@@ -178,7 +237,7 @@ export default function StudyHubAI({
       content = {
         items: validQuestions.map(q => ({
           question: q.question.trim(),
-          options: q.options.map(x => x.trim()).filter(Boolean),
+          options: q.options.map(x => x.trim()),
           answer: q.answer.trim(),
           explanation: q.explanation.trim()
         }))
@@ -186,8 +245,6 @@ export default function StudyHubAI({
     }
 
     setBusy(true)
-    setError('')
-    setNotice('')
 
     try {
       const { data, error } = await supabase
@@ -208,6 +265,13 @@ export default function StudyHubAI({
       if (error) throw error
 
       setCurrent(data)
+
+      if (kind === 'quiz' || kind === 'exam') {
+        setStudyItems(shuffleItems(data.content?.items || []))
+      } else {
+        setStudyItems(data.content?.items || [])
+      }
+
       setAnswers({})
       setResult(null)
       await loadSets()
@@ -222,6 +286,15 @@ export default function StudyHubAI({
 
   function openSet(set) {
     setCurrent(set)
+
+    const savedItems = set.content?.items || []
+
+    setStudyItems(
+      set.type === 'quiz' || set.type === 'exam'
+        ? shuffleItems(savedItems)
+        : savedItems
+    )
+
     setAnswers({})
     setResult(null)
     setError('')
@@ -230,6 +303,12 @@ export default function StudyHubAI({
 
   async function deleteSet(id) {
     if (!supabase || !userId) return
+
+    const confirmed = window.confirm(
+      'Are you sure you want to delete this study set?'
+    )
+
+    if (!confirmed) return
 
     const { error } = await supabase
       .from('engineering_study_sets')
@@ -242,17 +321,27 @@ export default function StudyHubAI({
       return
     }
 
-    if (current?.id === id) setCurrent(null)
+    if (current?.id === id) {
+      setCurrent(null)
+      setStudyItems([])
+    }
 
     await loadSets()
     setNotice('Study set deleted.')
   }
 
-  async function submitAnswers() {
-    const items = current?.content?.items || []
+  function selectAnswer(index, option) {
+    if (result || answers[index] !== undefined) return
 
-    const unanswered = items.some(
-      (_, index) => !String(answers[index] ?? '').trim()
+    setAnswers(old => ({
+      ...old,
+      [index]: option
+    }))
+  }
+
+  async function submitAnswers() {
+    const unanswered = studyItems.some(
+      (_, index) => answers[index] === undefined
     )
 
     if (unanswered) {
@@ -263,18 +352,19 @@ export default function StudyHubAI({
     const normalize = value =>
       String(value ?? '').trim().replace(/\s+/g, ' ').toLowerCase()
 
-    const score = items.reduce((total, item, index) => {
+    const score = studyItems.reduce((total, item, index) => {
       return total + (
         normalize(answers[index]) === normalize(item.answer) ? 1 : 0
       )
     }, 0)
 
-    setResult({
+    const finalResult = {
       score,
-      total: items.length,
-      percentage: Math.round(score / items.length * 100)
-    })
+      total: studyItems.length,
+      percentage: Math.round(score / studyItems.length * 100)
+    }
 
+    setResult(finalResult)
     setError('')
 
     if (current?.id && supabase && userId) {
@@ -284,23 +374,29 @@ export default function StudyHubAI({
           user_id: userId,
           study_set_id: current.id,
           score,
-          total_items: items.length,
+          total_items: studyItems.length,
           answers
         })
 
       if (error) {
         setError(`Score calculated, but saving failed: ${error.message}`)
+      } else {
+        setNotice('Your attempt and score were saved.')
       }
     }
   }
 
-  const items = current?.content?.items || []
+  function updateQuestion(index, changes) {
+    setQuestions(old =>
+      old.map((item, i) => i === index ? { ...item, ...changes } : item)
+    )
+  }
 
-  const inputClass =
-    'w-full rounded-lg border border-white/10 bg-slate-950 p-3 text-white outline-none focus:border-cyan-400'
-
-  const buttonClass =
-    'rounded-lg bg-cyan-400 px-4 py-2 font-semibold text-slate-950 hover:bg-cyan-300'
+  function updateCard(index, changes) {
+    setCards(old =>
+      old.map((item, i) => i === index ? { ...item, ...changes } : item)
+    )
+  }
 
   return (
     <section className="space-y-5 text-slate-200">
@@ -310,8 +406,8 @@ export default function StudyHubAI({
         </p>
         <h2 className="mt-1 text-2xl font-bold text-white">StudyHub</h2>
         <p className="mt-1 text-sm text-slate-400">
-          Create and manage your own study materials, reviewers,
-          flashcards, quizzes, and practice exams.
+          Create and manage engineering reviewers, flashcards, quizzes,
+          and practice exams.
         </p>
       </div>
 
@@ -354,6 +450,7 @@ export default function StudyHubAI({
         <div className="space-y-4 rounded-xl border border-white/10 bg-slate-900/60 p-4">
           <div className="space-y-2">
             <p className="font-semibold">Upload Study Materials</p>
+
             <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-cyan-400/30 p-4">
               <UploadCloud className="text-cyan-400" />
               <span className="flex-1 text-sm">
@@ -369,15 +466,19 @@ export default function StudyHubAI({
                 onChange={e => prepareFile(e.target.files?.[0])}
               />
             </label>
+
             {file && (
               <p className="text-xs text-cyan-300">
                 <FileText size={14} className="mr-1 inline" />
                 {file.name}
               </p>
             )}
+
             {sourceText && (
               <p className="text-xs text-slate-400">
                 {sourceText.length.toLocaleString()} characters extracted.
+                Use the extracted material as a reference while creating your
+                reviewer.
               </p>
             )}
           </div>
@@ -388,7 +489,7 @@ export default function StudyHubAI({
               className={inputClass}
               value={title}
               onChange={e => setTitle(e.target.value)}
-              placeholder="Enter a title"
+              placeholder="e.g. Engineering Mechanics Reviewer"
             />
           </label>
 
@@ -412,7 +513,7 @@ export default function StudyHubAI({
                 setError('')
               }}
             >
-              <option value="reviewer">Reviewer / Notes</option>
+              <option value="reviewer">Structured Reviewer / Notes</option>
               <option value="flashcards">Flashcards</option>
               <option value="quiz">Quiz</option>
               <option value="exam">Practice Exam</option>
@@ -420,16 +521,65 @@ export default function StudyHubAI({
           </label>
 
           {kind === 'reviewer' && (
-            <label className="block space-y-2 text-sm">
-              Reviewer content
-              <textarea
-                rows={10}
-                className={inputClass}
-                value={reviewer}
-                onChange={e => setReviewer(e.target.value)}
-                placeholder="Write or paste your reviewer here..."
-              />
-            </label>
+            <div className="space-y-4">
+              <div className="rounded-lg border border-cyan-400/20 bg-cyan-400/5 p-3">
+                <p className="font-semibold text-cyan-300">
+                  Structured Engineering Reviewer
+                </p>
+                <p className="mt-1 text-xs leading-5 text-slate-400">
+                  Complete the sections you need.
+                </p>
+              </div>
+
+              {[
+                {
+                  label: '1. Topic overview',
+                  value: reviewerOverview,
+                  setter: setReviewerOverview,
+                  rows: 4,
+                  placeholder: 'Introduce the topic, its purpose, and engineering applications.'
+                },
+                {
+                  label: '2. Key concepts and definitions',
+                  value: reviewerConcepts,
+                  setter: setReviewerConcepts,
+                  rows: 6,
+                  placeholder: 'Important terms, definitions, principles, and explanations.'
+                },
+                {
+                  label: '3. Important formulas',
+                  value: reviewerFormulas,
+                  setter: setReviewerFormulas,
+                  rows: 5,
+                  placeholder: 'Formula, variables, units, and conditions.'
+                },
+                {
+                  label: '4. Worked examples',
+                  value: reviewerExamples,
+                  setter: setReviewerExamples,
+                  rows: 8,
+                  placeholder: 'Problem, given, required, step-by-step solution, and final answer.'
+                },
+                {
+                  label: '5. Practice questions and answers',
+                  value: reviewerPractice,
+                  setter: setReviewerPractice,
+                  rows: 6,
+                  placeholder: 'Write practice questions and their answers.'
+                }
+              ].map(section => (
+                <label key={section.label} className="block space-y-2 text-sm">
+                  <span className="font-semibold text-white">{section.label}</span>
+                  <textarea
+                    rows={section.rows}
+                    className={inputClass}
+                    value={section.value}
+                    onChange={e => section.setter(e.target.value)}
+                    placeholder={section.placeholder}
+                  />
+                </label>
+              ))}
+            </div>
           )}
 
           {kind === 'flashcards' && (
@@ -439,32 +589,33 @@ export default function StudyHubAI({
                   <div className="flex justify-between">
                     <p className="font-medium">Card {i + 1}</p>
                     <button
+                      type="button"
                       onClick={() => setCards(old => old.filter((_, j) => j !== i))}
                       className="text-red-400"
                     >
                       <X size={17} />
                     </button>
                   </div>
+
                   <input
                     className={inputClass}
                     placeholder="Front / Question"
                     value={card.front}
-                    onChange={e => setCards(old => old.map((c, j) =>
-                      j === i ? { ...c, front: e.target.value } : c
-                    ))}
+                    onChange={e => updateCard(i, { front: e.target.value })}
                   />
+
                   <textarea
                     className={inputClass}
                     placeholder="Back / Answer"
                     value={card.back}
-                    onChange={e => setCards(old => old.map((c, j) =>
-                      j === i ? { ...c, back: e.target.value } : c
-                    ))}
+                    onChange={e => updateCard(i, { back: e.target.value })}
                   />
                 </div>
               ))}
+
               <button
-                className="border border-cyan-400/30 rounded-lg px-3 py-2 text-cyan-300"
+                type="button"
+                className="rounded-lg border border-cyan-400/30 px-3 py-2 text-cyan-300"
                 onClick={() => setCards(old => [...old, { front: '', back: '' }])}
               >
                 <Plus size={15} className="inline" /> Add flashcard
@@ -474,86 +625,109 @@ export default function StudyHubAI({
 
           {(kind === 'quiz' || kind === 'exam') && (
             <div className="space-y-4">
+              <div className="rounded-lg border border-cyan-400/20 bg-cyan-400/5 p-3 text-sm text-cyan-200">
+                Each question requires four different choices and one correct answer.
+              </div>
+
               {questions.map((q, i) => (
                 <div key={i} className="space-y-2 rounded-lg border border-white/10 p-3">
                   <div className="flex justify-between">
                     <p className="font-semibold">Question {i + 1}</p>
                     <button
+                      type="button"
                       onClick={() => setQuestions(old => old.filter((_, j) => j !== i))}
                       className="text-red-400"
                     >
                       <X size={17} />
                     </button>
                   </div>
+
                   <textarea
                     className={inputClass}
                     rows={2}
                     placeholder="Enter your question"
                     value={q.question}
-                    onChange={e => setQuestions(old => old.map((item, j) =>
-                      j === i ? { ...item, question: e.target.value } : item
-                    ))}
+                    onChange={e => updateQuestion(i, { question: e.target.value })}
                   />
+
                   {q.options.map((option, j) => (
                     <input
                       key={j}
                       className={inputClass}
                       placeholder={`Option ${String.fromCharCode(65 + j)}`}
                       value={option}
-                      onChange={e => setQuestions(old => old.map((item, k) =>
-                        k === i ? {
-                          ...item,
-                          options: item.options.map((o, n) =>
-                            n === j ? e.target.value : o
-                          )
-                        } : item
-                      ))}
+                      onChange={e => updateQuestion(i, {
+                        options: q.options.map((o, n) =>
+                          n === j ? e.target.value : o
+                        )
+                      })}
                     />
                   ))}
-                  <input
-                    className={inputClass}
-                    placeholder="Correct answer (must match an option)"
-                    value={q.answer}
-                    onChange={e => setQuestions(old => old.map((item, j) =>
-                      j === i ? { ...item, answer: e.target.value } : item
-                    ))}
-                  />
+
+                  <label className="block space-y-2 text-sm">
+                    Correct answer
+                    <select
+                      className={inputClass}
+                      value={q.answer}
+                      onChange={e => updateQuestion(i, { answer: e.target.value })}
+                    >
+                      <option value="">Select the correct option</option>
+                      {q.options.filter(option => option.trim()).map((option, j) => (
+                        <option key={j} value={option}>
+                          {String.fromCharCode(65 + q.options.indexOf(option))}. {option}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+
                   <input
                     className={inputClass}
                     placeholder="Explanation (optional)"
                     value={q.explanation}
-                    onChange={e => setQuestions(old => old.map((item, j) =>
-                      j === i ? { ...item, explanation: e.target.value } : item
-                    ))}
+                    onChange={e => updateQuestion(i, { explanation: e.target.value })}
                   />
                 </div>
               ))}
+
               <button
-                className="border border-cyan-400/30 rounded-lg px-3 py-2 text-cyan-300"
-                onClick={() => setQuestions(old => [...old, {
-                  question: '', options: ['', '', '', ''],
-                  answer: '', explanation: ''
-                }])}
+                type="button"
+                className="rounded-lg border border-cyan-400/30 px-3 py-2 text-cyan-300"
+                onClick={() => setQuestions(old => [...old, emptyQuestion()])}
               >
                 <Plus size={15} className="inline" /> Add question
               </button>
             </div>
           )}
 
-          <button
-            disabled={busy || !userId}
-            onClick={createSet}
-            className={`${buttonClass} w-full disabled:opacity-40`}
-          >
-            {busy ? 'Saving...' : 'Save study set'}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={resetEditor}
+              className="rounded-lg border border-white/10 px-4 py-2 text-sm text-slate-300 hover:bg-white/5"
+            >
+              Clear editor
+            </button>
+
+            <button
+              type="button"
+              disabled={busy || !userId}
+              onClick={createSet}
+              className={`${buttonClass} flex-1`}
+            >
+              {busy ? 'Saving...' : 'Save study set'}
+            </button>
+          </div>
         </div>
       )}
 
       {tab === 'My study sets' && (
         <div className="space-y-3">
           {sets.map(s => (
-            <div key={s.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-900/60 p-4">
+            <div
+              key={s.id}
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-900/60 p-4"
+            >
               <div>
                 <p className="font-semibold text-white">{s.title}</p>
                 <p className="text-xs text-slate-500">
@@ -561,19 +735,23 @@ export default function StudyHubAI({
                   {' '}{new Date(s.created_at).toLocaleDateString()}
                 </p>
               </div>
+
               <div className="flex gap-2">
                 <button className={buttonClass} onClick={() => openSet(s)}>
                   Open
                 </button>
+
                 <button
                   onClick={() => deleteSet(s.id)}
                   className="rounded-lg border border-red-500/30 px-3 py-2 text-xs text-red-300"
                 >
+                  <Trash2 size={14} className="inline mr-1" />
                   Delete
                 </button>
               </div>
             </div>
           ))}
+
           {!sets.length && (
             <div className="rounded-xl border border-white/10 p-6 text-center">
               <BookOpen className="mx-auto mb-2 text-slate-500" />
@@ -595,6 +773,12 @@ export default function StudyHubAI({
             <div className="rounded-xl border border-white/10 p-8 text-center">
               <BookOpen className="mx-auto mb-3 text-cyan-400" />
               No study set selected.
+              <button
+                onClick={() => setTab('My study sets')}
+                className="mt-3 block mx-auto text-cyan-300"
+              >
+                Browse saved study sets
+              </button>
             </div>
           ) : (
             <div className="space-y-4 rounded-xl border border-white/10 bg-slate-900/60 p-4">
@@ -604,6 +788,7 @@ export default function StudyHubAI({
                   <h3 className="text-xl font-bold text-white">{current.title}</h3>
                   <p className="text-xs text-slate-500">{current.subject}</p>
                 </div>
+
                 <button
                   onClick={() => setTab('My study sets')}
                   className="text-sm text-cyan-300"
@@ -613,13 +798,16 @@ export default function StudyHubAI({
               </div>
 
               {current.type === 'reviewer' ? (
-                <div className="whitespace-pre-wrap rounded-lg bg-slate-950/60 p-4 text-sm leading-relaxed">
+                <div className="whitespace-pre-wrap rounded-lg bg-slate-950/60 p-4 text-sm leading-7 text-slate-200">
                   {current.content?.reviewer || current.content?.content || ''}
                 </div>
               ) : current.type === 'flashcards' ? (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {items.map((item, i) => (
-                    <details key={i} className="rounded-xl border border-white/10 bg-slate-950/50 p-4">
+                  {studyItems.map((item, i) => (
+                    <details
+                      key={i}
+                      className="rounded-xl border border-white/10 bg-slate-950/50 p-4"
+                    >
                       <summary className="cursor-pointer font-medium text-white">
                         {item.front}
                       </summary>
@@ -631,50 +819,106 @@ export default function StudyHubAI({
                 </div>
               ) : (
                 <>
-                  {items.map((item, i) => (
-                    <div key={i} className="space-y-3 border-b border-white/10 pb-4">
-                      <p className="font-medium text-white">{i + 1}. {item.question}</p>
-                      {(item.options || []).map((option, j) => (
-                        <label key={j} className={`flex cursor-pointer gap-2 rounded-lg border p-3 text-sm ${
-                          answers[i] === option
-                            ? 'border-cyan-400 bg-cyan-400/5'
-                            : 'border-white/10'
-                        }`}>
-                          <input
-                            type="radio"
-                            name={`q-${i}`}
-                            checked={answers[i] === option}
-                            disabled={!!result}
-                            onChange={() => setAnswers(old => ({ ...old, [i]: option }))}
-                          />
-                          {option}
-                        </label>
-                      ))}
-                      {result && (
-                        <div className="rounded-lg bg-slate-950/60 p-3 text-sm">
-                          <p className="text-cyan-300">Correct answer: {item.answer}</p>
-                          {item.explanation && <p className="mt-1 text-slate-400">{item.explanation}</p>}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                  {items.length > 0 && (
+                  <div className="flex justify-between text-xs text-slate-400">
+                    <span>{studyItems.length} questions</span>
+                    <span>{Object.keys(answers).length}/{studyItems.length} answered</span>
+                  </div>
+
+                  {studyItems.map((item, i) => {
+                    const selected = answers[i]
+                    const isCorrect = selected === item.answer
+
+                    return (
+                      <div key={i} className="space-y-3 border-b border-white/10 pb-4">
+                        <p className="font-medium text-white">
+                          {i + 1}. {item.question}
+                        </p>
+
+                        {(item.options || []).map((option, j) => {
+                          const isSelected = selected === option
+                          const isCorrectOption = option === item.answer
+
+                          let optionStyle = 'border-white/10'
+
+                          if (selected !== undefined && isCorrectOption) {
+                            optionStyle = 'border-emerald-400 bg-emerald-400/10'
+                          } else if (isSelected && !isCorrect) {
+                            optionStyle = 'border-red-400 bg-red-400/10'
+                          } else if (isSelected) {
+                            optionStyle = 'border-cyan-400 bg-cyan-400/5'
+                          }
+
+                          return (
+                            <label
+                              key={j}
+                              className={`flex cursor-pointer gap-2 rounded-lg border p-3 text-sm ${optionStyle}`}
+                            >
+                              <input
+                                type="radio"
+                                name={`q-${i}`}
+                                checked={isSelected}
+                                disabled={selected !== undefined || !!result}
+                                onChange={() => selectAnswer(i, option)}
+                              />
+                              <span>
+                                {String.fromCharCode(65 + j)}. {option}
+                              </span>
+                            </label>
+                          )
+                        })}
+
+                        {selected !== undefined && (
+                          <div className={`rounded-lg p-3 text-sm ${
+                            isCorrect
+                              ? 'bg-emerald-400/10 text-emerald-300'
+                              : 'bg-red-400/10 text-red-300'
+                          }`}>
+                            <p className="font-semibold">
+                              {isCorrect ? 'Correct answer!' : 'Incorrect answer.'}
+                            </p>
+
+                            {!isCorrect && (
+                              <p className="mt-1">
+                                Correct answer: {item.answer}
+                              </p>
+                            )}
+
+                            {item.explanation && (
+                              <p className="mt-2 text-slate-300">
+                                Explanation: {item.explanation}
+                              </p>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )
+                  })}
+
+                  {studyItems.length > 0 && (
                     <>
                       <button
                         onClick={submitAnswers}
-                        disabled={!!result}
-                        className={`${buttonClass} disabled:opacity-50`}
+                        disabled={!!result || Object.keys(answers).length !== studyItems.length}
+                        className={buttonClass}
                       >
                         <CheckCircle2 size={17} className="inline mr-2" />
-                        Submit answers
+                        Finish {current.type === 'exam' ? 'exam' : 'quiz'}
                       </button>
+
                       {result && (
                         <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4">
-                          <p className="text-sm text-slate-400">Your score</p>
+                          <p className="text-sm text-slate-400">Final score</p>
                           <p className="text-3xl font-bold text-white">
                             {result.score}/{result.total}
                           </p>
-                          <p className="text-cyan-300">{result.percentage}% correct</p>
+                          <p className="text-cyan-300">
+                            {result.percentage}% correct
+                          </p>
+                          <p className="mt-2 text-sm text-slate-400">
+                            {result.percentage >= 75
+                              ? 'Good work! Keep reviewing.'
+                              : 'Keep practicing. Review the explanations and try again.'}
+                          </p>
                         </div>
                       )}
                     </>
