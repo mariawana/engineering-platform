@@ -37,11 +37,14 @@ export default function StudyHubAI({
   const [subject, setSubject] = useState('')
   const [kind, setKind] = useState('reviewer')
 
+  // Seven reviewer sections
   const [reviewerOverview, setReviewerOverview] = useState('')
+  const [reviewerObjectives, setReviewerObjectives] = useState('')
   const [reviewerConcepts, setReviewerConcepts] = useState('')
   const [reviewerFormulas, setReviewerFormulas] = useState('')
   const [reviewerExamples, setReviewerExamples] = useState('')
   const [reviewerPractice, setReviewerPractice] = useState('')
+  const [reviewerAnswerKey, setReviewerAnswerKey] = useState('')
 
   const [questions, setQuestions] = useState([emptyQuestion()])
   const [cards, setCards] = useState([{ front: '', back: '' }])
@@ -81,7 +84,6 @@ export default function StudyHubAI({
       .order('created_at', { ascending: false })
 
     if (error) throw error
-
     setSets(data || [])
   }
 
@@ -94,7 +96,6 @@ export default function StudyHubAI({
       .eq('user_id', userId)
 
     if (error) throw error
-
     setAttempts(data || [])
   }
 
@@ -164,10 +165,12 @@ export default function StudyHubAI({
     setFile(null)
     setSourceText('')
     setReviewerOverview('')
+    setReviewerObjectives('')
     setReviewerConcepts('')
     setReviewerFormulas('')
     setReviewerExamples('')
     setReviewerPractice('')
+    setReviewerAnswerKey('')
     setQuestions([emptyQuestion()])
     setCards([{ front: '', back: '' }])
     setAnswers({})
@@ -178,11 +181,13 @@ export default function StudyHubAI({
 
   function buildReviewer() {
     const sections = [
-      ['TOPIC OVERVIEW', reviewerOverview],
-      ['KEY CONCEPTS AND DEFINITIONS', reviewerConcepts],
-      ['IMPORTANT FORMULAS', reviewerFormulas],
-      ['WORKED EXAMPLES', reviewerExamples],
-      ['PRACTICE QUESTIONS AND ANSWERS', reviewerPractice]
+      ['1. TOPIC OVERVIEW', reviewerOverview],
+      ['2. LEARNING OBJECTIVES', reviewerObjectives],
+      ['3. KEY CONCEPTS AND DEFINITIONS', reviewerConcepts],
+      ['4. IMPORTANT FORMULAS', reviewerFormulas],
+      ['5. STEP-BY-STEP WORKED EXAMPLES', reviewerExamples],
+      ['6. PRACTICE QUESTIONS', reviewerPractice],
+      ['7. ANSWER KEY', reviewerAnswerKey]
     ]
 
     return sections
@@ -292,15 +297,14 @@ export default function StudyHubAI({
 
       setCurrent(data)
 
-      if (kind === 'quiz' || kind === 'exam') {
-        setStudyItems(shuffleItems(data.content?.items || []))
-      } else {
-        setStudyItems(data.content?.items || [])
-      }
+      setStudyItems(
+        kind === 'quiz' || kind === 'exam'
+          ? shuffleItems(data.content?.items || [])
+          : data.content?.items || []
+      )
 
       setAnswers({})
       setResult(null)
-
       await loadSets()
       setTab('Study')
       setNotice('Your study set was saved successfully.')
@@ -634,49 +638,66 @@ export default function StudyHubAI({
                   Structured Engineering Reviewer
                 </p>
                 <p className="mt-1 text-xs leading-5 text-slate-400">
-                  Complete the sections you need.
+                  Follow the seven-section format to create organized
+                  engineering study notes.
                 </p>
               </div>
 
               {[
                 {
-                  label: '1. Topic overview',
+                  label: '1. Topic Overview',
                   value: reviewerOverview,
                   setter: setReviewerOverview,
                   rows: 4,
-                  placeholder: 'Introduce the topic, its purpose, and engineering applications.'
+                  placeholder: 'Introduce the topic, its background, purpose, importance, and engineering applications.'
                 },
                 {
-                  label: '2. Key concepts and definitions',
+                  label: '2. Learning Objectives',
+                  value: reviewerObjectives,
+                  setter: setReviewerObjectives,
+                  rows: 4,
+                  placeholder: 'By the end of this lesson, students should be able to...'
+                },
+                {
+                  label: '3. Key Concepts and Definitions',
                   value: reviewerConcepts,
                   setter: setReviewerConcepts,
-                  rows: 6,
-                  placeholder: 'Important terms, definitions, principles, and explanations.'
+                  rows: 7,
+                  placeholder: 'Discuss important terminology, principles, definitions, and detailed explanations.'
                 },
                 {
-                  label: '3. Important formulas',
+                  label: '4. Important Formulas',
                   value: reviewerFormulas,
                   setter: setReviewerFormulas,
-                  rows: 5,
-                  placeholder: 'Formula, variables, units, and conditions.'
+                  rows: 6,
+                  placeholder: 'Formula, meaning of each variable, units, assumptions, and when to use it.'
                 },
                 {
-                  label: '4. Worked examples',
+                  label: '5. Step-by-Step Worked Examples',
                   value: reviewerExamples,
                   setter: setReviewerExamples,
-                  rows: 8,
-                  placeholder: 'Problem, given, required, step-by-step solution, and final answer.'
+                  rows: 9,
+                  placeholder: 'Problem statement, given values, required quantity, formula, substitution, solution steps, and final answer.'
                 },
                 {
-                  label: '5. Practice questions and answers',
+                  label: '6. Practice Questions',
                   value: reviewerPractice,
                   setter: setReviewerPractice,
-                  rows: 6,
-                  placeholder: 'Write practice questions and their answers.'
+                  rows: 7,
+                  placeholder: 'Add conceptual questions and numerical engineering problems for independent practice.'
+                },
+                {
+                  label: '7. Answer Key',
+                  value: reviewerAnswerKey,
+                  setter: setReviewerAnswerKey,
+                  rows: 7,
+                  placeholder: 'Provide the correct answers and solution steps for the practice questions.'
                 }
               ].map(section => (
                 <label key={section.label} className="block space-y-2 text-sm">
-                  <span className="font-semibold text-white">{section.label}</span>
+                  <span className="font-semibold text-white">
+                    {section.label}
+                  </span>
                   <textarea
                     rows={section.rows}
                     className={inputClass}
