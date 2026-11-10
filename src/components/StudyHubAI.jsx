@@ -142,7 +142,6 @@ export default function StudyHubAI({
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
 
-  // Search and filters
   const [searchTerm, setSearchTerm] = useState('')
   const [typeFilter, setTypeFilter] = useState('all')
 
@@ -580,6 +579,11 @@ export default function StudyHubAI({
       .catch(e => setError(e.message || 'Unable to load your progress.'))
   }
 
+  function exportReviewerPDF() {
+    if (current?.type !== 'reviewer') return
+    window.print()
+  }
+
   const completionAttempts = attempts.filter(
     attempt => attempt.answers?.__studyhub_event === 'completion'
   )
@@ -608,7 +612,61 @@ export default function StudyHubAI({
 
   return (
     <section className="space-y-5 text-slate-200">
-      <div>
+      <style>{`
+        @media print {
+          @page {
+            size: A4;
+            margin: 18mm;
+          }
+
+          body * {
+            visibility: hidden !important;
+          }
+
+          #studyhub-print-area,
+          #studyhub-print-area * {
+            visibility: visible !important;
+          }
+
+          #studyhub-print-area {
+            position: absolute !important;
+            left: 0 !important;
+            top: 0 !important;
+            width: 100% !important;
+            color: #111827 !important;
+            background: white !important;
+          }
+
+          #studyhub-print-area article {
+            break-inside: avoid;
+            background: white !important;
+            border: 1px solid #d1d5db !important;
+            margin-bottom: 16px !important;
+          }
+
+          #studyhub-print-area article div {
+            background: white !important;
+            border-color: #d1d5db !important;
+          }
+
+          #studyhub-print-area h1,
+          #studyhub-print-area h3,
+          #studyhub-print-area p {
+            color: #111827 !important;
+          }
+
+          #studyhub-print-area .font-mono {
+            background: #f1f5f9 !important;
+            color: #111827 !important;
+          }
+
+          #studyhub-print-area {
+            font-family: Arial, sans-serif !important;
+          }
+        }
+      `}</style>
+
+      <div className="print:hidden">
         <p className="text-xs uppercase tracking-[.2em] text-cyan-400">
           Learning workspace
         </p>
@@ -619,7 +677,7 @@ export default function StudyHubAI({
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 print:hidden">
         {['Create study set', 'My study sets', 'Study', 'Progress'].map(x => (
           <button
             key={x}
@@ -649,19 +707,19 @@ export default function StudyHubAI({
       </div>
 
       {error && (
-        <p className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">
+        <p className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300 print:hidden">
           {error}
         </p>
       )}
 
       {notice && (
-        <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-300">
+        <p className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-300 print:hidden">
           {notice}
         </p>
       )}
 
       {tab === 'Create study set' && (
-        <div className="space-y-4 rounded-xl border border-white/10 bg-slate-900/60 p-4">
+        <div className="space-y-4 rounded-xl border border-white/10 bg-slate-900/60 p-4 print:hidden">
           <div className="space-y-2">
             <p className="font-semibold">Upload Study Materials</p>
 
@@ -953,7 +1011,7 @@ export default function StudyHubAI({
       )}
 
       {tab === 'My study sets' && (
-        <div className="space-y-4">
+        <div className="space-y-4 print:hidden">
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="relative">
               <Search
@@ -1023,7 +1081,7 @@ export default function StudyHubAI({
       )}
 
       {tab === 'Progress' && (
-        <div className="space-y-5">
+        <div className="space-y-5 print:hidden">
           <div>
             <div className="flex items-center gap-2">
               <BarChart3 className="text-cyan-400" />
@@ -1161,7 +1219,7 @@ export default function StudyHubAI({
       {tab === 'Study' && (
         <div className="space-y-4">
           {!current ? (
-            <div className="rounded-xl border border-white/10 p-8 text-center">
+            <div className="rounded-xl border border-white/10 p-8 text-center print:hidden">
               <BookOpen className="mx-auto mb-3 text-cyan-400" />
               No study set selected.
               <button
@@ -1172,8 +1230,8 @@ export default function StudyHubAI({
               </button>
             </div>
           ) : (
-            <div className="space-y-4 rounded-xl border border-white/10 bg-slate-900/60 p-4">
-              <div className="flex justify-between gap-3">
+            <div className="space-y-4 rounded-xl border border-white/10 bg-slate-900/60 p-4 print:border-0 print:bg-white print:p-0">
+              <div className="flex justify-between gap-3 print:hidden">
                 <div>
                   <p className="text-xs uppercase text-cyan-400">{current.type}</p>
                   <h3 className="text-xl font-bold text-white">{current.title}</h3>
@@ -1189,7 +1247,33 @@ export default function StudyHubAI({
               </div>
 
               {current.type === 'reviewer' ? (
-                <ReviewerDisplay content={current.content} />
+                <div className="space-y-4">
+                  <button
+                    onClick={exportReviewerPDF}
+                    className={`${buttonClass} print:hidden`}
+                  >
+                    <FileText size={16} className="mr-2 inline" />
+                    Export Reviewer as PDF
+                  </button>
+
+                  <div id="studyhub-print-area">
+                    <div className="mb-6 border-b border-slate-300 pb-4">
+                      <h1 className="text-2xl font-bold text-slate-900">
+                        {current.title}
+                      </h1>
+
+                      <p className="mt-2 text-sm text-slate-600">
+                        {current.subject || current.discipline}
+                      </p>
+
+                      <p className="mt-1 text-xs text-slate-500">
+                        Engineering Hub · Study Reviewer
+                      </p>
+                    </div>
+
+                    <ReviewerDisplay content={current.content} />
+                  </div>
+                </div>
               ) : current.type === 'flashcards' ? (
                 <div className="grid gap-3 sm:grid-cols-2">
                   {studyItems.map((item, i) => (
@@ -1286,7 +1370,7 @@ export default function StudyHubAI({
                       <button
                         onClick={submitAnswers}
                         disabled={!!result || Object.keys(answers).length !== studyItems.length}
-                        className={buttonClass}
+                        className={`${buttonClass} print:hidden`}
                       >
                         <CheckCircle2 size={17} className="inline mr-2" />
                         Finish {current.type === 'exam' ? 'exam' : 'quiz'}
@@ -1313,7 +1397,7 @@ export default function StudyHubAI({
                 </>
               )}
 
-              <div className="border-t border-white/10 pt-4">
+              <div className="border-t border-white/10 pt-4 print:hidden">
                 {currentCompleted ? (
                   <p className="text-sm text-emerald-300">
                     <CheckCircle2 size={16} className="mr-2 inline" />
