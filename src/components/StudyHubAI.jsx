@@ -4,7 +4,7 @@ import { extractStudyText } from '../lib/studyFileExtractor'
 import {
   UploadCloud, FolderOpen, FileText, BookOpen,
   Plus, CheckCircle2, X, Trash2, Trophy,
-  BarChart3, ClipboardCheck
+  BarChart3, ClipboardCheck, Search
 } from 'lucide-react'
 
 const emptyQuestion = () => ({
@@ -67,11 +67,9 @@ function ReviewerDisplay({ content }) {
                 }
 
                 const isFormula =
-                  trimmed.includes('=') &&
-                  trimmed.length < 180
+                  trimmed.includes('=') && trimmed.length < 180
 
-                const isList =
-                  /^([-•*]|\d+[.)])\s/.test(trimmed)
+                const isList = /^([-•*]|\d+[.)])\s/.test(trimmed)
 
                 if (isFormula) {
                   return (
@@ -124,7 +122,6 @@ export default function StudyHubAI({
   const [subject, setSubject] = useState('')
   const [kind, setKind] = useState('reviewer')
 
-  // Seven reviewer sections
   const [reviewerOverview, setReviewerOverview] = useState('')
   const [reviewerObjectives, setReviewerObjectives] = useState('')
   const [reviewerConcepts, setReviewerConcepts] = useState('')
@@ -145,6 +142,10 @@ export default function StudyHubAI({
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
 
+  // Search and filters
+  const [searchTerm, setSearchTerm] = useState('')
+  const [typeFilter, setTypeFilter] = useState('all')
+
   const inputClass =
     'w-full rounded-lg border border-white/10 bg-slate-950 p-3 text-white outline-none focus:border-cyan-400'
 
@@ -160,6 +161,21 @@ export default function StudyHubAI({
   const currentCompleted = current
     ? completedSetIds.has(current.id)
     : false
+
+  const filteredSets = sets.filter(set => {
+    const search = searchTerm.toLowerCase().trim()
+
+    const matchesSearch =
+      !search ||
+      set.title?.toLowerCase().includes(search) ||
+      set.subject?.toLowerCase().includes(search) ||
+      set.discipline?.toLowerCase().includes(search)
+
+    const matchesType =
+      typeFilter === 'all' || set.type === typeFilter
+
+    return matchesSearch && matchesType
+  })
 
   async function loadSets() {
     if (!supabase || !userId) return
@@ -937,8 +953,39 @@ export default function StudyHubAI({
       )}
 
       {tab === 'My study sets' && (
-        <div className="space-y-3">
-          {sets.map(s => (
+        <div className="space-y-4">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="relative">
+              <Search
+                size={17}
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+              />
+              <input
+                className={`${inputClass} pl-10`}
+                placeholder="Search title or subject..."
+                value={searchTerm}
+                onChange={e => setSearchTerm(e.target.value)}
+              />
+            </div>
+
+            <select
+              className={inputClass}
+              value={typeFilter}
+              onChange={e => setTypeFilter(e.target.value)}
+            >
+              <option value="all">All materials</option>
+              <option value="reviewer">Reviewers</option>
+              <option value="flashcards">Flashcards</option>
+              <option value="quiz">Quizzes</option>
+              <option value="exam">Practice exams</option>
+            </select>
+          </div>
+
+          <p className="text-xs text-slate-400">
+            Showing {filteredSets.length} of {sets.length} study sets
+          </p>
+
+          {filteredSets.map(s => (
             <div
               key={s.id}
               className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-900/60 p-4"
@@ -967,16 +1014,9 @@ export default function StudyHubAI({
             </div>
           ))}
 
-          {!sets.length && (
-            <div className="rounded-xl border border-white/10 p-6 text-center">
-              <BookOpen className="mx-auto mb-2 text-slate-500" />
-              No saved study sets yet.
-              <button
-                onClick={() => loadSets().catch(e => setError(e.message))}
-                className="mt-3 block mx-auto text-cyan-300"
-              >
-                Refresh
-              </button>
+          {!filteredSets.length && (
+            <div className="rounded-xl border border-white/10 p-6 text-center text-sm text-slate-400">
+              No matching study sets found.
             </div>
           )}
         </div>
@@ -1149,8 +1189,8 @@ export default function StudyHubAI({
               </div>
 
               {current.type === 'reviewer' ? (
-  <ReviewerDisplay content={current.content} />
-) : current.type === 'flashcards' ? (
+                <ReviewerDisplay content={current.content} />
+              ) : current.type === 'flashcards' ? (
                 <div className="grid gap-3 sm:grid-cols-2">
                   {studyItems.map((item, i) => (
                     <details
@@ -1193,8 +1233,6 @@ export default function StudyHubAI({
                             optionStyle = 'border-emerald-400 bg-emerald-400/10'
                           } else if (isSelected && !isCorrect) {
                             optionStyle = 'border-red-400 bg-red-400/10'
-                          } else if (isSelected) {
-                            optionStyle = 'border-cyan-400 bg-cyan-400/5'
                           }
 
                           return (
