@@ -1,11 +1,11 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { extractStudyText } from '../lib/studyFileExtractor'
 import {
   UploadCloud, FolderOpen, FileText, BookOpen,
   Plus, CheckCircle2, X, Trash2, Trophy,
   BarChart3, ClipboardCheck, Search, RotateCcw,
-  Eye, EyeOff
+  Eye, EyeOff, Clock
 } from 'lucide-react'
 
 const emptyQuestion = () => ({
@@ -31,6 +31,13 @@ function normalizeAnswer(value) {
     .trim()
     .replace(/\s+/g, ' ')
     .toLowerCase()
+}
+
+function formatTime(seconds) {
+  const minutes = Math.floor(seconds / 60)
+  const remainingSeconds = seconds % 60
+
+  return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`
 }
 
 function ReviewerDisplay({ content }) {
@@ -130,6 +137,9 @@ export default function StudyHubAI({
   const [subject, setSubject] = useState('')
   const [kind, setKind] = useState('reviewer')
 
+  const [examMinutes, setExamMinutes] = useState(30)
+  const [timerSeconds, setTimerSeconds] = useState(0)
+
   const [reviewerOverview, setReviewerOverview] = useState('')
   const [reviewerObjectives, setReviewerObjectives] = useState('')
   const [reviewerConcepts, setReviewerConcepts] = useState('')
@@ -186,6 +196,29 @@ export default function StudyHubAI({
 
     return matchesSearch && matchesType
   })
+
+  // Exam countdown. Automatically submits when time reaches zero.
+  useEffect(() => {
+    if (
+      tab !== 'Study' ||
+      current?.type !== 'exam' ||
+      result ||
+      studyItems.length === 0
+    ) {
+      return
+    }
+
+    if (timerSeconds <= 0) {
+      submitAnswers(true)
+      return
+    }
+
+    const timer = setTimeout(() => {
+      setTimerSeconds(seconds => Math.max(0, seconds - 1))
+    }, 1000)
+
+    return () => clearTimeout(timer)
+  }, [tab, current?.id, current?.type, result, timerSeconds, studyItems.length])
 
   async function loadSets() {
     if (!supabase || !userId) return
@@ -277,6 +310,8 @@ export default function StudyHubAI({
     setSubject('')
     setFile(null)
     setSourceText('')
+    setKind('reviewer')
+    setExamMinutes(30)
 
     setReviewerOverview('')
     setReviewerObjectives('')
@@ -292,6 +327,7 @@ export default function StudyHubAI({
     setAnswers({})
     setResult(null)
     setShowAnswerReview(false)
+    setTimerSeconds(0)
     setError('')
     setNotice('')
   }
@@ -388,7 +424,10 @@ export default function StudyHubAI({
           options: q.options.map(x => x.trim()),
           answer: q.answer.trim(),
           explanation: q.explanation.trim()
-        }))
+        })),
+        ...(kind === 'exam'
+          ? { timeLimitMinutes: examMinutes }
+          : {})
       }
     }
 
@@ -420,6 +459,12 @@ export default function StudyHubAI({
           : data.content?.items || []
       )
 
+      setTimerSeconds(
+        kind === 'exam'
+          ? (Number(data.content?.timeLimitMinutes) || 30) * 60
+          : 0
+      )
+
       setAnswers({})
       setResult(null)
       setShowAnswerReview(false)
@@ -443,6 +488,12 @@ export default function StudyHubAI({
       set.type === 'quiz' || set.type === 'exam'
         ? shuffleItems(savedItems)
         : savedItems
+    )
+
+    setTimerSeconds(
+      set.type === 'exam'
+        ? (Number(set.content?.timeLimitMinutes) || 30) * 60
+        : 0
     )
 
     setAnswers({})
@@ -479,6 +530,7 @@ export default function StudyHubAI({
       setAnswers({})
       setResult(null)
       setShowAnswerReview(false)
+      setTimerSeconds(0)
     }
 
     await loadSets()
@@ -531,16 +583,18 @@ export default function StudyHubAI({
     }))
   }
 
-  async function submitAnswers() {
+  async function submitAnswers(timedOut = false) {
     if (result) return
 
-    const unanswered = studyItems.some(
-      (_, index) => answers[index] === undefined
-    )
+    if (!timedOut) {
+      const unanswered = studyItems.some(
+        (_, index) => answers[index] === undefined
+      )
 
-    if (unanswered) {
-      setError('Please answer all questions first.')
-      return
+      if (unanswered) {
+        setError('Please answer all questions first.')
+        return
+      }
     }
 
     const score = studyItems.reduce((total, item, index) => {
@@ -556,13 +610,18 @@ export default function StudyHubAI({
       total: studyItems.length,
       percentage: studyItems.length
         ? Math.round(score / studyItems.length * 100)
-        : 0
+        : 0,
+      timedOut
     }
 
     setResult(finalResult)
     setShowAnswerReview(true)
     setError('')
-    setNotice('')
+    setNotice(
+      timedOut
+        ? 'Time is up! Your exam was automatically submitted.'
+        : ''
+    )
 
     if (current?.id && supabase && userId) {
       const { error } = await supabase
@@ -579,7 +638,10 @@ export default function StudyHubAI({
         setError(`Score calculated, but saving failed: ${error.message}`)
       } else {
         await loadProgress()
-        setNotice('Your attempt and score were saved.')
+
+        if (!timedOut) {
+          setNotice('Your attempt and score were saved.')
+        }
       }
     }
   }
@@ -593,6 +655,13 @@ export default function StudyHubAI({
     setAnswers({})
     setResult(null)
     setShowAnswerReview(false)
+
+    setTimerSeconds(
+      current.type === 'exam'
+        ? (Number(current.content?.timeLimitMinutes) || 30) * 60
+        : 0
+    )
+
     setError('')
     setNotice('New attempt started! Questions have been randomized.')
   }
@@ -831,6 +900,38 @@ export default function StudyHubAI({
             </select>
           </label>
 
+          {kind === 'exam' && (
+            <label className="block space-y-2 text-sm">
+              <span className="flex items-center gap-2 font-semibold text-cyan-300">
+                <Clock size={16} />
+                Exam time limit (minutes)
+              </span>
+              <input
+                type="number"
+                min="1"
+                max="300"
+                className={inputClass}
+                value={examMinutes}
+                onChange={e => {
+                  const value = e.target.value
+                  setExamMinutes(
+                    value === ''
+                      ? ''
+                      : Math.min(300, Math.max(1, Number(value)))
+                  )
+                }}
+                onBlur={() => {
+                  if (!examMinutes || Number(examMinutes) < 1) {
+                    setExamMinutes(30)
+                  }
+                }}
+              />
+              <span className="text-xs text-slate-500">
+                Default: 30 minutes. Maximum: 300 minutes.
+              </span>
+            </label>
+          )}
+
           {kind === 'reviewer' && (
             <div className="space-y-4">
               <div className="rounded-lg border border-cyan-400/20 bg-cyan-400/5 p-3">
@@ -955,6 +1056,11 @@ export default function StudyHubAI({
             <div className="space-y-4">
               <div className="rounded-lg border border-cyan-400/20 bg-cyan-400/5 p-3 text-sm text-cyan-200">
                 Each question requires four different choices and one correct answer.
+                {kind === 'exam' && (
+                  <p className="mt-2">
+                    This exam will automatically submit when its timer reaches zero.
+                  </p>
+                )}
               </div>
 
               {questions.map((q, i) => (
@@ -1000,8 +1106,8 @@ export default function StudyHubAI({
                       onChange={e => updateQuestion(i, { answer: e.target.value })}
                     >
                       <option value="">Select the correct option</option>
-                      {q.options.filter(option => option.trim()).map((option, j) => (
-                        <option key={j} value={option}>
+                      {q.options.filter(option => option.trim()).map(option => (
+                        <option key={q.options.indexOf(option)} value={option}>
                           {String.fromCharCode(65 + q.options.indexOf(option))}. {option}
                         </option>
                       ))}
@@ -1093,6 +1199,12 @@ export default function StudyHubAI({
                   {s.type} · {s.subject || s.discipline} ·
                   {' '}{new Date(s.created_at).toLocaleDateString()}
                 </p>
+                {s.type === 'exam' && (
+                  <p className="mt-1 text-xs text-cyan-300">
+                    <Clock size={12} className="mr-1 inline" />
+                    {s.content?.timeLimitMinutes || 30} minute time limit
+                  </p>
+                )}
               </div>
 
               <div className="flex gap-2">
@@ -1331,12 +1443,31 @@ export default function StudyHubAI({
                 </div>
               ) : (
                 <>
-                  <div className="flex justify-between text-xs text-slate-400">
+                  <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-400">
                     <span>{studyItems.length} questions</span>
+
                     <span>
                       {Object.keys(answers).length}/{studyItems.length} answered
                     </span>
+
+                    {current.type === 'exam' && !result && (
+                      <span className={`flex items-center gap-2 rounded-lg px-3 py-2 font-mono text-sm font-bold ${
+                        timerSeconds <= 60
+                          ? 'bg-red-500/20 text-red-300'
+                          : 'bg-cyan-400/10 text-cyan-300'
+                      }`}>
+                        <Clock size={15} />
+                        {formatTime(timerSeconds)}
+                      </span>
+                    )}
                   </div>
+
+                  {current.type === 'exam' && !result && (
+                    <div className="rounded-lg border border-cyan-400/20 bg-cyan-400/5 p-3 text-xs text-slate-300">
+                      Time limit: {current.content?.timeLimitMinutes || 30} minutes.
+                      Your exam will automatically submit when the timer reaches zero.
+                    </div>
+                  )}
 
                   {studyItems.map((item, i) => {
                     const selected = answers[i]
@@ -1414,8 +1545,11 @@ export default function StudyHubAI({
                     <>
                       {!result && (
                         <button
-                          onClick={submitAnswers}
-                          disabled={!!result || Object.keys(answers).length !== studyItems.length}
+                          onClick={() => submitAnswers(false)}
+                          disabled={!!result || (
+                            current.type !== 'exam' &&
+                            Object.keys(answers).length !== studyItems.length
+                          )}
                           className={`${buttonClass} print:hidden`}
                         >
                           <CheckCircle2 size={17} className="inline mr-2" />
@@ -1425,7 +1559,6 @@ export default function StudyHubAI({
 
                       {result && (
                         <div className="space-y-4">
-                          {/* Final score */}
                           <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-5">
                             <div className="flex items-center gap-2">
                               <Trophy className="text-cyan-400" size={22} />
@@ -1433,6 +1566,12 @@ export default function StudyHubAI({
                                 Assessment completed
                               </p>
                             </div>
+
+                            {result.timedOut && (
+                              <p className="mt-2 text-sm font-semibold text-red-300">
+                                Time expired — your exam was automatically submitted.
+                              </p>
+                            )}
 
                             <p className="mt-3 text-sm text-slate-400">
                               Final score
@@ -1473,7 +1612,6 @@ export default function StudyHubAI({
                             </div>
                           </div>
 
-                          {/* Answer review toggle */}
                           <button
                             type="button"
                             onClick={() => setShowAnswerReview(old => !old)}
@@ -1492,7 +1630,6 @@ export default function StudyHubAI({
                             )}
                           </button>
 
-                          {/* Detailed answer review */}
                           {showAnswerReview && (
                             <div className="space-y-4">
                               <h4 className="font-bold text-white">
@@ -1572,7 +1709,6 @@ export default function StudyHubAI({
                             </div>
                           )}
 
-                          {/* Retake */}
                           <button
                             type="button"
                             onClick={retakeAssessment}
