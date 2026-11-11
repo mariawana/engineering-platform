@@ -1,5 +1,6 @@
+
 import { useEffect, useState } from "react";
-import { supabase } from "./lib/supabase";
+import { supabase, setAuthPersistence } from "./lib/supabase";
 import Dashboard from "./Dashboard";
 import {
   HardHat,
@@ -19,6 +20,7 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -67,6 +69,8 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
       }
 
       if (mode === "login") {
+        setAuthPersistence(rememberMe);
+
         const { error } = await supabase.auth.signInWithPassword({
           email,
           password
@@ -308,7 +312,17 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
                 )}
 
                 {mode === "login" && (
-                  <div className="flex justify-end">
+                  <div className="flex items-center justify-between">
+                    <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-400">
+                      <input
+                        type="checkbox"
+                        checked={rememberMe}
+                        onChange={e => setRememberMe(e.target.checked)}
+                        className="h-4 w-4 accent-cyan-400"
+                      />
+                      Remember me
+                    </label>
+
                     <button
                       type="button"
                       onClick={() => changeMode("forgot")}
