@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from './lib/supabase'
 import StudyHubAI from './components/StudyHubAI'
+import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
 import {
   LayoutDashboard, Calculator, BookOpen, ClipboardList, Building2, Ruler,
   FolderKanban, Settings, Search, Bell, Menu, HardHat, ArrowUpRight,
@@ -2105,6 +2106,8 @@ function buildTopicModule(fieldName, subject, topic, lesson, index) {
 
 function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = false }) {
   const [fieldName, setFieldName] = useState(initialField)
+  const [academicYear, setAcademicYear] = useState('Year 1')
+  const [semester, setSemester] = useState('First Semester')
   const [subjectIndex, setSubjectIndex] = useState(0)
   const [topicIndex, setTopicIndex] = useState(0)
   const [subLessonIndex, setSubLessonIndex] = useState(0)
@@ -2116,7 +2119,16 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const [progressLoading, setProgressLoading] = useState(true)
   const [progressError, setProgressError] = useState('')
   const currentField = studyCurriculum.find(item => item.field === fieldName) || studyCurriculum[0]
-  const currentSubject = currentField.subjects[subjectIndex] || currentField.subjects[0]
+  const curriculumSubjectNames = getEngineeringSubjects(fieldName, academicYear, semester)
+  const activeSubjects = curriculumSubjectNames.map(name => {
+    const existing = currentField.subjects.find(subject => subject[0].toLowerCase() === name.toLowerCase())
+    return existing || [
+      name,
+      `Core principles, methods, and engineering applications in ${name}.`,
+      ['Introduction and scope', 'Fundamental concepts and terminology', 'Engineering principles and assumptions', 'Units, dimensions, and measurements', 'Governing equations and variables', 'Step-by-step problem-solving method', 'Worked engineering application', 'Common errors and practical limitations']
+    ]
+  })
+  const currentSubject = activeSubjects[subjectIndex] || activeSubjects[0] || currentField.subjects[0]
   const currentTopic = currentSubject[2][topicIndex] || currentSubject[2][0]
   const topicKey = `${fieldName}::${currentSubject[0]}::${currentTopic}`
   const lesson = makeLesson(fieldName, currentSubject, currentTopic)
@@ -2124,7 +2136,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const subLessonCount = topicLessonSequence.length
   const allTopics = studyCurriculum.flatMap(field => field.subjects.flatMap(subject => subject[2].map(topic => `${field.field}::${subject[0]}::${topic}`)))
   const progress = allTopics.length ? Math.round(completed.filter(item => allTopics.includes(item)).length / allTopics.length * 100) : 0
-  const filteredSubjects = currentField.subjects.filter(subject => `${subject[0]} ${subject[1]} ${subject[2].join(' ')}`.toLowerCase().includes(search.toLowerCase()))
+  const filteredSubjects = activeSubjects.filter(subject => `${subject[0]} ${subject[1]} ${subject[2].join(' ')}`.toLowerCase().includes(search.toLowerCase()))
   const totalInSubject = currentSubject[2].length
   const previousTopic = topicIndex > 0 ? currentSubject[2][topicIndex - 1] : null
   const nextTopic = topicIndex < totalInSubject - 1 ? currentSubject[2][topicIndex + 1] : null
@@ -2211,7 +2223,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
     return () => { active = false }
   }, [])
 
-  function changeField(name) { setFieldName(name); setSubjectIndex(0); setTopicIndex(0); setSubLessonIndex(0); setView('subjects'); setSearch('') }
+  function changeField(name) { setFieldName(name); setAcademicYear('Year 1'); setSemester('First Semester'); setSubjectIndex(0); setTopicIndex(0); setSubLessonIndex(0); setView('subjects'); setSearch('') }
   function openSubject(index) { setSubjectIndex(index); setTopicIndex(0); setSubLessonIndex(0); setView('topics') }
 
   async function saveTopicProgress(key, isCompleted) {
@@ -2286,8 +2298,14 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
         {progressError && <p className="mt-2 text-xs text-amber-300">{progressError}</p>}
       </Panel>
       {!embedded && <div className="mb-5 flex flex-wrap gap-2">{studyCurriculum.map(field => { const Icon = field.icon; return <button key={field.field} onClick={() => changeField(field.field)} className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium ${fieldName === field.field ? 'border-cyan-400 bg-cyan-400/10 text-cyan-200' : 'border-white/10 bg-[#101827] text-slate-400 hover:border-white/20'}`}><Icon size={15}/>{field.field.replace(' Engineering','')}</button> })}</div>}
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="text-lg font-semibold text-white">{fieldName}</h2><p className="text-sm text-slate-400">{currentField.subjects.length} subject areas · {currentField.subjects.reduce((sum, item) => sum + item[2].length, 0)} topics</p></div><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search subjects or topics..." className="field-input sm:max-w-xs" /></div>
-      {view === 'subjects' && <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredSubjects.map(subject => { const subjectTopics = subject[2].map(topic => `${fieldName}::${subject[0]}::${topic}`); const done = subjectTopics.filter(item => completed.includes(item)).length; return <button key={subject[0]} onClick={() => openSubject(currentField.subjects.indexOf(subject))} className="rounded-2xl border border-white/10 bg-[#101827] p-5 text-left transition hover:border-cyan-400/40"><div className="flex items-start justify-between gap-3"><BookOpen className="text-cyan-300"/><span className="rounded-full bg-white/5 px-2 py-1 text-xs text-slate-400">{done}/{subject[2].length} done</span></div><h3 className="mt-4 font-semibold text-white">{subject[0]}</h3><p className="mt-2 min-h-10 text-sm leading-5 text-slate-400">{subject[1]}</p><div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-cyan-400" style={{width: `${done / subject[2].length * 100}%`}} /></div><p className="mt-3 text-xs text-cyan-300">Open subject →</p></button> })}</div>}
+      <div className="mb-4 flex flex-col gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><div><h2 className="text-lg font-semibold text-white">{fieldName}</h2><p className="text-sm text-slate-400">{academicYear} · {semester} · {activeSubjects.length} subjects</p></div><input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search subjects or topics..." className="field-input sm:max-w-xs" /></div>
+        <div className="grid gap-2 sm:grid-cols-2">
+          <label className="text-xs text-slate-400">Academic year<select value={academicYear} onChange={event => { setAcademicYear(event.target.value); setSubjectIndex(0); setTopicIndex(0); setView('subjects') }} className="field-input mt-1 w-full">{Object.keys(engineeringCurricula[fieldName]?.years || {}).map(year => <option key={year} value={year}>{year}</option>)}</select></label>
+          <label className="text-xs text-slate-400">Semester<select value={semester} onChange={event => { setSemester(event.target.value); setSubjectIndex(0); setTopicIndex(0); setView('subjects') }} className="field-input mt-1 w-full">{Object.keys(engineeringCurricula[fieldName]?.years?.[academicYear] || {}).map(term => <option key={term} value={term}>{term}</option>)}</select></label>
+        </div>
+      </div>
+      {view === 'subjects' && <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredSubjects.map(subject => { const subjectTopics = subject[2].map(topic => `${fieldName}::${subject[0]}::${topic}`); const done = subjectTopics.filter(item => completed.includes(item)).length; return <button key={subject[0]} onClick={() => openSubject(activeSubjects.indexOf(subject))} className="rounded-2xl border border-white/10 bg-[#101827] p-5 text-left transition hover:border-cyan-400/40"><div className="flex items-start justify-between gap-3"><BookOpen className="text-cyan-300"/><span className="rounded-full bg-white/5 px-2 py-1 text-xs text-slate-400">{done}/{subject[2].length} done</span></div><h3 className="mt-4 font-semibold text-white">{subject[0]}</h3><p className="mt-2 min-h-10 text-sm leading-5 text-slate-400">{subject[1]}</p><div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-cyan-400" style={{width: `${done / subject[2].length * 100}%`}} /></div><p className="mt-3 text-xs text-cyan-300">Open subject →</p></button> })}</div>}
       {view !== 'subjects' && <div className="grid gap-4 lg:grid-cols-[290px_minmax(0,1fr)]">
         <Panel className="p-4"><button onClick={() => setView('subjects')} className="mb-4 text-sm text-cyan-300">← All {fieldName} subjects</button><h3 className="mb-3 font-semibold text-white">{currentSubject[0]}</h3><div className="space-y-2">{currentSubject[2].map((topic, index) => { const key = `${fieldName}::${currentSubject[0]}::${topic}`; return <button key={topic} onClick={() => openTopic(index)} className={`flex w-full items-center gap-2 rounded-xl p-3 text-left text-sm ${topicIndex === index && view === 'lesson' ? 'bg-cyan-400/10 text-cyan-200' : 'bg-white/[0.03] text-slate-400 hover:bg-white/[0.06]'}`}><span className="min-w-0 flex-1">{topic}</span>{completed.includes(key) && <CheckCircle2 size={15} className="shrink-0 text-green-400"/>}</button> })}</div></Panel>
         <Panel className="p-5 sm:p-6">
