@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { supabase } from './lib/supabase'
 import StudyHubAI from './components/StudyHubAI'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
+import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
 import {
   LayoutDashboard, Calculator, BookOpen, ClipboardList, Building2, Ruler,
   FolderKanban, Settings, Search, Bell, Menu, HardHat, ArrowUpRight,
@@ -2049,6 +2050,16 @@ const dynamicsTextbookLessons = {
 }
 
 function buildTopicModule(fieldName, subject, topic, lesson, index) {
+  const authoredLesson = detailedLessonCatalog[`${fieldName}::${subject[0]}::${topic}`]
+  if (authoredLesson && authoredLesson[index]) {
+    return {
+      ...authoredLesson[index],
+      sources: [
+        'Stewart, James. Calculus: Early Transcendentals. Use the edition assigned by your instructor; consult the sections on functions, models, and graphs.',
+        'OpenStax. Precalculus. Sections on functions and their graphs; available as an open educational resource.'
+      ]
+    }
+  }
   const crossDisciplineParts = crossDisciplineTextbookLessons[topic]
   if (crossDisciplineParts && crossDisciplineParts[index]) {
     const [heading, body, detail] = crossDisciplineParts[index]
@@ -2125,7 +2136,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
     return existing || [
       name,
       `Core principles, methods, and engineering applications in ${name}.`,
-      ['Introduction and scope', 'Fundamental concepts and terminology', 'Engineering principles and assumptions', 'Units, dimensions, and measurements', 'Governing equations and variables', 'Step-by-step problem-solving method', 'Worked engineering application', 'Common errors and practical limitations']
+      subjectTopicCatalog[name] || ['Introduction and scope', 'Fundamental concepts and terminology', 'Engineering principles and assumptions', 'Units, dimensions, and measurements', 'Governing equations and variables', 'Step-by-step problem-solving method', 'Worked engineering application', 'Common errors and practical limitations']
     ]
   })
   const currentSubject = activeSubjects[subjectIndex] || activeSubjects[0] || currentField.subjects[0]
