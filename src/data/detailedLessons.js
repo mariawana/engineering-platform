@@ -2,6 +2,36 @@
 // Lesson modules are educational material; verify methods against course texts and current standards.
 
 export const subjectTopicCatalog = {
+  "Circuit Theory 1": [
+    "Electrical quantities and circuit laws",
+    "Series, parallel, and resistive networks",
+    "Network theorems and equivalent circuits",
+    "Capacitors, inductors, and first-order transients"
+  ],
+  "Digital Logic Design": [
+    "Binary arithmetic and Boolean algebra",
+    "Logic simplification and combinational circuits",
+    "Sequential circuits and state machines",
+    "Programmable logic and hardware verification"
+  ],
+  "Computer Organization": [
+    "Computer systems and data representation",
+    "Processor datapath and instruction execution",
+    "Memory hierarchy and caching",
+    "Input/output and system performance"
+  ],
+  "Material and Energy Balances": [
+    "Process diagrams and material balances",
+    "Reactive balances and recycle",
+    "Energy balances and thermochemical data",
+    "Psychrometrics and combustion calculations"
+  ],
+  "Operations Research 1": [
+    "Decision modeling and linear programming",
+    "Simplex method and sensitivity",
+    "Transportation, assignment, and network models",
+    "Decision analysis, queues, and inventory"
+  ],
   "Engineering Mechanics: Statics": [
     "Force vectors and resultants",
     "Moments, couples, and equivalent systems",
