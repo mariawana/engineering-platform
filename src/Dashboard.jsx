@@ -3,6 +3,7 @@ import { supabase } from './lib/supabase'
 import StudyHubAI from './components/StudyHubAI'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
 import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
+import { buildComprehensiveLesson } from './data/comprehensiveLessonEngine'
 import {
   LayoutDashboard, Calculator, BookOpen, ClipboardList, Building2, Ruler,
   FolderKanban, Settings, Search, Bell, Menu, HardHat, ArrowUpRight,
@@ -2099,6 +2100,9 @@ function buildTopicModule(fieldName, subject, topic, lesson, index) {
       ]
     }
   }
+  // Use the discipline-aware chapter engine for every topic without a fully authored module.
+  // Existing hand-authored topic modules above retain priority.
+  return buildComprehensiveLesson(fieldName, subject[0], topic, index, engineeringBooks[fieldName] || [])
   const concepts = lesson.concepts || []
   const moduleContent = [
     { heading: 'Learning foundations', body: `${topic} is part of ${subject[0]} in ${fieldName}. Begin by identifying the engineering system, the question being asked, the quantities that can be measured, and the decision that the analysis is intended to support. Distinguish a physical observation from a mathematical model: the model is a useful representation, but it is valid only under stated assumptions.`, detail: ['Define the system boundary and identify what is inside and outside it.', 'List known data, unknowns, and required output before calculating.', 'State the coordinate system, sign convention, operating condition, and assumptions.', 'Check whether the problem is static or dynamic, steady or transient, and idealized or real.'] },
