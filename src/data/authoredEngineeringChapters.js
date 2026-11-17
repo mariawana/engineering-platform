@@ -15,7 +15,11 @@ const makeChapter = ({title, purpose, theory, formulas, derivation, example, pra
     {heading: '11. Chapter reviewer', body: theory, detail: formulas.reviewer},
     {heading: '12. References and further study', body: 'Use the latest edition adopted by the course and consult applicable local codes and standards for design work.', detail: references}
   ];
-  return sections;
+  sections[8].body += ' Chapter review: explain the governing principle, list its assumptions, and solve one new problem from memory.';
+  sections[8].detail.push(...formulas.reviewer);
+  sections[9].body += ' Further reading: consult the references listed below and the edition assigned by your instructor.';
+  sections[9].detail.push(...references);
+  return sections.slice(0, 10);
 };
 
 const chapters = {
