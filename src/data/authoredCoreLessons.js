@@ -113,5 +113,5 @@ export function getAuthoredCoreLesson(fieldName, subjectName, topicName, index) 
   const data = subjectName === 'Calculus 1' ? topics[topicName] : null;
   if (!data) return null;
   const sections = chapter(topicName, data.explanation, data.formula, data.worked, data.practice, data.answer, data.applications, data.limits, data.sources);
-  return sections[index] || null;
+  return sections[index] ? { ...sections[index], sources: data.sources } : null;
 }
