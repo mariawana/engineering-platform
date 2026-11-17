@@ -1,7 +1,8 @@
 // Authored core mathematics chapters. These are topic-specific teaching modules,
 // not generic discipline filler. Expand this catalog with reviewed chapters before marking
 // additional subjects complete.
-const chapter = (title, explanation, formula, worked, practice, answer, applications, limits, sources) => [
+const chapter = (title, explanation, formula, worked, practice, answer, applications, limits, sources) => {
+  const sections = [
   { heading: '1. ' + title + ': concept and purpose', body: explanation, detail: ['Identify the mathematical objects and the question being asked.', 'Write down the given information and the required result.', 'State the domain and assumptions before using a formula.'] },
   { heading: '2. Definitions and notation', body: 'Use the notation consistently. Define each variable, its allowed values, and any units attached to an engineering quantity. A mathematical symbol has meaning only after its role is stated.', detail: ['Define independent and dependent variables.', 'Distinguish a parameter from a variable.', 'Keep exact values until the final rounding step.'] },
   { heading: '3. Governing principle', body: formula.theory, detail: formula.principles },
