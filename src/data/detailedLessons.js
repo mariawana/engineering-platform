@@ -14,6 +14,14 @@ export const subjectTopicCatalog = {
     "Curve sketching and engineering interpretation",
     "Introduction to antiderivatives"
   ],
+  "Differential Equations": [
+    "Differential equations: order, degree, and classification",
+    "Separable differential equations",
+    "First-order linear equations and integrating factors",
+    "Exact differential equations",
+    "Applications: exponential growth and decay",
+    "Second-order linear equations with constant coefficients"
+  ],
   "Engineering Mathematics 1": [
     "Algebraic manipulation and equations",
     "Functions, graphs, and transformations",
