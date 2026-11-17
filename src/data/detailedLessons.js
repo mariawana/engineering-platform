@@ -66,6 +66,43 @@ export const subjectTopicCatalog = {
     "Geometric construction",
     "Reading engineering plans"
   ],
+  "Introduction to Mechanical Engineering": [
+    "Mechanical engineering scope and systems",
+    "Mechanical design process",
+    "Manufacturing and mechanical materials",
+    "Thermodynamics and energy conversion",
+    "Fluid mechanics and heat transfer foundations"
+  ],
+  "Introduction to Electrical Engineering": [
+    "Electrical quantities and circuit models",
+    "Circuit laws and network analysis",
+    "AC fundamentals and electrical power",
+    "Electrical safety and professional practice"
+  ],
+  "Introduction to Electronics Engineering": [
+    "Electronic systems and semiconductor foundations",
+    "Transistors and amplifier principles",
+    "Digital electronics and logic",
+    "Signals, measurement, and communications"
+  ],
+  "Introduction to Computer Engineering": [
+    "Computer systems and digital representation",
+    "Programming and algorithmic thinking",
+    "Processor architecture and memory",
+    "Embedded systems and networks"
+  ],
+  "Introduction to Chemical Engineering": [
+    "Chemical engineering and process systems",
+    "Material and energy balance foundations",
+    "Thermodynamics, phases, and separations",
+    "Process safety and environmental responsibility"
+  ],
+  "Introduction to Industrial Engineering": [
+    "Industrial engineering and systems thinking",
+    "Work study and human factors",
+    "Operations research and optimization",
+    "Quality, production, and supply chains"
+  ],
   "Introduction to Civil Engineering": [
     "Civil engineering scope and professional roles",
     "Major civil engineering subdisciplines",
