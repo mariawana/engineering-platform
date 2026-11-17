@@ -415,19 +415,3 @@ export function getDisciplineFoundationBook(fieldName, subjectName) {
   if (foundation?.subject === subjectName) return foundation;
   return advancedCourseBooks[fieldName]?.[subjectName] ?? null;
 }
-
-
-export function getDisciplineFoundationLesson(fieldName, subjectName, topicName, sectionIndex) {
-  const book = books[fieldName];
-  if (!book || book.subject !== subjectName) return null;
-  for (const [partName, chapters] of Object.entries(book.parts)) {
-    const match = chapters.find(item => item.title.toLowerCase() === topicName.toLowerCase());
-    if (match) return match.sections[sectionIndex] ?? null;
-  }
-  return null;
-}
-
-export function getDisciplineFoundationBook(fieldName, subjectName) {
-  const book = books[fieldName];
-  return book?.subject === subjectName ? book : null;
-}
