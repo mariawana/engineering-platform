@@ -2053,7 +2053,7 @@ const dynamicsTextbookLessons = {
 
 function buildTopicModule(fieldName, subject, topic, lesson, index) {
   const coreAuthoredLesson = getAuthoredCoreLesson(fieldName, subject[0], topic, index)
-  if (coreAuthoredLesson) return { ...coreAuthoredLesson, sources: coreAuthoredLesson.detail?.length ? coreAuthoredLesson.detail : [] }
+  if (coreAuthoredLesson) return coreAuthoredLesson
   const authoredLesson = detailedLessonCatalog[`${fieldName}::${subject[0]}::${topic}`]
   if (authoredLesson && authoredLesson[index]) {
     return {
