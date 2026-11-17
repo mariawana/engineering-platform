@@ -4,6 +4,7 @@ import StudyHubAI from './components/StudyHubAI'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
 import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
 import { buildComprehensiveLesson } from './data/comprehensiveLessonEngine'
+import { getAuthoredCoreLesson } from './data/authoredCoreLessons'
 import {
   LayoutDashboard, Calculator, BookOpen, ClipboardList, Building2, Ruler,
   FolderKanban, Settings, Search, Bell, Menu, HardHat, ArrowUpRight,
@@ -2051,6 +2052,8 @@ const dynamicsTextbookLessons = {
 }
 
 function buildTopicModule(fieldName, subject, topic, lesson, index) {
+  const coreAuthoredLesson = getAuthoredCoreLesson(fieldName, subject[0], topic, index)
+  if (coreAuthoredLesson) return { ...coreAuthoredLesson, sources: coreAuthoredLesson.detail?.length ? coreAuthoredLesson.detail : [] }
   const authoredLesson = detailedLessonCatalog[`${fieldName}::${subject[0]}::${topic}`]
   if (authoredLesson && authoredLesson[index]) {
     return {
