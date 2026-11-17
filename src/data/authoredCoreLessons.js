@@ -16,7 +16,67 @@ const chapter = (title, explanation, formula, worked, practice, answer, applicat
   { heading: '12. Further reading', body: 'Use the assigned course textbook and instructor notes for the complete sequence of proofs and graded exercises. References below are starting points; confirm the edition and section used by your class.', detail: sources }
 ];
 
-const topics = {
+const topics = {\n  'Differential equations: order, degree, and classification': {
+    explanation: 'A differential equation relates an unknown function to one or more of its derivatives. Its order is the highest derivative present. For polynomial expressions in derivatives, its degree is the power of the highest-order derivative after radicals and fractions involving derivatives have been removed where algebraically possible. Equations may be ordinary (ODE) or partial (PDE), linear or nonlinear, and homogeneous or nonhomogeneous.',
+    formula: { theory: 'An nth-order ODE has the form F(x,y,y′,…,y⁽ⁿ⁾)=0. A linear ODE has y and its derivatives only to the first power and is not multiplied together; coefficients may depend on the independent variable.', principles: ['Order is determined by the highest derivative.', 'Degree is defined only when the equation is polynomial in derivatives.', 'Linearity is a structural property, not a statement about the graph.'], derivation: 'Rewrite the equation to identify the highest derivative and inspect how the dependent variable and its derivatives appear. If derivatives occur inside nonlinear functions such as sin(y′), the usual polynomial degree is not defined.', steps: ['Identify independent and dependent variables.', 'Find the highest derivative to determine order.', 'Rewrite as a polynomial in derivatives if possible.', 'Determine degree only if that polynomial form exists.', 'Test linearity by checking powers and products of y and its derivatives.'] },
+    worked: { question: 'Classify y″ + 3xy′ + 2y = eˣ and (y′)² + y = x.', solution: ['First equation: highest derivative is y″, so order 2. It is linear because y, y′, y″ occur to first power and are not multiplied together. It is nonhomogeneous because the right side is eˣ.', 'Second equation: highest derivative is y′, so order 1. It is nonlinear because y′ is squared. Its degree is 2 because the highest derivative appears squared in polynomial form.'] },
+    practice: 'Classify: (1) y‴−4y′+y=0; (2) y′+y²=x; (3) (y″)³+y′=0.',
+    answer: '(1) Third order, first degree, linear, homogeneous. (2) First order, first degree, nonlinear. (3) Second order, third degree, nonlinear.',
+    applications: 'Classification helps select a solution method and understand whether a model describes a single state variable, a coupled system, or a spatially varying field.',
+    limits: 'Do not assign a degree when the equation is not polynomial in derivatives. Homogeneous has different meanings in linear ODEs and first-order differential forms; state which definition is being used.',
+    sources: ['Boyce, DiPrima & Meade, Elementary Differential Equations and Boundary Value Problems.', 'Zill, A First Course in Differential Equations with Modeling Applications.']
+  },
+  'Separable differential equations': {
+    explanation: 'A first-order differential equation is separable when it can be written as dy/dx=g(x)h(y). Dividing by h(y) and multiplying by dx separates the variables, allowing integration on each side.',
+    formula: { theory: 'dy/dx=g(x)h(y) ⇒ dy/h(y)=g(x)dx; integrate both sides and apply an initial condition if supplied.', principles: ['Check for constant solutions lost when dividing by h(y).', 'Use absolute values in logarithmic antiderivatives.', 'An initial condition determines the integration constant.'], derivation: 'Treat the differential relation dy/dx=g(x)h(y) algebraically where h(y)≠0. Move all y terms with dy and all x terms with dx, then integrate both sides.', steps: ['Factor the equation into an x-only and y-only part.', 'Record equilibrium solutions h(y)=0.', 'Separate variables.', 'Integrate both sides.', 'Apply the initial condition and solve for the constant.'] },
+    worked: { question: 'Solve dy/dx=2xy with y(0)=3.', solution: ['Separate: dy/y=2x dx.', 'Integrate: ln|y|=x²+C.', 'Exponentiate: y=Aeˣ², where A may be positive or negative.', 'Apply y(0)=3: A=3.', 'Solution: y=3eˣ².'] },
+    practice: '1) Solve dy/dx=3x²/y. 2) Solve dy/dx=−2y with y(0)=5.',
+    answer: '1) y dy=3x²dx; y²/2=x³+C, so y²=2x³+C₁. 2) dy/y=−2dx; ln|y|=−2x+C, so y=5e⁻²ˣ.',
+    applications: 'Separable equations model ideal population growth/decay, simple mixing processes, cooling under suitable assumptions, and some motion laws.',
+    limits: 'Dividing by a factor involving y can remove equilibrium solutions. Check those solutions separately and verify the final implicit or explicit solution by differentiation.',
+    sources: ['Boyce, DiPrima & Meade, Elementary Differential Equations and Boundary Value Problems.', 'OpenStax, Differential Equations, first-order equations.']
+  },
+  'First-order linear equations and integrating factors': {
+    explanation: 'A first-order linear ODE has standard form y′+P(x)y=Q(x). Multiplying by an integrating factor converts the left side into the derivative of a product, making the equation directly integrable.',
+    formula: { theory: 'μ(x)=e^(∫P(x)dx). Then (μy)′=μQ and y=[∫μQ dx+C]/μ.', principles: ['Normalize the coefficient of y′ to one.', 'Compute the integrating factor from P(x).', 'Do not confuse the integrating factor with the final solution.'], derivation: 'Multiply y′+Py=Q by μ. Choose μ so μ′=Pμ. Then μy′+μPy=(μy)′, so integrate (μy)′=μQ.', steps: ['Divide by the coefficient of y′.', 'Identify P(x) and Q(x).', 'Compute μ=e^(∫P dx).', 'Multiply the entire equation by μ.', 'Integrate and solve for y.', 'Apply the initial condition.'] },
+    worked: { question: 'Solve y′+2y=4 with y(0)=1.', solution: ['P=2, so μ=e^(∫2dx)=e²ˣ.', 'Multiply: e²ˣy′+2e²ˣy=4e²ˣ.', 'Left side is (e²ˣy)′.', 'Integrate: e²ˣy=2e²ˣ+C.', 'y=2+Ce⁻²ˣ. Use y(0)=1: C=−1.', 'Solution: y=2−e⁻²ˣ.'] },
+    practice: '1) Solve y′+3y=6. 2) Solve y′−y=x.',
+    answer: '1) μ=e³ˣ; (e³ˣy)′=6e³ˣ; y=2+Ce⁻³ˣ. 2) μ=e⁻ˣ; (e⁻ˣy)′=xe⁻ˣ; integrate by parts to obtain y=−x−1+Ceˣ.',
+    applications: 'Linear first-order models describe charging/discharging approximations, mixing tanks with known flow, thermal response, and systems with proportional loss plus external input.',
+    limits: 'The equation must be linear in y and y′. If the coefficient of y′ is not one, normalize first; check intervals where coefficients are discontinuous.',
+    sources: ['Boyce, DiPrima & Meade, Elementary Differential Equations and Boundary Value Problems.', 'Zill, A First Course in Differential Equations with Modeling Applications.']
+  },
+  'Exact differential equations': {
+    explanation: 'A first-order equation M(x,y)dx+N(x,y)dy=0 is exact if there is a potential function F(x,y) whose total differential is dF=Mdx+Ndy. Under suitable smoothness conditions on a simply connected region, exactness is tested by comparing partial derivatives.',
+    formula: { theory: 'Exactness test: ∂M/∂y=∂N/∂x. If exact, solve Fₓ=M and Fᵧ=N; the implicit solution is F(x,y)=C.', principles: ['Treat the other variable as constant during partial integration.', 'Include an unknown function of the other variable.', 'Verify the result by differentiating F.'], derivation: 'If dF=Fₓdx+Fᵧdy, then M=Fₓ and N=Fᵧ. Equality of mixed partial derivatives gives Mᵧ=Nₓ when the derivatives are continuous.', steps: ['Identify M and N.', 'Compute Mᵧ and Nₓ.', 'If equal, integrate M with respect to x.', 'Add an unknown function of y.', 'Differentiate the candidate F with respect to y and match N.', 'Set F=C.'] },
+    worked: { question: 'Solve (2xy+3)dx+(x²+4y)dy=0.', solution: ['M=2xy+3 and N=x²+4y.', 'Mᵧ=2x and Nₓ=2x, so the equation is exact.', 'Integrate M with respect to x: F=x²y+3x+g(y).', 'Differentiate with respect to y: Fᵧ=x²+g′(y).', 'Match N: x²+g′(y)=x²+4y, so g′=4y and g=2y².', 'Implicit solution: x²y+3x+2y²=C.'] },
+    practice: 'Test and solve (3x²+2y)dx+(2x+4y)dy=0.',
+    answer: 'Mᵧ=2 and Nₓ=2, so exact. Integrate M: F=x³+2xy+g(y). Match Fᵧ=2x+g′=2x+4y, so g=2y². Solution x³+2xy+2y²=C.',
+    applications: 'Exact equations appear in conservative systems and potential-function formulations where a state relation can be represented by a scalar function.',
+    limits: 'The partial-derivative test relies on regularity assumptions and a suitable domain. A non-exact equation may require an integrating factor or another method.',
+    sources: ['Boyce, DiPrima & Meade, Elementary Differential Equations and Boundary Value Problems.']
+  },
+  'Second-order linear equations with constant coefficients': {
+    explanation: 'A second-order homogeneous linear ODE with constant coefficients has form ay″+by′+cy=0. Assuming an exponential trial solution y=eʳˣ leads to a characteristic polynomial whose roots determine the solution form.',
+    formula: { theory: 'Characteristic equation ar²+br+c=0. Distinct real roots r₁,r₂: y=C₁eʳ¹ˣ+C₂eʳ²ˣ. Repeated root r: y=(C₁+C₂x)eʳˣ. Complex roots α±iβ: y=eᵅˣ(C₁cosβx+C₂sinβx).', principles: ['The order is two, so two independent constants are expected.', 'Use the discriminant to classify roots.', 'Initial conditions determine the constants.'], derivation: 'Assume y=eʳˣ. Then y′=reʳˣ and y″=r²eʳˣ. Substitution gives eʳˣ(ar²+br+c)=0. Since eʳˣ is nonzero, solve the characteristic equation.', steps: ['Write the characteristic polynomial.', 'Find its roots.', 'Choose the corresponding solution form.', 'Apply initial conditions to determine C₁ and C₂.', 'Differentiate to verify the solution.'] },
+    worked: { question: 'Solve y″−5y′+6y=0, y(0)=1, y′(0)=0.', solution: ['Characteristic equation r²−5r+6=0=(r−2)(r−3).', 'Roots 2 and 3 are distinct, so y=C₁e²ˣ+C₂e³ˣ.', 'At x=0: C₁+C₂=1.', 'y′=2C₁e²ˣ+3C₂e³ˣ; at zero: 2C₁+3C₂=0.', 'Solve: C₁=3 and C₂=−2.', 'Solution: y=3e²ˣ−2e³ˣ.'] },
+    practice: 'Solve y″−4y′+4y=0 and y″+4y=0.',
+    answer: '1) Repeated root r=2 gives y=(C₁+C₂x)e²ˣ. 2) Roots ±2i give y=C₁cos2x+C₂sin2x.',
+    applications: 'Second-order equations model undamped or damped vibration, RLC circuits, structural response, and many linear dynamic systems.',
+    limits: 'The characteristic-root method here assumes constant coefficients and a homogeneous equation. Nonhomogeneous forcing requires a particular solution in addition to the complementary solution.',
+    sources: ['Boyce, DiPrima & Meade, Elementary Differential Equations and Boundary Value Problems.', 'Zill, A First Course in Differential Equations with Modeling Applications.']
+  },
+  'Applications: exponential growth and decay': {
+    explanation: 'When the rate of change of a quantity is proportional to the quantity present, the model is dy/dt=ky. Positive k gives exponential growth; negative k gives exponential decay.',
+    formula: { theory: 'dy/dt=ky ⇒ y(t)=y₀eᵏᵗ. For half-life t₁/₂, k=−ln(2)/t₁/₂.', principles: ['The proportionality constant k has units of inverse time.', 'The initial condition sets y₀.', 'The model assumes a constant proportional rate over the interval.'], derivation: 'Separate dy/y=kdt, integrate ln|y|=kt+C, exponentiate, and use y(0)=y₀ to determine the constant.', steps: ['Define the quantity and time unit.', 'Write the proportional-rate equation.', 'Solve by separation.', 'Use the initial condition.', 'Interpret the sign and magnitude of k.'] },
+    worked: { question: 'A quantity starts at 80 units and decays with k=−0.2 per hour. Find the amount after 3 hours.', solution: ['Model: y=80e^(−0.2t).', 'At t=3: y=80e^(−0.6).', 'y≈80(0.5488)=43.90 units.', 'The model predicts about 43.9 units after 3 hours, assuming a constant decay rate.'] },
+    practice: 'A culture has 200 cells and doubles every 5 hours. Find its model and predicted count after 10 hours.',
+    answer: 'k=ln2/5 per hour. y=200e^((ln2/5)t). At 10 hours, y=200e^(2ln2)=800 cells.',
+    applications: 'Exponential models are used for idealized population change, radioactive decay, depreciation, cooling approximations under specific conditions, and first-order system response.',
+    limits: 'Real systems may have capacity limits, changing environmental conditions, multiple compartments, or time-varying rates. Check whether constant-k behavior is justified.',
+    sources: ['Boyce, DiPrima & Meade, Elementary Differential Equations and Boundary Value Problems.']
+  },
+
   'Limits and one-sided limits': {
     explanation: 'A limit describes the value a function approaches as its input approaches a specified point. The function need not be defined at that point, and its value there need not equal the limit. A two-sided limit exists only when the left-hand and right-hand limits agree.',
     formula: { theory: 'For a function f, lim(x→a) f(x)=L means f(x) can be made arbitrarily close to L by taking x sufficiently close to a (but not necessarily equal to a).', principles: ['Evaluate direct substitution first when continuity permits it.', 'For a two-sided limit, compare left-hand and right-hand behavior.', 'For rational functions, factor and simplify only while preserving the punctured domain.'], derivation: 'For polynomial and rational functions with nonzero denominator at a, continuity gives lim(x→a) f(x)=f(a). When substitution gives 0/0, factor or rationalize to expose the behavior near a.', steps: ['Substitute x=a.', 'If a finite value results and the function is continuous there, that value is the limit.', 'If an indeterminate form occurs, simplify algebraically or use a suitable limit law.', 'Check one-sided limits when the expression is piecewise or has a vertical asymptote.'] },
@@ -110,7 +170,7 @@ const topics = {
 };
 
 export function getAuthoredCoreLesson(fieldName, subjectName, topicName, index) {
-  const data = subjectName === 'Calculus 1' ? topics[topicName] : null;
+  const data = (subjectName === 'Calculus 1' || subjectName === 'Differential Equations') ? topics[topicName] : null;
   if (!data) return null;
   const sections = chapter(topicName, data.explanation, data.formula, data.worked, data.practice, data.answer, data.applications, data.limits, data.sources);
   return sections[index] ? { ...sections[index], sources: data.sources } : null;
