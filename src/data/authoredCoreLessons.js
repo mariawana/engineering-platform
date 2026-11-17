@@ -15,6 +15,12 @@ const chapter = (title, explanation, formula, worked, practice, answer, applicat
   { heading: '11. Chapter reviewer', body: 'Review the definition, governing rule, assumptions, solution procedure, and verification method from this chapter. Re-derive the central formula from memory and solve one new problem with changed values.', detail: ['Explain the central idea in your own words.', 'State when the method is appropriate.', 'Solve one conceptual and one numerical problem.'] },
   { heading: '12. Further reading', body: 'Use the assigned course textbook and instructor notes for the complete sequence of proofs and graded exercises. References below are starting points; confirm the edition and section used by your class.', detail: sources }
 ];
+  sections[8].body += ' Chapter review: explain the main principle, state its assumptions, and re-derive the central relation from memory.';
+  sections[8].detail.push('Reviewer: state when the method applies and identify one limitation.');
+  sections[9].body += ' Further reading: consult the references listed for this topic and the edition assigned by your instructor.';
+  sections[9].detail.push(...sources);
+  return sections.slice(0, 10);
+};
 
 const topics = {
   'Differential equations: order, degree, and classification': {
