@@ -2166,7 +2166,8 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const authoredMathChapter = currentSubject[0] === 'Engineering Mathematics 1' ? engineeringMathematics1Textbook.chapters[currentTopic] : null
   const disciplineFoundationBook = getDisciplineFoundationBook(fieldName, currentSubject[0])
   const disciplineBookPart = disciplineFoundationBook ? Object.entries(disciplineFoundationBook.parts).find(([, chapters]) => chapters.some(chapter => chapter.title === currentTopic)) : null
-  const currentLessonSequence = authoredMathChapter ? authoredMathChapter.sections.map(section => section.heading) : topicLessonSequence
+  const disciplineBookChapter = disciplineBookPart?.[1]?.find(chapter => chapter.title === currentTopic) ?? null
+  const currentLessonSequence = authoredMathChapter ? authoredMathChapter.sections.map(section => section.heading) : disciplineBookChapter ? disciplineBookChapter.sections.map(section => section.heading) : topicLessonSequence
   const subLessonCount = currentLessonSequence.length
   const allTopics = studyCurriculum.flatMap(field => field.subjects.flatMap(subject => subject[2].map(topic => `${field.field}::${subject[0]}::${topic}`)))
   const progress = allTopics.length ? Math.round(completed.filter(item => allTopics.includes(item)).length / allTopics.length * 100) : 0
