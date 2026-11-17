@@ -2,6 +2,36 @@
 // Lesson modules are educational material; verify methods against course texts and current standards.
 
 export const subjectTopicCatalog = {
+  "Engineering Mechanics: Statics": [
+    "Force vectors and resultants",
+    "Moments, couples, and equivalent systems",
+    "Rigid-body equilibrium",
+    "Trusses, frames, and friction"
+  ],
+  "Fundamentals of Surveying": [
+    "Surveying principles, distance, and direction",
+    "Leveling and elevation control",
+    "Traverses, coordinates, and adjustment",
+    "Topographic surveying and construction setting-out"
+  ],
+  "Mechanics of Deformable Bodies": [
+    "Stress, strain, and material response",
+    "Axial members and torsion",
+    "Shear force and bending moment",
+    "Combined stress and failure theories"
+  ],
+  "Thermodynamics 1": [
+    "Thermodynamic systems and properties",
+    "Energy, heat, and work",
+    "Thermodynamic cycles and efficiency",
+    "Gas power, vapor power, and refrigeration systems"
+  ],
+  "Fluid Mechanics": [
+    "Fluid properties and hydrostatics",
+    "Fluid kinematics and conservation laws",
+    "Pipe flow, losses, and hydraulic machines",
+    "Dimensional analysis and external flows"
+  ],
   "Calculus 1": [
     "Functions and engineering models",
     "Limits and one-sided limits",
