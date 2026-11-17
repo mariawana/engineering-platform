@@ -5,6 +5,7 @@ import { engineeringCurricula, getEngineeringSubjects } from './data/engineering
 import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
 import { buildComprehensiveLesson } from './data/comprehensiveLessonEngine'
 import { getAuthoredCoreLesson } from './data/authoredCoreLessons'
+import { getAuthoredEngineeringLesson } from './data/authoredEngineeringChapters'
 import {
   LayoutDashboard, Calculator, BookOpen, ClipboardList, Building2, Ruler,
   FolderKanban, Settings, Search, Bell, Menu, HardHat, ArrowUpRight,
@@ -2052,6 +2053,8 @@ const dynamicsTextbookLessons = {
 }
 
 function buildTopicModule(fieldName, subject, topic, lesson, index) {
+  const authoredEngineeringLesson = getAuthoredEngineeringLesson(subject[0], topic, index)
+  if (authoredEngineeringLesson) return authoredEngineeringLesson
   const coreAuthoredLesson = getAuthoredCoreLesson(fieldName, subject[0], topic, index)
   if (coreAuthoredLesson) return coreAuthoredLesson
   const authoredLesson = detailedLessonCatalog[`${fieldName}::${subject[0]}::${topic}`]
