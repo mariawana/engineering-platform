@@ -7,6 +7,7 @@ import { buildComprehensiveLesson } from './data/comprehensiveLessonEngine'
 import { getAuthoredCoreLesson } from './data/authoredCoreLessons'
 import { getAuthoredEngineeringLesson } from './data/authoredEngineeringChapters'
 import { getEngineeringMathematics1Chapter, getEngineeringMathematics1BookPart, engineeringMathematics1Textbook } from './data/engineeringMathematics1Book'
+import { getDisciplineFoundationLesson, getDisciplineFoundationBook } from './data/disciplineFoundationBooks'
 import {
   LayoutDashboard, Calculator, BookOpen, ClipboardList, Building2, Ruler,
   FolderKanban, Settings, Search, Bell, Menu, HardHat, ArrowUpRight,
@@ -2054,6 +2055,8 @@ const dynamicsTextbookLessons = {
 }
 
 function buildTopicModule(fieldName, subject, topic, lesson, index) {
+  const disciplineBookLesson = getDisciplineFoundationLesson(fieldName, subject[0], topic, index)
+  if (disciplineBookLesson) return disciplineBookLesson
   if (subject[0] === 'Engineering Mathematics 1') {
     const textbookChapter = getEngineeringMathematics1Chapter(topic, index)
     if (textbookChapter) return textbookChapter
