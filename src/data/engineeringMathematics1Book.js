@@ -231,7 +231,8 @@ export const engineeringMathematics1Textbook = {
   title: "Engineering Mathematics 1",
   subtitle: "A textbook of algebra, functions, trigonometry, geometry, vectors, and linear algebra",
   level: "Foundational engineering mathematics",
-  parts: books,\n  partContent,
+  parts: books,
+  partContent,
   chapters: Object.fromEntries(Object.entries(chapters).map(([title, sections]) => [title, {
     part: topicToPart[title],
     sections,
