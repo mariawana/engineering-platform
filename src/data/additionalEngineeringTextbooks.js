@@ -1,8 +1,18 @@
 // Additional authored textbook material for Engineering Hub.
 // Each section is discipline-specific and includes explanations, calculations,
 // applications, practice and references. Extend this catalog course by course.
+const asList = value => value == null ? [] : Array.isArray(value) ? value : [value];
 const section = (heading, body, detail, workedExamples, applications, practiceExercises, answerKey, sources) => ({
-  heading, body, detail, workedExamples, applications, practiceExercises, answerKey, sources
+  heading,
+  body,
+  detail: asList(detail),
+  workedExamples: asList(workedExamples).map(item => typeof item === 'string'
+    ? { title: 'Worked example', problem: item, solution: [] }
+    : item),
+  applications: asList(applications),
+  practiceExercises: asList(practiceExercises),
+  answerKey: asList(answerKey),
+  sources: asList(sources)
 });
 const chapter = (title, part, sections) => ({ title, part, sections });
 
