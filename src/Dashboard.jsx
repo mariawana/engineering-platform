@@ -4282,10 +4282,16 @@ function App() {
           </div>
         ))}
 
-        <div className="mt-auto rounded-xl border border-white/10 p-3">
-          <Settings size={18} className="text-slate-400" />
-          {(sidebarOpen || mobileMenuOpen) && <p className="mt-2 text-xs text-slate-500">Engineering workspace · Prototype</p>}
-        </div>
+        <button
+          type="button"
+          onClick={() => navigate('Settings')}
+          title="Settings"
+          aria-label="Open settings"
+          className={`mt-auto w-full rounded-xl border border-white/10 p-3 text-left transition hover:border-cyan-400/30 hover:bg-cyan-400/5 ${active === 'Settings' ? 'border-cyan-400/30 bg-cyan-400/5' : ''}`}
+        >
+          <Settings size={22} className={active === 'Settings' ? 'text-cyan-300' : 'text-slate-400'} />
+          {(sidebarOpen || mobileMenuOpen) && <p className="mt-2 text-xs text-slate-500">Engineering workspace</p>}
+        </button>
       </aside>
 
       <main className="min-w-0 flex-1">
