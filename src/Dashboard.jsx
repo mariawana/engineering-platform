@@ -13,7 +13,7 @@ import {
   FolderKanban, Settings, Search, Bell, Menu, HardHat, ArrowUpRight,
   Activity, Layers, ChartNoAxesCombined, Cpu, Zap, Factory, FlaskConical,
   Cog, CircuitBoard, ArrowLeft, Upload, Download, Trash2, FileText,
-  X, Plus, CheckCircle2, Circle, Gauge, Wrench, Pencil, Save, Copy, History, Inbox, CheckCheck
+  X, Plus, CheckCircle2, Circle, Gauge, Wrench, Pencil, Save, Copy, History, Inbox, CheckCheck, Sun, Moon
 } from 'lucide-react'
 
 const fields = [
@@ -4028,6 +4028,10 @@ function IndustrialEngineeringWorkspace() {
 }
 
 function App() {
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem('engineeringHubTheme') === 'light' ? 'light' : 'dark' }
+    catch { return 'dark' }
+  })
   const [active, setActive] = useState('Dashboard')
   const [selectedField, setSelectedField] = useState(fields[0].name)
   const [sidebarOpen, setSidebarOpen] = useState(true)
@@ -4147,7 +4151,7 @@ function App() {
     : []
 
   return (
-<div className="min-h-screen w-full overflow-x-hidden bg-[#080d18] text-slate-200 md:flex">      <style>{`
+<div data-theme={theme} className={`app-shell min-h-screen w-full overflow-x-hidden text-slate-200 md:flex ${theme === "light" ? "theme-light" : "theme-dark"}`}>      <style>{`
         .field-input {
           width: 100%;
           border: 1px solid rgba(255,255,255,.1);
@@ -4235,6 +4239,7 @@ function App() {
             )}
 
             <button aria-label="Notifications" onClick={() => navigate('Notifications')} className="relative rounded-xl border border-white/10 p-2 text-slate-400 hover:text-cyan-300"><Bell size={18} />{unreadNotifications > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-cyan-400 px-1 text-[9px] font-bold text-slate-950">{unreadNotifications > 9 ? '9+' : unreadNotifications}</span>}</button>
+            <button type="button" onClick={() => setTheme(current => { const next = current === "dark" ? "light" : "dark"; try { localStorage.setItem("engineeringHubTheme", next) } catch {} return next })} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={theme === "dark" ? "Light mode" : "Dark mode"} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 text-slate-400 transition hover:text-cyan-300">{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button>
             
           </div>
         </header>
