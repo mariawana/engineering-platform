@@ -2064,7 +2064,10 @@ function isMisplacedLessonContent(value) {
 function normalizeTopicLearningContent(module) {
   const detail = Array.isArray(module?.detail) ? module.detail : []
   const sources = Array.isArray(module?.sources) ? module.sources : []
-  const existingExamples = Array.isArray(module?.workedExamples) ? module.workedExamples : []
+  const existingExamples = (Array.isArray(module?.workedExamples) ? module.workedExamples : [])
+    .map((example, index) => typeof example === 'string'
+      ? { title: `Worked example ${index + 1}`, problem: example, solution: [] }
+      : example)
   const misplacedExamples = [...detail, ...sources]
     .filter(isMisplacedLessonContent)
     .map((content, index) => ({
