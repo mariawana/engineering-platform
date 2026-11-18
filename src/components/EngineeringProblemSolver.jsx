@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { BookOpenCheck, Calculator, CheckCircle2, ClipboardList, Lightbulb, RotateCcw } from 'lucide-react'
 import CELEPracticeBank from './CELEPracticeBank'
+import CELEFormulaLibrary from './CELEFormulaLibrary'
 
 const make = (title, formula, unit, fields, calc, given, substitution, note) => ({
   title, formula, unit, fields, calc, given, substitution, note
@@ -216,6 +217,7 @@ export default function EngineeringProblemSolver() {
       <div className="rounded-xl border border-amber-300/15 bg-amber-300/5 p-3 text-xs leading-5 text-amber-100/80"><strong className="text-amber-100">Authenticity policy:</strong> PRC programme and TOS documents verify exam coverage, not individual question wording. No item in this workspace is labelled an actual past PRC question unless its original official exam source can be independently verified. Third-party, mock, and community-shared questions retain their own source labels.</div>
     </section>
     <CELEPracticeBank />
+    <CELEFormulaLibrary />
     <div className="rounded-xl border border-white/10 p-4 text-xs leading-5 text-slate-500"><BookOpenCheck size={15} className="mr-2 inline text-cyan-300"/>Educational reference only. Confirm assumptions, significant figures, material properties, boundary conditions, local codes, and safety standards before applying results in practice.</div>
   </div>
 }
