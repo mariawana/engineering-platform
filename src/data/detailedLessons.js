@@ -179,7 +179,20 @@ export const subjectTopicCatalog = {
     "Visuals, tables, and technical presentations",
     "Research, citation, and academic integrity",
     "Professional correspondence and teamwork"
-  ]
+  ],
+  "Surveying Fundamentals": ["Surveying principles, reference systems, and measurement"],
+  "Introduction to Agricultural and Biosystems Engineering": ["Scope and systems of agricultural and biosystems engineering"],
+  "Introduction to Aerospace Engineering": ["Aircraft and spacecraft engineering systems"],
+  "Introduction to Biomedical Engineering": ["Biomedical engineering systems and design process"],
+  "Introduction to Environmental Engineering": ["Environmental systems, pollution pathways, and sustainability"],
+  "Introduction to Geological Engineering": ["Engineering geology, earth materials, and site interpretation"],
+  "Introduction to Marine Engineering": ["Marine systems, propulsion, and shipboard engineering"],
+  "Introduction to Mining Engineering": ["Mine systems, resources, and engineering responsibilities"],
+  "Introduction to Metallurgical Engineering": ["Metallurgical systems and materials processing"],
+  "Introduction to Sanitary Engineering": ["Public health, water, and sanitation systems"],
+  "Introduction to Petroleum Engineering": ["Petroleum systems and subsurface energy resources"],
+  "Introduction to Materials Engineering": ["Materials engineering and structure–property relationships"],
+  "Introduction to Nuclear Engineering": ["Nuclear systems, energy, and radiation fundamentals"]
 };
 
 export const detailedLessonCatalog = {
