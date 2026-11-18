@@ -72,30 +72,462 @@ const chapters = {
   ],
   "Functions, graphs, and transformations": [
     makeSection("Chapter 2.1 — Relations and functions",
-      "A relation is a set of ordered pairs. A function is a relation in which each allowed input is assigned exactly one output. Engineering models are often functions: displacement depends on time, pressure depends on depth, and cost depends on production quantity. Function notation y=f(x) names the output produced by the input x. A function model must state its domain and units, not merely its equation.",
-      ["Domain: all allowed inputs. Range: all outputs produced by those inputs.", "Use the vertical-line test on a graph: if a vertical line crosses the graph more than once, the graph is not a function of x.", "A function can be represented by an equation, table, graph, verbal rule, or algorithm.", "The practical domain may be narrower than the mathematical domain because of physical constraints, equipment limits, or the range of experimental data.", "Independent and dependent variables must be identified explicitly; correlation alone does not establish a causal relationship."],
-      ["For f(x)=3x−2, f(4)=3(4)−2=10.", "For C(n)=1500+240n, where n is a count of items, the mathematical rule is linear but the practical domain is nonnegative integers.", "For g(x)=1/(x−5), x=5 is excluded from the domain because division by zero is undefined."],
-      ["OpenStax, Precalculus, functions and their representations."]),
+      `RELATIONS AND FUNCTIONS
+
+1. Why engineers use relations and functions
+
+Engineering systems are described by quantities that depend on other quantities. The temperature of a component may depend on operating time, the deflection of a beam may depend on applied load, the pressure in a liquid may depend on depth, and the total cost of production may depend on the number of units manufactured. A mathematical relation records how two or more quantities are associated. A function is a special kind of relation that assigns exactly one output to each allowed input.
+
+The function concept is important because it provides a repeatable rule. Instead of recording a separate answer for every possible input, an engineer can use one model to calculate outputs for many inputs. For example, if a machine produces 18 components per hour at a constant rate, the production after t hours is P(t)=18t. The model can estimate production after 2 hours, 5 hours, or any other nonnegative time within the period when the constant-rate assumption is reasonable. The model is useful because it communicates the relationship, not merely one calculation.
+
+A function is not automatically a perfect description of a real system. It is a mathematical model based on assumptions. A constant production rate may be reasonable during stable operation but inaccurate during startup, maintenance, material shortages, or equipment failure. Engineers must therefore understand both the mathematics and the physical meaning of the model.
+
+2. Ordered pairs and relations
+
+An ordered pair is written (x,y). The first coordinate identifies an input and the second coordinate identifies an associated output. Order matters: (2,5) and (5,2) represent different points. A relation is any collection of ordered pairs. It may be represented by a list, table, graph, equation, mapping diagram, or written rule.
+
+Consider the relation {(1,3),(2,5),(3,7)}. Its inputs are 1, 2, and 3, while its outputs are 3, 5, and 7. The relation can be described by y=2x+1 for these points. A relation may assign one input to several outputs. For example, {(1,2),(1,4),(2,5)} is a relation, but it is not a function of x because input 1 is associated with both 2 and 4.
+
+Repeated outputs are allowed in a function. The relation {(1,4),(2,4),(3,9)} is a function because each input has only one output. Two different inputs may produce the same output. This distinction is often misunderstood: the function rule restricts the number of outputs for each input, not the number of inputs that may share an output.
+
+3. The definition of a function
+
+A function f from a domain D to a codomain C assigns each element of D exactly one element of C. The domain is the set of permitted inputs. The codomain is the set in which outputs are specified to lie. The range is the set of outputs that the function actually produces. The range is therefore contained in the codomain, but the two sets need not be identical.
+
+The notation y=f(x) means that the output y is determined by applying the rule f to the input x. The symbol f is the function's name; it is not a multiplication sign. If f(x)=3x−2, then f(4)=3(4)−2=10. The input 4 is substituted for every occurrence of x. Parentheses are especially important when the input is negative or is itself an expression.
+
+A function must be single-valued on its domain. A physical measurement may be uncertain, but the mathematical model still needs a defined rule for assigning an output to an input. If one input appears to produce several outputs, the model may need additional input variables. For example, electrical resistance may depend on temperature as well as material and geometry. A model written only as R=f(I) may be incomplete if the operating temperature changes independently.
+
+4. Domain, codomain, and range
+
+The domain identifies the inputs for which the rule is allowed. Some restrictions come from algebra. A denominator cannot be zero, and a real square root requires a nonnegative radicand. Other restrictions come from the physical problem. A production count may be a nonnegative integer, time after startup may be nonnegative, and a sensor model may only be validated over a stated temperature interval.
+
+For f(x)=1/(x−5), the mathematical domain is all real numbers except x=5. The denominator would be zero at x=5, so the function is undefined there. For g(x)=√(x−2), the real domain is x≥2 because the quantity under the square root must be nonnegative. For a cost model C(n)=1500+240n, n may be restricted to nonnegative integers if it represents a count of manufactured items.
+
+The range describes the outputs that actually occur. If f(x)=x² for all real x, the range is y≥0 because a real square cannot be negative. If the domain is restricted to 0≤x≤3, then the range becomes 0≤y≤9. Changing the domain can therefore change the range even when the equation remains the same.
+
+5. Testing whether a relation is a function
+
+For a finite set of ordered pairs, check whether any input is repeated with different outputs. For a graph, use the vertical-line test: if any vertical line intersects the graph at more than one point, the graph does not represent y as a function of x. A circle fails this test because some x-values correspond to two y-values. The upper half of a circle may pass the test if the domain and equation are restricted appropriately.
+
+The vertical-line test applies to functions of x. A graph that fails the test may still represent a relation or may represent a function of a different variable. In applied work, the independent variable must be selected carefully. A path traced by a moving object may not be a single-valued function y=f(x) if the object moves backward and passes the same horizontal position at different heights. It may be better represented parametrically using x(t) and y(t).
+
+6. Independent and dependent variables
+
+The independent variable is the input selected or controlled in a model. The dependent variable is the output determined by the input and the function rule. In a distance-time model, time is often treated as independent and distance as dependent. In a calibration model, the measured physical quantity may be the input and the sensor output may be the dependent variable.
+
+The labels depend on the model and the purpose of the investigation. In an experiment, a researcher may control temperature and observe resistance. In another study, resistance may be known and the task may be to estimate temperature. The same physical quantities can occupy different mathematical roles depending on what is being solved.
+
+7. Function models and engineering interpretation
+
+A function should be interpreted using units, domain, assumptions, and operating conditions. Suppose C(n)=1200+85n represents the total fabrication cost in pesos for n brackets. The coefficient 85 has units pesos per bracket, while 1200 pesos is a fixed setup cost. The model is meaningful for nonnegative integer values of n and for the production range where the stated prices remain valid.
+
+A graph can reveal whether a model is increasing, decreasing, constant, or changing direction. It can also show whether a model has a maximum or minimum, whether there are discontinuities, and whether observed data follow the proposed rule. However, a graph cannot prove that a model is physically correct. Model validation requires comparison with measurements, knowledge of the system, and assessment of uncertainty.
+
+8. Model limitations and responsible use
+
+Every function model has a range of validity. Extrapolation means using a model outside the input range represented by the available evidence. Extrapolation may be useful for preliminary estimates, but it is generally less reliable than interpolation within the observed range. A linear sensor calibration may fit measurements between 10 °C and 60 °C but should not automatically be assumed valid at 200 °C.
+
+Engineers should state whether a model is theoretical, empirical, calibrated, or simplified. They should also identify assumptions such as constant speed, negligible friction, uniform material, steady flow, or ideal measurement. These assumptions are not weaknesses when they are appropriate and clearly stated. They become dangerous when they are hidden or applied outside their valid conditions.`,
+      [
+        "A relation is a set of ordered pairs; a function assigns exactly one output to each allowed input.",
+        "The domain is the set of allowed inputs, the codomain is the declared output set, and the range is the set of outputs actually produced.",
+        "A repeated input with different outputs violates the definition of a function. Repeated outputs from different inputs are permitted.",
+        "For a graph of y=f(x), the vertical-line test checks whether each x-coordinate has at most one y-coordinate.",
+        "Algebraic restrictions include zero denominators and negative radicands in real square-root functions. Physical restrictions include nonnegative time, integer counts, and equipment operating limits.",
+        "A function model must be interpreted with its units, assumptions, and validated input range. A mathematically defined rule is not automatically a reliable physical model."
+      ],
+      [],
+      ["OpenStax, Precalculus, sections on relations, functions, domain, and range.", "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus, chapters on functions and mathematical models."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Determine whether a relation is a function", problem: "Consider R={(1,4),(2,5),(3,5),(1,7)}. Determine whether R is a function of its first coordinate.", solution: ["List the inputs: 1, 2, 3, and 1. Input 1 appears twice.", "Compare the outputs paired with input 1. The first pair gives 4 and the last pair gives 7.", "One input is assigned two different outputs, so the relation is not a function of its first coordinate.", "The repeated output 5 for inputs 2 and 3 is not a problem. Different inputs may share the same output."] },
+          { title: "Example 2 — Find domain and range from a finite relation", problem: "For S={(-2,4),(0,0),(2,4),(3,9)}, state the domain and range.", solution: ["The domain is the set of first coordinates: {-2,0,2,3}.", "The outputs are 4, 0, 4, and 9. A set lists each value only once.", "The range is {0,4,9}.", "The relation is a function because no input is paired with more than one output."] },
+          { title: "Example 3 — Apply an engineering cost function", problem: "A workshop cost model is C(n)=1500+240n pesos, where n is the number of manufactured brackets. Find the cost for 25 brackets and state the practical domain.", solution: ["Substitute n=25: C(25)=1500+240(25).", "Calculate the variable cost: 240(25)=6000 pesos.", "Add the setup cost: C(25)=1500+6000=7500 pesos.", "The practical domain is nonnegative whole numbers of brackets, subject to the workshop's capacity and the period for which the price model is valid."] }
+        ],
+        applications: [
+          "A load-deflection function can describe how a structural member responds as an applied load changes, provided the model is used within the material and structural behavior it represents.",
+          "A sensor calibration function converts a measured input such as temperature or pressure into an electrical output. The calibration range and uncertainty must accompany the equation.",
+          "A production function relates operating time or available resources to output. Startup, downtime, and capacity constraints may require a piecewise or more detailed model."
+        ],
+        practiceExercises: [
+          "Determine whether {(0,2),(1,3),(2,4),(1,5)} is a function. Explain your decision.",
+          "For f(x)=4x−7, calculate f(−2), f(0), and f(3).",
+          "State the real domain of g(x)=√(3x−6).",
+          "State the domain and range of h(x)=x² when the domain is restricted to −2≤x≤3.",
+          "A pump delivers Q(t)=12t liters during a constant-rate test. Identify the independent and dependent variables, include units, and state a reasonable time restriction."
+        ],
+        answerKey: [
+          "Not a function: input 1 is paired with both 3 and 5.",
+          "f(−2)=4(−2)−7=−15; f(0)=−7; f(3)=12−7=5.",
+          "Require 3x−6≥0, so 3x≥6 and x≥2. The real domain is [2,∞).",
+          "The minimum is 0 at x=0. The maximum on the interval occurs at x=3 and equals 9. The range is [0,9].",
+          "Time t in hours is the independent variable; delivered volume Q in liters is dependent. For a test beginning at t=0, use t≥0 and also restrict t to the actual test duration and pump operating limits."
+        ]
+      }
+    ),
     makeSection("Chapter 2.2 — Function notation, evaluation, and operations",
-      "Function notation makes input-output relationships precise. To evaluate f(a), replace every occurrence of x in the rule with a, using parentheses when the input is negative or an expression. Functions can also be combined by addition, subtraction, multiplication, division, and composition. The domain of a combined function must satisfy the restrictions of every component operation.",
-      ["(f+g)(x)=f(x)+g(x); (fg)(x)=f(x)g(x). For (f/g)(x), require g(x) ≠ 0.", "Composition (f∘g)(x)=f(g(x)) means apply g first, then f. Order matters: f∘g is not generally equal to g∘f.", "If f(x)=x² and g(x)=x+1, then f(g(x))=(x+1)²=x²+2x+1.", "A piecewise function uses different rules on different intervals. At a boundary, evaluate the rule assigned to that endpoint.", "For measured engineering data, distinguish a fitted function from the raw observations and document the range over which the fit is credible."],
-      ["Let f(x)=2x+1 and g(x)=x². Then (f∘g)(3)=f(9)=19, while (g∘f)(3)=g(7)=49.", "If h(x)=√(x−2), its real domain is x≥2.", "If p(x)=1/(x+1), evaluate p(3)=1/4; x=−1 is excluded."],
-      ["OpenStax, Precalculus, combining functions."]),
+      `FUNCTION NOTATION, EVALUATION, AND OPERATIONS
+
+1. Reading function notation
+
+Function notation is a compact way to describe the output produced by an input. In f(x), the symbol f names the function and x identifies its input. The expression f(3) means the output when the input is 3. It does not mean f multiplied by 3. If f(x)=2x+5, then f(3)=2(3)+5=11.
+
+The input may be a number, a negative number, or an algebraic expression. If f(x)=x²−4x, then f(−2)=(−2)²−4(−2)=4+8=12. Parentheses are essential because the entire input replaces x. Writing −2² without parentheses would normally mean −(2²), which equals −4 rather than 4.
+
+A function may be represented by a formula, table, graph, verbal rule, or computer procedure. Evaluation means finding the output associated with a specified input. When a table is supplied, locate the row containing the input and read its corresponding output. When a graph is supplied, locate the input on the horizontal axis and read the corresponding vertical coordinate, taking care with the graph's scale and precision.
+
+2. Evaluating expressions with units
+
+In engineering problems, inputs and outputs often carry units. If T(t)=20+3t represents temperature in degrees Celsius after t minutes in a simplified heating test, then T(4)=20+3(4)=32 °C. The coefficient 3 has units °C/min, while 20 °C is the initial temperature. The model assumes a constant rate over the stated test interval.
+
+Units should be substituted consistently. If a formula expects seconds but the supplied time is in minutes, convert before evaluating. If a sensor model uses pressure in kilopascals, entering a value in pascals without conversion can produce an answer that is one thousand times too large or too small. Function notation does not remove the need for dimensional analysis.
+
+3. Operations on functions
+
+Two functions can be combined using addition, subtraction, multiplication, and division. If f and g are functions, then (f+g)(x)=f(x)+g(x), (f−g)(x)=f(x)−g(x), and (fg)(x)=f(x)g(x). The quotient is (f/g)(x)=f(x)/g(x), but it is defined only where g(x) is not zero and both functions are defined.
+
+Suppose f(x)=2x+3 and g(x)=x−4. Then (f+g)(x)=3x−1, (f−g)(x)=x+7, and (fg)(x)=(2x+3)(x−4)=2x²−5x−12. For the quotient, (f/g)(x)=(2x+3)/(x−4), with x≠4. The domain of the quotient must exclude any value that makes the denominator zero.
+
+4. Composition of functions
+
+Composition means using the output of one function as the input of another. It is written (f∘g)(x)=f(g(x)). Read the expression from the inside outward: evaluate g first, then apply f to the result. Composition is useful when an engineering process occurs in stages, such as converting a measured voltage to a temperature and then converting that temperature to a material-property estimate.
+
+For f(x)=2x+1 and g(x)=x², the composition f(g(x)) is f(x²)=2x²+1. In the reverse order, g(f(x))=(2x+1)²=4x²+4x+1. These expressions are not equal in general. The order of operations matters because the output of the first function becomes the input of the second.
+
+The domain of a composition must satisfy two requirements: the input must be in the domain of the inner function, and the inner function's output must be in the domain of the outer function. This second condition is easy to overlook. A composition may have a narrower domain than either formula appears to have when considered separately.
+
+5. Piecewise-defined functions
+
+A piecewise function uses different rules on different parts of its domain. This is useful when a system changes behavior at a threshold. A utility tariff may charge one rate for the first block of consumption and another rate for additional consumption. A machine may operate in one mode below a temperature limit and another mode above it.
+
+For example, define f(x)=2x for 0≤x≤5 and f(x)=10+x for x>5. At x=5, use the first rule because its interval includes the endpoint. At x=6, use the second rule. The endpoint symbols matter: ≤ includes the boundary, while < excludes it. A piecewise function can be discontinuous at a boundary if the two rules do not meet.
+
+6. Domain restrictions in combined functions
+
+The domain of a combined function is determined by all restrictions that apply. For a sum or product, the input must be permitted in both component functions. For a quotient, the denominator function must also be nonzero. For a composition, the output of the inner function must be allowed as an input to the outer function.
+
+Consider f(x)=√(x−1) and g(x)=1/(x−3). The function f is real for x≥1. The function g is defined for x≠3. For the sum f+g, both restrictions apply, so the domain is x≥1 with x≠3. If h(x)=√(g(x)), the radicand g(x) must be nonnegative as well as defined. Solve the inequality 1/(x−3)≥0, giving x>3. Thus the domain of h is x>3.
+
+7. Interpreting measured and fitted functions
+
+An empirical function is constructed from observations. A fitted line or curve summarizes a data pattern, but it does not necessarily pass through every measurement. The fitting method, residuals, measurement uncertainty, and range of data should be considered before using the model to make predictions.
+
+For example, a linear calibration equation V(T)=0.02T+0.5 may describe a sensor's output voltage as a function of temperature. If the calibration was performed from 0 °C to 100 °C, predictions far outside that range are extrapolations. The formula can still produce a number, but that number may not represent the sensor's actual behavior.
+
+8. A systematic method for evaluating functions
+
+First, identify the function rule and the requested input. Second, check whether the input belongs to the domain. Third, substitute the input using parentheses. Fourth, follow the order of operations. Fifth, simplify carefully. Sixth, attach units and interpret the result in context. For compositions, evaluate the inner function completely before substituting its output into the outer function. For quotients and radicals, state domain restrictions before finalizing the result.`,
+      [
+        "To evaluate f(a), replace every occurrence of x with the complete input a and use parentheses to preserve signs and grouping.",
+        "The sum, difference, and product of functions require inputs in the domains of both functions.",
+        "The quotient (f/g)(x) also requires g(x)≠0.",
+        "Composition (f∘g)(x)=f(g(x)) applies g first and then f. Composition is generally not commutative.",
+        "A piecewise function uses the rule whose interval contains the input. Endpoint inclusion depends on the inequality symbols.",
+        "The domain of a composition requires the inner function to be defined and its output to belong to the outer function's domain.",
+        "A fitted function is a model of data, not a guarantee of exact physical behavior. State the calibration range and uncertainty."
+      ],
+      [],
+      ["OpenStax, Precalculus, combining and composing functions.", "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus, function operations and composition."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Evaluate a function at a negative input", problem: "Let f(x)=3x²−2x+1. Find f(−2).", solution: ["Substitute −2 for every x: f(−2)=3(−2)²−2(−2)+1.", "Evaluate the exponent: (−2)²=4.", "Multiply and combine: 3(4)+4+1=12+4+1=17.", "Therefore f(−2)=17."] },
+          { title: "Example 2 — Add and divide two functions", problem: "Let f(x)=x+2 and g(x)=x−3. Find (f+g)(x) and (f/g)(x), including the quotient's restriction.", solution: ["Add the functions: (f+g)(x)=(x+2)+(x−3)=2x−1.", "Form the quotient: (f/g)(x)=(x+2)/(x−3).", "The denominator cannot be zero, so x−3≠0 and x≠3.", "The quotient is (x+2)/(x−3), with domain all real x except 3."] },
+          { title: "Example 3 — Compare two composition orders", problem: "Let f(x)=2x−1 and g(x)=x²+3. Find (f∘g)(x) and (g∘f)(x).", solution: ["For f(g(x)), substitute g(x) into f: 2(x²+3)−1=2x²+5.", "For g(f(x)), substitute f(x) into g: (2x−1)²+3.", "Expand: 4x²−4x+1+3=4x²−4x+4.", "The results differ, so composition order matters."] },
+          { title: "Example 4 — Evaluate a piecewise rule at a boundary", problem: "Let p(x)=x+4 for x≤2 and p(x)=3x for x>2. Find p(2) and p(3).", solution: ["At x=2, use the first rule because 2≤2. Thus p(2)=2+4=6.", "At x=3, use the second rule because 3>2. Thus p(3)=3(3)=9.", "The boundary belongs to the first interval only."] }
+        ],
+        applications: [
+          "Composition models multi-stage calibration, such as converting voltage to temperature and temperature to a material-property estimate.",
+          "Piecewise functions represent tariffs, staged operating modes, equipment limits, and processes with threshold behavior.",
+          "Function operations combine separate engineering quantities, such as total cost from fixed and variable components or net flow from inflow and outflow functions."
+        ],
+        practiceExercises: [
+          "For f(x)=2x²−5x, calculate f(−1), f(0), and f(4).",
+          "Let f(x)=x+5 and g(x)=2x−1. Find (f+g)(x), (fg)(x), and (f/g)(x), including the quotient restriction.",
+          "For f(x)=x² and g(x)=x−2, calculate (f∘g)(x) and (g∘f)(x).",
+          "Let q(x)=4x for x<3 and q(x)=x² for x≥3. Find q(2), q(3), and q(4).",
+          "Find the domain of h(x)=√(x+2)/(x−1)."
+        ],
+        answerKey: [
+          "f(−1)=2(1)+5=7; f(0)=0; f(4)=2(16)−20=12.",
+          "(f+g)(x)=3x+4. (fg)(x)=(x+5)(2x−1)=2x²+9x−5. (f/g)(x)=(x+5)/(2x−1), with x≠1/2.",
+          "(f∘g)(x)=(x−2)²=x²−4x+4. (g∘f)(x)=x²−2.",
+          "q(2)=4(2)=8. At x=3 and x=4 use x², so q(3)=9 and q(4)=16.",
+          "Require x+2≥0, so x≥−2, and x−1≠0, so x≠1. Domain: [−2,1)∪(1,∞)."
+        ]
+      }
+    ),
     makeSection("Chapter 2.3 — Coordinate plane, intercepts, and symmetry",
-      "The Cartesian coordinate plane locates points using an ordered pair (x,y). The x-coordinate measures horizontal position and the y-coordinate vertical position. Intercepts identify where a graph meets an axis. Symmetry can simplify graphing and reveal properties of a model. In engineering plots, axes must include physical quantity names and units, and the scale must not distort interpretation.",
-      ["The x-intercept occurs where y=0; the y-intercept occurs where x=0.", "A graph is even if f(−x)=f(x), giving symmetry about the y-axis. It is odd if f(−x)=−f(x), giving rotational symmetry about the origin.", "For y=mx+b, m is slope and b is the y-intercept. Slope is rise over run and has units of output per input.", "The distance between (x₁,y₁) and (x₂,y₂) is √[(x₂−x₁)²+(y₂−y₁)²].", "A graph should show the data range, units, labels, and any uncertainty or tolerance relevant to the conclusion."],
-      ["For y=2x−6, set y=0 to obtain x=3; set x=0 to obtain y=−6.", "f(x)=x² is even because (−x)²=x². f(x)=x³ is odd because (−x)³=−x³.", "Distance from (1,2) to (4,6) is √(3²+4²)=5 units."],
-      ["OpenStax, Precalculus, graphs and symmetry."]),
+      `COORDINATE PLANE, INTERCEPTS, AND SYMMETRY
+
+1. The Cartesian coordinate system
+
+The Cartesian coordinate plane provides a consistent way to locate points and display relationships between two numerical quantities. It consists of a horizontal x-axis and a vertical y-axis that intersect at the origin (0,0). The axes divide the plane into four quadrants. A point is written as an ordered pair (x,y), where x describes horizontal position and y describes vertical position.
+
+The sign of each coordinate identifies the quadrant. In Quadrant I, both coordinates are positive. In Quadrant II, x is negative and y is positive. In Quadrant III, both are negative. In Quadrant IV, x is positive and y is negative. Points on an axis are not in any quadrant. The origin is the point where both coordinates are zero.
+
+The coordinate system is useful in engineering because it connects geometry to measurement. A site plan may use horizontal and vertical coordinates to locate a point. A graph may use time on the horizontal axis and displacement on the vertical axis. A stress-strain plot uses strain as an input and stress as an output. The axes must always be labeled with the physical quantity and its unit.
+
+2. Plotting and reading points
+
+To plot (a,b), begin at the origin, move horizontally to x=a, then vertically to y=b. The order is important. For (−3,2), move three units left and two units up. For (4,−1), move four units right and one unit down. A common mistake is to reverse the coordinates or to treat the first coordinate as vertical.
+
+When reading a graph, use the axis scale rather than counting grid lines blindly. If each major interval represents 5 units, a point two major intervals from the origin represents 10 units. If the scale is not uniform or the axes use different scales, interpretation requires additional care. Graphs should be constructed so that the scale makes relevant features visible without exaggerating small differences.
+
+3. Intercepts
+
+The x-intercept is a point where a graph crosses or touches the x-axis. At every x-intercept, y=0. The y-intercept is a point where the graph meets the y-axis. At every y-intercept, x=0. Intercepts help identify the location of a graph and can provide physical meaning, such as an initial value, a zero output, or a break-even point.
+
+To find an x-intercept from an equation, set y=0 and solve for x. To find a y-intercept, set x=0 and calculate y. For the line y=2x−6, setting y=0 gives 0=2x−6, so x=3 and the x-intercept is (3,0). Setting x=0 gives y=−6, so the y-intercept is (0,−6).
+
+A graph may have no x-intercept, one x-intercept, or several x-intercepts. A quadratic may touch the x-axis at one point when its vertex lies on the axis, cross it at two points, or have no real x-intercepts. The y-intercept is found by evaluating the function at zero, provided zero belongs to the domain.
+
+4. Distance between two points
+
+The distance formula follows from the Pythagorean theorem. For points A(x₁,y₁) and B(x₂,y₂), the horizontal difference is x₂−x₁ and the vertical difference is y₂−y₁. These differences form the perpendicular legs of a right triangle. Therefore the straight-line distance is d=√[(x₂−x₁)²+(y₂−y₁)²].
+
+The formula uses squared differences, so the distance is nonnegative regardless of which point is named first. Coordinate units must be consistent. If x-coordinates are in metres and y-coordinates are in centimetres, convert one set before applying the formula. The result has the same unit as the coordinates.
+
+In surveying and layout work, coordinate distance can estimate the straight-line separation between two points. It is not necessarily the travel distance along a road or path. In a site plan, a boundary may follow irregular edges, so the straight-line distance between endpoints may be different from the actual boundary length.
+
+5. Midpoint and symmetry of a segment
+
+The midpoint is the point exactly halfway between two endpoints. Its x-coordinate is the average of the endpoint x-coordinates, and its y-coordinate is the average of the endpoint y-coordinates. Thus M=((x₁+x₂)/2,(y₁+y₂)/2). The midpoint formula is useful in geometry, construction layout, and coordinate analysis.
+
+A midpoint should not be confused with a centroid. The midpoint divides a line segment into two equal lengths. A centroid is a balance point of a geometric region or system and depends on area, volume, or mass distribution. The midpoint formula applies to two points; it does not by itself find the centroid of an arbitrary shape.
+
+6. Symmetry and even functions
+
+A graph is symmetric about the y-axis if reflecting every point across the y-axis produces another point on the graph. For a function, this property is expressed by f(−x)=f(x), and the function is called even. The graph of f(x)=x² is even because (−x)²=x². The left and right sides are mirror images.
+
+A graph is symmetric about the origin if rotating it 180 degrees around the origin leaves it unchanged. For a function, this property is expressed by f(−x)=−f(x), and the function is called odd. The function f(x)=x³ is odd because (−x)³=−x³. Odd functions have origin symmetry, not y-axis mirror symmetry.
+
+Symmetry can simplify graphing and checking. If a model is even, values at positive and negative inputs are equal. If it is odd, the outputs have opposite signs. However, symmetry must be established from the function rule or verified data; it should not be assumed because a graph looks approximately symmetric.
+
+7. Slope and rate of change
+
+For two distinct points, the slope is m=(y₂−y₁)/(x₂−x₁), provided x₂≠x₁. Slope measures the change in y per unit change in x. A positive slope rises from left to right; a negative slope falls; zero slope describes a horizontal line. A vertical line has undefined slope because its horizontal change is zero.
+
+Slope has units. If y represents distance in metres and x represents time in seconds, slope has units metres per second and may represent average velocity over the interval. If y represents cost in pesos and x represents units produced, slope has units pesos per unit and may represent a constant marginal cost.
+
+8. Presenting engineering graphs responsibly
+
+A useful graph includes a descriptive title, labeled axes, units, a readable scale, and a clear indication of the data or model. If measurements are uncertain, show uncertainty where appropriate. If a trend line is used, distinguish it from measured points. A truncated vertical axis may make small differences appear much larger than they are, so the scale should be selected honestly.
+
+A graph is a communication tool, not a substitute for analysis. Check whether the plotted data are within the expected range, whether units are consistent, and whether the shape agrees with the model assumptions. An apparent outlier should be investigated rather than automatically deleted. It may reflect measurement error, a changed operating condition, or an important physical event.`,
+      [
+        "The ordered pair (x,y) gives horizontal position first and vertical position second.",
+        "The x-intercept occurs where y=0; the y-intercept occurs where x=0.",
+        "The distance formula is d=√[(x₂−x₁)²+(y₂−y₁)²]. The midpoint formula averages the corresponding coordinates.",
+        "An even function satisfies f(−x)=f(x) and is symmetric about the y-axis. An odd function satisfies f(−x)=−f(x) and is symmetric about the origin.",
+        "Slope m=(y₂−y₁)/(x₂−x₁) is a rate of change with units of output per input. Vertical lines have undefined slope.",
+        "Engineering graphs require labeled quantities, units, suitable scales, and honest presentation of measured data and uncertainty."
+      ],
+      [],
+      ["OpenStax, Precalculus, coordinate geometry and graphs.", "Hibbeler, Engineering Mechanics: Statics, vector and coordinate methods."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Find intercepts", problem: "Find the x- and y-intercepts of y=3x−12.", solution: ["For the x-intercept, set y=0: 0=3x−12.", "Add 12 and divide by 3: x=4. The x-intercept is (4,0).", "For the y-intercept, set x=0: y=3(0)−12=−12.", "The y-intercept is (0,−12)."] },
+          { title: "Example 2 — Calculate distance and midpoint", problem: "Find the distance and midpoint between A(2,3) and B(8,11).", solution: ["Coordinate differences are Δx=8−2=6 and Δy=11−3=8.", "Distance: d=√(6²+8²)=√(36+64)=√100=10 units.", "Midpoint: M=((2+8)/2,(3+11)/2)=(5,7).", "The midpoint is 5 units horizontally and 4 units vertically from each endpoint, consistent with equal halves."] },
+          { title: "Example 3 — Determine symmetry", problem: "Determine whether f(x)=x⁴−3x² is even, odd, or neither.", solution: ["Evaluate f(−x)=(-x)⁴−3(-x)².", "Even powers remove the negative signs: f(−x)=x⁴−3x².", "This equals f(x), so the function is even and its graph is symmetric about the y-axis."] },
+          { title: "Example 4 — Interpret slope with units", problem: "A displacement-time graph contains points (2 s, 7 m) and (6 s, 19 m). Find the average slope and interpret it.", solution: ["Compute m=(19−7)/(6−2)=12/4=3.", "The units are metres per second because displacement is measured in metres and time in seconds.", "The average displacement change is 3 m for each second over the interval. If the graph is a straight-line motion model, this is the constant velocity."] }
+        ],
+        applications: [
+          "Surveying and site layout use coordinate differences to calculate straight-line distances, locate midpoints, and check the geometry of measured points.",
+          "Displacement-time graphs use slope to represent average velocity; voltage-current graphs can use slope to represent resistance under a linear model.",
+          "Symmetry can reduce analysis effort when a physical system and its boundary conditions are genuinely symmetric."
+        ],
+        practiceExercises: [
+          "Find both intercepts of y=−2x+10.",
+          "Calculate the distance and midpoint between P(−1,4) and Q(5,−4).",
+          "Determine whether f(x)=x³−4x is even, odd, or neither.",
+          "Find the slope through (−2,3) and (4,15), including its units if x is in seconds and y is in metres.",
+          "Explain why the straight-line distance between two survey points may differ from the length of a road connecting them."
+        ],
+        answerKey: [
+          "Set y=0: 0=−2x+10, so x=5 and x-intercept (5,0). Set x=0: y=10 and y-intercept (0,10).",
+          "Δx=6 and Δy=−8, so d=√(36+64)=10 units. Midpoint=((−1+5)/2,(4−4)/2)=(2,0).",
+          "f(−x)=−x³+4x=−(x³−4x)=−f(x), so it is odd.",
+          "m=(15−3)/(4−(−2))=12/6=2 m/s.",
+          "The coordinate distance is the direct segment between endpoints. A road may curve, follow terrain, avoid obstacles, or include bends, making its traveled length longer."
+        ]
+      }
+    ),
     makeSection("Chapter 2.4 — Linear and quadratic graphs",
-      "A linear function has a constant rate of change and graphs as a straight line. A quadratic function graphs as a parabola and has a rate of change that varies with x. These two models appear frequently in introductory engineering analysis, but a good fit to a small data set does not guarantee the model remains valid outside the observed range.",
-      ["For y=mx+b, m=(y₂−y₁)/(x₂−x₁). A positive slope rises left to right; a negative slope falls.", "For y=ax²+bx+c, the axis of symmetry is x=−b/(2a) and the vertex lies on that axis.", "If a>0, the quadratic has a minimum at its vertex; if a<0, it has a maximum.", "Intercepts are obtained by setting the other coordinate to zero. Factoring or the quadratic formula can find x-intercepts.", "Units of slope are output units divided by input units; for a displacement-time graph, slope has units m/s."],
-      ["A line through (2,5) and (6,17) has m=(17−5)/(6−2)=3. Using y=mx+b and (2,5): b=−1, so y=3x−1.", "For y=x²−4x+1, the vertex x-coordinate is 2; y(2)=−3, so the vertex is (2,−3)."],
-      ["OpenStax, Precalculus, linear and quadratic functions."]),
+      `LINEAR AND QUADRATIC GRAPHS
+
+1. Linear functions and constant rate of change
+
+A linear function has the general form f(x)=mx+b, where m is the slope and b is the vertical intercept. Its graph is a straight line. The defining property is a constant rate of change: whenever x increases by the same amount, y changes by the same amount. This makes linear models useful for relationships with a constant marginal rate, such as fixed-speed motion or a cost model with a constant cost per unit.
+
+The slope m describes how much the output changes for each one-unit increase in the input. It is calculated from two points using m=(y₂−y₁)/(x₂−x₁). A positive slope means the output increases as the input increases. A negative slope means the output decreases. A zero slope means the output is constant. A vertical line cannot be written as y=f(x) because one x-value corresponds to many y-values.
+
+The intercept b is the value of the output when x=0, provided zero is in the domain. In a cost model C(n)=250n+18000, the slope 250 represents a variable cost of 250 pesos per unit and the intercept 18000 represents the fixed cost. This interpretation depends on the chosen units and on the assumption that the variable cost remains constant.
+
+2. Writing a linear equation from information
+
+A line can be written in slope-intercept form y=mx+b, point-slope form y−y₁=m(x−x₁), or standard form Ax+By=C. Each form emphasizes different information. Slope-intercept form makes the slope and y-intercept visible. Point-slope form is convenient when one point and the slope are known. Standard form may be useful for solving systems or representing constraints.
+
+To construct a line from two points, calculate the slope first, then substitute one point into y=mx+b to determine b. Always verify the equation using the second point. If the equation does not reproduce both points, a sign or arithmetic error has occurred.
+
+3. Quadratic functions and parabolas
+
+A quadratic function has the form f(x)=ax²+bx+c, where a≠0. Its graph is a parabola. If a>0, the parabola opens upward and has a minimum. If a<0, it opens downward and has a maximum. The coefficient a controls the direction and vertical width; the coefficients b and c affect the position of the vertex and intercepts.
+
+The vertex is the turning point of the parabola. Its x-coordinate is x=−b/(2a), and its y-coordinate is found by substituting that x-value into the function. The axis of symmetry is the vertical line x=−b/(2a). The y-intercept is c because f(0)=c. The x-intercepts are the real roots of ax²+bx+c=0, if any exist.
+
+Quadratic models arise in projectile motion under idealized constant gravitational acceleration, in geometric optimization, and in some energy or cost relationships. Their use requires attention to assumptions. A projectile model that ignores air resistance is a simplification; a quadratic cost curve may only fit a limited operating range.
+
+4. The discriminant and number of real roots
+
+For ax²+bx+c=0, the quadratic formula is x=[−b±√(b²−4ac)]/(2a). The discriminant Δ=b²−4ac determines the number of real roots. If Δ>0, there are two distinct real roots. If Δ=0, there is one repeated real root. If Δ<0, there are no real roots.
+
+The discriminant also determines how the parabola meets the x-axis. Two distinct real roots mean the graph crosses the axis at two points. A repeated root means it touches the axis at its vertex. No real roots mean the graph does not intersect the x-axis. This interpretation links algebraic solutions to the graph.
+
+5. Comparing linear and quadratic behavior
+
+A linear function has constant slope. A quadratic function has a slope that changes with x. For a quadratic, the average rate of change between two points depends on the interval. The vertex marks a change from decreasing to increasing for an upward-opening parabola, or from increasing to decreasing for a downward-opening parabola.
+
+A straight-line fit may be suitable when the data show an approximately constant rate over the operating interval. A quadratic fit may be suitable when the data show curvature. More complex models may be required when the system has saturation, discontinuities, multiple operating modes, or strong nonlinear behavior. Model selection should be based on physical reasoning and data quality, not simply on which curve looks attractive.
+
+6. Graphing systematically
+
+For a linear graph, identify the slope and y-intercept, plot the intercept, and use the slope to locate another point. For a quadratic graph, identify the opening direction, calculate the vertex, determine intercepts where practical, and plot additional symmetric points. A table of values can help reveal the shape, but values should be chosen to show important features rather than selected arbitrarily.
+
+Check the scale and units. If the horizontal variable is time in seconds and the vertical variable is displacement in metres, the graph title and axes should say so. A graph with unlabeled axes cannot be interpreted reliably. When comparing two models, use the same scale where possible and identify the range over which the comparison is valid.
+
+7. Engineering interpretation and limitations
+
+A mathematical graph is a model of a relationship. The slope of a displacement-time line may represent velocity; the slope of a cost-output line may represent marginal cost; the vertex of a quadratic may represent a maximum range or minimum cost under stated assumptions. The meaning depends on the quantities and the model.
+
+A model should not be extrapolated without justification. A quadratic that fits a small data range may grow unrealistically outside that range. A linear cost model may fail when production reaches capacity or when bulk discounts apply. Engineers should compare predictions with observations, identify residual errors, and revise the model when its assumptions no longer hold.`,
+      [
+        "A linear function y=mx+b has constant slope m and y-intercept b.",
+        "Slope is the change in output divided by the change in input. Its units are output units per input unit.",
+        "A quadratic function ax²+bx+c has a parabolic graph. It opens upward for a>0 and downward for a<0.",
+        "The vertex has x-coordinate −b/(2a). The axis of symmetry is x=−b/(2a).",
+        "The discriminant Δ=b²−4ac determines whether a quadratic has two, one repeated, or no real roots.",
+        "Model selection should consider physical meaning, data range, residuals, assumptions, and whether extrapolation is reasonable."
+      ],
+      [],
+      ["OpenStax, Precalculus, linear and quadratic functions.", "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus, polynomial functions and graphing."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Determine a line from two points", problem: "Find the equation of the line through A(2,5) and B(6,17).", solution: ["Calculate slope: m=(17−5)/(6−2)=12/4=3.", "Use y=mx+b and substitute (2,5): 5=3(2)+b.", "Solve b=−1.", "The equation is y=3x−1. Check point B: 3(6)−1=17, so it is correct."] },
+          { title: "Example 2 — Find the vertex of a quadratic", problem: "Find the vertex and opening direction of y=x²−4x+1.", solution: ["Here a=1 and b=−4. The vertex x-coordinate is −b/(2a)=4/2=2.", "Substitute x=2: y=2²−4(2)+1=4−8+1=−3.", "The vertex is (2,−3). Since a>0, the parabola opens upward and the vertex is a minimum."] },
+          { title: "Example 3 — Use the discriminant", problem: "Determine the number of real roots of 2x²−4x+5=0.", solution: ["Identify a=2, b=−4, c=5.", "Calculate Δ=b²−4ac=(−4)²−4(2)(5)=16−40=−24.", "Because Δ<0, there are no real roots and the graph does not cross the x-axis."] },
+          { title: "Example 4 — Interpret a linear cost model", problem: "A fabrication cost is C(n)=18000+250n pesos. Interpret its slope and intercept, then find the cost of 40 units.", solution: ["The slope is 250 pesos per unit, representing the modeled variable cost for each additional unit.", "The intercept is 18000 pesos, representing the fixed cost at zero production.", "C(40)=18000+250(40)=18000+10000=28000 pesos.", "This interpretation assumes the unit cost and fixed cost remain valid at 40 units."] }
+        ],
+        applications: [
+          "Linear motion models describe constant velocity when displacement changes at a constant rate with time.",
+          "Linear cost models separate fixed cost from variable cost and can support preliminary production or budgeting estimates.",
+          "Quadratic models describe idealized projectile trajectories, parabolic reflectors, and optimization problems with a single turning point."
+        ],
+        practiceExercises: [
+          "Find the equation of the line through (−1,4) and (3,−8).",
+          "For y=−2x+6, state the slope and both intercepts.",
+          "Find the vertex and opening direction of y=2x²+8x+3.",
+          "Use the discriminant to determine the number of real roots of x²−6x+9=0 and x²+2x+5=0.",
+          "A machine's output is modeled by P(t)=45t+10. Interpret the slope and intercept, including units if t is in hours and P is in units."
+        ],
+        answerKey: [
+          "m=(−8−4)/(3−(−1))=−12/4=−3. Using (−1,4): 4=−3(−1)+b, so b=1. Equation: y=−3x+1.",
+          "Slope −2. x-intercept: 0=−2x+6 gives x=3, so (3,0). y-intercept: (0,6).",
+          "x=−8/(4)=−2. y=2(4)+8(−2)+3=8−16+3=−5. Vertex (−2,−5); opens upward because a=2>0.",
+          "For x²−6x+9, Δ=36−36=0, one repeated real root. For x²+2x+5, Δ=4−20=−16, no real roots.",
+          "Slope 45 units/hour is the constant modeled production rate. Intercept 10 units is the model's initial output at t=0."
+        ]
+      }
+    ),
     makeSection("Chapter 2.5 — Transformations and inverse functions",
-      "Graph transformations change a parent function's position, scale, or orientation. They allow engineers to interpret modified models without plotting every point from scratch. An inverse function reverses the input-output mapping; it exists as a function only when the original function is one-to-one on the selected domain.",
-      ["f(x)+k shifts a graph upward by k; f(x−h) shifts it right by h.", "af(x) stretches vertically when |a|>1 and compresses when 0<|a|<1; a negative a reflects across the x-axis.", "f(−x) reflects across the y-axis. −f(x) reflects across the x-axis.", "To find an inverse, write y=f(x), interchange x and y, then solve for y. Verify by composition.", "If a function is not one-to-one, restrict its domain before defining an inverse; the square function becomes invertible on x≥0 or x≤0."],
-      ["For f(x)=x², restrict x≥0. Write y=x², interchange: x=y², and solve y=√x. Thus f⁻¹(x)=√x for x≥0.", "The graph y=(x−3)²+2 is y=x² shifted right 3 and up 2.", "Check inverse: f(f⁻¹(x))=(√x)²=x for x≥0."],
-      ["OpenStax, Precalculus, transformations and inverse functions."])
+      `TRANSFORMATIONS AND INVERSE FUNCTIONS
+
+1. Parent functions and graph transformations
+
+A parent function is a basic graph used as a starting point for understanding related functions. Common examples include f(x)=x, f(x)=x², f(x)=|x|, f(x)=√x, and f(x)=1/x. Transformations move, reflect, stretch, or compress a parent graph. Recognizing these changes allows a student to sketch a new graph without plotting every point from the beginning.
+
+A vertical translation is produced by adding a constant outside the function. The graph y=f(x)+k moves upward by k units when k is positive and downward when k is negative. A horizontal translation is produced by changing the input: y=f(x−h) moves right by h units for positive h, while y=f(x+h) moves left by h units. The sign inside the parentheses appears opposite to the direction of the horizontal shift.
+
+2. Vertical stretches, compressions, and reflections
+
+Multiplying the function by a constant changes its vertical scale. In y=af(x), a factor with absolute value greater than one stretches the graph vertically, while a factor between zero and one compresses it. If a is negative, the graph is also reflected across the x-axis. For example, y=2x² is narrower than y=x², while y=−x² opens downward.
+
+Changing x to −x reflects a graph across the y-axis. The function y=f(−x) is the horizontal reflection of y=f(x). This should not be confused with −f(x), which reflects the graph across the x-axis. Parentheses and the location of the negative sign matter.
+
+3. Combining transformations
+
+A transformed function may include several changes at once. In y=a f(x−h)+k, the value h shifts the graph horizontally, k shifts it vertically, and a controls vertical scaling and possible reflection. The safest method is to identify the parent function first, then read the changes in a consistent order.
+
+For example, y=−2(x−3)²+4 begins with y=x². The graph shifts right 3 units, stretches vertically by a factor of 2, reflects across the x-axis, and shifts up 4 units. Its vertex is (3,4), and it opens downward. The maximum value is 4 because the squared term is nonpositive after multiplication by −2.
+
+4. Inverse functions as reversed mappings
+
+An inverse function reverses the input-output relationship. If f maps an input x to an output y, the inverse maps y back to x. The inverse is written f⁻¹, but this notation does not mean 1/f. It means the inverse function. A function has an inverse that is also a function only if it is one-to-one on the chosen domain.
+
+A function is one-to-one if different inputs produce different outputs. The horizontal-line test checks this property on a graph: if any horizontal line intersects the graph more than once, the function is not one-to-one on that domain. The function f(x)=x² over all real numbers is not one-to-one because f(2)=4 and f(−2)=4. If the domain is restricted to x≥0, the function becomes one-to-one and has an inverse.
+
+5. Finding an inverse algebraically
+
+To find an inverse, write y=f(x), interchange x and y, and solve the resulting equation for y. Then write the result as f⁻¹(x). State the domain and range restrictions. The domain of the inverse is the range of the original function, and the range of the inverse is the domain of the original function.
+
+For f(x)=2x+5, write y=2x+5. Interchange x and y to get x=2y+5. Solve: y=(x−5)/2. Thus f⁻¹(x)=(x−5)/2. Verification by composition should give f(f⁻¹(x))=x and f⁻¹(f(x))=x over the appropriate domains.
+
+6. Restricting a domain to create an inverse
+
+If a function is not one-to-one on its full domain, restrict it to an interval where it is one-to-one. For f(x)=x², choosing x≥0 produces an increasing function with range y≥0. Its inverse is f⁻¹(x)=√x for x≥0. Choosing x≤0 instead produces a decreasing branch with inverse f⁻¹(x)=−√x for x≥0.
+
+The choice of restriction depends on the physical context. If x represents a nonnegative length, the restriction x≥0 is natural. If x represents a signed position, both positive and negative values may matter, and a single inverse may not exist without additional information.
+
+7. Graph relationship between a function and its inverse
+
+The graph of an inverse is the reflection of the original graph across the line y=x. A point (a,b) on the original function becomes (b,a) on the inverse. This coordinate swap explains why the domain and range exchange roles.
+
+The reflection property is a useful visual check, but it does not remove the need to verify domain restrictions. If the original function is not one-to-one, reflecting its full graph may produce a relation that is not a function. Restricting the original domain first resolves this issue.
+
+8. Engineering uses and model limitations
+
+Inverse functions appear when an engineer needs to determine an input from a measured output. A calibration equation may convert temperature into voltage; an inverse calibration estimates temperature from a measured voltage. A flow model may predict discharge from head, while an inverse model estimates the head required to produce a target discharge.
+
+The inverse is reliable only when the original relationship is sufficiently one-to-one over the operating range and the measurement is within the calibrated range. Noise and uncertainty may mean that an inverse estimate is approximate. If multiple inputs can produce the same output, additional measurements or constraints are needed to identify the correct input.`,
+      [
+        "For y=f(x)+k, shift vertically by k. For y=f(x−h), shift horizontally right by h; y=f(x+h) shifts left by h.",
+        "In y=af(x), |a|>1 stretches vertically, 0<|a|<1 compresses vertically, and a<0 also reflects across the x-axis.",
+        "f(−x) reflects across the y-axis; −f(x) reflects across the x-axis.",
+        "An inverse reverses input and output. The inverse of a function is a function only when the original function is one-to-one on its selected domain.",
+        "Find an inverse by writing y=f(x), interchanging x and y, and solving for y. Verify by composition.",
+        "The domain and range exchange roles between a function and its inverse. Their graphs reflect across y=x.",
+        "Restrict the original domain when necessary to make the function one-to-one; choose a restriction consistent with the physical problem."
+      ],
+      [],
+      ["OpenStax, Precalculus, transformations and inverse functions.", "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus, inverse functions and graph transformations."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Describe a transformed parabola", problem: "Describe the transformations, vertex, and opening direction of y=−2(x−3)²+4.", solution: ["The parent function is y=x².", "The expression x−3 shifts the graph 3 units right.", "The factor −2 reflects the graph across the x-axis and stretches it vertically by a factor of 2.", "The +4 shifts it 4 units upward. The vertex is (3,4), and the graph opens downward."] },
+          { title: "Example 2 — Find the inverse of a linear function", problem: "Find the inverse of f(x)=3x−6 and verify it.", solution: ["Write y=3x−6.", "Interchange x and y: x=3y−6.", "Add 6 and divide by 3: y=(x+6)/3.", "Thus f⁻¹(x)=(x+6)/3.", "Check f(f⁻¹(x))=3[(x+6)/3]−6=x+6−6=x. The inverse is correct."] },
+          { title: "Example 3 — Restrict a quadratic domain", problem: "Find the inverse of f(x)=x² when the original domain is x≥0.", solution: ["Write y=x² with x≥0.", "Interchange x and y: x=y².", "Solve for y: y=±√x. Since the original domain is nonnegative, select the nonnegative branch y=√x.", "The inverse is f⁻¹(x)=√x with domain x≥0."] },
+          { title: "Example 4 — Interpret an inverse calibration", problem: "A sensor follows V=0.5T+2, where V is volts and T is degrees Celsius. Solve for T in terms of V.", solution: ["Start with V=0.5T+2.", "Subtract 2: V−2=0.5T.", "Divide by 0.5: T=(V−2)/0.5=2V−4.", "The inverse calibration is T=2V−4. Use it only over the voltage and temperature range for which the sensor calibration is valid."] }
+        ],
+        applications: [
+          "Inverse calibration converts a measured instrument output into the physical quantity being measured, such as temperature, pressure, or displacement.",
+          "Graph transformations help compare related design models when an initial condition, offset, scale, or direction changes.",
+          "A one-to-one flow or load relationship can be inverted to estimate the input required to achieve a target output, provided the operating range is monotonic."
+        ],
+        practiceExercises: [
+          "Describe the transformations that produce y=3(x+2)²−5 from y=x².",
+          "Find the inverse of f(x)=4x+8 and verify it by composition.",
+          "Explain why f(x)=x² has no inverse function over all real numbers.",
+          "Find the inverse of f(x)=x²−1 when the original domain is x≥0.",
+          "A calibration relation is P=4d+10, where P is pressure in kPa and d is displacement in mm. Solve for d as a function of P and state the units."
+        ],
+        answerKey: [
+          "Shift left 2, stretch vertically by 3, and shift down 5. Vertex (−2,−5); opens upward.",
+          "y=4x+8; swap x and y: x=4y+8; y=(x−8)/4. Thus f⁻¹(x)=(x−8)/4. Composition in either order simplifies to x.",
+          "It is not one-to-one: f(2)=4 and f(−2)=4. A single output would need to map back to two different inputs.",
+          "Write y=x²−1, swap x and y: x=y²−1, so y²=x+1. Since the original domain is x≥0, choose y=√(x+1). The inverse is f⁻¹(x)=√(x+1), with x≥−1.",
+          "P−10=4d, so d=(P−10)/4. Since P is in kPa and the coefficient is 4 kPa/mm, d is in mm."
+        ]
+      }
+    )
   ],
   "Trigonometric functions and identities": [
     makeSection("Chapter 3.1 — Angles, radians, and the unit circle",
