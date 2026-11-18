@@ -560,7 +560,7 @@ const chapters = {
     application:'Pipe-flow calculations support pump sizing, water-supply networks, irrigation systems, industrial process lines, fire suppression, and cooling-water circuits. Hydraulic machines are selected by matching required flow and head to tested performance curves.',
     cautions:'The friction factor must use the Darcy convention and appropriate roughness and Reynolds number. Flow transients, water hammer, air pockets, non-Newtonian behavior, cavitation, and pump-system interactions may require more advanced analysis. Do not size a real system from a single simplified example; verify codes, pressure class, material compatibility, and manufacturer data.',
     references:['White, F. M., Fluid Mechanics, 8th edition, McGraw-Hill.','Çengel, Y. A. & Cimbala, J. M., Fluid Mechanics: Fundamentals and Applications, 4th edition, McGraw-Hill.','Crane Co., Flow of Fluids Through Valves, Fittings, and Pipe, Technical Paper No. 410.']
-  }),,
+  }),
 
   'Operations Research 1::Decision modeling and linear programming': makeChapter({
     title:'Decision modeling and linear programming',
