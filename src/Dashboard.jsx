@@ -4060,12 +4060,58 @@ function IndustrialEngineeringWorkspace() {
   </section>
 }
 
+
+function SettingsWorkspace({ theme, setTheme, reduceMotion, setReduceMotion, onOpenProfile, onReset }) {
+  return (
+    <section>
+      <PageHeading eyebrow="Workspace preferences" title="Settings" description="Customize how Engineering Hub looks and behaves on your device." />
+      <div className="grid max-w-4xl gap-4">
+        <Panel className="p-5 sm:p-6">
+          <div className="mb-4 flex items-center gap-3">
+            <div className="rounded-xl bg-cyan-400/10 p-3 text-cyan-300"><Sun size={20} /></div>
+            <div><h2 className="font-semibold text-white">Appearance</h2><p className="text-sm text-slate-400">Choose the theme for your workspace.</p></div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <button type="button" onClick={() => setTheme('dark')} aria-pressed={theme === 'dark'} className={`rounded-xl border p-4 text-left transition ${theme === 'dark' ? 'border-cyan-400 bg-cyan-400/10' : 'border-white/10 hover:border-white/20'}`}>
+              <Moon size={20} className="mb-3 text-cyan-300" /><span className="block font-medium text-white">Dark</span><span className="mt-1 block text-xs text-slate-400">Low-light workspace</span>
+            </button>
+            <button type="button" onClick={() => setTheme('light')} aria-pressed={theme === 'light'} className={`rounded-xl border p-4 text-left transition ${theme === 'light' ? 'border-cyan-400 bg-cyan-400/10' : 'border-white/10 hover:border-white/20'}`}>
+              <Sun size={20} className="mb-3 text-cyan-300" /><span className="block font-medium text-white">Light</span><span className="mt-1 block text-xs text-slate-400">Bright workspace</span>
+            </button>
+          </div>
+        </Panel>
+        <Panel className="p-5 sm:p-6">
+          <div className="flex items-center justify-between gap-4">
+            <div><h2 className="font-semibold text-white">Reduce motion</h2><p className="mt-1 text-sm text-slate-400">Minimize interface transitions and animations.</p></div>
+            <button type="button" role="switch" aria-checked={reduceMotion} onClick={() => setReduceMotion(value => !value)} className={`relative h-7 w-12 shrink-0 rounded-full transition ${reduceMotion ? 'bg-cyan-400' : 'bg-slate-700'}`}>
+              <span className={`absolute top-1 h-5 w-5 rounded-full bg-white transition-all ${reduceMotion ? 'left-6' : 'left-1'}`} />
+            </button>
+          </div>
+        </Panel>
+        <Panel className="p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div><h2 className="font-semibold text-white">Account</h2><p className="mt-1 text-sm text-slate-400">Update your name and engineering discipline.</p></div>
+            <button type="button" onClick={onOpenProfile} className="rounded-xl border border-cyan-400/30 px-4 py-2.5 text-sm font-medium text-cyan-300 hover:bg-cyan-400/10">Open profile</button>
+          </div>
+        </Panel>
+        <Panel className="p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div><h2 className="font-semibold text-white">Reset preferences</h2><p className="mt-1 text-sm text-slate-400">Restore the default dark theme and standard motion.</p></div>
+            <button type="button" onClick={onReset} className="rounded-xl border border-white/10 px-4 py-2.5 text-sm text-slate-300 hover:border-red-400/40 hover:text-red-300">Reset settings</button>
+          </div>
+        </Panel>
+      </div>
+    </section>
+  )
+}
+
 function App() {
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('engineeringHubTheme') === 'light' ? 'light' : 'dark' }
     catch { return 'dark' }
   })
   const [active, setActive] = useState('Dashboard')
+  const [reduceMotion, setReduceMotion] = useState(() => { try { return localStorage.getItem('engineeringHubReduceMotion') === 'true' } catch { return false } })
   const [selectedField, setSelectedField] = useState(fields[0].name)
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -4153,6 +4199,8 @@ function App() {
     return () => { active = false; window.removeEventListener('engineering-notifications-updated', refresh) }
   }, [])
 
+  useEffect(() => { try { localStorage.setItem('engineeringHubReduceMotion', String(reduceMotion)) } catch {} }, [reduceMotion])
+
   const currentField = fields.find(field => field.name === selectedField) || fields[0]
   const filteredFields = useMemo(
     () => fields.filter(field => field.name.toLowerCase().includes(fieldSearch.toLowerCase())),
@@ -4184,8 +4232,8 @@ function App() {
     : []
 
   return (
-<div data-theme={theme} className={`app-shell min-h-screen w-full overflow-x-hidden text-slate-200 md:flex ${theme === "light" ? "theme-light" : "theme-dark"}`}>      <style>{`
-        .field-input {
+<div data-theme={theme} className={`app-shell min-h-screen w-full overflow-x-hidden text-slate-200 md:flex ${theme === "light" ? "theme-light" : "theme-dark"} ${reduceMotion ? "reduce-motion" : ""}`}>      <style>{`
+        .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }\n        .field-input {
           width: 100%;
           border: 1px solid rgba(255,255,255,.1);
           border-radius: .75rem;
@@ -4309,7 +4357,7 @@ function App() {
           )}
 
           {active === 'Notifications' && <NotificationsWorkspace />}
-          {active === 'Activity History' && <ActivityHistoryWorkspace />}
+          {active === 'Activity History' && <ActivityHistoryWorkspace />}\n          {active === 'Settings' && <SettingsWorkspace theme={theme} setTheme={setTheme} reduceMotion={reduceMotion} setReduceMotion={setReduceMotion} onOpenProfile={() => navigate('My Profile')} onReset={() => { setTheme('dark'); setReduceMotion(false) }} />}
 
           {active === 'My Profile' && (
             <section>
