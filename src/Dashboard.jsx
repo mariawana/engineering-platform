@@ -4109,14 +4109,14 @@ function SettingsWorkspace({ theme, setTheme, reduceMotion, setReduceMotion, onO
 function ContactWorkspace() {
   const contacts = [
     {
-      name: 'You',
-      role: 'Engineering Hub contact',
+      name: 'Mariella Arao',
+      facebookName: 'Mariella Arao',
       facebook: 'https://www.facebook.com/share/1AC95ptHmG/',
       email: 'araomariella08@gmail.com'
     },
     {
-      name: 'Your partner',
-      role: 'Engineering Hub contact',
+      name: 'Rudy Mier Kilme',
+      facebookName: 'Rudy Mier Kilme',
       facebook: 'https://www.facebook.com/share/1aK2ihaR2j/',
       email: 'rudykilme@gmail.com'
     }
@@ -4139,8 +4139,7 @@ function ContactWorkspace() {
         {contacts.map(contact => (
           <Panel key={contact.email} className="space-y-4 p-5 sm:p-6">
             <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-cyan-300">{contact.role}</p>
-              <h2 className="mt-1 text-xl font-semibold text-white">{contact.name}</h2>
+              <h2 className="text-xl font-semibold text-white">{contact.name}</h2>
             </div>
             <a
               href={contact.facebook}
@@ -4148,7 +4147,7 @@ function ContactWorkspace() {
               rel="noopener noreferrer"
               className="flex items-center justify-between gap-3 rounded-xl border border-white/10 p-4 text-sm text-slate-200 transition hover:border-cyan-400/40 hover:bg-cyan-400/5"
             >
-              <span className="flex min-w-0 items-center gap-3"><Link2 size={18} className="shrink-0 text-cyan-300" /><span className="truncate">Facebook profile</span></span>
+              <span className="flex min-w-0 items-center gap-3"><Link2 size={18} className="shrink-0 text-cyan-300" /><span className="truncate">{contact.facebookName}</span></span>
               <ExternalLink size={16} className="shrink-0 text-slate-500" />
             </a>
             <a
@@ -4425,7 +4424,8 @@ function App() {
 
           {active === 'Notifications' && <NotificationsWorkspace />}
           {active === 'Activity History' && <ActivityHistoryWorkspace />}
-          {active === 'Contact Us' && <ContactWorkspace />}\n          {active === 'Settings' && <SettingsWorkspace theme={theme} setTheme={setTheme} reduceMotion={reduceMotion} setReduceMotion={setReduceMotion} onOpenProfile={() => navigate('My Profile')} onReset={() => { setTheme('dark'); setReduceMotion(false) }} />}
+          {active === 'Contact Us' && <ContactWorkspace />}
+          {active === 'Settings' && <SettingsWorkspace theme={theme} setTheme={setTheme} reduceMotion={reduceMotion} setReduceMotion={setReduceMotion} onOpenProfile={() => navigate('My Profile')} onReset={() => { setTheme('dark'); setReduceMotion(false) }} />}
 
           {active === 'My Profile' && (
             <section>
