@@ -2381,13 +2381,23 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
             <h4 className="font-semibold text-white">01 · CE Reference Books</h4>
             <p className="mt-1 text-xs leading-5 text-slate-400">Volume and edition are shown explicitly. “Single volume” means the cited title is not being presented as a numbered multi-volume set.</p>
             <div className="mt-3 space-y-3 text-sm">
-              <div><p className="font-medium text-cyan-200">Engineering Mechanics: Statics</p><p className="text-slate-400">R. C. Hibbeler · 15th edition · Volume: Single volume</p></div>
-              <div><p className="font-medium text-cyan-200">Engineering Mechanics: Dynamics</p><p className="text-slate-400">R. C. Hibbeler · 15th edition · Volume: Single volume</p></div>
-              <div><p className="font-medium text-cyan-200">Structural Analysis</p><p className="text-slate-400">R. C. Hibbeler · 10th edition · Volume: Single volume</p></div>
-              <div><p className="font-medium text-cyan-200">Principles of Geotechnical Engineering</p><p className="text-slate-400">Braja M. Das and Khaled Sobhan · 9th edition · Volume: Single volume</p></div>
-              <div><p className="font-medium text-cyan-200">Applied Hydrology</p><p className="text-slate-400">Ven Te Chow, David R. Maidment, and Larry W. Mays · Volume: Single volume</p></div>
-              <div><p className="font-medium text-cyan-200">Highway Engineering</p><p className="text-slate-400">Nicholas J. Garber and Lester A. Hoel · Volume: Single volume</p></div>
-              <div><p className="font-medium text-cyan-200">Philippine codes and standards</p><p className="text-slate-400">National Structural Code of the Philippines (NSCP) · identify the applicable edition and volume/part from the official publication before use; do not assume volume numbering across editions.</p></div>
+              {[
+                ['Engineering Mechanics: Statics', 'R. C. Hibbeler · 15th edition · Volume: Single volume', 'Engineering Mechanics Statics R C Hibbeler 15th edition'],
+                ['Engineering Mechanics: Dynamics', 'R. C. Hibbeler · 15th edition · Volume: Single volume', 'Engineering Mechanics Dynamics R C Hibbeler 15th edition'],
+                ['Structural Analysis', 'R. C. Hibbeler · 10th edition · Volume: Single volume', 'Structural Analysis R C Hibbeler 10th edition'],
+                ['Principles of Geotechnical Engineering', 'Braja M. Das and Khaled Sobhan · 9th edition · Volume: Single volume', 'Principles of Geotechnical Engineering Das Sobhan 9th edition'],
+                ['Applied Hydrology', 'Ven Te Chow, David R. Maidment, and Larry W. Mays · Volume: Single volume', 'Applied Hydrology Chow Maidment Mays'],
+                ['Highway Engineering', 'Nicholas J. Garber and Lester A. Hoel · Volume: Single volume', 'Highway Engineering Garber Hoel'],
+                ['Philippine codes and standards', 'National Structural Code of the Philippines (NSCP) · confirm the applicable edition and volume/part in the official publication.', 'National Structural Code of the Philippines NSCP official publication']
+              ].map(([title, details, searchTerm]) => (
+                <div key={title}>
+                  <a href={`https://books.google.com/books?q=${encodeURIComponent(searchTerm)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-cyan-200 underline decoration-cyan-300/40 underline-offset-4 hover:text-cyan-100">
+                    {title}<ExternalLink size={13} />
+                  </a>
+                  <p className="text-slate-400">{details}</p>
+                  <p className="mt-0.5 text-[11px] text-slate-500">Opens a book search so you can check available editions and copies.</p>
+                </div>
+              ))}
             </div>
           </div>
           <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
