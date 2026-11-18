@@ -1,12 +1,12 @@
-# Engineering Platform
+# Engineering Hub — All Engineering Fields
 
 **An all-in-one interactive learning and engineering workspace.**
 
-Engineering Platform is a web-based learning platform designed to help engineering students access learning resources, review lessons, practice solving problems, and organize their academic progress in one place.
+Engineering Hub is a web-based learning platform designed to help engineering students access learning resources, review lessons, practice solving problems, and organize their academic progress in one place.
 
 ## 🌐 Live Website
 
-[**Visit Engineering Platform**](https://engineering-platform-three.vercel.app/)
+[**Visit Engineering Hub**](https://engineering-platform-three.vercel.app/)
 
 ## ✨ Features
 
