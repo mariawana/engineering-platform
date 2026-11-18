@@ -2459,6 +2459,36 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
             </div>
           </div>
         </div>
+        <section className="rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.035] p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">Separate verified online resources</p>
+          <h3 className="mt-1 text-lg font-bold text-white">CELE Practice Questions & Past-Exam References</h3>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">These links are kept separate from the authored lessons and formula library. Official PRC documents define the exam coverage; the practice sites and library catalogue are independent study resources, not claimed to be official PRC past examination papers.</p>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
+              <h4 className="font-semibold text-white">A. Official PRC examination coverage</h4>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li><a className="text-emerald-200 underline underline-offset-4" href="https://prc.gov.ph/sites/default/files/2022-01%20published%20TOS%20Civil%20Engineering.pdf" target="_blank" rel="noopener noreferrer">PRC Revised Table of Specifications (2022) <ExternalLink size={12} className="inline" /></a><p className="text-xs text-slate-500">Official subject competencies, topic coverage, weights, and difficulty levels.</p></li>
+                <li><a className="text-emerald-200 underline underline-offset-4" href="https://prc.gov.ph/Pages/PRBv4/CivilEngineering.htm" target="_blank" rel="noopener noreferrer">PRC Professional Regulatory Board of Civil Engineering <ExternalLink size={12} className="inline" /></a><p className="text-xs text-slate-500">Official board page for resolutions, advisories, and examination references.</p></li>
+                <li><a className="text-emerald-200 underline underline-offset-4" href="https://prc.gov.ph/article/adjustments-order-subjects-be-administered-starting-march-2026-cele" target="_blank" rel="noopener noreferrer">PRC CELE subject order effective March 2026 <ExternalLink size={12} className="inline" /></a><p className="text-xs text-slate-500">Current examination subject grouping and schedule order.</p></li>
+              </ul>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
+              <h4 className="font-semibold text-white">B. Online practice questions with worked solutions</h4>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li><a className="text-emerald-200 underline underline-offset-4" href="https://www.makatacode.com/category/6abcbc2e1151911c95d77a43" target="_blank" rel="noopener noreferrer">Engineering Mechanics — 200 practice questions <ExternalLink size={12} className="inline" /></a><p className="text-xs text-slate-500">Question-by-question answers and worked solutions.</p></li>
+                <li><a className="text-emerald-200 underline underline-offset-4" href="https://www.makatacode.com/category/6ac0f96f994f6d9c0a46cec6" target="_blank" rel="noopener noreferrer">Strength of Materials — practice questions <ExternalLink size={12} className="inline" /></a><p className="text-xs text-slate-500">Independent engineering board-exam practice resource.</p></li>
+                <li><a className="text-emerald-200 underline underline-offset-4" href="https://www.makatacode.com/category/6a788eaa6a4085dfbb79f2a1" target="_blank" rel="noopener noreferrer">Algebra — 208 practice questions <ExternalLink size={12} className="inline" /></a><p className="text-xs text-slate-500">Answers and worked solutions for mathematics review.</p></li>
+                <li><a className="text-emerald-200 underline underline-offset-4" href="https://www.makatacode.com/category/6a7e72dd04cab210ccdff9c5" target="_blank" rel="noopener noreferrer">Differential Calculus — 199 practice questions <ExternalLink size={12} className="inline" /></a><p className="text-xs text-slate-500">Answers and worked solutions for mathematics review.</p></li>
+              </ul>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-[#101827] p-4 md:col-span-2">
+              <h4 className="font-semibold text-white">C. Philippine library catalogue — published CE examination books</h4>
+              <p className="mt-1 text-xs leading-5 text-slate-400">The Philippine eLib catalogue records bibliographic entries for published civil-engineering examination and problem-solving books. Catalogue records do not guarantee a free digital copy.</p>
+              <a className="mt-2 inline-flex items-center gap-1 text-sm text-emerald-200 underline underline-offset-4" href="https://www.elib.gov.ph/results.php?f=subject&q=Civil+engineering+--+Examinations" target="_blank" rel="noopener noreferrer">Browse Philippine eLib CE examination catalogue <ExternalLink size={12} /></a>
+            </div>
+          </div>
+          <p className="mt-3 text-xs leading-5 text-slate-500">Authenticity note: no item above is labelled as an actual recalled PRC exam paper. Use the PRC TOS as the authority for coverage. Third-party practice questions are identified as practice material, not leaked or officially released past questions.</p>
+        </section>
       </section>}
       {view === 'subjects' && <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredSubjects.map(subject => { const subjectTopics = subject[2].map(topic => `${fieldName}::${subject[0]}::${topic}`); const done = subjectTopics.filter(item => completed.includes(item)).length; return <button key={subject[0]} onClick={() => openSubject(activeSubjects.indexOf(subject))} className="rounded-xl border border-white/10 bg-[#101827] p-5 text-left transition-colors hover:border-cyan-400/30"><div className="flex items-start justify-between gap-3"><BookOpen className="text-cyan-300"/><span className="rounded-full bg-white/5 px-2 py-1 text-xs text-slate-400">{done}/{subject[2].length} done</span></div><h3 className="mt-4 font-semibold text-white">{subject[0]}</h3><p className="mt-2 min-h-10 text-sm leading-5 text-slate-400">{subject[1]}</p><div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-cyan-400" style={{width: `${done / subject[2].length * 100}%`}} /></div><p className="mt-3 text-xs text-cyan-300">Open subject →</p></button> })}</div>}
       {view !== 'subjects' && <div className="grid gap-4 lg:grid-cols-[290px_minmax(0,1fr)]">
