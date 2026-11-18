@@ -2,7 +2,18 @@
 // Each entry is a complete chapter section with topic-specific instruction.
 // This is an educational text; instructors may sequence topics differently.
 
-const makeSection = (heading, body, detail, sources = [], learningSections = {}) => ({ heading, body, detail, sources, ...learningSections });
+const makeSection = (heading, body, detail, workedExamples = [], sources = [], learningSections = {}) => ({
+  heading,
+  body,
+  detail,
+  workedExamples: workedExamples.map((example, index) =>
+    typeof example === "string"
+      ? { title: `Worked example ${index + 1}`, problem: example, solution: [] }
+      : example
+  ),
+  sources,
+  ...learningSections
+});
 
 const books = {
   "Part I — Algebraic Foundations": {
