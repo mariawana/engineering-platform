@@ -4286,6 +4286,41 @@ function ContactWorkspace() {
   )
 }
 
+
+function CEBoardExamResourcesWorkspace() {
+  const references = [
+    ['Engineering Mechanics: Statics', 'R. C. Hibbeler · 15th edition · Single volume'],
+    ['Engineering Mechanics: Dynamics', 'R. C. Hibbeler · 15th edition · Single volume'],
+    ['Structural Analysis', 'R. C. Hibbeler · 10th edition · Single volume'],
+    ['Principles of Geotechnical Engineering', 'Braja M. Das and Khaled Sobhan · 9th edition · Single volume'],
+    ['Applied Hydrology', 'Ven Te Chow, David R. Maidment, and Larry W. Mays · Single volume'],
+    ['Highway Engineering', 'Nicholas J. Garber and Lester A. Hoel · Single volume'],
+    ['National Structural Code of the Philippines', 'Verify the applicable edition and volume/part in the official publication']
+  ]
+  const refreshers = ['Mathematics, analytical geometry, and probability','Engineering mechanics and strength of materials','Structural theory, reinforced concrete, and steel design','Geotechnical engineering and foundation design','Hydraulics, fluid mechanics, and hydrology','Transportation and highway engineering','Surveying and construction materials','Construction methods, estimating, and project management']
+  const formulas = [
+    ['Statics', 'ΣFx = 0 · ΣFy = 0 · ΣM = 0'],
+    ['Kinematics', 'v = u + at · s = ut + ½at² · v² = u² + 2as'],
+    ['Strength of Materials', 'σ = P/A · ε = δ/L · E = σ/ε'],
+    ['Fluid Mechanics', 'P = F/A · Q = AV · ρ = m/V'],
+    ['Hydraulics', 'Q = VA · H = z + p/γ + V²/2g'],
+    ['Surveying', 'D = √(ΔE² + ΔN²) · Slope = Δy/Δx'],
+    ['Hydrology', 'Q = CIA (Rational Method; use consistent units)']
+  ]
+  return (
+    <section className="space-y-5">
+      <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Civil Engineering · Board Exam Library</p><h1 className="mt-2 text-2xl font-bold text-white sm:text-3xl">CE Board Exam Resources</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">A dedicated reference space for Civil Engineering board exam preparation. No curriculum years, semesters, or lesson-progress tracking.</p></div>
+      <div className="grid gap-4 xl:grid-cols-2">
+        <Panel className="p-5"><h2 className="font-semibold text-white">01 · CE Reference Books</h2><p className="mt-1 text-xs leading-5 text-slate-400">Edition and volume details are shown where identified. Open each title to check the available publication.</p><div className="mt-4 space-y-3">{references.map(([title, details]) => <div key={title}><a className="inline-flex items-center gap-1 text-sm font-medium text-cyan-200 underline underline-offset-4" href={'https://books.google.com/books?q=' + encodeURIComponent(title)} target="_blank" rel="noopener noreferrer">{title}<ExternalLink size={12}/></a><p className="text-xs text-slate-400">{details}</p></div>)}</div></Panel>
+        <Panel className="p-5"><h2 className="font-semibold text-white">02 · CE Refresher Coverage</h2><p className="mt-1 text-xs leading-5 text-slate-400">Core areas to organize your refresher books and review materials.</p><ul className="mt-4 space-y-2">{refreshers.map(item => <li key={item}><a className="text-sm text-cyan-200 underline decoration-cyan-300/30 underline-offset-4" href={'https://www.google.com/search?q=' + encodeURIComponent('civil engineering board exam refresher ' + item)} target="_blank" rel="noopener noreferrer">{item}<ExternalLink size={11} className="ml-1 inline"/></a></li>)}</ul></Panel>
+        <Panel className="p-5"><h2 className="font-semibold text-white">03 · Board Exam Problem Solving</h2><p className="mt-2 text-sm leading-6 text-slate-400">This section is reserved for the board exam problems and solutions you provide. No third-party or generated questions will be added here automatically.</p><div className="mt-4 rounded-xl border border-dashed border-cyan-400/30 bg-cyan-400/[0.04] p-4"><p className="text-sm font-medium text-cyan-200">Your problem sets will appear here</p><p className="mt-1 text-xs leading-5 text-slate-500">Send or upload your problem sets and solutions when ready. They can then be organized by CELE subject, topic, and problem number.</p></div></Panel>
+        <Panel className="p-5"><h2 className="font-semibold text-white">04 · Basic & Complete Formula Library</h2><p className="mt-1 text-xs leading-5 text-slate-400">Starter formulas grouped by subject. This is a quick reference, not a substitute for code-specific design checks.</p><div className="mt-4 space-y-3">{formulas.map(([subject, formula]) => <div key={subject} className="border-b border-white/10 pb-3 last:border-0"><p className="text-sm font-medium text-white">{subject}</p><p className="mt-1 text-sm text-cyan-200">{formula}</p></div>)}</div></Panel>
+      </div>
+      <Panel className="p-5"><h2 className="font-semibold text-white">Official CELE references</h2><div className="mt-3 flex flex-col gap-2 text-sm"><a className="text-cyan-200 underline underline-offset-4" href="https://prc.gov.ph/sites/default/files/2022-01%20published%20TOS%20Civil%20Engineering.pdf" target="_blank" rel="noopener noreferrer">PRC Revised Table of Specifications for Civil Engineering <ExternalLink size={12} className="inline"/></a><a className="text-cyan-200 underline underline-offset-4" href="https://prc.gov.ph/Pages/PRBv4/CivilEngineering.htm" target="_blank" rel="noopener noreferrer">PRC Professional Regulatory Board of Civil Engineering <ExternalLink size={12} className="inline"/></a><a className="text-cyan-200 underline underline-offset-4" href="https://prc.gov.ph/article/adjustments-order-subjects-be-administered-starting-march-2026-cele" target="_blank" rel="noopener noreferrer">PRC CELE subject order effective March 2026 <ExternalLink size={12} className="inline"/></a></div></Panel>
+    </section>
+  )
+}
+
 function App({ accountEmail, onSignOut }) {
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('engineeringHubTheme') === 'light' ? 'light' : 'dark' }
@@ -4612,7 +4647,7 @@ function App({ accountEmail, onSignOut }) {
           {active === 'Field Workspace' && <FieldWorkspace field={currentField} onBack={() => navigate('Engineering Fields')} onOpenModule={navigate} />}
           {active === 'Calculators' && <CalculatorWorkspace />}
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
-          {active === 'CE Board Exam Resources' && <AreasOfStudyWorkspace initialField="Civil Engineering" embedded />}
+          {active === 'CE Board Exam Resources' && <CEBoardExamResourcesWorkspace />}
           {active === 'My Materials' && <MaterialsWorkspace />}
           {active === 'Projects' && <ProjectsWorkspace />}
           {active === 'Engineering Analysis' && <AnalysisWorkspace />}
