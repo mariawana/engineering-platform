@@ -2404,7 +2404,16 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
             <h4 className="font-semibold text-white">02 · CE Refresher Books</h4>
             <p className="mt-1 text-xs leading-5 text-slate-400">Organized by board-exam subject so reviewers can be added without mixing unrelated topics.</p>
             <ul className="mt-3 space-y-2 text-sm text-slate-300">
-              {['Mathematics, analytical geometry, and probability','Engineering mechanics and strength of materials','Structural theory, reinforced concrete, and steel design','Geotechnical engineering and foundation design','Hydraulics, fluid mechanics, and hydrology','Transportation and highway engineering','Surveying and construction materials','Construction methods, estimating, and project management'].map(item => <li key={item} className="flex gap-2"><span className="text-cyan-300">•</span>{item}</li>)}
+              {[
+                'Mathematics, analytical geometry, and probability',
+                'Engineering mechanics and strength of materials',
+                'Structural theory, reinforced concrete, and steel design',
+                'Geotechnical engineering and foundation design',
+                'Hydraulics, fluid mechanics, and hydrology',
+                'Transportation and highway engineering',
+                'Surveying and construction materials',
+                'Construction methods, estimating, and project management'
+              ].map(item => <li key={item} className="flex gap-2"><span className="text-cyan-300">•</span><a className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-cyan-100" href={`https://www.google.com/search?q=${encodeURIComponent(`civil engineering board exam refresher reviewer ${item} book`)}`} target="_blank" rel="noopener noreferrer">{item}<ExternalLink size={12} className="ml-1 inline" /></a></li>)}
             </ul>
             <p className="mt-3 text-xs leading-5 text-slate-500">Refresher titles, authors, editions, and volumes will be listed only when verified; no invented book titles or volume numbers.</p>
           </div>
@@ -2412,11 +2421,13 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
             <h4 className="font-semibold text-white">03 · Board Exam Problem Solving</h4>
             <p className="mt-1 text-xs leading-5 text-slate-400">Past questions are included only when publicly released or authorized. Original board-style practice problems can fill topic gaps.</p>
             <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-300">
-              <li>Identify what the problem asks and list the given data.</li>
-              <li>Draw the free-body diagram, section, flow sketch, or geometry when needed.</li>
-              <li>Convert units and state assumptions before selecting equations.</li>
-              <li>Show the governing principle and solve step by step.</li>
-              <li>Check dimensions, sign, reasonableness, and final units.</li>
+              {[
+                ['Identify what the problem asks and list the given data.', 'civil engineering board exam solved problems identify given required data'],
+                ['Draw the free-body diagram, section, flow sketch, or geometry when needed.', 'engineering mechanics free body diagram solved examples'],
+                ['Convert units and state assumptions before selecting equations.', 'engineering problem solving unit conversion dimensional analysis examples'],
+                ['Show the governing principle and solve step by step.', 'civil engineering board exam solved problems step by step'],
+                ['Check dimensions, sign, reasonableness, and final units.', 'engineering dimensional analysis checking answers examples']
+              ].map(([step, query], index) => <li key={step}><a className="text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-cyan-100" href={`https://www.google.com/search?q=${encodeURIComponent(query)}`} target="_blank" rel="noopener noreferrer">{step}<ExternalLink size={12} className="ml-1 inline" /></a></li>)}
             </ol>
             <p className="mt-3 text-xs text-slate-500">Solutions will include the complete method, not just the answer or a copied answer key.</p>
           </div>
@@ -2433,15 +2444,17 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
                 ['Transportation', 'Geometric design, traffic flow, pavement'],
                 ['Surveying', 'Leveling, traversing, curves, area, volume'],
                 ['Construction', 'Quantity takeoff, estimates, productivity']
-              ].map(([name, description]) => <div key={name} className="rounded-lg border border-white/5 bg-white/[0.03] p-3"><p className="text-sm font-medium text-cyan-200">{name}</p><p className="mt-1 text-xs leading-5 text-slate-400">{description}</p></div>)}
+              ].map(([name, description]) => <a key={name} href={`https://www.google.com/search?q=${encodeURIComponent(`civil engineering ${name} formulas worked examples`)}`} target="_blank" rel="noopener noreferrer" className="block rounded-lg border border-white/5 bg-white/[0.03] p-3 transition-colors hover:border-cyan-400/30 hover:bg-cyan-400/[0.04]"><p className="text-sm font-medium text-cyan-200">{name}<ExternalLink size={12} className="ml-1 inline" /></p><p className="mt-1 text-xs leading-5 text-slate-400">{description}</p></a>)}
             </div>
             <div className="mt-4 rounded-lg border border-cyan-400/15 bg-cyan-400/[0.04] p-3">
               <p className="text-sm font-medium text-white">Starter formulas</p>
-              <p className="mt-2 text-sm text-slate-300">Normal stress: σ = P/A</p>
-              <p className="text-sm text-slate-300">Axial strain: ε = ΔL/L</p>
-              <p className="text-sm text-slate-300">Bending stress: σ = My/I</p>
-              <p className="text-sm text-slate-300">Hydrostatic pressure: p = ρgh</p>
-              <p className="text-sm text-slate-300">Discharge: Q = AV</p>
+              {[
+                ['Normal stress: σ = P/A', 'normal stress formula sigma equals P over A worked example'],
+                ['Axial strain: ε = ΔL/L', 'axial strain formula delta L over L worked example'],
+                ['Bending stress: σ = My/I', 'flexure formula bending stress sigma My over I worked example'],
+                ['Hydrostatic pressure: p = ρgh', 'hydrostatic pressure formula rho g h worked example'],
+                ['Discharge: Q = AV', 'continuity discharge formula Q equals A V worked example']
+              ].map(([formula, query]) => <a key={formula} className="block text-sm text-cyan-200 underline decoration-cyan-300/30 underline-offset-4 hover:text-cyan-100" href={`https://www.google.com/search?q=${encodeURIComponent(query)}`} target="_blank" rel="noopener noreferrer">{formula}<ExternalLink size={12} className="ml-1 inline" /></a>)}
               <p className="mt-2 text-xs text-slate-500">These are starting references, not a complete design checklist. Apply the correct assumptions, code provisions, and safety factors.</p>
             </div>
           </div>
