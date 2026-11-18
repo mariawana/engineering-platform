@@ -2340,7 +2340,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
           <label className="text-xs text-slate-400">Semester<select value={semester} onChange={event => { setSemester(event.target.value); setSubjectIndex(0); setTopicIndex(0); setView('subjects') }} className="field-input mt-1 w-full">{Object.keys(engineeringCurricula[fieldName]?.years?.[academicYear] || {}).map(term => <option key={term} value={term}>{term}</option>)}</select></label>
         </div>
       </div>
-      {view === 'subjects' && <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredSubjects.map(subject => { const subjectTopics = subject[2].map(topic => `${fieldName}::${subject[0]}::${topic}`); const done = subjectTopics.filter(item => completed.includes(item)).length; return <button key={subject[0]} onClick={() => openSubject(activeSubjects.indexOf(subject))} className="rounded-2xl border border-white/10 bg-[#101827] p-5 text-left transition hover:border-cyan-400/40"><div className="flex items-start justify-between gap-3"><BookOpen className="text-cyan-300"/><span className="rounded-full bg-white/5 px-2 py-1 text-xs text-slate-400">{done}/{subject[2].length} done</span></div><h3 className="mt-4 font-semibold text-white">{subject[0]}</h3><p className="mt-2 min-h-10 text-sm leading-5 text-slate-400">{subject[1]}</p><div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-cyan-400" style={{width: `${done / subject[2].length * 100}%`}} /></div><p className="mt-3 text-xs text-cyan-300">Open subject →</p></button> })}</div>}
+      {view === 'subjects' && <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredSubjects.map(subject => { const subjectTopics = subject[2].map(topic => `${fieldName}::${subject[0]}::${topic}`); const done = subjectTopics.filter(item => completed.includes(item)).length; return <button key={subject[0]} onClick={() => openSubject(activeSubjects.indexOf(subject))} className="rounded-xl border border-white/10 bg-[#101827] p-5 text-left transition-colors hover:border-cyan-400/30"><div className="flex items-start justify-between gap-3"><BookOpen className="text-cyan-300"/><span className="rounded-full bg-white/5 px-2 py-1 text-xs text-slate-400">{done}/{subject[2].length} done</span></div><h3 className="mt-4 font-semibold text-white">{subject[0]}</h3><p className="mt-2 min-h-10 text-sm leading-5 text-slate-400">{subject[1]}</p><div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-cyan-400" style={{width: `${done / subject[2].length * 100}%`}} /></div><p className="mt-3 text-xs text-cyan-300">Open subject →</p></button> })}</div>}
       {view !== 'subjects' && <div className="grid gap-4 lg:grid-cols-[290px_minmax(0,1fr)]">
         <Panel className="p-4"><button onClick={() => setView('subjects')} className="mb-4 text-sm text-cyan-300">← All {fieldName} subjects</button><h3 className="mb-3 font-semibold text-white">{currentSubject[0]}</h3><div className="space-y-2">{currentSubject[2].map((topic, index) => { const key = `${fieldName}::${currentSubject[0]}::${topic}`; return <button key={topic} onClick={() => openTopic(index)} className={`flex w-full items-center gap-2 rounded-xl p-3 text-left text-sm ${topicIndex === index && view === 'lesson' ? 'bg-cyan-400/10 text-cyan-200' : 'bg-white/[0.03] text-slate-400 hover:bg-white/[0.06]'}`}><span className="min-w-0 flex-1">{topic}</span>{completed.includes(key) && <CheckCircle2 size={15} className="shrink-0 text-green-400"/>}</button> })}</div></Panel>
         <Panel className="p-5 sm:p-6">
@@ -4247,13 +4247,12 @@ function App() {
         <div className="mx-auto min-h-[calc(100vh-140px)] max-w-7xl p-4 sm:p-6 md:p-8">
           {active === 'Dashboard' && (
             <>
-              <div className="relative mb-8 overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-r from-[#102638] via-[#17233b] to-[#211c3d] p-6 sm:p-10">
-                <div className="pointer-events-none absolute right-0 top-0 text-cyan-300/10"><Building2 size={220} /></div>
+              <div className="relative mb-8 overflow-hidden rounded-xl border border-white/10 bg-[#101827] p-5 sm:p-8">
                 <div className="relative z-10 max-w-2xl">
-                  <p className="mb-3 text-xs uppercase tracking-[0.2em] text-cyan-300">One platform. Every engineering field.</p>
-                  <h1 className="mb-3 text-3xl font-bold text-white sm:text-4xl">Think bigger.<br />Engineer anything.</h1>
+                  <p className="mb-3 text-xs font-medium tracking-wide text-cyan-300">One platform. Every engineering field.</p>
+                  <h1 className="mb-3 text-2xl font-semibold text-white sm:text-3xl">Think bigger.<br />Engineer anything.</h1>
                   <p className="text-sm leading-6 text-slate-300">A shared digital workspace for engineering calculations, learning, technical analysis and project management.</p>
-                  <button onClick={() => navigate('Engineering Fields')} className="mt-6 flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-semibold text-slate-950 hover:bg-cyan-300">Explore engineering fields <ArrowUpRight size={17} /></button>
+                  <button onClick={() => navigate('Engineering Fields')} className="mt-6 flex items-center gap-2 rounded-lg border border-cyan-400/30 px-4 py-2.5 text-sm font-medium text-cyan-300 hover:bg-cyan-400/10">Explore engineering fields <ArrowUpRight size={17} /></button>
                 </div>
               </div>
 
@@ -4262,7 +4261,7 @@ function App() {
               <div className="mb-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {fields.map(field => {
                   const Icon = field.icon
-                  return <button key={field.name} onClick={() => openField(field.name)} className="rounded-2xl border border-white/10 bg-[#101827] p-5 text-left transition hover:-translate-y-1 hover:border-cyan-400/40"><Icon size={27} className="mb-5 text-cyan-300" /><h3 className="font-bold text-white">{field.name}</h3><p className="mt-2 text-sm text-slate-500">{field.desc}</p><p className="mt-5 flex items-center gap-2 text-xs text-cyan-300">Open workspace <ArrowUpRight size={14} /></p></button>
+                  return <button key={field.name} onClick={() => openField(field.name)} className="rounded-xl border border-white/10 bg-[#101827] p-5 text-left transition-colors hover:border-cyan-400/30"><Icon size={27} className="mb-5 text-cyan-300" /><h3 className="font-bold text-white">{field.name}</h3><p className="mt-2 text-sm text-slate-500">{field.desc}</p><p className="mt-5 flex items-center gap-2 text-xs text-cyan-300">Open workspace <ArrowUpRight size={14} /></p></button>
                 })}
               </div>
 
