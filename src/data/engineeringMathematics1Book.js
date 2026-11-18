@@ -215,7 +215,7 @@ const partContent = {
   "Part I — Algebraic Foundations": {
     heading: "Part I — Algebraic Foundations",
     wordCount: 3389,
-    body:     body: `PART I — ALGEBRAIC FOUNDATIONS: THE MATHEMATICAL LANGUAGE OF ENGINEERING
+    body: `PART I — ALGEBRAIC FOUNDATIONS: THE MATHEMATICAL LANGUAGE OF ENGINEERING
 
 Purpose and place of this part
 
