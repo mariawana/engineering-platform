@@ -1656,16 +1656,18 @@ const engineeringBooks = {
 }
 
 const topicLessonSequence = [
-  'Foundations, scope, and engineering context',
-  'Terminology, quantities, symbols, and SI units',
-  'Physical principles, laws, and governing assumptions',
-  'Mathematical models and governing equations',
-  'Derivation, interpretation, and limits of the model',
-  'Worked example: setup, solution, and unit checks',
-  'Advanced analysis and practical engineering applications',
-  'Design considerations, safety, and common failure modes',
-  'Knowledge check with explained answers',
-  'Further problems and textbook reading guide'
+  'Chapter purpose and engineering context',
+  'Learning outcomes, prerequisites, and terminology',
+  'Physical principles and conceptual model',
+  'System boundaries, assumptions, and diagrams',
+  'Governing equations, symbols, and SI units',
+  'Derivation and method selection',
+  'Fully worked engineering calculation',
+  'Interpretation, applications, and design implications',
+  'Advanced considerations, uncertainty, and limitations',
+  'Common errors and engineering safety',
+  'Practice problems and explained answer guide',
+  'Chapter review and further reading'
 ]
 
 const forceSystemsStaticalLessons = [
@@ -2191,7 +2193,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const currentSubject = activeSubjects[subjectIndex] || activeSubjects[0] || currentField.subjects[0]
   const currentTopic = currentSubject[2][topicIndex] || currentSubject[2][0]
   const topicKey = `${fieldName}::${currentSubject[0]}::${currentTopic}`
-  const hasAuthoredTopic = Boolean(detailedLessonCatalog[topicKey] || getDisciplineFoundationLesson(fieldName, currentSubject[0], currentTopic, 0) || (currentSubject[0] === 'Engineering Mathematics 1' && engineeringMathematics1Textbook.chapters[currentTopic]))
+  const hasAuthoredTopic = Boolean(topicModule?.body)
   const lesson = makeLesson(fieldName, currentSubject, currentTopic)
   const topicModule = normalizeTopicLearningContent(buildTopicModule(fieldName, currentSubject, currentTopic, lesson, subLessonIndex))
   const authoredMathChapter = currentSubject[0] === 'Engineering Mathematics 1' ? engineeringMathematics1Textbook.chapters[currentTopic] : null
