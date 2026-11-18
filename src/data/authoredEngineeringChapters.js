@@ -16,8 +16,12 @@ const makeChapter = ({title, purpose, theory, formulas, derivation, example, pra
     {heading: '12. References and further study', body: 'Use the latest edition adopted by the course and consult applicable local codes and standards for design work.', detail: references}
   ];
   // Keep practice problems and answer keys focused on their own purpose.
-  // The module's bibliography is attached separately by the lesson viewer.
-  return sections.slice(0, 10);
+  // Attach the chapter bibliography as a dedicated field on each lesson part
+  // so the lesson viewer can render references separately from lesson content.
+  return sections.slice(0, 10).map(section => ({
+    ...section,
+    sources: references
+  }));
 };
 
 const chapters = {
