@@ -934,15 +934,61 @@ Applications include estimating time for a decaying concentration to reach a thr
         ]
       }),
     makeSection("Chapter 5.2 — Equations of lines and circles",
-      "A line can be represented by slope-intercept form y=mx+b, point-slope form y−y₁=m(x−x₁), or standard form Ax+By=C. A circle is the set of points at a fixed distance r from a center (h,k). These equations support layout, geometric constraints, and simple path descriptions.",
-      ["Point-slope form is useful when one point and slope are known. Convert to another form by expanding and rearranging.", "A vertical line is x=a; a horizontal line is y=b.", "Circle standard form: (x−h)²+(y−k)²=r². Center is (h,k); radius is r.", "To identify a circle from expanded form, complete the square in x and y.", "A geometric model must be checked against real dimensions, tolerances, and boundary conditions."],
-      ["Line with slope −2 through (1,4): y−4=−2(x−1), so y=−2x+6.", "Circle centered at (3,−2) with radius 5: (x−3)²+(y+2)²=25.", "For x²+y²−6x+4y−12=0, complete squares: (x−3)²+(y+2)²=25; center (3,−2), radius 5."],
-      ["OpenStax, Precalculus, conic sections and circles."]),
+      `EQUATIONS OF LINES AND CIRCLES
+
+A line in the Cartesian plane represents a constant direction and a constant rate of change. The slope-intercept form y=mx+b identifies the slope m and y-intercept b. The point-slope form y−y₁=m(x−x₁) is convenient when a known point and slope are available. The standard form Ax+By=C is useful when combining line equations in systems or expressing geometric constraints.
+
+The slope is the ratio of vertical change to horizontal change. A positive slope rises from left to right, a negative slope falls, and a zero slope is horizontal. A vertical line has no defined slope and is written x=a. A horizontal line is written y=b. Parallel nonvertical lines have equal slopes. Perpendicular nonvertical lines have slopes whose product is −1.
+
+To write a line through two points, first calculate the slope, then use point-slope form with either point. Expand and rearrange if slope-intercept or standard form is needed. Verify the equation by substituting both points. If both points do not satisfy the equation, review the slope and sign arithmetic.
+
+A circle is the set of all points at a fixed distance r from a center (h,k). Applying the distance formula to a general point (x,y) and the center gives (x−h)²+(y−k)²=r². This is the standard equation of a circle. The center is (h,k), and the radius is r. The squared radius is r², so a negative value for r² would not describe a real circle.
+
+An expanded circle equation can be converted to standard form by completing the square separately in x and y. Group the x-terms and y-terms, move the constant to the other side, complete each square, and add the required values to both sides. The resulting equation reveals the center and radius.
+
+Lines and circles are useful for describing boundaries, offsets, circular components, turning paths, and geometric constraints. A coordinate equation must still be interpreted in the correct reference system. In site layout, coordinate units and datum must be known. In mechanical design, a circle may represent a shaft or bearing centerline, but manufacturing tolerances and clearances are additional requirements beyond the ideal equation.`,
+      ["Slope-intercept form: y=mx+b. Point-slope form: y−y₁=m(x−x₁).", "A vertical line is x=a and a horizontal line is y=b.", "Parallel nonvertical lines have equal slopes; perpendicular nonvertical lines have slopes whose product is −1.", "Circle equation: (x−h)²+(y−k)²=r², with center (h,k) and radius r.", "Complete the square in both coordinates to convert an expanded circle equation to standard form.", "Verify a line equation with its known points and interpret all coordinate units."],
+      [],
+      ["OpenStax, Precalculus, analytic geometry and circles.", "Hibbeler, Engineering Mechanics: Statics, coordinate geometry and applications."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Find a line through a point", problem: "Find the equation of the line with slope −2 through (1,4).", solution: ["Use point-slope form: y−4=−2(x−1).", "Expand: y−4=−2x+2.", "Add 4: y=−2x+6.", "Check the point: when x=1, y=−2+6=4."] },
+          { title: "Example 2 — Find a circle equation", problem: "Write the equation of a circle centered at (3,−2) with radius 5.", solution: ["Use (x−h)²+(y−k)²=r².", "Substitute h=3, k=−2, and r=5.", "The equation is (x−3)²+(y+2)²=25."] },
+          { title: "Example 3 — Complete the square", problem: "Find the center and radius of x²+y²−6x+4y−12=0.", solution: ["Group terms: (x²−6x)+(y²+4y)=12.", "Complete the x-square by adding 9 and the y-square by adding 4 to both sides.", "(x−3)²+(y+2)²=12+9+4=25.", "The center is (3,−2) and radius is 5."] }
+        ],
+        applications: ["Line equations describe straight site boundaries, centerlines, and constant-grade segments in coordinate models.", "Circle equations describe circular shafts, tanks, bearings, turning paths, and radial clearances.", "Perpendicular and parallel line relationships support layout checks and geometric design."],
+        practiceExercises: ["Find the line through (−2,3) with slope 4.", "Find the slope of the line through (1,5) and (5,−3).", "Write the circle equation with center (−1,4) and radius 3.", "Convert x²+y²+2x−8y+8=0 to standard form and identify center and radius.", "Explain why a vertical line cannot be expressed as y=mx+b."],
+        answerKey: ["y−3=4(x+2), so y=4x+11.", "m=(−3−5)/(5−1)=−8/4=−2.", "(x+1)²+(y−4)²=9.", "(x+1)²+(y−4)²=9; center (−1,4), radius 3.", "A vertical line has Δx=0, so its slope formula requires division by zero; it is represented by x=a."]
+      }
+    ),
     makeSection("Chapter 5.3 — Parabolas, ellipses, and hyperbolas",
-      "Conic sections arise from intersections of a plane and a double cone and have useful geometric properties. Parabolas appear in idealized projectile trajectories and reflector geometry; ellipses describe some orbital paths; hyperbolas occur in certain location and wave problems. Their standard forms reveal orientation, center or vertex, and scale parameters.",
-      ["Vertical parabola: (x−h)²=4p(y−k); horizontal parabola: (y−k)²=4p(x−h). The sign of p determines opening direction.", "Ellipse centered at (h,k): (x−h)²/a²+(y−k)²/b²=1 for a horizontal major axis when a>b.", "Hyperbola horizontal form: (x−h)²/a²−(y−k)²/b²=1; asymptotes guide its branches.", "For a parabola, the focus and directrix are located a distance |p| from the vertex.", "A conic fit is a mathematical description; validate it against the physical geometry and measurement accuracy."],
-      ["For x²=8y, 4p=8 so p=2; vertex is (0,0), focus (0,2), directrix y=−2.", "For x²/25+y²/9=1, center is (0,0), horizontal semi-major axis is 5, and semi-minor axis is 3.", "For x²/9−y²/4=1, vertices are (±3,0) and asymptotes are y=±(2/3)x."],
-      ["OpenStax, Precalculus, conic sections."])
+      `PARABOLAS, ELLIPSES, AND HYPERBOLAS
+
+Conic sections are curves produced by intersecting a plane with a double cone. The main conics are circles, parabolas, ellipses, and hyperbolas. Their equations describe geometric relationships and can model reflectors, orbits, trajectories, and some location systems. The standard form of a conic reveals its center or vertex, orientation, and scale.
+
+A parabola is the set of points equally distant from a fixed point called the focus and a fixed line called the directrix. A vertical parabola can be written (x−h)²=4p(y−k), while a horizontal parabola can be written (y−k)²=4p(x−h). The vertex is (h,k). The sign of p determines the opening direction, and |p| is the distance from the vertex to the focus and from the vertex to the directrix.
+
+An ellipse is the set of points for which the sum of distances to two foci is constant. In standard form, a horizontal ellipse is (x−h)²/a²+(y−k)²/b²=1 with a>b. Its center is (h,k), its horizontal semi-major axis is a, and its vertical semi-minor axis is b. For a vertical major axis, the denominators switch positions. The focal distance satisfies c²=a²−b².
+
+A hyperbola is the set of points for which the absolute difference of distances to two foci is constant. A horizontal hyperbola has form (x−h)²/a²−(y−k)²/b²=1. Its center is (h,k), and its vertices lie a distance a to the left and right of the center. Its asymptotes are y−k=±(b/a)(x−h). A vertical hyperbola has the positive and negative terms reversed.
+
+To identify a conic from an equation, arrange the terms, complete the square where needed, and compare the result with a standard form. The signs and denominators matter. An ellipse has two positive squared terms added; a hyperbola has one positive and one negative squared term; a parabola has only one squared variable in its standard orientation.
+
+Conics appear in engineering in several ways. A parabolic reflector can direct waves or light toward a focus. A parabolic trajectory is an idealized projectile path when gravity is constant and air resistance is neglected. Ellipses describe some orbital paths, while hyperbolas can appear in time-difference location methods. These models should not be treated as exact descriptions without checking physical assumptions and measurement accuracy.`,
+      ["Vertical parabola: (x−h)²=4p(y−k); horizontal parabola: (y−k)²=4p(x−h).", "For a parabola, vertex is (h,k); the focus and directrix are |p| from the vertex in opposite directions.", "Horizontal ellipse: (x−h)²/a²+(y−k)²/b²=1 with a>b; focal relation c²=a²−b².", "Horizontal hyperbola: (x−h)²/a²−(y−k)²/b²=1; asymptotes are y−k=±(b/a)(x−h).", "Complete squares and compare signs and denominators to identify the conic and its orientation.", "Conic models are idealizations and must be checked against the real geometry and physical assumptions."],
+      [],
+      ["OpenStax, Precalculus, conic sections.", "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus, analytic geometry."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Find parabola features", problem: "For x²=8y, find the vertex, focus, directrix, and opening direction.", solution: ["Compare with x²=4py. Thus 4p=8 and p=2.", "The vertex is (0,0).", "The focus is (0,p)=(0,2).", "The directrix is y=−p=−2. Since p is positive, the parabola opens upward."] },
+          { title: "Example 2 — Identify an ellipse", problem: "For x²/25+y²/9=1, identify the center, semi-major axis, semi-minor axis, and foci.", solution: ["The center is (0,0).", "The larger denominator is 25 under x², so the major axis is horizontal with a=5 and b=3.", "Compute c²=a²−b²=25−9=16, so c=4.", "The foci are (−4,0) and (4,0)."] },
+          { title: "Example 3 — Identify a hyperbola", problem: "For x²/9−y²/4=1, find the vertices and asymptotes.", solution: ["The center is (0,0), a=3, and b=2.", "The positive x-term means the hyperbola opens left and right.", "Vertices are (−3,0) and (3,0).", "Asymptotes are y=±(b/a)x=±(2/3)x."] }
+        ],
+        applications: ["Parabolic reflectors use the focus property to direct light, radio waves, or sound.", "Idealized projectile trajectories are parabolic when acceleration is constant and air resistance is neglected.", "Elliptical and hyperbolic curves appear in orbital models and some navigation or location methods."],
+        practiceExercises: ["For (x−1)²=12(y+2), find vertex, p, focus, directrix, and opening direction.", "For (x−2)²/36+(y+1)²/16=1, find center, semi-axes, and foci.", "For (y−3)²/4−(x+1)²/9=1, identify center, orientation, vertices, and asymptotes.", "Explain the physical assumption that makes a projectile trajectory approximately parabolic."],
+        answerKey: ["Vertex (1,−2); 4p=12 so p=3; focus (1,1); directrix y=−5; opens upward.", "Center (2,−1); a=6 horizontal and b=4 vertical; c=√(36−16)=√20=2√5. Foci (2±2√5,−1).", "Center (−1,3); vertical hyperbola with a=2 and b=3; vertices (−1,1) and (−1,5); asymptotes y−3=±(2/3)(x+1).", "The model assumes constant gravitational acceleration and neglects air resistance and other forces that would alter the path."]
+      }
+    )
   ],
   "Vectors and components": [
     makeSection("Chapter 6.1 — Scalars, vectors, and vector notation",
