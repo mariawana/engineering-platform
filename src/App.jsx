@@ -486,33 +486,7 @@ function App() {
 
   return (
     <>
-      <Dashboard />
-
-      <div className="relative z-[60] flex justify-end px-4 pt-4">
-        <button
-          onClick={() => setShowAccountMenu(!showAccountMenu)}
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/30 bg-[#101827] font-bold text-cyan-300 shadow-lg"
-          title="Account menu"
-        >
-          {session.user.email?.charAt(0).toUpperCase() || "U"}
-        </button>
-
-        {showAccountMenu && (
-          <div className="absolute right-0 mt-2 w-64 rounded-xl border border-white/10 bg-[#101827] p-3 shadow-2xl">
-            <p className="break-all border-b border-white/10 px-2 pb-3 text-xs text-slate-400">
-              {session.user.email}
-            </p>
-
-            <button
-              onClick={handleLogout}
-              className="mt-2 flex w-full items-center gap-2 rounded-lg px-3 py-3 text-sm text-red-300 hover:bg-red-400/10"
-            >
-              <LogOut size={17} />
-              Sign out
-            </button>
-          </div>
-        )}
-      </div>
+      <Dashboard accountEmail={session.user.email} onSignOut={handleLogout} />
     </>
   );
 }
