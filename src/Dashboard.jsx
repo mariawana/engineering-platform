@@ -3,6 +3,7 @@ import { supabase } from './lib/supabase'
 import StudyHubAI from './components/StudyHubAI'
 import DisciplineToolsWorkspace from './components/DisciplineToolsWorkspace'
 import EngineeringProblemSolver from './components/EngineeringProblemSolver'
+import MathLab from './components/MathLab'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
 import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
 import { buildComprehensiveLesson } from './data/comprehensiveLessonEngine'
@@ -12,7 +13,7 @@ import { getEngineeringMathematics1Chapter, getEngineeringMathematics1BookPart, 
 import { getDisciplineFoundationLesson, getDisciplineFoundationBook } from './data/disciplineFoundationBooks'
 import { getAdditionalEngineeringLesson, getAdditionalEngineeringBook } from './data/additionalEngineeringTextbooks'
 import {
-  LayoutDashboard, Calculator, BookOpen, ClipboardList, Building2, Ruler,
+  LayoutDashboard, Calculator, BookOpen, ClipboardList, Building2, Ruler, PencilLine,
   FolderKanban, Settings, Search, Bell, Menu, HardHat, ArrowUpRight,
   Activity, Layers, ChartNoAxesCombined, Cpu, Zap, Factory, FlaskConical,
   Cog, CircuitBoard, ArrowLeft, Upload, Download, Trash2, FileText,
@@ -129,6 +130,7 @@ const fields = [
 const modules = [
   { name: 'Calculators', desc: 'Solve and convert engineering measurements', icon: Calculator },
   { name: 'StudyHub', desc: 'Lessons, flashcards, quizzes and formulas', icon: BookOpen },
+  { name: 'Math Lab', desc: 'Traditional mathematics and manual step-by-step calculations', icon: PencilLine },
   { name: 'My Materials', desc: 'Upload and organize study files', icon: FileText },
   { name: 'Projects', desc: 'Organize projects, tasks and progress', icon: ClipboardList },
   { name: 'Engineering Analysis', desc: 'Work with technical equations and references', icon: Activity },
@@ -166,6 +168,7 @@ const navigation = [
   { name: 'Calculators', icon: Calculator, group: 'Tools' },
   { name: 'Engineering Problem Solver', icon: ClipboardList, group: 'Tools' },
   { name: 'StudyHub', icon: BookOpen, group: 'Learning' },
+  { name: 'Math Lab', icon: PencilLine, group: 'Learning' },
   { name: 'CE Board Exam Resources', icon: ClipboardList, group: 'Learning' },
   { name: 'My Materials', icon: FileText, group: 'Learning' },
   { name: 'Projects', icon: FolderKanban, group: 'Workspace' },
@@ -4626,6 +4629,7 @@ function App({ accountEmail, onSignOut }) {
           {active === 'Calculators' && <CalculatorWorkspace />}
           {active === 'Engineering Problem Solver' && <EngineeringProblemSolver />}
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
+          {active === 'Math Lab' && <MathLab />}
           {active === 'CE Board Exam Resources' && <CEBoardExamResourcesWorkspace />}
           {active === 'My Materials' && <MaterialsWorkspace />}
           {active === 'Projects' && <ProjectsWorkspace />}
