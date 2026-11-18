@@ -531,42 +531,375 @@ The inverse is reliable only when the original relationship is sufficiently one-
   ],
   "Trigonometric functions and identities": [
     makeSection("Chapter 3.1 — Angles, radians, and the unit circle",
-      "Trigonometry connects angles to ratios and coordinates. It is used in surveying, statics, navigation, rotating machinery, wave analysis, and signal processing. An angle can be measured in degrees or radians. Radians are especially important in calculus and rotational kinematics because the radian measure relates arc length directly to radius.",
-      ["One complete revolution is 360° or 2π radians. Convert degrees to radians by multiplying by π/180; convert radians to degrees by multiplying by 180/π.", "For a circle of radius r and central angle θ in radians, arc length s=rθ. Sector area is A=(1/2)r²θ.", "On the unit circle, a point at angle θ has coordinates (cosθ,sinθ).", "Angles are coterminal when they differ by an integer multiple of 2π (or 360°).", "In engineering calculations, confirm whether a calculator is in degree or radian mode before evaluating trigonometric expressions."],
-      ["Convert 150°: 150(π/180)=5π/6 rad.", "A wheel radius is 0.25 m and rotates through 3 rad. Arc length s=0.25(3)=0.75 m.", "A point at θ=π/3 on the unit circle is (1/2,√3/2)."],
-      ["OpenStax, Precalculus, radians and the unit circle."]),
+      `ANGLES, RADIAN MEASURE, AND THE UNIT CIRCLE
+
+An angle describes a rotation between two rays with a common endpoint. The initial side is the ray from which rotation begins, and the terminal side is the ray after rotation. Positive angles are conventionally measured counterclockwise and negative angles clockwise. In engineering, angles describe force directions, machine rotation, survey bearings, slopes, oscillation phase, and the orientation of components.
+
+Degrees divide one complete revolution into 360 equal parts. Radians measure an angle through the ratio of arc length to radius. If a circle has radius r and an arc of length s, the central angle in radians is θ=s/r. Therefore s=rθ. One full revolution has arc length 2πr, so its angle is 2π radians. This gives the equivalence 360°=2π rad and 180°=π rad.
+
+To convert degrees to radians, multiply by π/180. To convert radians to degrees, multiply by 180/π. For example, 150° becomes 150π/180=5π/6 radians. A value in radians is dimensionless in the mathematical sense because it is a ratio of two lengths, although the label rad is retained to communicate angular meaning.
+
+The unit circle is a circle of radius one centered at the origin. An angle θ measured from the positive x-axis intersects the unit circle at the point (cosθ,sinθ). This definition extends sine and cosine beyond acute angles in right triangles. It also explains why the signs of sine and cosine depend on the quadrant.
+
+Coterminal angles have the same initial and terminal sides. They differ by a full number of revolutions: θ+2πk radians or θ+360°k, where k is an integer. Coterminal angles are useful when a rotating shaft completes several revolutions but has the same final orientation.
+
+Arc length and sector area formulas require radians. For a central angle θ, arc length is s=rθ and sector area is A=(1/2)r²θ. Substituting degrees directly into these formulas without conversion produces an incorrect result. Always confirm the angular unit before calculating.
+
+In engineering calculations, calculators may operate in degree or radian mode. A trigonometric value can be wrong by a large amount if the mode does not match the input. Record the angle unit in the working and check the calculator setting before evaluating sine, cosine, or tangent.`,
+      [
+        "A complete revolution is 360°=2π radians; a half revolution is 180°=π radians.",
+        "Degree-to-radian conversion: θ_rad=θ_deg(π/180). Radian-to-degree conversion: θ_deg=θ_rad(180/π).",
+        "For θ in radians, arc length s=rθ and sector area A=(1/2)r²θ.",
+        "On the unit circle, the terminal point is (cosθ,sinθ). This defines sine and cosine for all real angles.",
+        "Coterminal angles differ by 2πk radians or 360°k, where k is an integer.",
+        "Use radians in arc-length and sector-area formulas and verify the calculator angle mode."
+      ],
+      [],
+      ["OpenStax, Precalculus, radians and the unit circle.", "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus, trigonometric functions."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Convert degrees to radians", problem: "Convert 225° to radians.", solution: ["Multiply by π/180: 225°(π/180°).", "Reduce 225/180 to 5/4.", "The result is 5π/4 radians."] },
+          { title: "Example 2 — Find arc length", problem: "A pulley has radius 0.18 m and rotates through 2.5 radians. Find the distance traveled by a point on its rim.", solution: ["Use s=rθ because the angle is already in radians.", "Substitute s=0.18(2.5).", "The arc length is 0.45 m."] },
+          { title: "Example 3 — Find a coterminal angle", problem: "Give a positive coterminal angle for −π/3.", solution: ["Add one full revolution, 2π: −π/3+2π.", "Write 2π as 6π/3: (−π+6π)/3=5π/3.", "A positive coterminal angle is 5π/3."] }
+        ],
+        applications: [
+          "Rotational machinery uses angular displacement to relate shaft rotation to the linear distance traveled by a point on its circumference.",
+          "Surveying and navigation use angular measurements to establish directions and bearings.",
+          "Signal analysis uses radians to express phase in periodic electrical and mechanical systems."
+        ],
+        practiceExercises: [
+          "Convert 315° to radians.",
+          "Convert 7π/6 radians to degrees.",
+          "A wheel of radius 0.4 m rotates through 1.75 rad. Find the arc length.",
+          "Find a positive coterminal angle for −5π/4.",
+          "Find the sector area for radius 3 m and central angle 2π/3 rad."
+        ],
+        answerKey: [
+          "315π/180=7π/4 radians.",
+          "(7π/6)(180/π)=210°.",
+          "s=rθ=0.4(1.75)=0.70 m.",
+          "Add 2π: −5π/4+8π/4=3π/4.",
+          "A=(1/2)r²θ=(1/2)(9)(2π/3)=3π m², approximately 9.425 m²."
+        ]
+      }
+    ),
     makeSection("Chapter 3.2 — Sine, cosine, tangent, and right triangles",
-      "For a right triangle and an acute angle θ, sine is opposite over hypotenuse, cosine is adjacent over hypotenuse, and tangent is opposite over adjacent. These ratios describe direction and component relationships. The ratios extend to all real angles through the unit circle, where signs depend on the quadrant.",
-      ["sinθ=y/r and cosθ=x/r on a circle of radius r; tanθ=sinθ/cosθ when cosθ≠0.", "Reciprocal functions: cscθ=1/sinθ, secθ=1/cosθ, cotθ=1/tanθ where defined.", "The Pythagorean identity is sin²θ+cos²θ=1. Dividing by cos²θ gives 1+tan²θ=sec²θ.", "Quadrant signs: sine is positive in I and II; cosine in I and IV; tangent in I and III.", "For a vector magnitude F at angle θ measured from +x, Fx=Fcosθ and Fy=Fsinθ. If the angle is measured from another axis, adapt the component definitions."],
-      ["A 10 kN force acts 30° above +x. Fx=10cos30°=8.66 kN; Fy=10sin30°=5.00 kN.", "A right triangle has opposite side 3 and hypotenuse 5. sinθ=3/5; adjacent side is 4, so cosθ=4/5 and tanθ=3/4.", "Check: (3/5)²+(4/5)²=9/25+16/25=1."],
-      ["OpenStax, Precalculus, trigonometric functions."]),
+      `SINE, COSINE, TANGENT, AND RIGHT-TRIANGLE APPLICATIONS
+
+Trigonometric ratios connect an angle to side lengths in a right triangle. For an acute angle θ, sine is the opposite side divided by the hypotenuse, cosine is the adjacent side divided by the hypotenuse, and tangent is the opposite side divided by the adjacent side. The hypotenuse is always the side opposite the right angle and is the longest side.
+
+The mnemonic SOH-CAH-TOA summarizes the ratios, but the labels opposite and adjacent depend on the angle being considered. The same physical side may be opposite one acute angle and adjacent to the other. Identify the reference angle before selecting a ratio.
+
+The ratios can be used to find missing sides or angles. If the angle and hypotenuse are known, sine or cosine may be used to determine a leg. If two legs are known, tangent can determine an acute angle. Inverse trigonometric functions, such as sin⁻¹, cos⁻¹, and tan⁻¹, return an angle from a ratio. Calculator mode must match the angle unit expected in the answer.
+
+The unit-circle definitions extend these ratios to angles outside a right triangle. For a point (x,y) on a circle of radius r, cosθ=x/r and sinθ=y/r. Tangent is sinθ/cosθ when cosine is nonzero. This explains the signs in the four quadrants. Sine is positive above the x-axis, cosine is positive to the right of the y-axis, and tangent is positive where sine and cosine have the same sign.
+
+The reciprocal functions are cosecant, secant, and cotangent. They are defined as cscθ=1/sinθ, secθ=1/cosθ, and cotθ=1/tanθ where the denominators are nonzero. The Pythagorean identity sin²θ+cos²θ=1 follows from x²+y²=1 on the unit circle. Dividing by cos²θ gives 1+tan²θ=sec²θ where cosine is nonzero.
+
+A force vector can be resolved into perpendicular components using trigonometry. If a force F makes angle θ measured counterclockwise from the positive x-axis, then Fx=Fcosθ and Fy=Fsinθ. If the angle is measured from the vertical axis or another reference direction, the component relationships must be adjusted. The signs must reflect the actual direction of the vector.
+
+Trigonometry is also used in surveying, ramp design, roof geometry, cable analysis, and navigation. A calculated ratio is only as useful as the geometric model behind it. Confirm that the triangle is right-angled when using right-triangle ratios, identify the reference angle, and check whether the result is physically reasonable.`,
+      [
+        "For a right triangle: sinθ=opposite/hypotenuse, cosθ=adjacent/hypotenuse, and tanθ=opposite/adjacent.",
+        "On a circle of radius r: sinθ=y/r and cosθ=x/r. Tangent is sinθ/cosθ when cosine is nonzero.",
+        "Reciprocal identities: cscθ=1/sinθ, secθ=1/cosθ, and cotθ=1/tanθ where defined.",
+        "Pythagorean identity: sin²θ+cos²θ=1. Derived identity: 1+tan²θ=sec²θ.",
+        "For a vector measured from +x, Fx=Fcosθ and Fy=Fsinθ. Recheck signs and reference direction.",
+        "Inverse trigonometric functions return an angle from a known ratio; calculator mode and quadrant must be checked."
+      ],
+      [],
+      ["OpenStax, Precalculus, right-triangle trigonometry and unit-circle definitions.", "Hibbeler, Engineering Mechanics: Statics, force components and vector resolution."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Find a missing side", problem: "A right triangle has hypotenuse 13 cm and an acute angle of 30°. Find the side opposite the angle.", solution: ["Use sine: sin30°=opposite/13.", "Since sin30°=0.5, opposite=13(0.5).", "The opposite side is 6.5 cm."] },
+          { title: "Example 2 — Resolve a force into components", problem: "A 10 kN force acts 30° above the positive x-axis. Find its components.", solution: ["Horizontal component: Fx=10cos30°=10(0.8660)=8.66 kN.", "Vertical component: Fy=10sin30°=10(0.5)=5.00 kN.", "Both components are positive because the force points right and upward.", "Check magnitude: √(8.66²+5.00²)≈10 kN."] },
+          { title: "Example 3 — Determine an angle", problem: "A ramp rises 1.2 m over a horizontal run of 4.5 m. Find its angle above horizontal.", solution: ["Use tangent: tanθ=opposite/adjacent=1.2/4.5.", "θ=tan⁻¹(0.2667).", "The angle is approximately 14.93° above horizontal."] }
+        ],
+        applications: [
+          "Statics resolves applied forces into horizontal and vertical components before applying equilibrium equations.",
+          "Surveying uses trigonometric ratios to estimate height, horizontal distance, and slope from measured angles and lengths.",
+          "Civil and mechanical design use trigonometry to determine ramp slopes, roof geometry, cable directions, and machine linkages."
+        ],
+        practiceExercises: [
+          "A right triangle has hypotenuse 20 m and angle 40°. Find the opposite and adjacent sides.",
+          "Resolve a 25 kN force at 60° above +x into components.",
+          "A right triangle has opposite side 7 and adjacent side 24. Find tanθ and the hypotenuse.",
+          "A cable rises 3 m over a horizontal distance of 8 m. Find its angle above horizontal.",
+          "Explain why a force angle measured from the vertical axis changes which component uses sine and which uses cosine."
+        ],
+        answerKey: [
+          "Opposite=20sin40°≈12.86 m; adjacent=20cos40°≈15.32 m.",
+          "Fx=25cos60°=12.5 kN; Fy=25sin60°≈21.65 kN.",
+          "tanθ=7/24. Hypotenuse=√(7²+24²)=25.",
+          "θ=tan⁻¹(3/8)≈20.56°.",
+          "Sine and cosine are defined relative to the selected reference angle. Changing the reference axis changes which side is opposite and which is adjacent; draw the vector and label its components first."
+        ]
+      }
+    ),
     makeSection("Chapter 3.3 — Graphs, period, amplitude, and phase",
-      "Sine and cosine model periodic behavior. A basic sine wave repeats every 2π radians, has amplitude 1, and ranges from −1 to 1. Engineering signals often have an amplitude, frequency, phase shift, and vertical offset. These parameters describe the scale, repetition rate, and timing of an oscillation.",
-      ["For y=A sin(B(x−C))+D, amplitude is |A|, period is 2π/|B|, phase shift is C, and vertical shift is D.", "Frequency in cycles per second is f=1/T, where T is period in seconds; angular frequency is ω=2πf in rad/s.", "A negative amplitude reflects the wave across its midline; the midline is y=D.", "A phase shift changes where the cycle begins but does not change amplitude or period.", "Use consistent units: if time is in seconds and ω is rad/s, the argument ωt is dimensionless."],
-      ["For y=3sin(2t−π/2)+1, amplitude=3, period=2π/2=π, phase shift=(π/2)/2=π/4 to the right, and midline y=1.", "A signal has period 0.02 s. Its frequency is 1/0.02=50 Hz.", "If f=60 Hz, ω=2π(60)=120π≈377 rad/s."],
-      ["OpenStax, Precalculus, trigonometric graphs."]),
+      `TRIGONOMETRIC GRAPHS, PERIOD, AMPLITUDE, AND PHASE
+
+Periodic behavior repeats after a fixed interval. Rotating shafts, alternating current, vibration, sound, and seasonal patterns can often be modeled using sine and cosine functions. The basic functions y=sin x and y=cos x have amplitude 1, midline y=0, and period 2π radians. Their values remain between −1 and 1.
+
+A common sinusoidal model is y=A sin(B(x−C))+D. The amplitude is |A|, which measures the maximum distance from the midline to a peak or trough. The midline is y=D. The period is 2π/|B| when x is measured in radians. The horizontal phase shift is C to the right when C is positive. A negative A reflects the wave across its midline.
+
+Frequency describes the number of complete cycles per unit time. If the period is T seconds, frequency is f=1/T hertz. Angular frequency is ω=2πf radians per second. In a time model such as y=A sin(ωt+φ)+D, the argument must be dimensionless; ω therefore has units rad/s and t has units seconds.
+
+The phase constant φ determines the starting position in the cycle. Two signals can have the same amplitude and frequency but different phases. A phase difference can describe a time delay between voltage and current, or between the motion of two connected components. A phase shift changes timing, not amplitude or period.
+
+When graphing a sinusoid, identify the midline, amplitude, period, and phase shift before plotting. One full cycle can be marked at quarter-period intervals. For a sine curve with no phase shift, the key points are midline crossing, maximum, midline crossing, minimum, and return to the midline. Cosine begins at a maximum when its amplitude is positive.
+
+Engineering signals may include noise, harmonics, offsets, and changing amplitude. A single sinusoid is a simplified model. Compare it with measured data and state the interval over which the model is suitable. Use radians or degrees consistently and label time and amplitude units on the graph.`,
+      [
+        "For y=A sin(B(x−C))+D, amplitude=|A|, period=2π/|B|, phase shift=C, and midline y=D.",
+        "Period T is the time for one complete cycle; frequency f=1/T in hertz.",
+        "Angular frequency ω=2πf in rad/s. In y=A sin(ωt+φ)+D, ωt+φ is an angular argument.",
+        "A phase shift changes the timing of a cycle. A vertical shift changes the midline.",
+        "A negative amplitude reflects the wave across its midline; it does not change the period.",
+        "Use a sinusoidal model only when periodic behavior and the assumed constant amplitude/frequency are reasonable."
+      ],
+      [],
+      ["OpenStax, Precalculus, trigonometric graphs and transformations.", "Alexander and Sadiku, Fundamentals of Electric Circuits, sinusoidal signals and phase."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Read sinusoidal parameters", problem: "For y=3sin(2t−π/2)+1, identify amplitude, period, phase shift, and midline.", solution: ["Amplitude is |3|=3.", "B=2, so period=2π/2=π.", "Rewrite 2t−π/2=2(t−π/4), so the phase shift is π/4 to the right.", "The vertical shift is 1, so the midline is y=1."] },
+          { title: "Example 2 — Find frequency from period", problem: "A vibration has period 0.025 s. Find frequency and angular frequency.", solution: ["Frequency f=1/T=1/0.025=40 Hz.", "Angular frequency ω=2πf=80π rad/s.", "Numerically, ω≈251.33 rad/s."] },
+          { title: "Example 3 — Determine a time delay from phase", problem: "Two 50 Hz signals have a phase difference of π/3 radians. Find the equivalent time shift.", solution: ["Angular frequency is ω=2πf=100π rad/s.", "Time shift Δt=phase difference/ω=(π/3)/(100π).", "Cancel π: Δt=1/300 s≈0.00333 s, or 3.33 ms."] }
+        ],
+        applications: [
+          "AC voltage and current are represented by sinusoids; phase difference is important in power calculations.",
+          "Vibration analysis uses amplitude, frequency, and phase to characterize machine motion and identify operating conditions.",
+          "Rotating machinery and wave propagation use periodic models to relate angular speed, cycle time, and measured displacement."
+        ],
+        practiceExercises: [
+          "For y=−4cos(3x)+2, state amplitude, period, midline, and reflection.",
+          "A signal completes 25 cycles in one second. Find its period and angular frequency.",
+          "Find the period of y=5sin(πt/2).",
+          "A 60 Hz signal has phase angle π/6. Find the equivalent time shift relative to zero phase.",
+          "Explain the difference between amplitude and vertical shift in a sinusoidal model."
+        ],
+        answerKey: [
+          "Amplitude 4; period 2π/3; midline y=2; negative amplitude reflects the cosine across the midline.",
+          "f=25 Hz, T=1/25=0.04 s, ω=2π(25)=50π≈157.08 rad/s.",
+          "B=π/2, so T=2π/(π/2)=4 time units.",
+          "ω=2π(60)=120π; Δt=(π/6)/(120π)=1/720 s≈1.389 ms.",
+          "Amplitude measures the maximum distance from the midline; vertical shift sets the midline's height."
+        ]
+      }
+    ),
     makeSection("Chapter 3.4 — Trigonometric identities and equations",
-      "Identities are equations true for every value in the common domain. They are used to simplify expressions, prove equivalence, and solve trigonometric equations. The most reliable strategy is to transform one side at a time using identities whose conditions are satisfied; avoid dividing by an expression that may be zero unless those cases are checked separately.",
-      ["Fundamental identity: sin²θ+cos²θ=1. Derived identities include 1+tan²θ=sec²θ and 1+cot²θ=csc²θ.", "Even-odd identities: cos(−θ)=cosθ and sin(−θ)=−sinθ.", "Addition formulas: sin(a±b)=sin a cos b ± cos a sin b; cos(a±b)=cos a cos b ∓ sin a sin b.", "Double-angle formulas: sin2θ=2sinθcosθ; cos2θ=cos²θ−sin²θ=1−2sin²θ=2cos²θ−1.", "When solving over an interval, list all solutions in that interval and account for periodicity."],
-      ["Simplify (1−cos²θ)/sinθ. By the Pythagorean identity, numerator=sin²θ; expression=sinθ for sinθ≠0.", "Solve sinθ=1/2 on [0,2π): θ=π/6 and 5π/6.", "Verify sin(π/3+π/6)=sin(π/2)=1 using the addition formula."],
-      ["OpenStax, Precalculus, trigonometric identities and equations."])
+      `TRIGONOMETRIC IDENTITIES AND EQUATIONS
+
+An identity is an equality that is true for every value in the common domain of the expressions. A trigonometric equation is an equality that is true only for selected angle values. Identities are used to simplify expressions, derive equivalent formulas, and solve equations. The distinction matters: proving an identity means showing that both sides agree wherever defined, while solving an equation means finding all angles that satisfy it.
+
+The fundamental Pythagorean identity is sin²θ+cos²θ=1. It follows from the unit-circle equation x²+y²=1 when x=cosθ and y=sinθ. Dividing by cos²θ gives 1+tan²θ=sec²θ, provided cosθ is not zero. Dividing by sin²θ gives 1+cot²θ=csc²θ, provided sinθ is not zero. These conditions matter because division by zero is undefined.
+
+Even-odd identities describe behavior under negative angles: cos(−θ)=cosθ, while sin(−θ)=−sinθ. Addition and subtraction formulas express a trigonometric function of a combined angle using functions of the separate angles. For example, sin(a+b)=sin a cos b+cos a sin b. These formulas are useful when angles are not special angles or when a rotation is composed of multiple rotations.
+
+Double-angle formulas are special cases of the addition formulas: sin2θ=2sinθcosθ and cos2θ=cos²θ−sin²θ. The cosine formula can also be written as 1−2sin²θ or 2cos²θ−1. These alternate forms are selected to match the expression being simplified.
+
+To solve a trigonometric equation, first isolate the trigonometric function when possible. Use known unit-circle values or inverse trigonometric functions to find a reference angle. Then determine every quadrant in which the function has the required sign. If the interval includes more than one revolution, include all coterminal solutions in the interval.
+
+A common error is to divide both sides by a trigonometric expression that might be zero. That can remove valid solutions. Another error is to report only the principal value from an inverse trigonometric function when the equation has multiple solutions. Check all candidates in the original equation and respect the specified interval.
+
+Trigonometric identities are also used in engineering to transform wave equations, resolve rotating vectors, and simplify expressions in alternating-current analysis. Keep angle units consistent, state domain restrictions, and avoid applying an identity where one of its expressions is undefined.`,
+      [
+        "Fundamental identity: sin²θ+cos²θ=1.",
+        "Derived identities: 1+tan²θ=sec²θ and 1+cot²θ=csc²θ, on domains where the denominators are nonzero.",
+        "Even-odd identities: cos(−θ)=cosθ and sin(−θ)=−sinθ.",
+        "Addition identities: sin(a±b)=sin a cos b±cos a sin b; cos(a±b)=cos a cos b∓sin a sin b.",
+        "Double-angle identities: sin2θ=2sinθcosθ and cos2θ=cos²θ−sin²θ.",
+        "When solving equations on a specified interval, include every solution and verify candidates in the original equation."
+      ],
+      [],
+      ["OpenStax, Precalculus, trigonometric identities and equations.", "Stewart, Redlin, and Watson, Precalculus: Mathematics for Calculus, trigonometric identities."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Simplify using a Pythagorean identity", problem: "Simplify (1−cos²θ)/sinθ and state the restriction.", solution: ["Use sin²θ+cos²θ=1, so 1−cos²θ=sin²θ.", "The expression becomes sin²θ/sinθ.", "Cancel one factor of sinθ to obtain sinθ.", "The original denominator requires sinθ≠0."] },
+          { title: "Example 2 — Solve a sine equation on an interval", problem: "Solve sinθ=1/2 for 0≤θ<2π.", solution: ["The reference angle is π/6 because sin(π/6)=1/2.", "Sine is positive in Quadrants I and II.", "The solutions are θ=π/6 and θ=π−π/6=5π/6.", "Both values lie in the requested interval."] },
+          { title: "Example 3 — Apply a double-angle identity", problem: "If sinθ=3/5 and θ is in Quadrant I, find cos2θ.", solution: ["Use cos2θ=1−2sin²θ.", "Substitute sinθ=3/5: cos2θ=1−2(9/25).", "Calculate 1−18/25=7/25.", "Therefore cos2θ=7/25."] }
+        ],
+        applications: [
+          "Identities simplify sinusoidal expressions in electrical circuit analysis and signal processing.",
+          "Trigonometric equations determine angular positions or configurations that satisfy geometric and mechanical constraints.",
+          "Double-angle and addition identities support calculations involving combined rotations and phase relationships."
+        ],
+        practiceExercises: [
+          "Simplify (1−sin²θ)/cosθ and state the restriction.",
+          "Solve cosθ=−√2/2 on 0≤θ<2π.",
+          "Use a double-angle identity to find sin2θ when sinθ=3/5 and cosθ=4/5.",
+          "Expand sin(a+b) using the addition formula.",
+          "Explain why dividing an equation by sinθ may lose solutions when sinθ=0."
+        ],
+        answerKey: [
+          "1−sin²θ=cos²θ, so the expression simplifies to cosθ, with cosθ≠0 in the original expression.",
+          "Cosine is negative in Quadrants II and III; reference angle π/4. Solutions: 3π/4 and 5π/4.",
+          "sin2θ=2sinθcosθ=2(3/5)(4/5)=24/25.",
+          "sin(a+b)=sin a cos b+cos a sin b.",
+          "If sinθ=0, division by sinθ is undefined and those values may satisfy the original equation. They must be checked separately before dividing."
+        ]
+      }
+    )
   ],
   "Exponential and logarithmic functions": [
     makeSection("Chapter 4.1 — Exponential functions and their behavior",
-      "An exponential function has the form f(x)=abˣ, where a is a nonzero initial factor, b>0, and b≠1. The input appears in the exponent. Exponential models describe proportional growth or decay, compound interest, idealized population change, radioactive decay, and first-order system response. Their use assumes a constant proportional rate over the modeled interval.",
-      ["If b>1, the function grows as x increases; if 0<b<1, it decays.", "The natural exponential eˣ is especially useful because its derivative is itself and continuous proportional-rate models take the form y=y₀eᵏᵗ.", "For y=y₀eᵏᵗ, k has units of inverse time. Positive k represents growth; negative k represents decay.", "The doubling time for k>0 is ln2/k. The half-life for k<0 is ln2/|k|.", "An exponential model does not grow indefinitely in many real systems; capacity limits, changing conditions, and competing processes can invalidate it."],
-      ["A population begins at 500 and grows at 4% per year continuously. y=500e^(0.04t). At t=5, y≈500e^0.2≈610.7.", "A substance decays with k=−0.15 h⁻¹ from 80 g. After 4 h, y=80e^(−0.6)≈43.90 g.", "For k=0.08 day⁻¹, doubling time=ln2/0.08≈8.66 days."],
-      ["OpenStax, Precalculus, exponential functions."]),
+      `EXPONENTIAL FUNCTIONS AND THEIR BEHAVIOR
+
+An exponential function has the form f(x)=abˣ, where a is a nonzero initial factor, b is positive, and b is not equal to one. The variable appears in the exponent. This distinguishes exponential behavior from polynomial behavior, where the variable is raised to a fixed power. Exponential models are used for proportional growth and decay, compound interest, idealized population change, radioactive decay, and first-order system response.
+
+The value a is the output when x=0 because b⁰=1. The base b determines whether the function grows or decays as x increases. If b>1, the function increases. If 0<b<1, the function decreases. The graph of an exponential function with positive a remains above the x-axis and approaches zero in one direction without reaching it.
+
+The natural exponential function uses base e, where e is approximately 2.71828. It is written y=eˣ. Continuous proportional change is often modeled by y=y₀eᵏᵗ, where y₀ is the initial value, k is the continuous rate constant, and t is time. If k>0, the model grows; if k<0, it decays. The unit of k is inverse time, such as s⁻¹ or year⁻¹.
+
+Doubling time and half-life are useful interpretations. For growth with k>0, set 2y₀=y₀eᵏᵗ and solve t=ln2/k. For decay with k<0, set y₀/2=y₀eᵏᵗ and solve t=ln2/|k|. These formulas assume the same exponential rate continues throughout the interval.
+
+Exponential models can be useful over a limited range but should not be applied blindly. A population cannot grow without limit in a finite environment, and a chemical process may change rate as concentration, temperature, or available reactant changes. Engineers should compare the model with observed data and identify when its assumptions stop being reasonable.
+
+The exponent must be dimensionless. In y=y₀eᵏᵗ, the product kt has no physical unit because k has inverse-time units and t has time units. This dimensional check is an important way to detect an incorrect rate constant or time conversion.`,
+      [
+        "An exponential function has the form f(x)=abˣ, with a≠0, b>0, and b≠1.",
+        "For b>1, the function grows; for 0<b<1, it decays.",
+        "Continuous growth or decay: y=y₀eᵏᵗ, where k has units of inverse time.",
+        "For k>0, doubling time is ln2/k. For k<0, half-life is ln2/|k|.",
+        "The exponent must be dimensionless; convert time units to match the units of the rate constant.",
+        "Exponential models require a constant proportional rate and should be limited to a validated operating range."
+      ],
+      [],
+      ["OpenStax, Precalculus, exponential functions.", "Kreyszig, Advanced Engineering Mathematics, exponential models and differential equations."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Evaluate exponential growth", problem: "A quantity follows P(t)=500(1.04)^t. Find P(3).", solution: ["Substitute t=3: P(3)=500(1.04)³.", "Calculate (1.04)³≈1.124864.", "P(3)≈562.43 units.", "The model predicts about 562.43 units after three time periods."] },
+          { title: "Example 2 — Continuous decay", problem: "A sample begins at 80 g and decays according to M(t)=80e^(−0.15t), where t is in hours. Find the mass after 4 hours.", solution: ["Substitute t=4: M(4)=80e^(−0.6).", "Evaluate e^(−0.6)≈0.54881.", "M(4)≈80(0.54881)=43.90 g."] },
+          { title: "Example 3 — Find a doubling time", problem: "A continuously growing quantity has rate constant k=0.08 day⁻¹. Find its doubling time.", solution: ["Use t_d=ln2/k.", "Substitute t_d=0.693147/0.08.", "The doubling time is approximately 8.66 days."] }
+        ],
+        applications: [
+          "Radioactive decay and some chemical concentration models use exponential decay over defined conditions.",
+          "Continuous growth models estimate population, investment, or biological growth when the proportional rate is approximately constant.",
+          "First-order thermal, electrical, and fluid systems often show exponential approach toward or away from an equilibrium value."
+        ],
+        practiceExercises: [
+          "Evaluate f(t)=200(1.05)^t at t=4.",
+          "A sample of 120 g decays as M(t)=120e^(−0.2t). Find M(3).",
+          "Find the doubling time for k=0.06 year⁻¹.",
+          "Find the half-life for k=−0.12 hour⁻¹.",
+          "Explain why the product kt must be dimensionless in y=y₀eᵏᵗ."
+        ],
+        answerKey: [
+          "f(4)=200(1.05)^4≈243.10 units.",
+          "M(3)=120e^(−0.6)≈120(0.54881)=65.86 g.",
+          "t_d=ln2/0.06≈11.55 years.",
+          "t_1/2=ln2/0.12≈5.78 hours.",
+          "An exponential's exponent is a pure number. Since t has units of time, k must have reciprocal-time units so the units cancel."
+        ]
+      }
+    ),
     makeSection("Chapter 4.2 — Logarithms as inverse functions",
-      "A logarithm answers the question: to what exponent must a base be raised to produce a given positive number? The statement log_b(x)=y is equivalent to bʸ=x, where b>0, b≠1, and x>0. Logarithms convert multiplicative and exponential relationships into additive relationships and are useful for solving exponential equations and interpreting scales.",
-      ["log_b(1)=0 because b⁰=1. log_b(b)=1 because b¹=b.", "Product rule: log_b(MN)=log_b M+log_b N. Quotient rule: log_b(M/N)=log_b M−log_b N.", "Power rule: log_b(Mᵖ)=p log_b M. The arguments M and N must be positive in real logarithms.", "Change of base: log_b x = ln x/ln b. Common logarithm uses base 10; natural logarithm uses base e.", "The logarithm of a sum is not the sum of logarithms: log(M+N) cannot be split using the product rule."],
-      ["Evaluate log₂32: since 2⁵=32, the answer is 5.", "Expand log₃(9x²/y)=log₃9+2log₃x−log₃y, for x>0 and y>0; this equals 2+2log₃x−log₃y.", "Solve 10ˣ=250: x=log₁₀250=ln250/ln10≈2.3979."],
-      ["OpenStax, Precalculus, logarithmic functions and properties."]),
+      `LOGARITHMS AS INVERSE FUNCTIONS
+
+A logarithm answers the question: to what exponent must a base be raised to produce a given positive number? The statement log_b(x)=y is equivalent to bʸ=x, where b>0, b≠1, and x>0. The logarithm is the inverse operation of exponentiation. This relationship makes logarithms useful for solving equations in which the unknown appears in an exponent.
+
+The logarithm of one is zero because every valid base raised to zero equals one. The logarithm of the base itself is one because b¹=b. Logarithms with base 10 are called common logarithms and are often written log x. Logarithms with base e are natural logarithms and are written ln x. The natural logarithm is especially common in engineering models involving continuous growth, decay, and differential equations.
+
+Logarithm laws follow from exponent laws. The product rule states log_b(MN)=log_b M+log_b N. The quotient rule states log_b(M/N)=log_b M−log_b N. The power rule states log_b(Mᵖ)=p log_b M. In real-valued logarithms, every argument must be positive. A product rule does not permit a zero or negative argument.
+
+The change-of-base formula is log_b x=ln x/ln b. It allows a calculator with common or natural logarithm keys to evaluate logarithms in other bases. The denominator ln b must not be zero, which is why b cannot equal one.
+
+A frequent error is splitting a logarithm of a sum. There is no general identity log(M+N)=log M+log N. The product rule applies only to multiplication inside the logarithm. For example, log(2·5)=log2+log5, but log(2+5) cannot be split that way.
+
+Logarithmic scales appear in engineering and science. Decibels express ratios on a logarithmic scale, pH expresses hydrogen-ion activity logarithmically, and earthquake magnitude uses a logarithmic relationship. The exact formula and reference quantity must be known before interpreting a logarithmic value. A change of one unit on a logarithmic scale does not generally mean a simple one-unit physical change.
+
+The domain restriction is essential. For log(x−3), the argument requires x−3>0, so x>3. When solving a logarithmic equation, write these restrictions before manipulating the equation and check the final candidate in the original expression.`,
+      [
+        "Definition: log_b(x)=y if and only if bʸ=x, with b>0, b≠1, and x>0.",
+        "Product rule: log_b(MN)=log_b M+log_b N. Quotient rule: log_b(M/N)=log_b M−log_b N.",
+        "Power rule: log_b(Mᵖ)=p log_b M, where the logarithm arguments are valid.",
+        "Change of base: log_b x=ln x/ln b.",
+        "A real logarithm requires a positive argument. Logarithms do not distribute over addition.",
+        "Common logarithms use base 10; natural logarithms use base e."
+      ],
+      [],
+      ["OpenStax, Precalculus, logarithmic functions and properties.", "Kreyszig, Advanced Engineering Mathematics, logarithmic and exponential functions."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Evaluate a logarithm", problem: "Evaluate log₂32.", solution: ["Ask which exponent on 2 produces 32.", "Since 2⁵=32, log₂32=5."] },
+          { title: "Example 2 — Expand a logarithmic expression", problem: "Expand log₃(9x²/y), assuming x>0 and y>0.", solution: ["Apply the quotient rule: log₃(9x²)−log₃y.", "Apply the product and power rules: log₃9+log₃(x²)−log₃y.", "Simplify log₃9=2 and log₃(x²)=2log₃x.", "The result is 2+2log₃x−log₃y."] },
+          { title: "Example 3 — Change the base", problem: "Evaluate log₅20 using natural logarithms.", solution: ["Use log₅20=ln20/ln5.", "Substitute approximate values: 2.995732/1.609438.", "The result is approximately 1.8614."] }
+        ],
+        applications: [
+          "Decibel calculations use logarithms to express ratios of power or intensity.",
+          "pH uses a logarithmic definition to represent hydrogen-ion activity.",
+          "Natural logarithms convert exponential relationships into linear equations in time or another exponent variable."
+        ],
+        practiceExercises: [
+          "Evaluate log₃81.",
+          "Expand log₂(8x³/y), assuming x>0 and y>0.",
+          "Condense 2log₅x+log₅y into one logarithm.",
+          "Use change of base to evaluate log₇50 to four decimal places.",
+          "State the domain of h(x)=ln(5−2x)."
+        ],
+        answerKey: [
+          "log₃81=4 because 3⁴=81.",
+          "log₂8+3log₂x−log₂y=3+3log₂x−log₂y.",
+          "2log₅x=log₅(x²); adding gives log₅(x²y).",
+          "log₇50=ln50/ln7≈2.0102.",
+          "Require 5−2x>0, so x<2.5. Domain is (−∞,2.5)."
+        ]
+      }
+    ),
     makeSection("Chapter 4.3 — Solving exponential and logarithmic equations",
-      "Exponential equations contain the unknown in an exponent; logarithmic equations contain a logarithm of an expression involving the unknown. If both sides can be written with the same base, equate exponents. Otherwise, take logarithms of both sides. For logarithmic equations, state domain restrictions before solving and check candidates in the original equation.",
-      ["For aˣ=aʸ with a>0 and a≠1, x=y. If bases cannot be matched, apply ln to both sides.", "From eᵏᵗ=A, take natural logarithms: kt=ln A, so t=ln A/k, provided A>0 and k≠0.", "For log_b(f(x))=c, convert to f(x)=bᶜ and retain the requirement f(x)>0.", "When several logarithms appear, combine them only using valid product, quotient, or power rules.", "A candidate that makes any original logarithm argument zero or negative is extraneous."],
-      ["Solve 3^(2x−1)=27. Since 27=3³, 2x−1=3, so x=2.", "Solve ln(x−1)=2. Convert: x−1=e², so x=1+e². Domain x>1 is satisfied.", "A process variable follows C=100e^(−0.2t). Find t when C=40: 0.4=e^(−0.2t), ln0.4=−0.2t, t=−ln0.4/0.2≈4.58 time units."],
-      ["OpenStax, Precalculus, exponential and logarithmic equations."])
+      `SOLVING EXPONENTIAL AND LOGARITHMIC EQUATIONS
+
+An exponential equation contains the unknown in an exponent. A logarithmic equation contains a logarithm of an expression involving the unknown. The solution method depends on the structure. If both sides can be expressed using the same positive base other than one, equate the exponents. If the bases cannot be matched, take logarithms of both sides.
+
+For example, if 3^(2x−1)=27, rewrite 27 as 3³. Since the bases are equal and valid, 2x−1=3, giving x=2. If the equation is 5^x=17, the right side is not an integer power of 5, so take natural logarithms: x ln5=ln17 and x=ln17/ln5.
+
+For equations involving e, natural logarithms are especially convenient. If e^(kt)=A, take ln of both sides to obtain kt=ln A, then t=ln A/k. The quantity A must be positive because the real logarithm of a nonpositive number is undefined. Also, k must not be zero when dividing by k.
+
+A logarithmic equation can be converted to exponential form. If log_b(f(x))=c, then f(x)=b^c. The original argument restriction f(x)>0 still applies. When several logarithms appear, combine them using product, quotient, and power rules only when all arguments are valid.
+
+Checking solutions is essential because algebraic transformations may introduce candidates that violate the original domain. For example, if an equation contains ln(x−1), then x must be greater than one. Any candidate at or below one is invalid even if it satisfies a transformed equation.
+
+Some equations require numerical methods because they cannot be solved exactly using elementary algebra. In those cases, an engineer may use graphing, iteration, or numerical root-finding. The numerical result should include appropriate precision and a check by substitution or residual evaluation.
+
+Applications include estimating time for a decaying concentration to reach a threshold, finding the time required for a system to approach a target value, and solving for an input from a logarithmic measurement scale. Always state units and assumptions, and distinguish an exact algebraic answer from an approximate numerical estimate.`,
+      [
+        "If aˣ=aʸ for a>0 and a≠1, then x=y.",
+        "If bases cannot be matched, take logarithms of both sides and use log(aˣ)=x log a.",
+        "For eᵏᵗ=A, t=ln A/k, provided A>0 and k≠0.",
+        "For log_b(f(x))=c, convert to f(x)=bᶜ and retain the restriction f(x)>0.",
+        "Check every candidate in the original equation; invalid logarithm arguments create extraneous solutions.",
+        "Some exponential and logarithmic equations require numerical methods; report units, precision, and a substitution check."
+      ],
+      [],
+      ["OpenStax, Precalculus, exponential and logarithmic equations.", "Kreyszig, Advanced Engineering Mathematics, exponential and logarithmic equations."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Solve by matching bases", problem: "Solve 3^(2x−1)=27.", solution: ["Rewrite 27 as 3³.", "Equate exponents: 2x−1=3.", "Add 1 and divide by 2: x=2.", "Check: 3^(4−1)=3³=27."] },
+          { title: "Example 2 — Solve using natural logarithms", problem: "Solve 5^x=17.", solution: ["Take ln of both sides: ln(5^x)=ln17.", "Use the power rule: x ln5=ln17.", "Divide: x=ln17/ln5≈1.7604.", "Substitution gives 5^1.7604≈17, subject to rounding."] },
+          { title: "Example 3 — Solve a logarithmic equation", problem: "Solve ln(x−1)=2.", solution: ["The original domain requires x−1>0, so x>1.", "Convert to exponential form: x−1=e².", "Therefore x=1+e²≈8.3891.", "The result satisfies x>1, so it is valid."] },
+          { title: "Example 4 — Find a decay time", problem: "A concentration follows C(t)=100e^(−0.2t). Find the time when C=40.", solution: ["Set 40=100e^(−0.2t), then divide by 100: 0.4=e^(−0.2t).", "Take ln: ln0.4=−0.2t.", "Solve t=−ln0.4/0.2≈4.5815 time units.", "The positive time is consistent with a decaying quantity falling from 100 to 40."] }
+        ],
+        applications: [
+          "Exponential decay equations estimate when a contaminant or chemical concentration reaches a specified threshold.",
+          "Logarithmic equations convert sensor readings or logarithmic scales back into physical quantities.",
+          "Growth and response models use logarithms to solve for elapsed time or rate constants."
+        ],
+        practiceExercises: [
+          "Solve 2^(x+2)=32.",
+          "Solve 7^x=20 to four decimal places.",
+          "Solve log₃(x+4)=2 and state the domain restriction.",
+          "Solve ln(2x−1)=0.",
+          "A quantity follows A(t)=250e^(−0.1t). Find the time when A=100."
+        ],
+        answerKey: [
+          "32=2⁵, so x+2=5 and x=3.",
+          "x=ln20/ln7≈1.5390.",
+          "Domain x+4>0, so x>−4. Convert: x+4=3²=9, so x=5; valid.",
+          "Domain 2x−1>0, so x>0.5. Since ln(2x−1)=0, 2x−1=e⁰=1, so x=1; valid.",
+          "100=250e^(−0.1t), so 0.4=e^(−0.1t). ln0.4=−0.1t; t=−ln0.4/0.1≈9.1629 time units."
+        ]
+      }
+    )
   ],
   "Analytic geometry": [
     makeSection("Chapter 5.1 — Distance, midpoint, and coordinate geometry",
