@@ -2193,9 +2193,9 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const currentSubject = activeSubjects[subjectIndex] || activeSubjects[0] || currentField.subjects[0]
   const currentTopic = currentSubject[2][topicIndex] || currentSubject[2][0]
   const topicKey = `${fieldName}::${currentSubject[0]}::${currentTopic}`
-  const hasAuthoredTopic = Boolean(topicModule?.body)
   const lesson = makeLesson(fieldName, currentSubject, currentTopic)
   const topicModule = normalizeTopicLearningContent(buildTopicModule(fieldName, currentSubject, currentTopic, lesson, subLessonIndex))
+  const hasAuthoredTopic = Boolean(topicModule?.body)
   const authoredMathChapter = currentSubject[0] === 'Engineering Mathematics 1' ? engineeringMathematics1Textbook.chapters[currentTopic] : null
   const disciplineFoundationBook = getDisciplineFoundationBook(fieldName, currentSubject[0])
   const disciplineBookPart = disciplineFoundationBook ? Object.entries(disciplineFoundationBook.parts).find(([, chapters]) => chapters.some(chapter => chapter.title === currentTopic)) : null
