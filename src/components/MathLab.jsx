@@ -131,11 +131,66 @@ const lessons = [
 ]
 
 const practice = [
-  { prompt: 'Solve: 4x + 8 = 28', answer: '5', solution: 'Subtract 8 from both sides: 4x = 20. Divide by 4: x = 5.' },
-  { prompt: 'Evaluate: 2/3 + 1/6', answer: '5/6', solution: 'Use denominator 6: 2/3 = 4/6. Then 4/6 + 1/6 = 5/6.' },
-  { prompt: 'Differentiate: y = 5x² + 3x', answer: '10x+3', solution: 'Apply the power rule term by term: d(5x²)/dx = 10x and d(3x)/dx = 3.' },
-  { prompt: 'A rectangle is 8 m by 3 m. Find its area in m².', answer: '24', solution: 'Area = length × width = 8 × 3 = 24 m².' },
-  { prompt: 'Solve: x² - 7x + 12 = 0. Give the smaller root.', answer: '3', solution: 'Factor: (x - 3)(x - 4) = 0. The roots are 3 and 4; the smaller root is 3.' }
+  ...Array.from({ length: 10 }, (_, i) => {
+    const x = i + 2, a = i + 2, b = i + 3, result = a * x + b
+    return { topic: 'Linear equations', prompt: `Solve: ${a}x + ${b} = ${result}`, answer: String(x), solution: `Subtract ${b} from both sides: ${a}x = ${result - b}. Divide both sides by ${a}: x = ${x}. Check by substitution: ${a}(${x}) + ${b} = ${result}.` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const p = (i + 1) * 5, base = (i + 2) * 20, result = base * p / 100
+    return { topic: 'Percentages', prompt: `Find ${p}% of ${base}.`, answer: String(result), solution: `Convert the percentage to a decimal: ${p}/100 = ${p / 100}. Multiply by the base: ${base} × ${p / 100} = ${result}.` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const a = i + 2, b = (i + 1) * 3, total = a + b, share = (i + 1) * 10
+    return { topic: 'Ratios', prompt: `A quantity of ${total * share} units is divided in the ratio ${a}:${b}. Find the first share.`, answer: String(a * share), solution: `Total ratio parts = ${a} + ${b} = ${total}. One part = ${total * share}/${total} = ${share}. First share = ${a} × ${share} = ${a * share} units.` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const l = i + 3, w = i + 2, area = l * w
+    return { topic: 'Rectangle area', prompt: `A rectangle is ${l} m long and ${w} m wide. Find its area.`, answer: String(area), solution: `Formula: A = length × width. Substitute: A = ${l} × ${w} = ${area} m².` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const base = (i + 2) * 2, height = i + 3, area = base * height / 2
+    return { topic: 'Triangle area', prompt: `A triangle has a base of ${base} cm and a perpendicular height of ${height} cm. Find its area in cm².`, answer: String(area), solution: `Formula: A = ½bh. Substitute: A = ½(${base})(${height}) = ${area} cm².` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const l = i + 2, w = i + 3, h = i + 1, volume = l * w * h
+    return { topic: 'Cuboid volume', prompt: `A rectangular tank measures ${l} m × ${w} m × ${h} m. Find its volume.`, answer: String(volume), solution: `Formula: V = lwh. Substitute: V = ${l} × ${w} × ${h} = ${volume} m³.` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const cm = (i + 1) * 25, m = cm / 100
+    return { topic: 'Unit conversion', prompt: `Convert ${cm} centimetres to metres.`, answer: String(m), solution: `Since 100 cm = 1 m, divide by 100: ${cm}/100 = ${m} m.` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const speed = (i + 2) * 5, time = i + 2, distance = speed * time
+    return { topic: 'Speed, distance, and time', prompt: `A vehicle travels at a constant speed of ${speed} km/h for ${time} hours. Find the distance.`, answer: String(distance), solution: `Formula: distance = speed × time. Substitute: d = ${speed} × ${time} = ${distance} km.` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const mass = (i + 2) * 4, volume = i + 2, density = mass / volume
+    return { topic: 'Density', prompt: `A material has a mass of ${mass} kg and a volume of ${volume} m³. Find its density in kg/m³.`, answer: String(density), solution: `Formula: ρ = m/V. Substitute: ρ = ${mass}/${volume} = ${density} kg/m³.` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const force = (i + 2) * 1000, area = (i + 2) * 0.01, stress = force / area / 1000
+    return { topic: 'Normal stress', prompt: `A force of ${force} N acts uniformly on an area of ${area.toFixed(2)} m². Find the normal stress in kPa.`, answer: String(stress), solution: `Formula: σ = F/A. Substitute: σ = ${force}/${area.toFixed(2)} = ${force / area} Pa. Convert to kPa: ${force / area}/1000 = ${stress} kPa.` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const a = i + 1, b = i + 2
+    return { topic: 'Differentiation', prompt: `Differentiate with respect to x: y = ${a}x² + ${b}x.`, answer: `${2 * a}x+${b}`, solution: `Apply the power rule term by term. d(${a}x²)/dx = ${2 * a}x and d(${b}x)/dx = ${b}. Therefore dy/dx = ${2 * a}x + ${b}.` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const a = i + 1, b = i + 2
+    return { topic: 'Integration', prompt: `Integrate with respect to x: ${a * 2}x + ${b}.`, answer: `${a}x²+${b}x+C`, solution: `Integrate each term: ∫${a * 2}x dx = ${a}x² and ∫${b} dx = ${b}x. Add the constant of integration: ${a}x² + ${b}x + C.` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const r1 = i + 2, r2 = i + 3, sum = r1 + r2, product = r1 * r2
+    return { topic: 'Quadratic equations', prompt: `Solve x² - ${sum}x + ${product} = 0. Give the smaller root.`, answer: String(r1), solution: `Factor the quadratic: (x - ${r1})(x - ${r2}) = 0. Set each factor to zero: x = ${r1} or x = ${r2}. The smaller root is ${r1}.` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const a = (i + 1) * 3, b = (i + 1) * 4, c = (i + 1) * 5
+    return { topic: 'Pythagorean theorem', prompt: `A right triangle has perpendicular sides ${a} cm and ${b} cm. Find the hypotenuse.`, answer: String(c), solution: `Use c² = a² + b². Thus c² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}. Taking the positive square root gives c = ${c} cm.` }
+  }),
+  ...Array.from({ length: 10 }, (_, i) => {
+    const principal = (i + 1) * 1000, rate = 2 * (i + 1), years = i + 1, interest = principal * (rate / 100) * years
+    return { topic: 'Simple interest', prompt: `Find the simple interest on ₱${principal} at ${rate}% per year for ${years} year(s).`, answer: String(interest), solution: `Formula: I = Prt. Substitute: I = ${principal} × ${rate / 100} × ${years} = ₱${interest}.` }
+  })
 ]
 
 export default function MathLab() {
@@ -191,7 +246,7 @@ export default function MathLab() {
       <div className="rounded-2xl border border-white/10 bg-[#101827] p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div><p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">Practice corner</p><h2 className="mt-1 text-xl font-bold text-white">Try it manually</h2><p className="mt-1 text-sm text-slate-400">Solve on paper first, then enter your final answer to check it.</p></div>
-          <span className="rounded-lg bg-white/5 px-3 py-2 text-xs text-slate-400">Problem {questionIndex + 1} of {practice.length}</span>
+          <span className="rounded-lg bg-white/5 px-3 py-2 text-xs text-slate-400">Problem {questionIndex + 1} of {practice.length} · {question.topic}</span>
         </div>
         <div className="mt-5 rounded-xl border border-white/10 bg-black/10 p-4">
           <p className="text-base font-semibold text-white">{question.prompt}</p>
