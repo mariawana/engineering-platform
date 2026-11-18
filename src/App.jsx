@@ -488,7 +488,7 @@ function App() {
     <>
       <Dashboard />
 
-      <div className="fixed right-4 top-4 z-[60]">
+      <div className="relative z-[60] flex justify-end px-4 pt-4">
         <button
           onClick={() => setShowAccountMenu(!showAccountMenu)}
           className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-400/30 bg-[#101827] font-bold text-cyan-300 shadow-lg"
