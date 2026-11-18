@@ -50,3 +50,48 @@ button {
     overflow-y: auto;
   }
 }
+/* Engineering Hub theme and responsive polish */
+:root { color-scheme: dark; background: #080d18; }
+.app-shell { min-height: 100vh; background: #080d18; color: #e5e7eb; transition: background-color .18s ease, color .18s ease; }
+.app-shell button, .app-shell input, .app-shell select, .app-shell textarea { -webkit-tap-highlight-color: transparent; }
+.app-shell button:focus-visible, .app-shell input:focus-visible, .app-shell select:focus-visible, .app-shell textarea:focus-visible { outline: 2px solid #0891b2; outline-offset: 2px; }
+.app-shell.theme-light { color-scheme: light; background: #f6f7f9; color: #202733; }
+.theme-light [class~="bg-[#080d18]"], .theme-light [class~="bg-[#0b1220]"], .theme-light [class~="bg-[#101827]"] { background-color: #ffffff !important; }
+.theme-light [class~="bg-white/5"] { background-color: #f1f3f5 !important; }
+.theme-light [class~="bg-white/10"] { background-color: #e9edf1 !important; }
+.theme-light [class~="border-white/5"], .theme-light [class~="border-white/10"] { border-color: #e2e6eb !important; }
+.theme-light [class~="text-white"] { color: #202733 !important; }
+.theme-light [class~="text-slate-200"] { color: #303946 !important; }
+.theme-light [class~="text-slate-300"] { color: #46515e !important; }
+.theme-light [class~="text-slate-400"] { color: #596574 !important; }
+.theme-light [class~="text-slate-500"] { color: #687483 !important; }
+.theme-light [class~="text-slate-600"] { color: #788391 !important; }
+.theme-light [class~="placeholder:text-slate-500"]::placeholder, .theme-light [class~="placeholder:text-slate-600"]::placeholder { color: #87919d !important; }
+.theme-light [class~="hover:bg-white/5"]:hover { background-color: #f1f3f5 !important; }
+.theme-light [class~="hover:text-white"]:hover { color: #202733 !important; }
+.theme-light .field-input { background: #ffffff; color: #202733; border-color: #d9dfe6; }
+.theme-light .field-input option { background: #ffffff; color: #202733; }
+.theme-light header { background: rgb(255 255 255 / 94%); border-color: #e2e6eb; }
+.theme-light aside { background: #ffffff; border-color: #e2e6eb; }
+.theme-light footer { border-color: #e2e6eb; }
+.theme-light [class~="bg-gradient-to-r"] { background-image: linear-gradient(110deg, #eaf3f7, #f0f2f7 55%, #f3eff8) !important; }
+.theme-light [class~="bg-gradient-to-br"] { background-image: linear-gradient(135deg, #edf4f7, #eef0f6 55%, #f4eff8) !important; }
+.theme-light [class~="text-cyan-300"], .theme-light [class~="text-cyan-400"] { color: #087e99 !important; }
+.theme-light [class~="bg-cyan-400"] { background-color: #0e8aa5 !important; color: #ffffff !important; }
+.theme-light [class~="border-cyan-400/20"], .theme-light [class~="border-cyan-400/10"] { border-color: #c7e2e9 !important; }
+@media (max-width: 767px) {
+  .app-shell main > header { min-height: 68px; padding: 10px 12px; gap: 8px; }
+  .app-shell main > header > div:first-child { min-width: 0; }
+  .app-shell main > header > div:first-child > div { min-width: 0; }
+  .app-shell main > header h2 { max-width: min(48vw, 220px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .app-shell main > header .relative.flex { gap: 6px; max-width: 100%; }
+  .app-shell main > header .relative.flex > div:first-child { min-width: 0; max-width: 42vw; padding-inline: 9px; }
+  .app-shell main > header .relative.flex > div:first-child input { width: 100%; min-width: 0; }
+  .app-shell main > div.mx-auto { padding: 16px 12px; }
+  .app-shell .grid { min-width: 0; }
+  .app-shell p, .app-shell h1, .app-shell h2, .app-shell h3 { overflow-wrap: anywhere; }
+  .app-shell button { touch-action: manipulation; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell, .app-shell * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
