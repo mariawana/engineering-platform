@@ -74,6 +74,91 @@ const problemBank = {
   ]
 }
 
+
+const additionalProblems = {
+  'Civil Engineering': [
+    make('Maximum moment: simply supported beam with central point load','Mmax = PL / 4','kN·m',[['p','Central point load P (kN)',40],['l','Beam span L (m)',6]],v=>v.p*v.l/4,v=>'P = '+v.p+' kN; L = '+v.l+' m',v=>'Mmax = ('+v.p+')('+v.l+') / 4','Applies to a simply supported beam with one concentrated load at midspan.'),
+    make('Average shear stress in a rectangular section','τavg = V / A','MPa',[['v','Shear force V (kN)',60],['a','Area A (mm²)',12000]],v=>v.v*1000/v.a,v=>'V = '+v.v+' kN = '+v.v*1000+' N; A = '+v.a+' mm²',v=>'τavg = '+(v.v*1000)+' / '+v.a,'Average shear stress only; actual distribution in a rectangular beam is nonuniform.')
+  ],
+  'Mechanical Engineering': [
+    make('Hydrostatic pressure at depth','p = ρgh','kPa',[['rho','Fluid density ρ (kg/m³)',1000],['h','Depth h (m)',4]],v=>v.rho*9.80665*v.h/1000,v=>'ρ = '+v.rho+' kg/m³; g = 9.80665 m/s²; h = '+v.h+' m',v=>'p = '+v.rho+'(9.80665)('+v.h+') / 1000','Gauge pressure for a static fluid of uniform density.'),
+    make('Thermal efficiency of a heat engine','η = (Qin − Qout) / Qin × 100%','%',[['qin','Heat input Qin (kJ)',800],['qout','Heat rejected Qout (kJ)',500]],v=>(v.qin-v.qout)/v.qin*100,v=>'Qin = '+v.qin+' kJ; Qout = '+v.qout+' kJ',v=>'η = ('+v.qin+' − '+v.qout+') / '+v.qin+' × 100%','Energy efficiency based on heat input and rejected heat; assumes no other energy terms.')
+  ],
+  'Electrical Engineering': [
+    make('Equivalent resistance of series resistors','Req = R1 + R2 + R3','Ω',[['r1','Resistance R1 (Ω)',10],['r2','Resistance R2 (Ω)',20],['r3','Resistance R3 (Ω)',30]],v=>v.r1+v.r2+v.r3,v=>'R1 = '+v.r1+' Ω; R2 = '+v.r2+' Ω; R3 = '+v.r3+' Ω',v=>'Req = '+v.r1+' + '+v.r2+' + '+v.r3,'Valid for resistors connected in one series path.'),
+    make('Three-phase real power','P = √3 VL IL PF','kW',[['v','Line voltage VL (V)',400],['i','Line current IL (A)',20],['pf','Power factor',0.85]],v=>Math.sqrt(3)*v.v*v.i*v.pf/1000,v=>'VL = '+v.v+' V; IL = '+v.i+' A; PF = '+v.pf,v=>'P = √3('+v.v+')('+v.i+')('+v.pf+') / 1000','Balanced three-phase system using line-to-line RMS voltage and line current.')
+  ],
+  'Electronics Engineering': [
+    make('RC circuit time constant','τ = RC','ms',[['r','Resistance R (kΩ)',10],['c','Capacitance C (µF)',22]],v=>v.r*v.c,v=>'R = '+v.r+' kΩ; C = '+v.c+' µF',v=>'τ = ('+v.r+')('+v.c+') ms','For a first-order ideal RC circuit; kΩ multiplied by µF gives milliseconds.'),
+    make('Voltage divider output','Vout = Vin × R2 / (R1 + R2)','V',[['vin','Input voltage Vin (V)',12],['r1','Upper resistance R1 (kΩ)',4],['r2','Lower resistance R2 (kΩ)',2]],v=>v.vin*v.r2/(v.r1+v.r2),v=>'Vin = '+v.vin+' V; R1 = '+v.r1+' kΩ; R2 = '+v.r2+' kΩ',v=>'Vout = '+v.vin+' × '+v.r2+' / ('+v.r1+' + '+v.r2+')','Assumes the output is unloaded or the load resistance is much larger than R2.')
+  ],
+  'Computer Engineering': [
+    make('CPU execution time','T = IC × CPI / f','s',[['ic','Instruction count (million)',50],['cpi','Average cycles per instruction',2],['f','Clock frequency (GHz)',2.5]],v=>v.ic*1e6*v.cpi/(v.f*1e9),v=>'IC = '+v.ic+' million; CPI = '+v.cpi+'; f = '+v.f+' GHz',v=>'T = ('+v.ic+' × 10⁶)('+v.cpi+') / ('+v.f+' × 10⁹)','Simplified CPU performance model; ignores stalls and other system overhead unless reflected in CPI.'),
+    make('Data transfer time','t = data size / transfer rate','s',[['size','Data size (MB)',250],['rate','Transfer rate (MB/s)',50]],v=>v.size/v.rate,v=>'Data = '+v.size+' MB; rate = '+v.rate+' MB/s',v=>'t = '+v.size+' / '+v.rate,'Uses matching decimal MB units for both data size and transfer rate.')
+  ],
+  'Chemical Engineering': [
+    make('Molarity of a solution','M = n / V','mol/L',[['n','Solute amount n (mol)',0.5],['v','Solution volume V (L)',2]],v=>v.n/v.v,v=>'n = '+v.n+' mol; V = '+v.v+' L',v=>'M = '+v.n+' / '+v.v,'Molarity uses final solution volume, not solvent volume.'),
+    make('Half-life of a first-order reaction','t½ = 0.693 / k','s',[['k','Rate constant k (s⁻¹)',0.035]],v=>0.69314718056/v.k,v=>'k = '+v.k+' s⁻¹',v=>'t½ = 0.693 / '+v.k,'Applies to a first-order reaction with a constant rate coefficient.')
+  ],
+  'Industrial Engineering': [
+    make('Economic order quantity','EOQ = √(2DS / H)','units',[['d','Annual demand D (units/year)',12000],['s','Ordering cost S (currency/order)',250],['h','Annual holding cost H (currency/unit/year)',20]],v=>Math.sqrt(2*v.d*v.s/v.h),v=>'D = '+v.d+' units/year; S = '+v.s+' per order; H = '+v.h+' per unit-year',v=>'EOQ = √[2('+v.d+')('+v.s+') / '+v.h+']','Basic EOQ assumptions include steady demand, fixed ordering cost, and no quantity discounts.'),
+    make('Takt time','Takt = available production time / customer demand','min/unit',[['time','Available time (min/shift)',450],['demand','Required units per shift',300]],v=>v.time/v.demand,v=>'Available time = '+v.time+' min; demand = '+v.demand+' units',v=>'Takt = '+v.time+' / '+v.demand,'Available time should exclude planned breaks and downtime according to the chosen production definition.')
+  ],
+  'Geodetic Engineering': [
+    make('Azimuth from coordinate differences','Azimuth = atan2(ΔE, ΔN)','°',[['de','Easting difference ΔE (m)',100],['dn','Northing difference ΔN (m)',100]],v=>(Math.atan2(v.de,v.dn)*180/Math.PI+360)%360,v=>'ΔE = '+v.de+' m; ΔN = '+v.dn+' m',v=>'Azimuth = atan2('+v.de+', '+v.dn+'), converted to 0°–360° clockwise from north','Grid azimuth from northing/easting differences; apply grid-to-ground and datum considerations where required.'),
+    make('Trapezoidal area from offsets','A = d[(O1 + On)/2 + ΣOintermediate]','m²',[['d','Equal interval d (m)',10],['o1','First offset O1 (m)',2],['om','Sum of intermediate offsets (m)',18],['on','Last offset On (m)',4]],v=>v.d*(v.o1/2+v.om+v.on/2),v=>'d = '+v.d+' m; first offset = '+v.o1+' m; sum of intermediate offsets = '+v.om+' m; last offset = '+v.on+' m',v=>'A = '+v.d+'[('+v.o1+' + '+v.on+')/2 + '+v.om+']','Trapezoidal rule with equally spaced offsets along the baseline.')
+  ],
+  'Agricultural and Biosystems Engineering': [
+    make('Hydraulic power delivered by a pump','Ph = ρgQH','W',[['rho','Water density ρ (kg/m³)',1000],['q','Discharge Q (m³/s)',0.02],['h','Total head H (m)',15]],v=>v.rho*9.80665*v.q*v.h,v=>'ρ = '+v.rho+' kg/m³; Q = '+v.q+' m³/s; H = '+v.h+' m',v=>'Ph = '+v.rho+'(9.80665)('+v.q+')('+v.h+')','Hydraulic output power only; required shaft input is higher when pump efficiency is below 100%.'),
+    make('Irrigation water volume','V = depth × field area','m³',[['d','Applied water depth (mm)',50],['a','Field area (ha)',2]],v=>v.d/1000*v.a*10000,v=>'Depth = '+v.d+' mm = '+v.d/1000+' m; area = '+v.a+' ha = '+v.a*10000+' m²',v=>'V = '+(v.d/1000)+' × '+(v.a*10000),'Gross field volume; application efficiency and conveyance losses are not included.')
+  ],
+  'Aerospace Engineering': [
+    make('Dynamic pressure','q = ½ρV²','Pa',[['rho','Air density ρ (kg/m³)',1.225],['speed','Air speed V (m/s)',70]],v=>0.5*v.rho*v.speed*v.speed,v=>'ρ = '+v.rho+' kg/m³; V = '+v.speed+' m/s',v=>'q = 0.5('+v.rho+')('+v.speed+')²','Incompressible-flow dynamic pressure; high-speed compressibility effects may require additional analysis.'),
+    make('Mach number','M = V / a','dimensionless',[['v','Flight speed V (m/s)',250],['a','Local speed of sound a (m/s)',340]],v=>v.v/v.a,v=>'V = '+v.v+' m/s; a = '+v.a+' m/s',v=>'M = '+v.v+' / '+v.a,'Mach number is the ratio of flow speed to local speed of sound.')
+  ],
+  'Biomedical Engineering': [
+    make('Blood-flow rate from pressure difference','Q = ΔP / R','mL/s',[['dp','Pressure difference ΔP (mmHg)',40],['r','Flow resistance R (mmHg·s/mL)',2]],v=>v.dp/v.r,v=>'ΔP = '+v.dp+' mmHg; R = '+v.r+' mmHg·s/mL',v=>'Q = '+v.dp+' / '+v.r,'Lumped-parameter analogy for teaching; real cardiovascular flow is pulsatile and more complex.'),
+    make('Signal-to-noise ratio','SNR = 10 log10(Psignal / Pnoise)','dB',[['ps','Signal power',100],['pn','Noise power',2]],v=>10*Math.log10(v.ps/v.pn),v=>'Signal power = '+v.ps+'; noise power = '+v.pn,v=>'SNR = 10 log10('+v.ps+' / '+v.pn+')','Signal and noise power values must use the same units and measurement bandwidth.')
+  ],
+  'Environmental Engineering': [
+    make('Biochemical oxygen demand removal','η = (BODin − BODout) / BODin × 100%','%',[['i','Influent BOD (mg/L)',220],['o','Effluent BOD (mg/L)',25]],v=>(v.i-v.o)/v.i*100,v=>'BODin = '+v.i+' mg/L; BODout = '+v.o+' mg/L',v=>'η = ('+v.i+' − '+v.o+') / '+v.i+' × 100%','Compare representative samples on the same analytical basis and sampling period.'),
+    make('Pollutant mass loading','Load = concentration × flow','kg/day',[['c','Concentration (mg/L)',30],['q','Flow (m³/day)',1500]],v=>v.c*v.q/1000,v=>'C = '+v.c+' mg/L; Q = '+v.q+' m³/day',v=>'Load = '+v.c+' × '+v.q+' / 1000','Conversion uses 1 mg/L × 1 m³ = 1 g; divide by 1000 for kg.')
+  ],
+  'Geological Engineering': [
+    make('Bulk density','ρbulk = mass / total volume','kg/m³',[['m','Sample mass (kg)',48],['v','Total sample volume (m³)',0.02]],v=>v.m/v.v,v=>'Mass = '+v.m+' kg; total volume = '+v.v+' m³',v=>'ρbulk = '+v.m+' / '+v.v,'Use total specimen volume, including void spaces.'),
+    make('Porosity','n = Vvoid / Vtotal × 100%','%',[['void','Void volume (cm³)',35],['total','Total volume (cm³)',100]],v=>v.void/v.total*100,v=>'Void volume = '+v.void+' cm³; total volume = '+v.total+' cm³',v=>'n = '+v.void+' / '+v.total+' × 100%','Void volume cannot exceed total volume; distinguish total porosity from effective porosity.')
+  ],
+  'Marine Engineering': [
+    make('Displacement mass','m = ρV','tonnes',[['rho','Water density (kg/m³)',1025],['v','Displaced volume (m³)',800]],v=>v.rho*v.v/1000,v=>'ρ = '+v.rho+' kg/m³; displaced volume = '+v.v+' m³',v=>'m = '+v.rho+' × '+v.v+' / 1000','Mass of displaced water; seawater density varies with temperature and salinity.'),
+    make('Propeller advance ratio','J = VA / (nD)','dimensionless',[['va','Vessel advance speed (m/s)',5],['n','Propeller rotation rate (rev/s)',3],['d','Propeller diameter (m)',2]],v=>v.va/(v.n*v.d),v=>'VA = '+v.va+' m/s; n = '+v.n+' rev/s; D = '+v.d+' m',v=>'J = '+v.va+' / ('+v.n+' × '+v.d+')','Use consistent SI units and propeller rate in revolutions per second.')
+  ],
+  'Mining Engineering': [
+    make('Ore tonnage from volume and density','T = Vρ','tonnes',[['v','Ore volume (m³)',2500],['rho','Bulk density (t/m³)',2.7]],v=>v.v*v.rho,v=>'V = '+v.v+' m³; bulk density = '+v.rho+' t/m³',v=>'T = '+v.v+' × '+v.rho,'In-situ tonnage estimate; account for density variation and dilution.'),
+    make('Stripping ratio','SR = waste volume / ore volume','ratio',[['w','Waste volume (m³)',60000],['o','Ore volume (m³)',20000]],v=>v.w/v.o,v=>'Waste = '+v.w+' m³; ore = '+v.o+' m³',v=>'SR = '+v.w+' / '+v.o,'Volume basis is used for both quantities; do not mix volume and mass bases.')
+  ],
+  'Metallurgical Engineering': [
+    make('Concentration ratio','CR = feed mass / concentrate mass','ratio',[['f','Feed mass (t)',1000],['c','Concentrate mass (t)',80]],v=>v.f/v.c,v=>'Feed = '+v.f+' t; concentrate = '+v.c+' t',v=>'CR = '+v.f+' / '+v.c,'Mass-based concentration ratio for a simplified beneficiation balance.'),
+    make('Mass of contained metal','Metal mass = ore mass × grade','tonnes',[['m','Ore mass (t)',500],['g','Metal grade (%)',2.5]],v=>v.m*v.g/100,v=>'Ore mass = '+v.m+' t; grade = '+v.g+'%',v=>'Contained metal = '+v.m+' × '+v.g+' / 100','Contained metal before recovery losses.')
+  ],
+  'Sanitary Engineering': [
+    make('Manning flow in a full circular pipe','Q = (1/n) A R^(2/3) S^(1/2)','m³/s',[['n','Manning roughness n',0.013],['d','Pipe internal diameter (m)',0.3],['s','Hydraulic slope S (m/m)',0.001]],v=>{const a=Math.PI*v.d*v.d/4;const r=v.d/4;return (1/v.n)*a*Math.pow(r,2/3)*Math.sqrt(v.s)},v=>'n = '+v.n+'; D = '+v.d+' m; S = '+v.s+'; A = πD²/4; R = D/4',v=>'Q = (1/'+v.n+') [π('+v.d+')²/4] [('+v.d+')/4]^(2/3) ('+v.s+')^(1/2)','Manning equation for steady uniform flow in a full circular conduit; verify applicable design criteria.'),
+    make('Chemical mass required for a target dose','Mass = dose × water volume','kg',[['dose','Required dose (mg/L)',3],['vol','Water volume (m³)',500]],v=>v.dose*v.vol/1000,v=>'Dose = '+v.dose+' mg/L; water volume = '+v.vol+' m³',v=>'Mass = '+v.dose+' × '+v.vol+' / 1000','Theoretical active chemical mass; adjust for product strength and process demand.')
+  ],
+  'Petroleum Engineering': [
+    make('API gravity from specific gravity','°API = 141.5 / SG − 131.5','°API',[['sg','Specific gravity at reference temperature',0.85]],v=>141.5/v.sg-131.5,v=>'Specific gravity = '+v.sg,v=>'°API = 141.5 / '+v.sg+' − 131.5','Specific gravity must be measured at the reference temperature specified by the applicable standard.'),
+    make('Formation volume factor','Bo = reservoir oil volume / stock-tank oil volume','RB/STB',[['reservoir','Reservoir oil volume (m³)',1.2],['stock','Stock-tank oil volume (m³)',1]],v=>v.reservoir/v.stock,v=>'Reservoir volume = '+v.reservoir+' m³; stock-tank volume = '+v.stock+' m³',v=>'Bo = '+v.reservoir+' / '+v.stock,'Simplified ratio definition; actual PVT analysis requires representative fluid data.')
+  ],
+  'Materials Engineering': [
+    make('Elastic normal strain','ε = ΔL / L₀','dimensionless',[['dl','Change in length ΔL (mm)',0.5],['l','Original length L₀ (mm)',250]],v=>v.dl/v.l,v=>'ΔL = '+v.dl+' mm; L₀ = '+v.l+' mm',v=>'ε = '+v.dl+' / '+v.l,'Engineering strain under the original-length definition.'),
+    make('Young’s modulus from stress and strain','E = σ / ε','GPa',[['s','Normal stress σ (MPa)',150],['e','Elastic strain ε',0.00075]],v=>v.s/v.e/1000,v=>'σ = '+v.s+' MPa; ε = '+v.e,v=>'E = '+v.s+' / '+v.e+' MPa = '+(v.s/v.e/1000)+' GPa','Applies in the linear-elastic range; strain must be dimensionless.')
+  ],
+  'Nuclear Engineering': [
+    make('Radioactive decay constant','λ = 0.693 / T½','1/time',[['half','Half-life T½ (hours)',6]],v=>0.69314718056/v.half,v=>'T½ = '+v.half+' hours',v=>'λ = 0.693 / '+v.half,'The time unit of λ is the reciprocal of the time unit used for half-life.'),
+    make('Activity from number of radioactive atoms','A = λN','Bq',[['lambda','Decay constant λ (s⁻¹)',0.0001],['n','Number of radioactive atoms',5e12]],v=>v.lambda*v.n,v=>'λ = '+v.lambda+' s⁻¹; N = '+v.n+' atoms',v=>'A = '+v.lambda+' × '+v.n,'Activity in becquerels (decays per second); this is not a dose or safety calculation.')
+  ]
+}
+Object.entries(additionalProblems).forEach(([discipline, problems]) => problemBank[discipline].push(...problems))
+
 export default function EngineeringProblemSolver() {
   const disciplines = Object.keys(problemBank)
   const [discipline,setDiscipline] = useState(disciplines[0])
