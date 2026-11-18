@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from './lib/supabase'
 import StudyHubAI from './components/StudyHubAI'
+import DisciplineToolsWorkspace from './components/DisciplineToolsWorkspace'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
 import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
 import { buildComprehensiveLesson } from './data/comprehensiveLessonEngine'
@@ -137,7 +138,20 @@ const modules = [
   { name: 'Electronics Engineering Tools', desc: 'LEDs, RC circuits, capacitors and amplifier gain', icon: CircuitBoard },
   { name: 'Computer Engineering Tools', desc: 'Number systems, computing performance, networking and logic', icon: Cpu },
   { name: 'Chemical Engineering Tools', desc: 'Concentration, gas behavior, reaction yield and material balances', icon: FlaskConical },
-  { name: 'Industrial Engineering Tools', desc: 'Productivity, process efficiency, production pace and cost analysis', icon: Factory }
+  { name: 'Industrial Engineering Tools', desc: 'Productivity, process efficiency, production pace and cost analysis', icon: Factory },
+  { name: 'Geodetic Engineering Tools', desc: 'Coordinate geometry, traverse and leveling calculations', icon: Ruler },
+  { name: 'Agricultural and Biosystems Engineering Tools', desc: 'Irrigation, pump power and machinery capacity', icon: Cog },
+  { name: 'Aerospace Engineering Tools', desc: 'Aerodynamic lift, dynamic pressure and flight performance', icon: Cpu },
+  { name: 'Biomedical Engineering Tools', desc: 'Signal sampling, ADC resolution and instrumentation', icon: Activity },
+  { name: 'Environmental Engineering Tools', desc: 'Dilution, flow rate and pollutant removal calculations', icon: FlaskConical },
+  { name: 'Geological Engineering Tools', desc: 'Slope geometry, density and hydraulic gradient', icon: Layers },
+  { name: 'Marine Engineering Tools', desc: 'Shaft power, fuel rate and hydrostatic pressure', icon: Cog },
+  { name: 'Mining Engineering Tools', desc: 'Mine ventilation, ore grade and excavation volume', icon: HardHat },
+  { name: 'Metallurgical Engineering Tools', desc: 'Thermal energy, concentration and metal recovery', icon: FlaskConical },
+  { name: 'Sanitary Engineering Tools', desc: 'Detention time, pipe flow and chemical dose', icon: Gauge },
+  { name: 'Petroleum Engineering Tools', desc: 'Well pressure, productivity index and pressure gradient', icon: Gauge },
+  { name: 'Materials Engineering Tools', desc: 'Stress, thermal expansion and material density', icon: Layers },
+  { name: 'Nuclear Engineering Tools', desc: 'Radioactive decay, decay constant and mass-energy', icon: Activity }
 ]
 
 const navigation = [
@@ -161,7 +175,20 @@ const navigation = [
   { name: 'Electronics Engineering Tools', icon: CircuitBoard, group: 'Tools' },
   { name: 'Computer Engineering Tools', icon: Cpu, group: 'Tools' },
   { name: 'Chemical Engineering Tools', icon: FlaskConical, group: 'Tools' },
-  { name: 'Industrial Engineering Tools', icon: Factory, group: 'Tools' }
+  { name: 'Industrial Engineering Tools', icon: Factory, group: 'Tools' },
+  { name: 'Geodetic Engineering Tools', icon: Ruler, group: 'Tools' },
+  { name: 'Agricultural and Biosystems Engineering Tools', icon: Cog, group: 'Tools' },
+  { name: 'Aerospace Engineering Tools', icon: Cpu, group: 'Tools' },
+  { name: 'Biomedical Engineering Tools', icon: Activity, group: 'Tools' },
+  { name: 'Environmental Engineering Tools', icon: FlaskConical, group: 'Tools' },
+  { name: 'Geological Engineering Tools', icon: Layers, group: 'Tools' },
+  { name: 'Marine Engineering Tools', icon: Cog, group: 'Tools' },
+  { name: 'Mining Engineering Tools', icon: HardHat, group: 'Tools' },
+  { name: 'Metallurgical Engineering Tools', icon: FlaskConical, group: 'Tools' },
+  { name: 'Sanitary Engineering Tools', icon: Gauge, group: 'Tools' },
+  { name: 'Petroleum Engineering Tools', icon: Gauge, group: 'Tools' },
+  { name: 'Materials Engineering Tools', icon: Layers, group: 'Tools' },
+  { name: 'Nuclear Engineering Tools', icon: Activity, group: 'Tools' }
 ]
 
 const conversionUnits = {
@@ -4726,6 +4753,19 @@ function App({ accountEmail, onSignOut }) {
           {active === 'Computer Engineering Tools' && <ComputerEngineeringWorkspace />}
           {active === 'Chemical Engineering Tools' && <ChemicalEngineeringWorkspace />}
           {active === 'Industrial Engineering Tools' && <IndustrialEngineeringWorkspace />}
+          {active === 'Geodetic Engineering Tools' && <DisciplineToolsWorkspace discipline="Geodetic Engineering" />}
+          {active === 'Agricultural and Biosystems Engineering Tools' && <DisciplineToolsWorkspace discipline="Agricultural and Biosystems Engineering" />}
+          {active === 'Aerospace Engineering Tools' && <DisciplineToolsWorkspace discipline="Aerospace Engineering" />}
+          {active === 'Biomedical Engineering Tools' && <DisciplineToolsWorkspace discipline="Biomedical Engineering" />}
+          {active === 'Environmental Engineering Tools' && <DisciplineToolsWorkspace discipline="Environmental Engineering" />}
+          {active === 'Geological Engineering Tools' && <DisciplineToolsWorkspace discipline="Geological Engineering" />}
+          {active === 'Marine Engineering Tools' && <DisciplineToolsWorkspace discipline="Marine Engineering" />}
+          {active === 'Mining Engineering Tools' && <DisciplineToolsWorkspace discipline="Mining Engineering" />}
+          {active === 'Metallurgical Engineering Tools' && <DisciplineToolsWorkspace discipline="Metallurgical Engineering" />}
+          {active === 'Sanitary Engineering Tools' && <DisciplineToolsWorkspace discipline="Sanitary Engineering" />}
+          {active === 'Petroleum Engineering Tools' && <DisciplineToolsWorkspace discipline="Petroleum Engineering" />}
+          {active === 'Materials Engineering Tools' && <DisciplineToolsWorkspace discipline="Materials Engineering" />}
+          {active === 'Nuclear Engineering Tools' && <DisciplineToolsWorkspace discipline="Nuclear Engineering" />}
         </div>
 
         <footer className="border-t border-white/10 px-5 py-5 text-center text-xs text-slate-600">Engineering Hub · Built for every engineering mind</footer>
