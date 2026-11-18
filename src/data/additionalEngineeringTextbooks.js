@@ -230,8 +230,7 @@ const books = {
         ]
       }
     }
-  }
-
+  },
   "Geodetic Engineering": {
     "Surveying Fundamentals": {
       title:"Surveying Fundamentals — An Applied Course Text",
