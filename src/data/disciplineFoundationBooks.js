@@ -1,6 +1,54 @@
 // Discipline-specific foundation textbooks. These are authored course books,
 // not generic placeholder lesson cards. Each chapter is divided into teachable sections.
-const section = (heading, body, detail, sources) => ({ heading, body, detail, sources });
+const section = (heading, body, detail, sources) => {
+  const detailItems = Array.isArray(detail) ? detail : [detail];
+  const lessonDetail = [];
+  const workedExamples = [];
+  const practiceExercises = [];
+  const markerPattern = /(Worked decision example|Worked example|Worked setup|Worked framework|Exercise):/gi;
+
+  for (const item of detailItems) {
+    if (typeof item !== 'string') {
+      lessonDetail.push(item);
+      continue;
+    }
+
+    const markers = [...item.matchAll(markerPattern)];
+    if (!markers.length) {
+      lessonDetail.push(item);
+      continue;
+    }
+
+    const openingText = item.slice(0, markers[0].index).trim();
+    if (openingText) lessonDetail.push(openingText);
+
+    markers.forEach((marker, index) => {
+      const start = marker.index + marker[0].length;
+      const end = markers[index + 1]?.index ?? item.length;
+      const content = item.slice(start, end).trim();
+      if (!content) return;
+
+      if (marker[1].toLowerCase() === 'exercise') {
+        practiceExercises.push(content);
+      } else {
+        workedExamples.push({
+          title: marker[1],
+          problem: content,
+          solution: []
+        });
+      }
+    });
+  }
+
+  return {
+    heading,
+    body,
+    detail: lessonDetail,
+    workedExamples,
+    practiceExercises,
+    sources
+  };
+};
 const chapter = (title, part, sections) => ({ title, part, sections });
 
 const books = {
