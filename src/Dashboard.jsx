@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { supabase } from './lib/supabase'
 import StudyHubAI from './components/StudyHubAI'
 import DisciplineToolsWorkspace from './components/DisciplineToolsWorkspace'
+import EngineeringProblemSolver from './components/EngineeringProblemSolver'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
 import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
 import { buildComprehensiveLesson } from './data/comprehensiveLessonEngine'
@@ -162,6 +163,7 @@ const navigation = [
   { name: 'Contact Us', icon: Mail, group: 'Workspace' },
   { name: 'Engineering Fields', icon: Layers, group: 'Workspace' },
   { name: 'Calculators', icon: Calculator, group: 'Tools' },
+  { name: 'Engineering Problem Solver', icon: ClipboardList, group: 'Tools' },
   { name: 'StudyHub', icon: BookOpen, group: 'Learning' },
   { name: 'CE Board Exam Resources', icon: ClipboardList, group: 'Learning' },
   { name: 'My Materials', icon: FileText, group: 'Learning' },
@@ -4739,6 +4741,7 @@ function App({ accountEmail, onSignOut }) {
 
           {active === 'Field Workspace' && <FieldWorkspace field={currentField} onBack={() => navigate('Engineering Fields')} onOpenModule={navigate} />}
           {active === 'Calculators' && <CalculatorWorkspace />}
+          {active === 'Engineering Problem Solver' && <EngineeringProblemSolver />}
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
           {active === 'CE Board Exam Resources' && <CEBoardExamResourcesWorkspace />}
           {active === 'My Materials' && <MaterialsWorkspace />}
