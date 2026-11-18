@@ -107,7 +107,7 @@ const fields = [
       ['Takt time', 'Available time / Customer demand', 'Pace needed to meet demand'],
       ['Break-even quantity', 'Q = Fixed Cost / (Price − Variable Cost)', 'Units needed to cover costs']
     ]
-  }
+  },
   { name: 'Geodetic Engineering', icon: Ruler, desc: 'Land measurement, positioning, mapping and geospatial data', focus: ["Geodesy","Surveying","Photogrammetry","Remote Sensing","GIS"], tools: ["Coordinate distance calculator","Traverse calculator","Leveling calculator","Area computation"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
   { name: 'Agricultural and Biosystems Engineering', icon: Cog, desc: 'Agricultural machinery, water, structures and biosystems', focus: ["Soil and Water Engineering","Farm Machinery","Irrigation","Postharvest Systems"], tools: ["Irrigation calculator","Pump power calculator","Machinery field capacity"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
   { name: 'Aerospace Engineering', icon: Cpu, desc: 'Aircraft, spacecraft, aerodynamics and propulsion', focus: ["Aerodynamics","Flight Mechanics","Propulsion","Aircraft Structures"], tools: ["Lift calculator","Thrust-to-weight calculator","Atmospheric properties"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
