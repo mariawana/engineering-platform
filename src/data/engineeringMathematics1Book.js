@@ -2,7 +2,7 @@
 // Each entry is a complete chapter section with topic-specific instruction.
 // This is an educational text; instructors may sequence topics differently.
 
-const makeSection = (heading, body, detail, sources = []) => ({ heading, body, detail, sources });
+const makeSection = (heading, body, detail, sources = [], learningSections = {}) => ({ heading, body, detail, sources, ...learningSections });
 
 const books = {
   "Part I — Algebraic Foundations": {
@@ -130,7 +130,33 @@ const chapters = {
       "Analytic geometry uses algebraic equations to describe geometric objects in a coordinate system. It provides a bridge between a drawing and a calculable model. In engineering layouts, coordinates locate points, distance measures separation, and midpoint calculations locate centers between two positions. Coordinate units must be consistent and the reference origin must be defined.",
       ["Distance: d=√[(x₂−x₁)²+(y₂−y₁)²], derived from the Pythagorean theorem.", "Midpoint: M=((x₁+x₂)/2,(y₁+y₂)/2).", "The slope of a nonvertical line through two points is m=(y₂−y₁)/(x₂−x₁). A vertical line has undefined slope.", "Parallel nonvertical lines have equal slopes. Perpendicular nonvertical lines have slopes whose product is −1.", "Coordinate calculations depend on the chosen axes and datum; a correct calculation in the wrong coordinate reference may still be unusable."],
       ["Find distance from A(2,3) to B(8,11): d=√(6²+8²)=√100=10 units.", "Midpoint is ((2+8)/2,(3+11)/2)=(5,7).", "Slope AB=(11−3)/(8−2)=8/6=4/3."],
-      ["OpenStax, Precalculus, analytic geometry."]),
+      ["OpenStax, Precalculus, analytic geometry."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Distance, midpoint, and slope", problem: "Given A(2, 3) and B(8, 11), determine the distance AB, the midpoint M, and the slope of AB.", solution: ["Identify the coordinate differences: Δx = 8 − 2 = 6 and Δy = 11 − 3 = 8.", "Distance follows from the Pythagorean theorem because the horizontal and vertical changes form the legs of a right triangle: d = √(Δx² + Δy²) = √(6² + 8²) = √100 = 10 coordinate units.", "The midpoint is halfway in both directions: M = ((2 + 8)/2, (3 + 11)/2) = (5, 7).", "Slope is vertical change divided by horizontal change: m = Δy/Δx = 8/6 = 4/3. The positive value means the line rises from left to right.", "Check: moving from A to B means 6 units right and 8 units up. The 6–8–10 right triangle confirms the distance, and (5,7) is equally far from both endpoints."] },
+          { title: "Example 2 — A line segment in a site layout", problem: "Two survey control points are P(12, 5) m and Q(20, 20) m in a local Cartesian grid. Find their horizontal grid distance, midpoint, and slope.", solution: ["Calculate Δx = 20 − 12 = 8 m and Δy = 20 − 5 = 15 m.", "Distance: PQ = √(8² + 15²) = √289 = 17 m. This is a plan distance in the stated grid, not automatically a ground distance if the coordinate system requires scale or elevation corrections.", "Midpoint: M = ((12 + 20)/2, (5 + 20)/2) = (16, 12.5) m.", "Slope: m = 15/8 = 1.875. The line rises 1.875 units vertically for each unit horizontally in this coordinate representation.", "The coordinate units are metres, so the distance and midpoint coordinates are in metres. Slope is a ratio and has no units."] }
+        ],
+        applications: [
+          "Surveying and setting out: coordinates identify control points, building corners, road centerlines, and utility locations. Distance and midpoint calculations help check spacing and locate intermediate points, but the coordinate reference system, datum, projection, and survey accuracy must be confirmed.",
+          "Road and site geometry: slope between two plan points describes a straight-line gradient in the chosen coordinate plane. For actual road grade, use elevation change divided by horizontal distance; do not mistake a plan-coordinate slope for vertical grade.",
+          "Structural and architectural layout: midpoint coordinates can locate the center between two supports, grid intersections, or endpoints of a member. Real construction layout must account for dimensions, tolerances, and the approved drawings.",
+          "Computer-aided drafting and GIS: point coordinates, line lengths, and geometric relationships are basic operations in CAD, mapping, and spatial data processing."
+        ],
+        practiceExercises: [
+          "For A(−1, 2) and B(5, 10), calculate the distance, midpoint, and slope.",
+          "For C(4, −3) and D(4, 9), calculate the distance and midpoint. Explain why the slope is undefined.",
+          "A straight site boundary joins P(10, 6) m and Q(22, 11) m. Find its length, midpoint, and slope.",
+          "The midpoint of a segment is M(3, 4). One endpoint is A(−2, 7). Determine the other endpoint B.",
+          "Explain why a coordinate distance calculated from a local grid may differ from a measured ground distance."
+        ],
+        answerKey: [
+          "1. Δx = 6 and Δy = 8. Distance = √(36 + 64) = 10 units. Midpoint = (2, 6). Slope = 8/6 = 4/3.",
+          "2. Δx = 0 and Δy = 12. Distance = 12 units. Midpoint = (4, 3). The slope is undefined because the line is vertical and the slope formula would require division by zero.",
+          "3. Δx = 12 m and Δy = 5 m. Length = √(144 + 25) = 13 m. Midpoint = (16, 8.5) m. Slope = 5/12.",
+          "4. Use B = (2xM − xA, 2yM − yA). Thus B = (2(3) − (−2), 2(4) − 7) = (8, 1).",
+          "5. A grid may use a map projection or local scale factor, while a ground measurement follows the physical surface. Elevation, projection distortion, calibration, instrument precision, and the defined reference system can affect the comparison. The coordinate reference and required correction must be stated."
+        ]
+      }),
     makeSection("Chapter 5.2 — Equations of lines and circles",
       "A line can be represented by slope-intercept form y=mx+b, point-slope form y−y₁=m(x−x₁), or standard form Ax+By=C. A circle is the set of points at a fixed distance r from a center (h,k). These equations support layout, geometric constraints, and simple path descriptions.",
       ["Point-slope form is useful when one point and slope are known. Convert to another form by expanding and rearranging.", "A vertical line is x=a; a horizontal line is y=b.", "Circle standard form: (x−h)²+(y−k)²=r². Center is (h,k); radius is r.", "To identify a circle from expanded form, complete the square in x and y.", "A geometric model must be checked against real dimensions, tolerances, and boundary conditions."],
