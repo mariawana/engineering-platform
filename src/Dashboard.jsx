@@ -2370,6 +2370,73 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
           <label className="text-xs text-slate-400">Semester<select value={semester} onChange={event => { setSemester(event.target.value); setSubjectIndex(0); setTopicIndex(0); setView('subjects') }} className="field-input mt-1 w-full">{Object.keys(engineeringCurricula[fieldName]?.years?.[academicYear] || {}).map(term => <option key={term} value={term}>{term}</option>)}</select></label>
         </div>
       </div>
+      {view === 'subjects' && fieldName === 'Civil Engineering' && <section className="mb-6 space-y-4">
+        <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.04] p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Civil Engineering Library</p>
+          <h3 className="mt-1 text-xl font-bold text-white">CE References & Board Exam Preparation</h3>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">A separate reference area for textbooks, refresher coverage, board-style problem solving, and a growing formula collection. StudyHub remains unchanged.</p>
+        </div>
+        <div className="grid gap-3 xl:grid-cols-2">
+          <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
+            <h4 className="font-semibold text-white">01 · CE Reference Books</h4>
+            <p className="mt-1 text-xs leading-5 text-slate-400">Volume and edition are shown explicitly. “Single volume” means the cited title is not being presented as a numbered multi-volume set.</p>
+            <div className="mt-3 space-y-3 text-sm">
+              <div><p className="font-medium text-cyan-200">Engineering Mechanics: Statics</p><p className="text-slate-400">R. C. Hibbeler · 15th edition · Volume: Single volume</p></div>
+              <div><p className="font-medium text-cyan-200">Engineering Mechanics: Dynamics</p><p className="text-slate-400">R. C. Hibbeler · 15th edition · Volume: Single volume</p></div>
+              <div><p className="font-medium text-cyan-200">Structural Analysis</p><p className="text-slate-400">R. C. Hibbeler · 10th edition · Volume: Single volume</p></div>
+              <div><p className="font-medium text-cyan-200">Principles of Geotechnical Engineering</p><p className="text-slate-400">Braja M. Das and Khaled Sobhan · 9th edition · Volume: Single volume</p></div>
+              <div><p className="font-medium text-cyan-200">Applied Hydrology</p><p className="text-slate-400">Ven Te Chow, David R. Maidment, and Larry W. Mays · Volume: Single volume</p></div>
+              <div><p className="font-medium text-cyan-200">Highway Engineering</p><p className="text-slate-400">Nicholas J. Garber and Lester A. Hoel · Volume: Single volume</p></div>
+              <div><p className="font-medium text-cyan-200">Philippine codes and standards</p><p className="text-slate-400">National Structural Code of the Philippines (NSCP) · identify the applicable edition and volume/part from the official publication before use; do not assume volume numbering across editions.</p></div>
+            </div>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
+            <h4 className="font-semibold text-white">02 · CE Refresher Books</h4>
+            <p className="mt-1 text-xs leading-5 text-slate-400">Organized by board-exam subject so reviewers can be added without mixing unrelated topics.</p>
+            <ul className="mt-3 space-y-2 text-sm text-slate-300">
+              {['Mathematics, analytical geometry, and probability','Engineering mechanics and strength of materials','Structural theory, reinforced concrete, and steel design','Geotechnical engineering and foundation design','Hydraulics, fluid mechanics, and hydrology','Transportation and highway engineering','Surveying and construction materials','Construction methods, estimating, and project management'].map(item => <li key={item} className="flex gap-2"><span className="text-cyan-300">•</span>{item}</li>)}
+            </ul>
+            <p className="mt-3 text-xs leading-5 text-slate-500">Refresher titles, authors, editions, and volumes will be listed only when verified; no invented book titles or volume numbers.</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
+            <h4 className="font-semibold text-white">03 · Board Exam Problem Solving</h4>
+            <p className="mt-1 text-xs leading-5 text-slate-400">Past questions are included only when publicly released or authorized. Original board-style practice problems can fill topic gaps.</p>
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm text-slate-300">
+              <li>Identify what the problem asks and list the given data.</li>
+              <li>Draw the free-body diagram, section, flow sketch, or geometry when needed.</li>
+              <li>Convert units and state assumptions before selecting equations.</li>
+              <li>Show the governing principle and solve step by step.</li>
+              <li>Check dimensions, sign, reasonableness, and final units.</li>
+            </ol>
+            <p className="mt-3 text-xs text-slate-500">Solutions will include the complete method, not just the answer or a copied answer key.</p>
+          </div>
+          <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
+            <h4 className="font-semibold text-white">04 · Basic & Complete Formula Library</h4>
+            <p className="mt-1 text-xs leading-5 text-slate-400">Each formula entry should show its meaning, variables, SI units, assumptions, rearranged forms, and a worked application.</p>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {[
+                ['Mathematics', 'Algebra, trigonometry, calculus, statistics'],
+                ['Mechanics', 'Statics, dynamics, stress, strain, deflection'],
+                ['Structural', 'Beams, columns, trusses, concrete, steel'],
+                ['Geotechnical', 'Soil phase, seepage, earth pressure, bearing'],
+                ['Hydraulics & Hydrology', 'Fluid properties, flow, pipes, channels, runoff'],
+                ['Transportation', 'Geometric design, traffic flow, pavement'],
+                ['Surveying', 'Leveling, traversing, curves, area, volume'],
+                ['Construction', 'Quantity takeoff, estimates, productivity']
+              ].map(([name, description]) => <div key={name} className="rounded-lg border border-white/5 bg-white/[0.03] p-3"><p className="text-sm font-medium text-cyan-200">{name}</p><p className="mt-1 text-xs leading-5 text-slate-400">{description}</p></div>)}
+            </div>
+            <div className="mt-4 rounded-lg border border-cyan-400/15 bg-cyan-400/[0.04] p-3">
+              <p className="text-sm font-medium text-white">Starter formulas</p>
+              <p className="mt-2 text-sm text-slate-300">Normal stress: σ = P/A</p>
+              <p className="text-sm text-slate-300">Axial strain: ε = ΔL/L</p>
+              <p className="text-sm text-slate-300">Bending stress: σ = My/I</p>
+              <p className="text-sm text-slate-300">Hydrostatic pressure: p = ρgh</p>
+              <p className="text-sm text-slate-300">Discharge: Q = AV</p>
+              <p className="mt-2 text-xs text-slate-500">These are starting references, not a complete design checklist. Apply the correct assumptions, code provisions, and safety factors.</p>
+            </div>
+          </div>
+        </div>
+      </section>}
       {view === 'subjects' && <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{filteredSubjects.map(subject => { const subjectTopics = subject[2].map(topic => `${fieldName}::${subject[0]}::${topic}`); const done = subjectTopics.filter(item => completed.includes(item)).length; return <button key={subject[0]} onClick={() => openSubject(activeSubjects.indexOf(subject))} className="rounded-xl border border-white/10 bg-[#101827] p-5 text-left transition-colors hover:border-cyan-400/30"><div className="flex items-start justify-between gap-3"><BookOpen className="text-cyan-300"/><span className="rounded-full bg-white/5 px-2 py-1 text-xs text-slate-400">{done}/{subject[2].length} done</span></div><h3 className="mt-4 font-semibold text-white">{subject[0]}</h3><p className="mt-2 min-h-10 text-sm leading-5 text-slate-400">{subject[1]}</p><div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full bg-cyan-400" style={{width: `${done / subject[2].length * 100}%`}} /></div><p className="mt-3 text-xs text-cyan-300">Open subject →</p></button> })}</div>}
       {view !== 'subjects' && <div className="grid gap-4 lg:grid-cols-[290px_minmax(0,1fr)]">
         <Panel className="p-4"><button onClick={() => setView('subjects')} className="mb-4 text-sm text-cyan-300">← All {fieldName} subjects</button><h3 className="mb-3 font-semibold text-white">{currentSubject[0]}</h3><div className="space-y-2">{currentSubject[2].map((topic, index) => { const key = `${fieldName}::${currentSubject[0]}::${topic}`; return <button key={topic} onClick={() => openTopic(index)} className={`flex w-full items-center gap-2 rounded-xl p-3 text-left text-sm ${topicIndex === index && view === 'lesson' ? 'bg-cyan-400/10 text-cyan-200' : 'bg-white/[0.03] text-slate-400 hover:bg-white/[0.06]'}`}><span className="min-w-0 flex-1">{topic}</span>{completed.includes(key) && <CheckCircle2 size={15} className="shrink-0 text-green-400"/>}</button> })}</div></Panel>
