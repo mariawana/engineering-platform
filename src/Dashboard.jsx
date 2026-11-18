@@ -2054,6 +2054,32 @@ const dynamicsTextbookLessons = {
   ]
 }
 
+function isMisplacedLessonContent(value) {
+  if (typeof value !== 'string') return false
+  const text = value.trim()
+  return /^(?:worked example|example\\s*\\d|find distance from|midpoint is|slope ab|practice(?:\\s|—|:)|answer key|step\\s*\\d)/i.test(text)
+    || /^(?:distance|midpoint|slope)\\s*(?:is|=)/i.test(text)
+}
+
+function normalizeTopicLearningContent(module) {
+  const detail = Array.isArray(module?.detail) ? module.detail : []
+  const sources = Array.isArray(module?.sources) ? module.sources : []
+  const existingExamples = Array.isArray(module?.workedExamples) ? module.workedExamples : []
+  const misplacedExamples = [...detail, ...sources]
+    .filter(isMisplacedLessonContent)
+    .map((content, index) => ({
+      title: `Recovered worked example ${index + 1}`,
+      problem: content,
+      solution: []
+    }))
+  return {
+    ...module,
+    detail: detail.filter(item => !isMisplacedLessonContent(item)),
+    sources: sources.filter(item => !isMisplacedLessonContent(item)),
+    workedExamples: [...existingExamples, ...misplacedExamples]
+  }
+}
+
 function buildTopicModule(fieldName, subject, topic, lesson, index) {
   const disciplineBookLesson = getDisciplineFoundationLesson(fieldName, subject[0], topic, index)
   if (disciplineBookLesson) return disciplineBookLesson
@@ -2162,7 +2188,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const topicKey = `${fieldName}::${currentSubject[0]}::${currentTopic}`
   const hasAuthoredTopic = Boolean(detailedLessonCatalog[topicKey] || getDisciplineFoundationLesson(fieldName, currentSubject[0], currentTopic, 0) || (currentSubject[0] === 'Engineering Mathematics 1' && engineeringMathematics1Textbook.chapters[currentTopic]))
   const lesson = makeLesson(fieldName, currentSubject, currentTopic)
-  const topicModule = buildTopicModule(fieldName, currentSubject, currentTopic, lesson, subLessonIndex)
+  const topicModule = normalizeTopicLearningContent(buildTopicModule(fieldName, currentSubject, currentTopic, lesson, subLessonIndex))
   const authoredMathChapter = currentSubject[0] === 'Engineering Mathematics 1' ? engineeringMathematics1Textbook.chapters[currentTopic] : null
   const disciplineFoundationBook = getDisciplineFoundationBook(fieldName, currentSubject[0])
   const disciplineBookPart = disciplineFoundationBook ? Object.entries(disciplineFoundationBook.parts).find(([, chapters]) => chapters.some(chapter => chapter.title === currentTopic)) : null
