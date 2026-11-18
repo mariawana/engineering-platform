@@ -13,7 +13,7 @@ import {
   FolderKanban, Settings, Search, Bell, Menu, HardHat, ArrowUpRight,
   Activity, Layers, ChartNoAxesCombined, Cpu, Zap, Factory, FlaskConical,
   Cog, CircuitBoard, ArrowLeft, Upload, Download, Trash2, FileText,
-  X, Plus, CheckCircle2, Circle, Gauge, Wrench, Pencil, Save, Copy, History, Inbox, CheckCheck, Sun, Moon
+  X, Plus, CheckCircle2, Circle, Gauge, Wrench, Pencil, Save, Copy, History, Inbox, CheckCheck, Sun, Moon, Mail, ExternalLink, Link2
 } from 'lucide-react'
 
 const fields = [
@@ -132,6 +132,7 @@ const navigation = [
   { name: 'My Profile', icon: Settings, group: 'Workspace' },
   { name: 'Notifications', icon: Bell, group: 'Workspace' },
   { name: 'Activity History', icon: History, group: 'Workspace' },
+  { name: 'Contact Us', icon: Mail, group: 'Workspace' },
   { name: 'Engineering Fields', icon: Layers, group: 'Workspace' },
   { name: 'Calculators', icon: Calculator, group: 'Tools' },
   { name: 'StudyHub', icon: BookOpen, group: 'Learning' },
@@ -4105,6 +4106,66 @@ function SettingsWorkspace({ theme, setTheme, reduceMotion, setReduceMotion, onO
   )
 }
 
+function ContactWorkspace() {
+  const contacts = [
+    {
+      name: 'You',
+      role: 'Engineering Hub contact',
+      facebook: 'https://www.facebook.com/share/1AC95ptHmG/',
+      email: 'araomariella08@gmail.com'
+    },
+    {
+      name: 'Your partner',
+      role: 'Engineering Hub contact',
+      facebook: 'https://www.facebook.com/share/1aK2ihaR2j/',
+      email: 'rudykilme@gmail.com'
+    }
+  ]
+
+  return (
+    <section>
+      <PageHeading
+        eyebrow="Help and support"
+        title="Contact Us"
+        description="Have a question, concern, suggestion, or issue while using Engineering Hub? Feel free to contact either of us. We’ll be glad to hear from you."
+      />
+      <div className="mb-5 rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-5 sm:p-6">
+        <h2 className="font-semibold text-white">We’re here to help.</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-400">
+          If you experience any inconvenience, notice something that needs fixing, or simply have feedback about the platform, please reach out through Facebook or email. Choose whichever contact is more convenient for you.
+        </p>
+      </div>
+      <div className="grid gap-4 md:grid-cols-2">
+        {contacts.map(contact => (
+          <Panel key={contact.email} className="space-y-4 p-5 sm:p-6">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wider text-cyan-300">{contact.role}</p>
+              <h2 className="mt-1 text-xl font-semibold text-white">{contact.name}</h2>
+            </div>
+            <a
+              href={contact.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-3 rounded-xl border border-white/10 p-4 text-sm text-slate-200 transition hover:border-cyan-400/40 hover:bg-cyan-400/5"
+            >
+              <span className="flex min-w-0 items-center gap-3"><Link2 size={18} className="shrink-0 text-cyan-300" /><span className="truncate">Facebook profile</span></span>
+              <ExternalLink size={16} className="shrink-0 text-slate-500" />
+            </a>
+            <a
+              href={`mailto:${contact.email}`}
+              className="flex items-center justify-between gap-3 rounded-xl border border-white/10 p-4 text-sm text-slate-200 transition hover:border-cyan-400/40 hover:bg-cyan-400/5"
+            >
+              <span className="flex min-w-0 items-center gap-3"><Mail size={18} className="shrink-0 text-cyan-300" /><span className="truncate">{contact.email}</span></span>
+              <ExternalLink size={16} className="shrink-0 text-slate-500" />
+            </a>
+          </Panel>
+        ))}
+      </div>
+      <p className="mt-5 text-center text-xs leading-5 text-slate-500">Thank you for helping us improve Engineering Hub. Your feedback and concerns are always welcome.</p>
+    </section>
+  )
+}
+
 function App() {
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('engineeringHubTheme') === 'light' ? 'light' : 'dark' }
@@ -4363,7 +4424,8 @@ function App() {
           )}
 
           {active === 'Notifications' && <NotificationsWorkspace />}
-          {active === 'Activity History' && <ActivityHistoryWorkspace />}\n          {active === 'Settings' && <SettingsWorkspace theme={theme} setTheme={setTheme} reduceMotion={reduceMotion} setReduceMotion={setReduceMotion} onOpenProfile={() => navigate('My Profile')} onReset={() => { setTheme('dark'); setReduceMotion(false) }} />}
+          {active === 'Activity History' && <ActivityHistoryWorkspace />}
+          {active === 'Contact Us' && <ContactWorkspace />}\n          {active === 'Settings' && <SettingsWorkspace theme={theme} setTheme={setTheme} reduceMotion={reduceMotion} setReduceMotion={setReduceMotion} onOpenProfile={() => navigate('My Profile')} onReset={() => { setTheme('dark'); setReduceMotion(false) }} />}
 
           {active === 'My Profile' && (
             <section>
