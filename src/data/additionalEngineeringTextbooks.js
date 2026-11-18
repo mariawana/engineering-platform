@@ -174,7 +174,7 @@ const books = {
               ["PMI, Practice Standard for Earned Value Management, 2nd ed., 2011.", "Harris, McCaffer and Edum-Fotwe, Modern Construction Management, 7th ed."]
             )
           ]),
-          chapter("Construction methods, safety, and quality", "Part II", [
+          chapter("Construction methods and safety", "Part II", [
             section(
               "4.1 — Construction methods, temporary works, and sequencing",
               "A construction method statement explains how a defined work package will be executed, including resources, sequence, equipment, access, temporary works, quality checks, environmental controls, and safety measures. The permanent design describes the completed asset, but construction creates intermediate states that may have different load paths and stability conditions. Excavations, formwork, falsework, scaffolds, lifting arrangements, temporary bracing, traffic diversions, and partially completed frames require deliberate engineering and competent review. A method must be feasible for the actual site, not merely copied from another project.",
