@@ -4165,12 +4165,13 @@ function ContactWorkspace() {
   )
 }
 
-function App() {
+function App({ accountEmail, onSignOut }) {
   const [theme, setTheme] = useState(() => {
     try { return localStorage.getItem('engineeringHubTheme') === 'light' ? 'light' : 'dark' }
     catch { return 'dark' }
   })
   const [active, setActive] = useState('Dashboard')
+  const [showAccountMenu, setShowAccountMenu] = useState(false)
   const [reduceMotion, setReduceMotion] = useState(() => { try { return localStorage.getItem('engineeringHubReduceMotion') === 'true' } catch { return false } })
   const [selectedField, setSelectedField] = useState(fields[0].name)
   const [sidebarOpen, setSidebarOpen] = useState(true)
@@ -4387,6 +4388,19 @@ function App() {
 
             <button aria-label="Notifications" onClick={() => navigate('Notifications')} className="relative rounded-xl border border-white/10 p-2 text-slate-400 hover:text-cyan-300"><Bell size={18} />{unreadNotifications > 0 && <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-cyan-400 px-1 text-[9px] font-bold text-slate-950">{unreadNotifications > 9 ? '9+' : unreadNotifications}</span>}</button>
             <button type="button" onClick={() => setTheme(current => { const next = current === "dark" ? "light" : "dark"; try { localStorage.setItem("engineeringHubTheme", next) } catch {} return next })} aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"} title={theme === "dark" ? "Light mode" : "Dark mode"} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 text-slate-400 transition hover:text-cyan-300">{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button>
+            <div className="relative">
+              <button type="button" onClick={() => setShowAccountMenu(open => !open)} aria-label="Account menu" title="Account menu" className="flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/30 bg-[#101827] font-semibold text-cyan-300 transition hover:bg-cyan-400/10">
+                {accountEmail?.charAt(0).toUpperCase() || 'U'}
+              </button>
+              {showAccountMenu && (
+                <div className="absolute right-0 top-12 z-40 w-64 rounded-xl border border-white/10 bg-[#101827] p-3 shadow-2xl">
+                  <p className="break-all border-b border-white/10 px-2 pb-3 text-xs text-slate-400">{accountEmail}</p>
+                  <button type="button" onClick={() => { setShowAccountMenu(false); onSignOut?.() }} className="mt-2 flex w-full items-center gap-2 rounded-lg px-3 py-3 text-sm text-red-300 hover:bg-red-400/10">
+                    Sign out
+                  </button>
+                </div>
+              )}
+            </div>
             
           </div>
         </header>
