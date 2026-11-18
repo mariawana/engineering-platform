@@ -308,7 +308,7 @@ const chapters = {
     application:'Sanitary engineering supports community water systems, sewer networks, treatment plants, industrial pretreatment, septage management, solid-waste facilities, and public-health emergency planning.',
     cautions:'Illustrative demand and peak factors are not code values. Criteria vary by jurisdiction, service level, climate, source, and current regulations. Detention time alone does not prove treatment effectiveness. Drinking-water safety requires validated barriers, disinfection control, sampling, and competent operation.',
     references:['American Water Works Association, water treatment and distribution manuals, current editions.','Metcalf & Eddy/AECOM, Wastewater Engineering: Treatment and Resource Recovery, 5th edition.','World Health Organization, Guidelines for Drinking-water Quality, 4th edition incorporating addenda.']
-  }),,
+  }),
 
   'Introduction to Petroleum Engineering::Petroleum systems and subsurface energy resources': makeChapter({
     title:'Petroleum systems and subsurface energy resources',
@@ -348,7 +348,7 @@ const chapters = {
     application:'Decay and dose fundamentals support detector calibration, isotope inventory, medical and industrial source management, nuclear instrumentation, radiation protection, reactor monitoring, and radioactive-waste characterization.',
     cautions:'The decay equation does not predict dose without source-specific information. Never handle, open, transport, or dispose of radioactive sources based on classroom calculations. Such work requires licensed facilities, trained workers, approved procedures, calibrated instruments, and applicable regulations. Reactor safety analysis requires validated methods and independent expert review.',
     references:['Lamarsh, J. R. & Baratta, A. J., Introduction to Nuclear Engineering, 3rd edition, Pearson.','Knoll, G. F., Radiation Detection and Measurement, 4th edition, Wiley.','IAEA, Radiation Protection and Safety of Radiation Sources: International Basic Safety Standards, GSR Part 3.']
-  }),,
+  }),
 
   'Fluid Mechanics::Fluid properties and hydrostatics': makeChapter({
     title:'Fluid properties and hydrostatics',
@@ -401,7 +401,7 @@ const chapters = {
     application:'The first law is used to estimate energy requirements and performance of boilers, turbines, compressors, pumps, heat exchangers, engines, and refrigeration equipment. It also supports energy auditing and process integration.',
     cautions:'A first-law balance alone does not determine whether a process is feasible or its maximum efficiency; the second law and entropy are also needed. Do not mix sign conventions. For flowing devices, use a control-volume energy equation with mass flow, enthalpy, shaft work, and heat transfer as appropriate.',
     references:['Moran, M. J. et al., Fundamentals of Engineering Thermodynamics, 9th edition, Wiley.','Çengel, Y. A. & Boles, M. A., Thermodynamics: An Engineering Approach, 9th edition, McGraw-Hill.','Sonntag, R. E., Borgnakke, C. & Van Wylen, G. J., Fundamentals of Thermodynamics, Wiley.']
-  }),,
+  }),
 
   'Engineering Mechanics: Statics::Force vectors and resultants': makeChapter({
     title:'Force vectors and resultants',
@@ -454,7 +454,7 @@ const chapters = {
     application:'Material balances are used to size equipment, estimate yield, track losses, design separators, verify plant operation, calculate emissions, and reconcile process data. Engineers use them with energy balances and reaction stoichiometry for complete process analysis.',
     cautions:'Do not assume steady state when inventory is changing. Distinguish mass fraction from mole fraction and wet-basis from dry-basis composition. For reacting systems, use correct stoichiometry and species balances. Real plant data may contain measurement error; reconciliation and uncertainty analysis may be necessary.',
     references:['Felder, R. M., Rousseau, R. W. & Bullard, L. G., Elementary Principles of Chemical Processes, 4th edition, Wiley.','Himmelblau, D. M. & Riggs, J. B., Basic Principles and Calculations in Chemical Engineering, 8th edition, Prentice Hall.','Reklaitis, G. V. & Schneider, D. R., Introduction to Material and Energy Balances, Wiley.']
-  }),,
+  }),
 
   'Engineering Mechanics: Statics::Moments, couples, and equivalent systems': makeChapter({
     title:'Moments, couples, and equivalent systems',
@@ -507,7 +507,7 @@ const chapters = {
     application:'Continuity and energy equations support pipe sizing, pump selection, nozzle and diffuser analysis, water distribution, drainage systems, ventilation, and process-flow design. They provide the first calculations before detailed hydraulic modeling.',
     cautions:'Do not apply ideal Bernoulli across pumps, turbines, significant losses, or strongly nonuniform sections without adding the appropriate terms. Check Reynolds number and flow regime when estimating losses. Actual systems require pressure ratings, transient analysis, cavitation checks, and applicable codes.',
     references:['White, F. M., Fluid Mechanics, 8th edition, McGraw-Hill.','Çengel, Y. A. & Cimbala, J. M., Fluid Mechanics: Fundamentals and Applications, 4th edition, McGraw-Hill.','Munson, B. R. et al., Fundamentals of Fluid Mechanics, 8th edition, Wiley.']
-  }),,
+  }),
 
   'Engineering Mechanics: Statics::Trusses, frames, and friction': makeChapter({
     title:'Trusses, frames, and friction',
