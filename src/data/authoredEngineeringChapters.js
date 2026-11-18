@@ -179,6 +179,10 @@ const chapters = {
   }),
 };
 
+export function getAuthoredEngineeringChapter(subjectName, topicName) {
+  return chapters[`${subjectName}::${topicName}`] ?? null;
+}
+
 export function getAuthoredEngineeringLesson(subjectName, topicName, sectionIndex) {
   const sections = chapters[`${subjectName}::${topicName}`];
   return sections?.[sectionIndex] ?? null;
