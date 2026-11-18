@@ -242,7 +242,7 @@ const chapters = {
     application:'Site characterization informs foundation selection, slope stability, tunnels, dams, excavations, retaining structures, landslide assessment, groundwater protection, mining, and construction risk management. The interpreted ground model should be updated when excavation exposes conditions that differ from the investigation.',
     cautions:'Do not extrapolate a single borehole across an entire site without geological justification. Disturbed samples may not represent in-situ behavior. Groundwater levels fluctuate seasonally and can be altered by pumping or construction. Effective-stress calculations do not replace shear-strength, seepage, deformation, liquefaction, or rock-mass assessments.',
     references:['Wyllie, D. C. & Mah, C. W., Rock Slope Engineering: Civil and Mining, 4th edition, Spon Press.','Goodman, R. E., Engineering Geology: Rock in Engineering Construction, Wiley.','Coduto, D. P., Yeung, M. R. & Kitch, W. A., Geotechnical Engineering: Principles and Practices, 2nd edition, Pearson.']
-  }),,
+  }),
 
   'Surveying Fundamentals::Surveying principles, reference systems, and measurement': makeChapter({
     title:'Surveying principles, reference systems, and measurement',
