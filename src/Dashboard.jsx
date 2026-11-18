@@ -2057,8 +2057,8 @@ const dynamicsTextbookLessons = {
 function isMisplacedLessonContent(value) {
   if (typeof value !== 'string') return false
   const text = value.trim()
-  return /^(?:worked example|example\\s*\\d|find distance from|midpoint is|slope ab|practice(?:\\s|—|:)|answer key|step\\s*\\d)/i.test(text)
-    || /^(?:distance|midpoint|slope)\\s*(?:is|=)/i.test(text)
+  return /^(?:worked example|example\s*\d|find distance from|midpoint is|slope ab|practice(?:\s|—|:)|answer key|step\s*\d)/i.test(text)
+    || /^(?:distance|midpoint|slope)\s*(?:is|=)/i.test(text)
 }
 
 function normalizeTopicLearningContent(module) {
