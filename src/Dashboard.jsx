@@ -136,6 +136,7 @@ const navigation = [
   { name: 'Engineering Fields', icon: Layers, group: 'Workspace' },
   { name: 'Calculators', icon: Calculator, group: 'Tools' },
   { name: 'StudyHub', icon: BookOpen, group: 'Learning' },
+  { name: 'CE Board Exam Resources', icon: ClipboardList, group: 'Learning' },
   { name: 'My Materials', icon: FileText, group: 'Learning' },
   { name: 'Projects', icon: FolderKanban, group: 'Workspace' },
   { name: 'Engineering Analysis', icon: Activity, group: 'Tools' },
@@ -4611,6 +4612,7 @@ function App({ accountEmail, onSignOut }) {
           {active === 'Field Workspace' && <FieldWorkspace field={currentField} onBack={() => navigate('Engineering Fields')} onOpenModule={navigate} />}
           {active === 'Calculators' && <CalculatorWorkspace />}
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
+          {active === 'CE Board Exam Resources' && <AreasOfStudyWorkspace initialField="Civil Engineering" embedded />}
           {active === 'My Materials' && <MaterialsWorkspace />}
           {active === 'Projects' && <ProjectsWorkspace />}
           {active === 'Engineering Analysis' && <AnalysisWorkspace />}
