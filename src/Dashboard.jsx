@@ -7,7 +7,7 @@ import { engineeringCurricula, getEngineeringSubjects } from './data/engineering
 import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
 import { buildComprehensiveLesson } from './data/comprehensiveLessonEngine'
 import { getAuthoredCoreLesson } from './data/authoredCoreLessons'
-import { getAuthoredEngineeringLesson } from './data/authoredEngineeringChapters'
+import { getAuthoredEngineeringLesson, getAuthoredEngineeringChapter } from './data/authoredEngineeringChapters'
 import { getEngineeringMathematics1Chapter, getEngineeringMathematics1BookPart, engineeringMathematics1Textbook } from './data/engineeringMathematics1Book'
 import { getDisciplineFoundationLesson, getDisciplineFoundationBook } from './data/disciplineFoundationBooks'
 import { getAdditionalEngineeringLesson, getAdditionalEngineeringBook } from './data/additionalEngineeringTextbooks'
@@ -2243,7 +2243,8 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const disciplineFoundationBook = getDisciplineFoundationBook(fieldName, currentSubject[0]) || getAdditionalEngineeringBook(fieldName, currentSubject[0])
   const disciplineBookPart = disciplineFoundationBook ? Object.entries(disciplineFoundationBook.parts).find(([, chapters]) => chapters.some(chapter => chapter.title === currentTopic)) : null
   const disciplineBookChapter = disciplineBookPart?.[1]?.find(chapter => chapter.title === currentTopic) ?? null
-  const currentLessonSequence = authoredMathChapter ? authoredMathChapter.sections.map(section => section.heading) : disciplineBookChapter ? disciplineBookChapter.sections.map(section => section.heading) : topicLessonSequence
+  const authoredEngineeringChapter = getAuthoredEngineeringChapter(currentSubject[0], currentTopic)
+  const currentLessonSequence = authoredMathChapter ? authoredMathChapter.sections.map(section => section.heading) : disciplineBookChapter ? disciplineBookChapter.sections.map(section => section.heading) : authoredEngineeringChapter ? authoredEngineeringChapter.map(section => section.heading) : topicLessonSequence
   const subLessonCount = currentLessonSequence.length
   const allTopics = studyCurriculum.flatMap(field => field.subjects.flatMap(subject => subject[2].map(topic => `${field.field}::${subject[0]}::${topic}`)))
   const progress = allTopics.length ? Math.round(completed.filter(item => allTopics.includes(item)).length / allTopics.length * 100) : 0
