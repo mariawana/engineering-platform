@@ -4313,7 +4313,58 @@ function CEBoardExamResourcesWorkspace() {
       <div className="grid gap-4 xl:grid-cols-2">
         <Panel className="p-5"><h2 className="font-semibold text-white">01 · CE Reference Books</h2><p className="mt-1 text-xs leading-5 text-slate-400">Edition and volume details are shown where identified. Open each title to check the available publication.</p><div className="mt-4 space-y-3">{references.map(([title, details]) => <div key={title}><a className="inline-flex items-center gap-1 text-sm font-medium text-cyan-200 underline underline-offset-4" href={'https://books.google.com/books?q=' + encodeURIComponent(title)} target="_blank" rel="noopener noreferrer">{title}<ExternalLink size={12}/></a><p className="text-xs text-slate-400">{details}</p></div>)}</div></Panel>
         <Panel className="p-5"><h2 className="font-semibold text-white">02 · CE Refresher Coverage</h2><p className="mt-1 text-xs leading-5 text-slate-400">Core areas to organize your refresher books and review materials.</p><ul className="mt-4 space-y-2">{refreshers.map(item => <li key={item}><a className="text-sm text-cyan-200 underline decoration-cyan-300/30 underline-offset-4" href={'https://www.google.com/search?q=' + encodeURIComponent('civil engineering board exam refresher ' + item)} target="_blank" rel="noopener noreferrer">{item}<ExternalLink size={11} className="ml-1 inline"/></a></li>)}</ul></Panel>
-        <Panel className="p-5"><h2 className="font-semibold text-white">03 · Board Exam Problem Solving</h2><p className="mt-2 text-sm leading-6 text-slate-400">This section is reserved for the board exam problems and solutions you provide. No third-party or generated questions will be added here automatically.</p><div className="mt-4 rounded-xl border border-dashed border-cyan-400/30 bg-cyan-400/[0.04] p-4"><p className="text-sm font-medium text-cyan-200">Your problem sets will appear here</p><p className="mt-1 text-xs leading-5 text-slate-500">Send or upload your problem sets and solutions when ready. They can then be organized by CELE subject, topic, and problem number.</p></div></Panel>
+        <Panel className="p-5 xl:col-span-2">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+            <div><h2 className="font-semibold text-white">03 · Board Exam Problem Solving</h2><p className="mt-1 max-w-3xl text-xs leading-5 text-slate-400">Curated CELE practice problems, answer keys, worked explanations, and official examination references. Open the original publisher for the complete material.</p></div>
+            <span className="w-fit rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300">Source-linked resources</span>
+          </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3"><p className="text-[10px] uppercase tracking-wider text-slate-500">Structural analysis & design</p><p className="mt-1 text-xl font-bold text-white">35%</p><p className="text-[11px] text-slate-400">Mechanics, strength, theory, RC, prestressed and steel design</p></div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3"><p className="text-[10px] uppercase tracking-wider text-slate-500">Applied math & practice areas</p><p className="mt-1 text-xl font-bold text-white">35%</p><p className="text-[11px] text-slate-400">Math, surveying, transportation, highway and construction</p></div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3"><p className="text-[10px] uppercase tracking-wider text-slate-500">Hydraulics & geotechnical</p><p className="mt-1 text-xl font-bold text-white">30%</p><p className="text-[11px] text-slate-400">Fluid mechanics, hydraulics and soil mechanics</p></div>
+          </div>
+          <div className="mt-5">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h3 className="text-sm font-semibold text-white">Practice problems by CELE subject</h3><span className="text-[10px] text-slate-500">Free-to-open pages · publisher terms may apply</span></div>
+            {[
+              {group:'01 · Principles of Structural Analysis and Design',items:[
+                ['Engineering Mechanics','https://supertutor.ph/resources/exams/cele-civil-engineering/reviewer/engineering-mechanics/','Practice questions with answer explanations'],
+                ['Strength of Materials','https://supertutor.ph/resources/exams/cele-civil-engineering/reviewer/strength-of-materials/','Practice questions with answer explanations'],
+                ['Structural Theory & Analysis','https://supertutor.ph/resources/exams/cele-civil-engineering/reviewer/structural-theory-and-analysis/','Practice questions with answer explanations'],
+                ['Reinforced & Prestressed Concrete','https://supertutor.ph/resources/exams/cele-civil-engineering/reviewer/reinforced-and-prestressed-concrete/','Practice questions with answer explanations'],
+                ['Steel & Timber Design','https://supertutor.ph/resources/exams/cele-civil-engineering/reviewer/steel-and-timber-design/','Practice questions with answer explanations']
+              ]},
+              {group:'02 · Applied Mathematics, Surveying, Transportation & Construction',items:[
+                ['Engineering Mathematics','https://supertutor.ph/resources/exams/cele-civil-engineering/reviewer/engineering-mathematics/','Practice questions with answer explanations'],
+                ['Surveying (Geomatics)','https://supertutor.ph/resources/exams/cele-civil-engineering/reviewer/surveying-geomatics/','Practice questions with answer explanations'],
+                ['Transportation & Highway Engineering','https://supertutor.ph/resources/exams/cele-civil-engineering/reviewer/transportation-and-highway-engineering/','Practice questions with answer explanations'],
+                ['Construction Management & Methods','https://supertutor.ph/resources/exams/cele-civil-engineering/reviewer/construction-management-and-methods/','Practice questions with answer explanations']
+              ]},
+              {group:'03 · Hydraulics & Principles of Geotechnical Engineering',items:[
+                ['Hydraulics & Fluid Mechanics','https://supertutor.ph/resources/exams/cele-civil-engineering/reviewer/hydraulics-and-fluid-mechanics/','Practice questions with answer explanations'],
+                ['Geotechnical Engineering','https://supertutor.ph/resources/exams/cele-civil-engineering/reviewer/geotechnical-engineering/','Practice questions with answer explanations']
+              ]}
+            ].map(group => <div key={group.group} className="mb-4 rounded-xl border border-white/10 p-3">
+              <h4 className="mb-3 text-xs font-semibold uppercase tracking-wide text-cyan-200">{group.group}</h4>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {group.items.map(([title,url,description]) => <a key={title} href={url} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between gap-3 rounded-lg bg-white/[0.03] px-3 py-3 transition hover:bg-cyan-400/[0.07]">
+                  <span><span className="block text-sm font-medium text-slate-200 group-hover:text-cyan-200">{title}</span><span className="mt-1 block text-[11px] text-slate-500">{description}</span></span><ExternalLink size={14} className="shrink-0 text-cyan-300"/>
+                </a>)}
+              </div>
+            </div>)}
+          </div>
+          <div className="grid gap-3 md:grid-cols-2">
+            <a href="https://blog.aralbuddy.com/articles/civil-engineering-board-exam-reviewer/" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-cyan-400/20 bg-cyan-400/[0.04] p-4 hover:bg-cyan-400/[0.08]">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">Free solved-problem article</span><span className="mt-2 flex items-center justify-between gap-2 text-sm font-semibold text-white">15 CELE-style solved problems <ExternalLink size={14}/></span><p className="mt-1 text-xs leading-5 text-slate-400">AralBuddy · structural, applied math/surveying, hydraulics and geotechnical examples with worked calculations. These are board-style practice problems, not verified copies of past PRC exam questions.</p>
+            </a>
+            <a href="https://supertutor.ph/resources/exams/cele-civil-engineering/reviewer/" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-cyan-400/20 bg-cyan-400/[0.04] p-4 hover:bg-cyan-400/[0.08]">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">Question bank</span><span className="mt-2 flex items-center justify-between gap-2 text-sm font-semibold text-white">Full CELE reviewer index <ExternalLink size={14}/></span><p className="mt-1 text-xs leading-5 text-slate-400">Super Tutor · 11 CELE subject areas, practice questions, answer keys and written explanations. The site lists a 3,671-question bank; access and trial terms are set by the publisher.</p>
+            </a>
+          </div>
+          <div className="mt-4 rounded-xl border border-amber-400/20 bg-amber-400/[0.04] p-4">
+            <p className="text-xs font-semibold text-amber-200">Important source label</p>
+            <p className="mt-1 text-xs leading-5 text-slate-400">The linked practice banks and solved articles are independent review resources, not official PRC past-exam releases. No third-party question is labelled as an actual past-board question unless its original exam source can be verified. Use the official PRC syllabus and exam program below to check coverage.</p>
+          </div>
+        </Panel>
         <Panel className="p-5"><h2 className="font-semibold text-white">04 · Basic & Complete Formula Library</h2><p className="mt-1 text-xs leading-5 text-slate-400">Starter formulas grouped by subject. This is a quick reference, not a substitute for code-specific design checks.</p><div className="mt-4 space-y-3">{formulas.map(([subject, formula]) => <div key={subject} className="border-b border-white/10 pb-3 last:border-0"><p className="text-sm font-medium text-white">{subject}</p><p className="mt-1 text-sm text-cyan-200">{formula}</p></div>)}</div></Panel>
       </div>
       <Panel className="p-5"><h2 className="font-semibold text-white">Official CELE references</h2><div className="mt-3 flex flex-col gap-2 text-sm"><a className="text-cyan-200 underline underline-offset-4" href="https://prc.gov.ph/sites/default/files/2022-01%20published%20TOS%20Civil%20Engineering.pdf" target="_blank" rel="noopener noreferrer">PRC Revised Table of Specifications for Civil Engineering <ExternalLink size={12} className="inline"/></a><a className="text-cyan-200 underline underline-offset-4" href="https://prc.gov.ph/Pages/PRBv4/CivilEngineering.htm" target="_blank" rel="noopener noreferrer">PRC Professional Regulatory Board of Civil Engineering <ExternalLink size={12} className="inline"/></a><a className="text-cyan-200 underline underline-offset-4" href="https://prc.gov.ph/article/adjustments-order-subjects-be-administered-starting-march-2026-cele" target="_blank" rel="noopener noreferrer">PRC CELE subject order effective March 2026 <ExternalLink size={12} className="inline"/></a></div></Panel>
