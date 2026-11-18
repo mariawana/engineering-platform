@@ -157,7 +157,7 @@ const chapters = {
     application:'Used in site investigation reporting, preliminary earthwork evaluation, selecting laboratory tests, and organizing geotechnical data for design.',
     cautions:'Do not infer shear strength or settlement directly from a soil group symbol. Classification criteria depend on the adopted standard; confirm sieve sizes, plasticity chart rules, and local reporting requirements.',
     references:['Das & Sobhan, Principles of Geotechnical Engineering, soil composition and classification.','ASTM D2487, Standard Practice for Classification of Soils for Engineering Purposes (USCS); consult the current adopted edition.']
-  })
+  }),
 
   'Structural Analysis::Support reactions': makeChapter({
     title:'Support reactions in statically determinate structures',
