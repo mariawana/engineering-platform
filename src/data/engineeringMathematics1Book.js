@@ -946,54 +946,271 @@ Applications include estimating time for a decaying concentration to reach a thr
   ],
   "Vectors and components": [
     makeSection("Chapter 6.1 — Scalars, vectors, and vector notation",
-      "A scalar is described by magnitude alone; examples include mass, time, temperature, and energy. A vector has magnitude and direction; examples include force, displacement, velocity, and acceleration. Engineering analysis frequently uses vectors because direction changes the effect of a quantity. A vector must be represented consistently with the coordinate system and sign convention.",
-      ["In two dimensions, write A=Aₓi+Aᵧj, where i and j are unit vectors along positive x and y.", "Magnitude: |A|=√(Aₓ²+Aᵧ²). Direction from +x: θ=atan2(Aᵧ,Aₓ), which uses both signs to select the correct quadrant.", "A vector's components are signed scalars. Negative Aₓ means the vector points partly toward −x.", "Vectors can be represented by arrows, ordered component pairs, or magnitude and direction.", "Do not add vector magnitudes directly unless the vectors are collinear and their directions are handled with signs."],
-      ["A=(3,4) has magnitude √(9+16)=5 and direction atan2(4,3)≈53.13°.", "B=(−6,8) has magnitude 10; its direction lies in Quadrant II.", "A 3 N east vector and 4 N north vector have resultant magnitude 5 N, not 7 N."],
-      ["Hibbeler, Engineering Mechanics: Statics, vector operations and force vectors."]),
+      `SCALARS, VECTORS, AND VECTOR NOTATION
+
+A scalar is a quantity described by magnitude alone. Examples include mass, time, temperature, energy, volume, and speed. A vector has both magnitude and direction. Examples include displacement, velocity, acceleration, and force. This difference is important because two equal magnitudes can have different physical effects when they point in different directions.
+
+A vector is commonly drawn as an arrow. The arrow length represents magnitude according to a selected scale, and the arrowhead indicates direction. In two-dimensional Cartesian coordinates, a vector may be written as A=Aₓi+Aᵧj, where i and j are unit vectors along the positive x- and y-axes. Its component form is the ordered pair (Aₓ,Aᵧ). Components are signed: a negative x-component means the vector points partly toward the negative x-direction.
+
+The magnitude of a two-dimensional vector is |A|=√(Aₓ²+Aᵧ²). This follows from the Pythagorean theorem because the components form perpendicular sides of a right triangle. The direction measured counterclockwise from the positive x-axis can be found using θ=atan2(Aᵧ,Aₓ). The two-argument arctangent is preferred because it uses both component signs to select the correct quadrant.
+
+A vector's magnitude is never negative. Its components can be positive, negative, or zero. A vector with components (0,0) is the zero vector and has no defined direction. Unit vectors have magnitude one and are used to indicate direction without changing scale.
+
+Vectors can be added geometrically using the head-to-tail method or algebraically by adding corresponding components. They can be multiplied by scalars, which changes magnitude and may reverse direction if the scalar is negative. Vectors should not be added by simply adding their magnitudes unless they are collinear and the direction signs are properly considered.
+
+In engineering mechanics, force is a vector because its effect depends on both size and direction. A 5 kN force east and a 5 kN force west have equal magnitudes but cancel when applied along the same line in opposite directions. A 3 kN force east and a 4 kN force north do not produce a 7 kN resultant; their perpendicular resultant has magnitude 5 kN.
+
+The coordinate system and sign convention must be stated before calculations begin. Changing the axes changes the component values, but it does not change the physical vector. A correct solution should be independent of the chosen coordinate description.`,
+      ["A scalar has magnitude only; a vector has magnitude and direction.", "In two dimensions, A=Aₓi+Aᵧj. The components Aₓ and Aᵧ are signed quantities.", "Magnitude: |A|=√(Aₓ²+Aᵧ²). Direction from +x: θ=atan2(Aᵧ,Aₓ).", "A unit vector has magnitude one. The zero vector has zero magnitude and no defined direction.", "Add vectors by components or by a geometric head-to-tail construction; do not add magnitudes directly unless directions justify it.", "The component values depend on the coordinate system, while the physical vector does not."],
+      [],
+      ["Hibbeler, Engineering Mechanics: Statics, vector operations and force vectors.", "Beer et al., Vector Mechanics for Engineers: Statics, force vectors."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Magnitude and direction from components", problem: "A=(3,4). Find its magnitude and direction from +x.", solution: ["Magnitude: |A|=√(3²+4²)=√25=5.", "Direction: θ=atan2(4,3)≈53.13°.", "The vector has magnitude 5 units and points in Quadrant I."] },
+          { title: "Example 2 — Identify a quadrant", problem: "B=(−6,8). Find its magnitude and identify its quadrant.", solution: ["|B|=√((-6)²+8²)=√100=10.", "The x-component is negative and y-component positive, so B lies in Quadrant II.", "Its direction from +x is approximately 126.87°."] },
+          { title: "Example 3 — Distinguish scalar and vector quantities", problem: "Classify mass, force, speed, velocity, energy, and displacement.", solution: ["Mass, speed, and energy are scalars.", "Force, velocity, and displacement are vectors because each has magnitude and direction."] }
+        ],
+        applications: ["Statics represents applied forces and support reactions as vectors.", "Surveying and navigation use displacement vectors to describe direction and separation between locations.", "Computer graphics and robotics use vector coordinates to represent position, movement, and orientation."]
+        ,
+        practiceExercises: ["Classify pressure, acceleration, distance, momentum, and temperature as scalar or vector quantities.", "Find the magnitude of C=(−5,12).", "A vector has components (−4,−4). Identify its quadrant and magnitude.", "Explain why a 6 N east vector and a 6 N north vector do not have a 12 N resultant."],
+        answerKey: ["Pressure, distance, and temperature are scalars; acceleration and momentum are vectors.", "|C|=√(25+144)=13.", "Quadrant III; magnitude √(16+16)=√32=4√2≈5.657.", "The vectors are perpendicular. Their resultant magnitude is √(6²+6²)=6√2≈8.49 N, not 12 N."]
+      }
+    ),
     makeSection("Chapter 6.2 — Resolving vectors into components",
-      "Resolving a vector means expressing it as perpendicular components along chosen coordinate axes. Components make vector addition and equilibrium calculations easier. The trigonometric formulas depend on where the angle is measured; always draw the vector and identify the angle reference before selecting sine or cosine.",
-      ["If θ is measured counterclockwise from +x, Aₓ=A cosθ and Aᵧ=A sinθ.", "If an angle is measured from +y, the roles of sine and cosine switch; signs still follow the actual direction.", "In three dimensions, a vector has components Aₓ, Aᵧ, and A_z; its magnitude is √(Aₓ²+Aᵧ²+A_z²).", "Direction cosines are cosα=Aₓ/|A|, cosβ=Aᵧ/|A|, and cosγ=A_z/|A|; their squared sum equals one.", "Check that the component magnitudes do not exceed the original vector magnitude and that their signs match the sketch."],
-      ["A 200 N force at 30° above +x: Fx=200cos30°=173.2 N; Fy=200sin30°=100 N.", "A 500 N force points 40° left of +y. Fx=−500sin40°=−321.4 N; Fy=500cos40°=383.0 N.", "Magnitude check: √(173.2²+100²)≈200 N."],
-      ["Hibbeler, Engineering Mechanics: Statics, force vectors."]),
+      `RESOLVING VECTORS INTO COMPONENTS
+
+Resolving a vector means expressing it as components along selected coordinate axes. Components are useful because perpendicular directions can be analyzed independently. In two-dimensional statics, a force system is often reduced to the sum of all horizontal components and the sum of all vertical components.
+
+If a vector of magnitude A makes an angle θ measured counterclockwise from the positive x-axis, its components are Aₓ=Acosθ and Aᵧ=Asinθ. The formulas come from the definitions of cosine and sine in a right triangle. The component signs must match the direction shown in the diagram.
+
+The reference axis matters. If the angle is measured from the positive y-axis, the horizontal component is associated with sine and the vertical component with cosine. If the vector points left, its x-component is negative. If it points downward, its y-component is negative. Never rely on the calculator's sign alone; draw the vector and assign signs from its direction.
+
+In three dimensions, a vector has components Aₓ, Aᵧ, and A_z, and its magnitude is √(Aₓ²+Aᵧ²+A_z²). Direction angles α, β, and γ are measured from the positive coordinate axes. The direction cosines are cosα=Aₓ/|A|, cosβ=Aᵧ/|A|, and cosγ=A_z/|A|. Their squares sum to one.
+
+A useful check is to reconstruct the magnitude from the components. The result should equal the original magnitude, apart from rounding. If a component is larger than the original magnitude, or if the signs contradict the diagram, the resolution should be reviewed.
+
+Vector resolution is used in force equilibrium, inclined-plane analysis, cable loading, wind loading, and motion analysis. In every case, the angle reference and axis directions must be clearly stated.`,
+      ["For θ measured from +x: Aₓ=Acosθ and Aᵧ=Asinθ.", "For an angle measured from +y, the sine and cosine assignments change; signs still follow the vector direction.", "In three dimensions, |A|=√(Aₓ²+Aᵧ²+A_z²).", "Direction cosines satisfy cos²α+cos²β+cos²γ=1.", "Check the signs from the sketch and reconstruct the magnitude from the components."],
+      [],
+      ["Hibbeler, Engineering Mechanics: Statics, force vectors and components.", "Beer et al., Vector Mechanics for Engineers: Statics, three-dimensional force systems."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Resolve a force from the x-axis", problem: "A 200 N force acts 30° above +x. Find Fx and Fy.", solution: ["Fx=200cos30°=200(0.8660)=173.2 N.", "Fy=200sin30°=200(0.5)=100 N.", "Both are positive because the force points right and upward.", "Magnitude check: √(173.2²+100²)≈200 N."] },
+          { title: "Example 2 — Angle measured from the y-axis", problem: "A 500 N force points 40° left of +y. Find its components.", solution: ["The horizontal component points left: Fx=−500sin40°≈−321.4 N.", "The vertical component points upward: Fy=500cos40°≈383.0 N.", "The negative x sign and positive y sign place the vector in Quadrant II."] },
+          { title: "Example 3 — Three-dimensional magnitude", problem: "A=(2,−3,6). Find its magnitude.", solution: ["Use |A|=√(Aₓ²+Aᵧ²+A_z²).", "|A|=√(2²+(−3)²+6²)=√(4+9+36)=√49=7."] }
+        ],
+        applications: ["Force components allow engineers to write horizontal and vertical equilibrium equations.", "Three-dimensional components describe cable forces, aircraft motion, and loads on spatial structures.", "Vector components are used in numerical simulations because coordinate-wise operations are straightforward to compute."],
+        practiceExercises: ["Resolve a 150 N force at 45° above +x.", "A 300 N force points 25° below the negative x-axis. Find its components.", "Find the magnitude of V=(−2,5,−6).", "A vector of magnitude 10 has components (6,8). Verify its magnitude and find its direction from +x."],
+        answerKey: ["Fx=150cos45°≈106.1 N; Fy=150sin45°≈106.1 N.", "Fx=−300cos25°≈−271.9 N; Fy=−300sin25°≈−126.8 N.", "|V|=√(4+25+36)=√65≈8.062.", "Magnitude √(36+64)=10; direction atan2(8,6)≈53.13°."]
+      }
+    ),
     makeSection("Chapter 6.3 — Vector addition, subtraction, and resultant",
-      "The resultant of several vectors is their vector sum. The head-to-tail method provides a geometric construction, while the component method is efficient for numerical calculations. The resultant represents the combined effect of the vectors under the mathematical model; it does not imply that the individual physical actions disappear.",
-      ["Add components separately: Rₓ=ΣAₓ and Rᵧ=ΣAᵧ. Then R=√(Rₓ²+Rᵧ²).", "Direction is θ=atan2(Rᵧ,Rₓ). Use quadrant-aware angle calculation.", "Subtraction A−B is addition of the opposite vector A+(−B).", "For three or more vectors, sum every x-component and every y-component before finding magnitude and direction.", "Use a scale drawing only as a visual check; measured graphical results are less precise than component calculations."],
-      ["A=(4,−1) and B=(−2,5). R=(2,4), so |R|=√20=4.472 and θ≈63.43°.", "Forces 100 N east, 60 N north, and 40 N west give Rx=60 N, Ry=60 N, R=84.85 N at 45° north of east.", "The equilibrant is the vector opposite the resultant: same magnitude, direction 180° opposite."],
-      ["Hibbeler, Engineering Mechanics: Statics, force resultants."])
+      `VECTOR ADDITION, SUBTRACTION, AND RESULTANTS
+
+The resultant is the single vector equal to the sum of two or more vectors. It represents the combined vector effect of the original set. For example, the resultant of several applied forces is the net force acting on a body. If the resultant is zero, the vector sum is balanced, although the body may still require a moment analysis to establish full equilibrium.
+
+The head-to-tail method is a geometric way to add vectors. Draw the first vector, then place the tail of the next vector at the head of the first. Continue for all vectors. The resultant begins at the tail of the first vector and ends at the head of the final vector. This construction is useful for visualizing direction but is less precise than component calculations.
+
+The component method is usually preferred for numerical work. Add all x-components to obtain Rₓ=ΣAₓ and all y-components to obtain Rᵧ=ΣAᵧ. Then calculate R=√(Rₓ²+Rᵧ²) and θ=atan2(Rᵧ,Rₓ). In three dimensions, add z-components as well and include them in the magnitude formula.
+
+Subtraction is defined by adding the opposite vector. A−B=A+(−B). The opposite vector has the same magnitude as B but points in the reverse direction. This definition makes vector subtraction consistent with component arithmetic.
+
+The equilibrant is the vector that balances a resultant. It has the same magnitude as the resultant but points exactly opposite. If R is the resultant, the equilibrant is −R. The equilibrant is useful in statics because an applied force equal to the equilibrant would make the net force zero.
+
+When adding forces, preserve units and sign conventions. A force directed west may have a negative x-component if east is positive. A force directed south may have a negative y-component if north is positive. Do not add force magnitudes before considering direction.
+
+A complete vector solution should include a diagram, component table, resultant magnitude, direction with a clear reference, and a reasonableness check. A scale drawing can be used as a rough visual check but should not replace exact calculations.`,
+      ["Add components separately: Rₓ=ΣAₓ and Rᵧ=ΣAᵧ.", "Resultant magnitude: R=√(Rₓ²+Rᵧ²); direction θ=atan2(Rᵧ,Rₓ).", "Subtraction A−B is addition of the opposite vector A+(−B).", "The equilibrant has the same magnitude as the resultant and points 180° opposite.", "For three-dimensional vectors, sum x-, y-, and z-components before calculating magnitude.", "A vector diagram and sign convention should accompany engineering force calculations."],
+      [],
+      ["Hibbeler, Engineering Mechanics: Statics, force resultants.", "Beer et al., Vector Mechanics for Engineers: Statics, vector addition."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Add two component vectors", problem: "A=(4,−1) and B=(−2,5). Find A+B.", solution: ["Add x-components: Rx=4+(−2)=2.", "Add y-components: Ry=−1+5=4.", "The resultant is R=(2,4).", "Magnitude is √(2²+4²)=√20≈4.472; direction is atan2(4,2)≈63.43°."] },
+          { title: "Example 2 — Resultant of three forces", problem: "Forces of 100 N east, 60 N north, and 40 N west act at one point. Find the resultant.", solution: ["Take east as +x and north as +y.", "Rx=100−40=60 N; Ry=60 N.", "R=√(60²+60²)=√7200≈84.85 N.", "θ=atan2(60,60)=45°. The resultant is 84.85 N at 45° north of east."] },
+          { title: "Example 3 — Find the equilibrant", problem: "A resultant is 120 N at 30° above +x. State the equilibrant.", solution: ["The equilibrant has magnitude 120 N.", "Reverse the direction by 180°: 30°+180°=210°.", "The equilibrant is 120 N at 210° from +x."] }
+        ],
+        applications: ["Resultant forces are used to simplify multiple loads acting on a structure or machine.", "The equilibrant helps determine a force needed to balance a system in static equilibrium.", "Navigation combines displacement vectors to estimate a final position and direction."],
+        practiceExercises: ["Add A=(3,−4) and B=(−5,2).", "Three forces act: 80 N east, 50 N west, and 30 N south. Find the resultant magnitude and direction.", "If R=(−6,8), find the equilibrant in component form.", "Explain why the resultant force being zero does not alone prove rotational equilibrium."],
+        answerKey: ["A+B=(−2,−2); magnitude √8=2√2≈2.828.", "Rx=30 N, Ry=−30 N. Magnitude √1800≈42.43 N; direction 45° south of east.", "Equilibrant is −R=(6,−8).", "A body may have zero net force but a nonzero net moment. Rotational equilibrium also requires the sum of moments to be zero."]
+      }
+    )
   ],
   "Systems of linear equations": [
     makeSection("Chapter 7.1 — Linear systems and solution meaning",
-      "A linear system is a set of linear equations sharing the same unknowns. A solution is an ordered set of values that satisfies every equation simultaneously. In engineering, systems can represent simultaneous material balances, circuit equations, force equilibrium, and resource constraints. The number of equations alone does not guarantee a unique solution; independence and consistency matter.",
-      ["A two-variable linear equation ax+by=c represents a line when a and b are not both zero.", "One intersection gives a unique solution; parallel distinct lines give no solution; coincident lines give infinitely many solutions.", "For n unknowns, each independent equation adds a constraint. A unique solution generally requires sufficient independent information.", "A system is consistent if at least one solution exists and inconsistent if none exists.", "Interpret mathematical solutions against physical restrictions such as nonnegative quantities, capacity, and conservation."],
-      ["Solve x+y=12 and x−y=4. Add: 2x=16, x=8; then y=4.", "Check: 8+4=12 and 8−4=4.", "If 2x+2y=10 and x+y=5, the equations are dependent and describe the same line."],
-      ["Lay, Linear Algebra and Its Applications, systems of linear equations."]),
+      `LINEAR SYSTEMS AND THE MEANING OF A SOLUTION
+
+A linear system is a collection of linear equations involving the same unknown quantities. A solution is a set of values that satisfies every equation at the same time. Engineering systems often produce simultaneous equations because several physical laws or constraints apply to the same process. Examples include mass balances, electrical circuit equations, force equilibrium, and resource allocation.
+
+A linear equation in two variables has the form ax+by=c, where a and b are not both zero. Its graph is a straight line. Two equations form a system of two lines. If the lines intersect once, the system has one unique solution. If they are parallel and distinct, there is no solution. If they coincide, every point on the line is a solution and there are infinitely many solutions.
+
+A system is consistent if at least one solution exists. It is inconsistent if no solution exists. Equations may be dependent when one equation can be obtained from another, or independent when they provide distinct constraints. The number of equations alone does not guarantee a unique solution; what matters is whether the equations provide enough independent information.
+
+For more than two unknowns, a system can be written as a set of equations or in matrix form. A unique solution generally requires sufficient independent constraints. In three-dimensional space, each independent linear equation represents a plane. The planes may intersect at one point, share a line, coincide, or have no common intersection.
+
+The mathematical solution must be interpreted in the physical context. A system may produce negative values for a quantity that must be nonnegative, or a value beyond equipment capacity. Such a result may indicate an incorrect model, an unsuitable assumption, or that the system has no physically feasible solution under the stated conditions.
+
+A reliable approach is to define each unknown with units, write each relationship clearly, solve the equations, substitute the result into every original equation, and then check physical restrictions. Do not accept a result simply because the algebra is internally consistent.`,
+      ["A solution must satisfy every equation in the system simultaneously.", "For two lines, one intersection gives a unique solution; parallel distinct lines give no solution; coincident lines give infinitely many.", "A system is consistent if it has at least one solution and inconsistent if it has none.", "Independent equations provide distinct constraints; dependent equations do not add new information.", "Physical restrictions such as nonnegative quantities and capacity limits must be checked after solving."],
+      [],
+      ["Lay, Linear Algebra and Its Applications, systems of linear equations.", "OpenStax, College Algebra, systems of linear equations."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Solve a two-equation system", problem: "Solve x+y=12 and x−y=4.", solution: ["Add the equations to eliminate y: 2x=16.", "Divide by 2: x=8.", "Substitute into x+y=12: 8+y=12, so y=4.", "Check: 8+4=12 and 8−4=4."] },
+          { title: "Example 2 — Identify dependent equations", problem: "Determine the relationship between 2x+2y=10 and x+y=5.", solution: ["Divide the first equation by 2 to obtain x+y=5.", "The equations are identical and describe the same line.", "There are infinitely many ordered pairs satisfying both equations."] },
+          { title: "Example 3 — Identify an inconsistent system", problem: "Consider 2x+2y=8 and x+y=5.", solution: ["Divide the first equation by 2: x+y=4.", "The second equation requires x+y=5.", "The same sum cannot equal both 4 and 5, so there is no solution. The system is inconsistent."] }
+        ],
+        applications: ["Material and energy balances use simultaneous equations to account for several streams or components.", "Circuit analysis uses simultaneous current and voltage equations to determine unknown branch values.", "Structural equilibrium equations solve for unknown support reactions and member forces."],
+        practiceExercises: ["Solve x+y=15 and x−y=3.", "Determine whether 3x+6y=12 and x+2y=4 are independent or dependent.", "Determine whether x+2y=6 and 2x+4y=15 are consistent.", "Explain why a mathematically valid negative solution may be physically unacceptable for a production quantity."],
+        answerKey: ["Add equations: 2x=18, so x=9; then y=6.", "Dependent: the first equation is three times the second; infinitely many solutions.", "Divide the first equation by 1 and compare: x+2y=6, while dividing the second by 2 gives x+2y=7.5. No solution.", "A production count cannot be negative. The model assumptions, variable definitions, or constraints must be reviewed."]
+      }
+    ),
     makeSection("Chapter 7.2 — Substitution and elimination methods",
-      "Substitution and elimination are exact algebraic methods for small systems. Substitution is convenient when one equation easily isolates a variable. Elimination is often efficient when coefficients can be made equal or opposite. Every transformation must preserve equivalence, and the final pair should be checked in the original equations.",
-      ["Substitution: isolate one variable, replace it in the other equation, solve the resulting single-variable equation, then back-substitute.", "Elimination: multiply one or both equations by constants so one variable has opposite coefficients; add the equations to remove it.", "Avoid dividing by an expression that may be zero without checking that special case.", "For systems with fractions, clear denominators carefully and preserve restrictions from the original equations.", "If arithmetic is complex, retain exact fractions until the final numerical result."],
-      ["Solve 2x+y=11 and x−y=1. From the second, y=x−1. Substitute: 2x+x−1=11, so x=4; y=3.", "Elimination: add 2x+y=11 and x−y=1 after multiplying the second equation by 1? Coefficients of y are opposite already: sum gives 3x=12, x=4, y=3.", "Check both: 2(4)+3=11 and 4−3=1."],
-      ["OpenStax, College Algebra, systems of linear equations."]),
+      `SUBSTITUTION AND ELIMINATION METHODS
+
+Substitution and elimination are two standard methods for solving small linear systems. Both rely on equivalent equation operations. Substitution is useful when one equation can easily be rearranged to isolate a variable. Elimination is useful when coefficients can be made equal or opposite so that adding or subtracting equations removes one unknown.
+
+In substitution, isolate one variable in one equation. Replace that variable in the other equation with the equivalent expression. Solve the resulting equation in one unknown, then substitute the value back to find the remaining variable. Finally, check both original equations.
+
+In elimination, arrange the equations so corresponding variables align. Multiply one or both equations by suitable nonzero constants so the coefficients of one variable are opposites. Add the equations to eliminate that variable. Solve for the remaining variable and back-substitute. Multiplying an entire equation by a nonzero constant preserves its solution set.
+
+Fractions can be handled by multiplying both sides of an equation by a common denominator, but the operation must be applied to every term. Retain exact fractions where possible because rounding too early can produce errors. If a coefficient is zero or a special case occurs, do not divide by it without checking what the original system means.
+
+For larger systems, Gaussian elimination applies row operations to an augmented matrix. The same principle is used: transform the system into an equivalent one that is easier to solve. Row swapping, multiplying a row by a nonzero constant, and adding a multiple of one row to another preserve the solution set.
+
+A final check is essential. Substitute the values into each original equation, not only the transformed equations. A pair that satisfies one equation but not the other is not a solution to the system.`,
+      ["Substitution isolates one variable, substitutes it into another equation, then solves and back-substitutes.", "Elimination scales and combines equations to remove one variable.", "Valid equation operations preserve the solution set; multiplying or dividing by zero is not allowed.", "Retain exact fractions until the final answer when practical.", "Check the final values in every original equation."],
+      [],
+      ["OpenStax, College Algebra, solving systems by substitution and elimination.", "Lay, Linear Algebra and Its Applications, row operations and Gaussian elimination."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Solve by substitution", problem: "Solve 2x+y=11 and x−y=1.", solution: ["From x−y=1, isolate y=x−1.", "Substitute into the first equation: 2x+(x−1)=11.", "Combine: 3x−1=11, so 3x=12 and x=4.", "Then y=4−1=3.", "Check: 2(4)+3=11 and 4−3=1."] },
+          { title: "Example 2 — Solve by elimination", problem: "Solve 3x+2y=16 and x−2y=0.", solution: ["Add the equations because the y-coefficients are opposites.", "The result is 4x=16, so x=4.", "Substitute into x−2y=0: 4−2y=0, so y=2.", "Check: 3(4)+2(2)=16 and 4−4=0."] },
+          { title: "Example 3 — Use elimination with scaling", problem: "Solve 2x+3y=13 and 3x−y=5.", solution: ["Multiply the second equation by 3: 9x−3y=15.", "Add to the first equation: 11x=28, so x=28/11.", "Substitute into 3x−y=5: y=3(28/11)−5=84/11−55/11=29/11.", "The solution is (28/11,29/11). Check by substitution in both original equations."] }
+        ],
+        applications: ["Substitution is convenient when a balance equation directly expresses one stream or component in terms of another.", "Elimination is useful in circuit analysis when current or voltage variables appear with opposite coefficients.", "Gaussian elimination extends the same approach to larger engineering models with many unknowns."],
+        practiceExercises: ["Solve 3x+y=14 and x−y=2 by substitution.", "Solve 2x+3y=12 and 2x−y=4 by elimination.", "Solve 4x−2y=6 and 3x+y=11.", "Explain why every equation must be multiplied by the same factor when preparing it for elimination."],
+        answerKey: ["From x−y=2, y=x−2. Then 3x+x−2=14, so x=4 and y=2.", "Subtract the second equation from the first: 4y=8, so y=2. Then 2x−2=4, so x=3.", "From 3x+y=11, y=11−3x. Substitute: 4x−2(11−3x)=6, so 10x=28 and x=2.8; y=2.6.", "Scaling only one term would change the equation's meaning. Multiplying every term on both sides by the same nonzero factor preserves equality."]
+      }
+    ),
     makeSection("Chapter 7.3 — Applications and model formulation",
-      "The most important step in an applied system is often translating the written situation into equations. Define unknowns with units, identify conservation or balance relationships, and distinguish equality constraints from inequalities. A system should be checked for omitted variables, double-counted quantities, and inconsistent units before solving.",
-      ["For a mixture, define component amounts and write total amount and component balances separately.", "For a circuit, define branch currents and write Kirchhoff current and voltage equations with a consistent sign convention.", "For statics, write force and moment equilibrium equations for each isolated body.", "For production, distinguish resource constraints from an objective such as minimizing cost or maximizing output.", "A mathematically solvable model can still be inappropriate if its assumptions do not match the real process."],
-      ["A 10 kg alloy is 30% copper and 70% other metal. Let x be kg of pure copper added to obtain a 40% copper mixture: (3+x)/(10+x)=0.4. Solve 3+x=4+0.4x; 0.6x=1; x=1.667 kg.", "Two resistors in parallel share the same voltage; current balance and Ohm's law form a linear system when resistances are fixed.", "State assumptions: no material loss, uniform mixing, and exact composition values in the alloy example."],
-      ["Felder, Rousseau & Bullard, Elementary Principles of Chemical Processes, material balances."])
+      `APPLICATIONS AND FORMULATING LINEAR SYSTEMS
+
+Applied systems begin with a written description of a process or physical situation. The first task is to define unknowns clearly. Each variable should have a meaning and unit. Next, identify the relationships that must hold simultaneously, such as conservation of mass, conservation of charge, equilibrium, total cost, or resource limits.
+
+For a mixture problem, define the amounts of each component and write both a total-quantity equation and a component balance. For a circuit, define branch currents and use Kirchhoff's current and voltage laws with a consistent sign convention. For a statics problem, isolate each body and write the force and moment equilibrium equations. For a production problem, distinguish resource constraints from the objective being optimized.
+
+A linear model assumes that the relationships are linear over the range being considered. Fixed unit prices, constant resistances, and idealized proportional relationships may support a linear model. If the system includes changing resistance, nonlinear material behavior, or capacity limits, additional equations or inequalities may be needed.
+
+Units provide an important check. Do not add kilograms to liters or amperes to volts. Every term in a balance equation must represent compatible quantities. If a percentage is used, convert it to a decimal fraction before multiplying by a total amount.
+
+A solution should be checked against both the equations and the context. A mixture cannot contain a negative amount of a component. A current direction may be assumed, but a negative solved value indicates the actual current flows in the opposite direction. A production plan must satisfy available labor, machine time, and material limits.
+
+A well-formulated system makes assumptions visible. State whether material loss is neglected, whether mixing is uniform, whether electrical elements are ideal, or whether loads are static. A correct algebraic solution is only as reliable as the model used to produce it.`,
+      ["Define each unknown with a clear physical meaning and unit before writing equations.", "Use conservation or balance laws to create equations; distinguish equalities from inequality constraints.", "For mixture problems, write total amount and component balances separately.", "For circuits, use Kirchhoff current and voltage laws with consistent directions and polarities.", "For statics, write force and moment equations for each isolated body.", "Check nonnegativity, capacity, units, and model assumptions after solving."],
+      [],
+      ["Felder, Rousseau, and Bullard, Elementary Principles of Chemical Processes, material balances.", "Alexander and Sadiku, Fundamentals of Electric Circuits, Kirchhoff laws.", "Hibbeler, Engineering Mechanics: Statics, equilibrium equations."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Mixture balance", problem: "A 10 kg alloy contains 30% copper. How much pure copper must be added to make the mixture 40% copper?", solution: ["Initial copper mass is 0.30(10)=3 kg.", "Let x be the kilograms of pure copper added. New copper mass is 3+x and total mass is 10+x.", "Set the target fraction: (3+x)/(10+x)=0.40.", "Multiply: 3+x=4+0.4x. Thus 0.6x=1 and x=1/0.6≈1.667 kg.", "The required addition is approximately 1.667 kg."] },
+          { title: "Example 2 — Two product quantities", problem: "A shop sells 40 items consisting of notebooks at ₱50 and folders at ₱30. Total sales are ₱1,600. Find the number of each item.", solution: ["Let n be notebooks and f be folders.", "Total quantity: n+f=40.", "Revenue: 50n+30f=1600.", "From the first equation f=40−n. Substitute: 50n+30(40−n)=1600.", "20n=400, so n=20 and f=20.", "Check: 20(50)+20(30)=1600."] },
+          { title: "Example 3 — Circuit current balance", problem: "At a node, 8 A enters. Two branch currents leave, with I₁+I₂=8. If I₁−I₂=2, find the branch currents.", solution: ["Add the equations: 2I₁=10, so I₁=5 A.", "Substitute: 5+I₂=8, so I₂=3 A.", "Both currents are positive in the assumed directions and their sum equals the entering current."]
+          }
+        ],
+        applications: ["Chemical process calculations use component balances to determine unknown stream amounts and compositions.", "Business and manufacturing systems use linear equations to reconcile product quantities, prices, and total revenue.", "Electrical circuits use simultaneous equations to determine currents and voltages in interconnected branches."],
+        practiceExercises: ["A 20 kg mixture is 25% salt. How much pure salt must be added to make it 40% salt?", "A store sells 30 items: pens at ₱15 and notebooks at ₱40. Total revenue is ₱750. Find each quantity.", "At a node, 12 A enters and two currents leave. If I₁+I₂=12 and I₁=2I₂, find both currents.", "List two assumptions that should be stated when modeling an alloy mixture."],
+        answerKey: ["Initial salt=5 kg. (5+x)/(20+x)=0.4 gives 5+x=8+0.4x, so 0.6x=3 and x=5 kg.", "Let p+n=30 and 15p+40n=750. Substitute p=30−n: 450+25n=750, n=12 and p=18.", "I₂=4 A and I₁=8 A because 2I₂+I₂=12.", "Examples: no material loss during mixing; the mixture is uniform; percentages are exact; added material is pure salt/copper."]
+      }
+    )
   ],
   "Matrices and determinants": [
     makeSection("Chapter 8.1 — Matrix notation and operations",
-      "A matrix is a rectangular array of numbers arranged in rows and columns. Matrices organize systems of equations, engineering measurements, coordinate transformations, and computational data. The order of a matrix is stated as rows by columns. Addition requires equal dimensions; multiplication requires the number of columns in the first matrix to equal the number of rows in the second.",
-      ["A matrix A=[aᵢⱼ] has entry aᵢⱼ in row i and column j.", "Addition and subtraction are performed entry by entry for matrices of the same order.", "Scalar multiplication multiplies every entry by the scalar.", "Matrix multiplication is generally not commutative: AB is not usually equal to BA.", "The identity matrix I leaves a compatible matrix unchanged under multiplication: AI=IA=A."],
-      ["A=[[1,2],[3,4]], B=[[5,0],[−1,2]]. A+B=[[6,2],[2,6]].", "2A=[[2,4],[6,8]].", "AB=[[3,4],[11,8]], while BA=[[5,10],[5,6]], demonstrating AB≠BA."],
-      ["Lay, Linear Algebra and Its Applications, matrix algebra."]),
+      `MATRIX NOTATION AND OPERATIONS
+
+A matrix is a rectangular arrangement of numbers, symbols, or expressions organized into rows and columns. Matrices provide a compact way to represent systems of linear equations, engineering measurements, coordinate transformations, network data, and numerical models. The order of a matrix is stated as rows by columns. A matrix with m rows and n columns has order m×n.
+
+The entry in row i and column j is written aᵢⱼ. The first subscript identifies the row and the second identifies the column. A matrix is square when it has the same number of rows and columns. A row matrix has one row, while a column matrix has one column.
+
+Two matrices can be added or subtracted only when they have the same order. The operation is performed entry by entry. Scalar multiplication multiplies every entry by the same scalar. These operations preserve the rectangular arrangement and are useful when combining data sets or scaling a system.
+
+Matrix multiplication is different. If A has order m×n and B has order n×p, the product AB is defined and has order m×p. The number of columns in the first matrix must equal the number of rows in the second. Each entry of the product is found by multiplying a row of A by a column of B and adding the products.
+
+Matrix multiplication is generally not commutative: AB is not usually equal to BA. Sometimes AB is defined while BA is not. The order of multiplication therefore matters and should not be changed casually. In engineering, the order often represents the order in which transformations or operations are applied.
+
+The identity matrix I is a square matrix with ones on the main diagonal and zeros elsewhere. For a compatible matrix A, AI=IA=A. A zero matrix contains only zeros and acts as an additive identity. The transpose Aᵀ is formed by interchanging rows and columns. Transposes appear in coordinate transformations, data analysis, and matrix formulations of engineering equations.
+
+A matrix is not just a table of numbers; its structure has meaning. Rows may represent equations, measurements, or destinations, while columns may represent variables, components, or sources. Always define the meaning and units of entries before performing calculations.`,
+      ["A matrix of m rows and n columns has order m×n.", "The entry aᵢⱼ is located in row i and column j.", "Addition and subtraction require matrices of equal order and are performed entry by entry.", "If A is m×n and B is n×p, AB is defined and has order m×p.", "Matrix multiplication is generally not commutative: AB≠BA in many cases.", "The identity matrix satisfies AI=IA=A; the transpose interchanges rows and columns."],
+      [],
+      ["Lay, Linear Algebra and Its Applications, matrix algebra.", "Strang, Introduction to Linear Algebra, matrix operations."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Add matrices", problem: "Let A=[[1,2],[3,4]] and B=[[5,0],[−1,2]]. Find A+B.", solution: ["Add corresponding entries: [[1+5,2+0],[3+(−1),4+2]].", "The sum is [[6,2],[2,6]]."] },
+          { title: "Example 2 — Multiply by a scalar", problem: "For A=[[1,2],[3,4]], find 2A.", solution: ["Multiply every entry by 2.", "2A=[[2,4],[6,8]]."] },
+          { title: "Example 3 — Matrix multiplication", problem: "Find AB for A=[[1,2],[3,4]] and B=[[5,0],[−1,2]].", solution: ["Entry (1,1): 1(5)+2(−1)=3.", "Entry (1,2): 1(0)+2(2)=4.", "Entry (2,1): 3(5)+4(−1)=11.", "Entry (2,2): 3(0)+4(2)=8.", "AB=[[3,4],[11,8]]."] }
+        ],
+        applications: ["Matrices organize simultaneous equations for structural, electrical, and process models.", "Matrix multiplication combines coordinate transformations in robotics and computer graphics.", "Tables of measured engineering data can be represented and processed using matrix operations."],
+        practiceExercises: ["If A=[[2,1],[0,3]] and B=[[1,4],[5,−2]], find A+B.", "Find −3A for A=[[2,−1],[4,0]].", "Determine the order of AB if A is 3×2 and B is 2×4.", "Explain why AB and BA may have different dimensions or one may be undefined."],
+        answerKey: ["A+B=[[3,5],[5,1]].", "−3A=[[-6,3],[-12,0]].", "AB has order 3×4.", "The inner dimensions determine whether a product is defined. AB uses columns of A and rows of B; BA reverses these requirements and may not be compatible."]
+      }
+    ),
     makeSection("Chapter 8.2 — Determinants and matrix invertibility",
-      "A determinant is a scalar associated with a square matrix. It indicates whether the matrix is invertible and, in geometric settings, how a linear transformation scales signed area or volume. A zero determinant means the rows or columns are linearly dependent and the matrix has no inverse.",
-      ["For [[a,b],[c,d]], det(A)=ad−bc.", "For a 3×3 matrix, expand along a row or column using signed minors, or use a valid row-reduction method.", "A square matrix is invertible exactly when its determinant is nonzero.", "The determinant changes sign when two rows are swapped; multiplying one row by k multiplies the determinant by k.", "Determinants can be sensitive to numerical rounding for ill-conditioned matrices; computational results should be interpreted with numerical stability in mind."],
-      ["For A=[[3,2],[1,4]], det(A)=3(4)−2(1)=10, so A is invertible.", "For B=[[2,4],[1,2]], det(B)=4−4=0; rows are proportional and B is singular.", "Geometric interpretation: a zero determinant collapses area to zero under the associated linear transformation."],
-      ["Lay, Linear Algebra and Its Applications, determinants and invertibility."]),
+      `DETERMINANTS AND MATRIX INVERTIBILITY
+
+A determinant is a scalar value associated with a square matrix. It provides information about whether the matrix is invertible and how the associated linear transformation changes signed area or volume. A determinant is defined only for square matrices.
+
+For a 2×2 matrix A=[[a,b],[c,d]], the determinant is det(A)=ad−bc. The formula is the product of the main diagonal entries minus the product of the other diagonal entries. For a 3×3 matrix, the determinant can be calculated by cofactor expansion or another valid determinant method.
+
+A square matrix is invertible if and only if its determinant is nonzero. If det(A)=0, the matrix is singular and has no inverse. Geometrically, a zero determinant means the transformation collapses area or volume into a lower-dimensional shape. Algebraically, it indicates linear dependence among the rows or columns.
+
+Determinants also describe how row operations affect a matrix. Swapping two rows changes the sign of the determinant. Multiplying one row by a constant multiplies the determinant by that constant. Adding a multiple of one row to another does not change the determinant. These properties can simplify calculations.
+
+For large matrices, determinant expansion by hand becomes inefficient. Numerical software uses algorithms that are more efficient. Engineering computations must also consider rounding and conditioning. A determinant close to zero can indicate that a matrix is nearly singular, so small measurement or rounding changes may cause large changes in the solution.
+
+The determinant is a useful theoretical and diagnostic tool, but it is not always the best numerical method for solving a system. A reliable numerical workflow may use elimination or matrix factorization and examine the conditioning of the system.`,
+      ["For A=[[a,b],[c,d]], det(A)=ad−bc.", "Determinants are defined only for square matrices.", "A square matrix is invertible exactly when its determinant is nonzero.", "A zero determinant means the matrix is singular and its rows or columns are linearly dependent.", "Swapping rows changes the determinant sign; scaling a row scales the determinant; adding a multiple of another row leaves it unchanged.", "A determinant near zero can indicate numerical sensitivity or near-singularity."],
+      [],
+      ["Lay, Linear Algebra and Its Applications, determinants and invertibility.", "Strang, Introduction to Linear Algebra, determinants and linear transformations."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Compute a 2×2 determinant", problem: "Find the determinant of A=[[3,2],[1,4]].", solution: ["Use ad−bc: det(A)=3(4)−2(1).", "det(A)=12−2=10.", "Since the determinant is nonzero, A is invertible."] },
+          { title: "Example 2 — Identify a singular matrix", problem: "Determine whether B=[[2,4],[1,2]] is invertible.", solution: ["det(B)=2(2)−4(1)=4−4=0.", "The determinant is zero, so B is singular and has no inverse.", "The second row is one-half of the first, confirming row dependence."] },
+          { title: "Example 3 — Expand a 3×3 determinant", problem: "Find det(C) for C=[[1,2,0],[0,3,1],[2,1,1]].", solution: ["Expand along the first row: det(C)=1(3·1−1·1)−2(0·1−1·2)+0(...).", "This becomes 1(2)−2(−2)=2+4=6.", "The determinant is 6, so C is invertible."]
+          }
+        ],
+        applications: ["Determinants test whether a square coefficient matrix has a unique solution.", "In coordinate transformations, the determinant measures signed area or volume scaling.", "A nearly singular matrix warns that computed engineering results may be sensitive to small input changes."],
+        practiceExercises: ["Find det([[5,1],[2,3]]).", "Determine whether [[4,8],[1,2]] is invertible.", "Find det([[2,0,1],[1,3,2],[0,1,4]]) by expansion along the first row.", "Explain the geometric meaning of a zero determinant."],
+        answerKey: ["det=5(3)−1(2)=13.", "det=4(2)−8(1)=0, so it is not invertible.", "det=2(3·4−2·1)+1(1·1−3·0)=2(10)+1=21.", "The transformation collapses area or volume to zero, so the matrix maps independent directions into dependent directions."]
+      }
+    ),
     makeSection("Chapter 8.3 — Inverse matrices and solving AX=B",
-      "A square invertible matrix A has an inverse A⁻¹ satisfying AA⁻¹=A⁻¹A=I. A linear system can be written compactly as AX=B. If A is invertible, X=A⁻¹B. In practical numerical work, direct elimination or factorization is often preferred to explicitly computing an inverse because it can be more efficient and numerically stable.",
-      ["For a 2×2 matrix A=[[a,b],[c,d]], A⁻¹=(1/(ad−bc))[[d,−b],[−c,a]], provided ad−bc≠0.", "The solution AX=B is unique when A is square and invertible.", "Gaussian elimination transforms an augmented matrix [A|B] to row-echelon form using elementary row operations.", "Pivoting may be used in numerical algorithms to reduce round-off error.", "If the system is singular or underdetermined, additional conditions or a different solution concept may be required."],
-      ["Solve 2x+y=5 and x+3y=6. Matrix A=[[2,1],[1,3]], B=[5,6]. det(A)=6−1=5. Inverse=(1/5)[[3,−1],[−1,2]]. X=A⁻¹B=(1/5)[[15−6],[−5+12]]=[9/5,7/5]. Thus x=1.8,y=1.4.", "Check: 2(1.8)+1.4=5; 1.8+3(1.4)=6.", "Do not use the inverse formula when determinant is zero."],
-      ["Lay, Linear Algebra and Its Applications, inverse matrices and linear systems."])
+      `INVERSE MATRICES AND SOLVING AX=B
+
+The inverse of a square matrix A is a matrix A⁻¹ satisfying AA⁻¹=A⁻¹A=I. The inverse reverses the effect of multiplication by A. It exists only when A is square and invertible, which is equivalent to a nonzero determinant.
+
+For a 2×2 matrix A=[[a,b],[c,d]], the inverse is A⁻¹=(1/(ad−bc))[[d,−b],[−c,a]], provided ad−bc is not zero. The formula swaps the diagonal entries, changes the signs of the off-diagonal entries, and divides every entry by the determinant.
+
+A system of linear equations can be written in matrix form AX=B. Here A is the coefficient matrix, X is the column of unknowns, and B is the column of constants. If A is invertible, multiply both sides on the left by A⁻¹ to obtain X=A⁻¹B. This gives a unique solution.
+
+The inverse method is useful for understanding the structure of a system, but explicitly computing an inverse is not always the most efficient numerical approach. Gaussian elimination and matrix factorization are often preferred in engineering software because they can be faster and more stable, especially for large systems.
+
+Gaussian elimination applies elementary row operations to the augmented matrix [A|B]. The goal is to create row-echelon form and solve by back-substitution. Partial pivoting may be used to reduce round-off error. If a zero row or inconsistent row appears, the system may be dependent or inconsistent.
+
+Always verify a solution by substituting it into the original equations or by checking AX=B. A unique algebraic solution may still be physically unsuitable if it violates constraints such as nonnegative quantities, maximum capacity, or permitted operating ranges.`,
+      ["A⁻¹ satisfies AA⁻¹=A⁻¹A=I.", "A 2×2 matrix is invertible when ad−bc≠0.", "For A=[[a,b],[c,d]], A⁻¹=(1/(ad−bc))[[d,−b],[−c,a]].", "For AX=B with invertible A, X=A⁻¹B.", "Gaussian elimination solves systems through elementary row operations on [A|B].", "Numerical methods often prefer elimination or factorization over explicit inversion for large systems."],
+      [],
+      ["Lay, Linear Algebra and Its Applications, inverse matrices and linear systems.", "Strang, Introduction to Linear Algebra, Gaussian elimination and matrix inverses."],
+      {
+        workedExamples: [
+          { title: "Example 1 — Find a 2×2 inverse", problem: "Find the inverse of A=[[2,1],[1,3]].", solution: ["det(A)=2(3)−1(1)=5.", "Apply the 2×2 inverse formula: A⁻¹=(1/5)[[3,−1],[−1,2]].", "The determinant is nonzero, so the inverse exists."] },
+          { title: "Example 2 — Solve a system using an inverse", problem: "Solve 2x+y=5 and x+3y=6 using a matrix inverse.", solution: ["A=[[2,1],[1,3]] and B=[5,6]ᵀ.", "From Example 1, A⁻¹=(1/5)[[3,−1],[−1,2]].", "X=A⁻¹B=(1/5)[[15−6],[−5+12]]=(1/5)[9,7]ᵀ.", "Thus x=9/5=1.8 and y=7/5=1.4.", "Check: 2(1.8)+1.4=5 and 1.8+3(1.4)=6."] },
+          { title: "Example 3 — Recognize when inverse method cannot be used", problem: "Can the inverse method solve a system whose coefficient matrix has determinant zero?", solution: ["No. A determinant of zero means the coefficient matrix is singular.", "A singular matrix has no inverse, so X=A⁻¹B cannot be applied.", "Use row reduction to determine whether the system is inconsistent or has infinitely many solutions."]
+          }
+        ],
+        applications: ["Matrix equations represent simultaneous equilibrium, circuit, and process equations.", "Inverse matrices explain how a linear transformation can be reversed when information has not been lost.", "Gaussian elimination is a foundation of numerical solvers used in engineering analysis software."],
+        practiceExercises: ["Find the inverse of [[4,1],[2,1]].", "Use an inverse matrix to solve 3x+y=7 and x+2y=5.", "Explain why a singular matrix cannot have an inverse.", "Verify the solution x=2,y=1 for 2x+y=5 and x+3y=5."],
+        answerKey: ["det=4−2=2. Inverse=(1/2)[[1,−1],[−2,4]]=[[0.5,−0.5],[−1,2]].", "A=[[3,1],[1,2]], det=5, inverse=(1/5)[[2,−1],[−1,3]]. X=(1/5)[[14−5],[−7+15]]=[9/5,8/5]ᵀ. Thus x=1.8,y=1.6.", "A singular matrix maps independent directions into dependent ones and has determinant zero; no matrix can multiply it to produce the identity.", "2(2)+1=5 and 2+3(1)=5, so both equations are satisfied."]
+      }
+    )
   ]
 };
 
