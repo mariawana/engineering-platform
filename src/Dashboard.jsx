@@ -2212,6 +2212,70 @@ function buildTopicModule(fieldName, subject, topic, lesson, index) {
   return { ...moduleContent[index], sources }
 }
 
+function TopicPracticeCorner({ fieldName, subjectName, topicName, module }) {
+  const authoredExercises = Array.isArray(module?.practiceExercises) ? module.practiceExercises.filter(Boolean) : []
+  const authoredAnswers = Array.isArray(module?.answerKey) ? module.answerKey : []
+  const workedExamples = Array.isArray(module?.workedExamples) ? module.workedExamples : []
+  const exercises = authoredExercises.length
+    ? authoredExercises.map((prompt, index) => ({
+        prompt: typeof prompt === 'string' ? prompt : prompt.prompt || prompt.question || String(prompt),
+        answer: authoredAnswers[index] || prompt?.answer || ''
+      }))
+    : workedExamples.length
+      ? workedExamples.map((example, index) => ({
+          prompt: `Try this ${topicName} problem without looking at the solution: ${example.problem || example.title || `Worked example ${index + 1}`}`,
+          answer: (example.solution || []).join(' ')
+        }))
+      : [
+          { prompt: `In your own words, explain the central principle behind ${topicName} in ${subjectName}. Include the important terms and what each one means.`, answer: module?.body || '' },
+          { prompt: `Write the governing equation, rule, procedure, or technical relationship used in ${topicName}. Define every symbol and state its unit where applicable.`, answer: (module?.detail || []).join(' ') },
+          { prompt: `Work through a small example involving ${topicName}. State the given information, what is required, your assumptions, and the method before calculating.`, answer: (module?.detail || []).slice(0, 3).join(' ') },
+          { prompt: `Describe one practical ${fieldName.toLowerCase()} situation where ${topicName.toLowerCase()} is used. Explain what information an engineer would need and what the result would help decide.`, answer: (module?.applications || []).join(' ') || module?.body || '' },
+          { prompt: `Identify two assumptions, limitations, or common mistakes to watch for when applying ${topicName}. Explain how you would check your work.`, answer: (module?.detail || []).slice(-3).join(' ') }
+        ]
+  const [revealed, setRevealed] = useState({})
+  const [attempted, setAttempted] = useState({})
+  const completedCount = Object.values(attempted).filter(Boolean).length
+  const cornerKey = `${fieldName}::${subjectName}::${topicName}`
+
+  useEffect(() => {
+    setRevealed({})
+    setAttempted({})
+  }, [cornerKey])
+
+  return (
+    <section className="mt-5 rounded-xl border border-violet-400/20 bg-violet-400/[0.045] p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-violet-300">Topic-specific assessment</p>
+          <h3 className="mt-1 text-lg font-bold text-white">Practice Corner</h3>
+          <p className="mt-1 text-sm leading-6 text-slate-400">A practice set for {topicName}. Try each task on paper first, then reveal the guide or answer key to review your work.</p>
+        </div>
+        <span className="rounded-full border border-violet-300/20 px-3 py-1.5 text-xs text-violet-200">{completedCount}/{exercises.length} attempted</span>
+      </div>
+      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-violet-400 transition-all" style={{ width: `${exercises.length ? completedCount / exercises.length * 100 : 0}%` }} /></div>
+      <div className="mt-4 space-y-3">
+        {exercises.map((exercise, index) => (
+          <article key={`${cornerKey}::${index}`} className="rounded-xl border border-white/10 bg-[#0b1220] p-4">
+            <div className="flex items-start gap-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-400/10 text-xs font-bold text-violet-200">{index + 1}</span>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium leading-6 text-slate-200">{exercise.prompt}</p>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <button onClick={() => setAttempted(previous => ({ ...previous, [index]: !previous[index] }))} className={`rounded-lg border px-3 py-2 text-xs font-medium ${attempted[index] ? 'border-green-400/30 bg-green-400/10 text-green-300' : 'border-white/10 text-slate-300 hover:bg-white/5'}`}>{attempted[index] ? '✓ Attempted' : 'Mark attempted'}</button>
+                  {exercise.answer && <button onClick={() => setRevealed(previous => ({ ...previous, [index]: !previous[index] }))} className="rounded-lg border border-violet-300/20 px-3 py-2 text-xs font-medium text-violet-200 hover:bg-violet-400/10">{revealed[index] ? 'Hide answer / guide' : 'Reveal answer / guide'}</button>}
+                </div>
+                {revealed[index] && exercise.answer && <div className="mt-3 rounded-lg border border-violet-300/15 bg-violet-400/[0.06] p-3 text-sm leading-6 text-slate-300"><p className="mb-1 text-xs font-semibold uppercase tracking-wider text-violet-200">Answer / study guide</p>{exercise.answer}</div>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p className="mt-4 text-xs leading-5 text-slate-500">Work through the questions manually. Show the formula or reasoning, substitutions, units, and a final interpretation where relevant. The guide is for checking your method, not a substitute for your own solution.</p>
+    </section>
+  )
+}
+
 function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = false }) {
   const [fieldName, setFieldName] = useState(initialField)
   const [academicYear, setAcademicYear] = useState('Year 1')
@@ -2445,8 +2509,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
             <div className="mt-5 rounded-xl border border-white/10 bg-[#0b1220] p-5"><p className="text-xs uppercase tracking-wider text-cyan-300">{authoredMathChapter || disciplineBookChapter ? 'TEXTBOOK SECTION' : 'LESSON PART'} · {currentTopic}</p><h3 className="mt-2 text-xl font-bold text-white">{topicModule.heading}</h3><p className="mt-3 text-sm leading-7 text-slate-300">{topicModule.body}</p><ul className="mt-4 space-y-3">{topicModule.detail.map((item, index) => <li key={index} className="flex gap-3 rounded-xl bg-white/[0.035] p-3 text-sm leading-6 text-slate-300"><span className="font-semibold text-cyan-300">{index + 1}.</span><span>{item}</span></li>)}</ul></div>
             {topicModule.workedExamples?.length > 0 && <section className="mt-5 rounded-xl border border-white/10 bg-[#0b1220] p-5"><h3 className="text-lg font-semibold text-white">Worked Examples</h3><p className="mt-1 text-sm text-slate-400">Follow the reasoning, calculations, units, and checks in each solution.</p><div className="mt-4 space-y-5">{topicModule.workedExamples.map((example, index) => <article key={example.title || index} className="border-t border-white/10 pt-4 first:border-0 first:pt-0"><h4 className="font-medium text-cyan-200">{example.title || `Example ${index + 1}`}</h4><p className="mt-2 text-sm leading-6 text-slate-300">{example.problem}</p><ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-300">{(example.solution || []).map((step, stepIndex) => <li key={stepIndex}>{step}</li>)}</ol></article>)}</div></section>}
             {topicModule.applications?.length > 0 && <section className="mt-5 rounded-xl border border-white/10 bg-[#0b1220] p-5"><h3 className="text-lg font-semibold text-white">Engineering Applications</h3><ul className="mt-3 list-disc space-y-3 pl-5 text-sm leading-6 text-slate-300">{topicModule.applications.map((item, index) => <li key={index}>{item}</li>)}</ul></section>}
-            {topicModule.practiceExercises?.length > 0 && <section className="mt-5 rounded-xl border border-white/10 bg-[#0b1220] p-5"><h3 className="text-lg font-semibold text-white">Practice Exercises</h3><ol className="mt-3 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-300">{topicModule.practiceExercises.map((item, index) => <li key={index}>{item}</li>)}</ol></section>}
-            {topicModule.answerKey?.length > 0 && <section className="mt-5 rounded-xl border border-white/10 bg-[#0b1220] p-5"><h3 className="text-lg font-semibold text-white">Answer Key with Solutions</h3><ol className="mt-3 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-300">{topicModule.answerKey.map((item, index) => <li key={index}>{item}</li>)}</ol></section>}
+            <TopicPracticeCorner key={topicKey} fieldName={fieldName} subjectName={currentSubject[0]} topicName={currentTopic} module={topicModule} />
             {!hasAuthoredTopic && <div className="mt-5 rounded-xl border border-violet-400/15 bg-violet-400/5 p-4"><h3 className="font-semibold text-violet-200">Topic overview and worked example</h3><p className="mt-2 text-sm leading-6 text-slate-300">{lesson.definition}</p><p className="mt-3 whitespace-pre-line text-sm leading-6 text-slate-300">{lesson.example}</p></div>}
             {topicModule.sources?.length > 0 && <section className="mt-6 rounded-xl border border-white/10 bg-white/[0.02] p-5" aria-labelledby="source-books-heading"><div className="flex items-center gap-2"><BookOpen size={17} className="text-cyan-300" /><h3 id="source-books-heading" className="font-semibold text-white">Recommended source books and references</h3></div><p className="mt-2 text-xs leading-5 text-slate-500">References are listed separately from the lesson content.</p><ol className="mt-3 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-300">{topicModule.sources.map((book, index) => <li key={`${index}-${book}`} className="pl-1">{book}</li>)}</ol></section>}
             <div className="mt-5 rounded-xl border border-amber-400/15 bg-amber-400/5 p-4"><h3 className="font-semibold text-amber-200">Engineering note</h3><p className="mt-2 text-sm leading-6 text-slate-300">This lesson is an educational reference. Real design and construction decisions must use the applicable local codes, standards, project specifications, verified material data, and qualified engineering review. Do not use a simplified lesson example as a final design.</p></div>
