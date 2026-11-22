@@ -4183,7 +4183,27 @@ function IndustrialEngineeringWorkspace() {
 }
 
 
-function SettingsWorkspace({ theme, setTheme, reduceMotion, setReduceMotion, onOpenProfile, onReset }) {
+function SettingsWorkspace({ theme, setTheme, reduceMotion, setReduceMotion, onOpenProfile, onReset, accountEmail }) {
+  const [resetLoading, setResetLoading] = useState(false)
+  const [resetMessage, setResetMessage] = useState('')
+  const [resetError, setResetError] = useState('')
+
+  async function sendPasswordReset() {
+    if (!accountEmail) {
+      setResetError('Your account email could not be identified. Please sign in again.')
+      return
+    }
+    setResetLoading(true)
+    setResetMessage('')
+    setResetError('')
+    const { error } = await supabase.auth.resetPasswordForEmail(accountEmail, {
+      redirectTo: window.location.origin
+    })
+    if (error) setResetError(error.message)
+    else setResetMessage('Password reset instructions have been sent to your account email.')
+    setResetLoading(false)
+  }
+
   return (
     <section>
       <PageHeading eyebrow="Workspace preferences" title="Settings" description="Customize how Engineering Hub looks and behaves on your device." />
@@ -4215,6 +4235,16 @@ function SettingsWorkspace({ theme, setTheme, reduceMotion, setReduceMotion, onO
             <div><h2 className="font-semibold text-white">Account</h2><p className="mt-1 text-sm text-slate-400">Update your name and engineering discipline.</p></div>
             <button type="button" onClick={onOpenProfile} className="rounded-xl border border-cyan-400/30 px-4 py-2.5 text-sm font-medium text-cyan-300 hover:bg-cyan-400/10">Open profile</button>
           </div>
+        </Panel>
+        <Panel className="p-5 sm:p-6">
+          <div className="mb-3 flex items-center gap-3">
+            <div className="rounded-xl bg-cyan-400/10 p-3 text-cyan-300"><ShieldCheck size={20} /></div>
+            <div><h2 className="font-semibold text-white">Account security</h2><p className="text-sm text-slate-400">Request a secure password reset link.</p></div>
+          </div>
+          <p className="mb-3 break-all text-sm text-slate-300">{accountEmail || 'Account email unavailable'}</p>
+          {resetMessage && <p role="status" className="mb-3 rounded-xl border border-green-400/20 bg-green-400/5 p-3 text-sm text-green-300">{resetMessage}</p>}
+          {resetError && <p role="alert" className="mb-3 rounded-xl border border-red-400/20 bg-red-400/5 p-3 text-sm text-red-300">{resetError}</p>}
+          <button type="button" disabled={resetLoading || !accountEmail} onClick={sendPasswordReset} className="min-h-11 w-full rounded-xl border border-cyan-400/30 px-4 py-2.5 text-sm font-medium text-cyan-300 hover:bg-cyan-400/10 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto">{resetLoading ? 'Sending reset link...' : 'Send password reset link'}</button>
         </Panel>
         <Panel className="p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -4519,6 +4549,7 @@ function App({ accountEmail, onSignOut }) {
   }, [])
 
   useEffect(() => { try { localStorage.setItem('engineeringHubReduceMotion', String(reduceMotion)) } catch {} }, [reduceMotion])
+  useEffect(() => { try { localStorage.setItem('engineeringHubTheme', theme) } catch {} }, [theme])
 
   const currentField = fields.find(field => field.name === selectedField) || fields[0]
   const filteredFields = useMemo(
@@ -4697,7 +4728,7 @@ function App({ accountEmail, onSignOut }) {
           {active === 'Notifications' && <NotificationsWorkspace />}
           {active === 'Activity History' && <ActivityHistoryWorkspace />}
           {active === 'Contact Us' && <ContactWorkspace />}
-          {active === 'Settings' && <SettingsWorkspace theme={theme} setTheme={setTheme} reduceMotion={reduceMotion} setReduceMotion={setReduceMotion} onOpenProfile={() => navigate('My Profile')} onReset={() => { setTheme('dark'); setReduceMotion(false) }} />}
+          {active === 'Settings' && <SettingsWorkspace theme={theme} setTheme={setTheme} reduceMotion={reduceMotion} setReduceMotion={setReduceMotion} accountEmail={accountEmail || profile.email} onOpenProfile={() => navigate('My Profile')} onReset={() => { setTheme('dark'); setReduceMotion(false) }} />}
 
           {active === 'My Profile' && (
             <section>
