@@ -24,7 +24,7 @@ const banks = {
   ],
   'Industrial Engineering': [
     { topic:'Work measurement · productivity', difficulty:'Easy', prompt:'A line produces 480 units during 8 labor-hours. What is its labor productivity?', choices:['40 units/labor-hour','50 units/labor-hour','60 units/labor-hour','80 units/labor-hour'], answer:2, steps:['Productivity = output / labor input.','480 units / 8 labor-hours = 60.','Productivity = 60 units per labor-hour.'] },
-    { topic:'Production planning · EOQ', difficulty:'Moderate', prompt:'Annual demand is 800 units, ordering cost is ₱50/order, and annual holding cost is ₱2 per unit. Using EOQ = √(2DS/H), what is the approximate EOQ?', choices:['100 units','141 units','200 units','400 units'], answer:1, steps:['Substitute D = 800, S = 50 and H = 2.','EOQ = √[2(800)(50)/2] = √40,000.','EOQ = 200 units.'], explanation:'The correct choice is 200 units.' }
+    { topic:'Production planning · EOQ', difficulty:'Moderate', prompt:'Annual demand is 800 units, ordering cost is ₱50/order, and annual holding cost is ₱2 per unit. Using EOQ = √(2DS/H), what is the approximate EOQ?', choices:['100 units','141 units','200 units','400 units'], answer:2, steps:['Substitute D = 800, S = 50 and H = 2.','EOQ = √[2(800)(50)/2] = √40,000.','EOQ = 200 units.'], explanation:'The correct choice is 200 units.' }
   ],
   'Geodetic Engineering': [
     { topic:'Plane surveying · coordinate distance', difficulty:'Easy', prompt:'Two points have coordinates A(100, 200) m and B(160, 280) m. What is the horizontal distance AB?', choices:['80 m','90 m','100 m','120 m'], answer:2, steps:['ΔE = 160 − 100 = 60 m; ΔN = 280 − 200 = 80 m.','D = √(ΔE² + ΔN²).','D = √(60² + 80²) = √10,000 = 100 m.'] },
