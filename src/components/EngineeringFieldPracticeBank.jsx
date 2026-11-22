@@ -331,31 +331,133 @@ const banks = {
 
 export default function EngineeringFieldPracticeBank({ fieldName }) {
   const questions = banks[fieldName] || []
+  const [difficulty, setDifficulty] = useState('')
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState({})
   const [checked, setChecked] = useState({})
   const [showAll, setShowAll] = useState(false)
-  useEffect(() => { setIndex(0); setAnswers({}); setChecked({}); setShowAll(false) }, [fieldName])
-  const list = useMemo(() => questions, [fieldName])
+
+  useEffect(() => {
+    setDifficulty('')
+    setIndex(0)
+    setAnswers({})
+    setChecked({})
+    setShowAll(false)
+  }, [fieldName])
+
+  const list = useMemo(
+    () => difficulty ? questions.filter(question => question.difficulty === difficulty) : [],
+    [fieldName, difficulty]
+  )
   const current = list[index]
   const correct = list.filter((q, i) => checked[i] && answers[i] === q.answer).length
-  const answered = Object.keys(checked).length
-  if (!current) return null
-  const choose = value => { setAnswers(old => ({ ...old, [index]: value })); setChecked(old => ({ ...old, [index]: false })) }
+  const answered = Object.keys(checked).filter(key => checked[key]).length
+
+  const chooseDifficulty = value => {
+    setDifficulty(value)
+    setIndex(0)
+    setAnswers({})
+    setChecked({})
+    setShowAll(false)
+  }
+  const choose = value => {
+    setAnswers(old => ({ ...old, [index]: value }))
+    setChecked(old => ({ ...old, [index]: false }))
+  }
   const check = () => setChecked(old => ({ ...old, [index]: true }))
-  const reset = () => { setIndex(0); setAnswers({}); setChecked({}); setShowAll(false) }
-  return <section className="space-y-4 rounded-2xl border border-cyan-300/20 bg-[#101827] p-5">
-    <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Original discipline practice</p><h2 className="mt-1 text-xl font-bold text-white">{fieldName} · Practice Bank</h2><p className="mt-2 text-sm leading-6 text-slate-400">Original learning questions with worked solutions. These are not represented as official past licensure examination questions.</p></div><div className="rounded-xl bg-black/20 px-3 py-2 text-right"><p className="text-xs text-slate-400">Score</p><p className="text-lg font-bold text-white">{correct}/{answered}</p></div></div>
-    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400"><span>Question {index + 1} of {list.length}</span><span>{current.difficulty} · {current.topic}</span></div>
-    <div className="rounded-xl border border-white/10 bg-black/15 p-4">
-      <h3 className="text-sm font-semibold leading-6 text-white">{current.prompt}</h3>
-      <div className="mt-4 grid gap-2 sm:grid-cols-2">{current.choices.map((choice, i) => <button key={choice} type="button" disabled={!!checked[index]} onClick={() => choose(i)} className={'rounded-xl border p-3 text-left text-sm ' + (checked[index] && i === current.answer ? 'border-emerald-300/40 bg-emerald-300/10 text-emerald-100' : answers[index] === i ? 'border-cyan-300/40 bg-cyan-300/10 text-white' : 'border-white/10 bg-white/[0.02] text-slate-300 hover:bg-white/5')}><span className="mr-2 font-semibold">{String.fromCharCode(65 + i)}.</span>{choice}</button>)}</div>
-      <div className="mt-4 flex flex-wrap items-center gap-2"><button type="button" onClick={check} disabled={answers[index] === undefined || checked[index]} className="rounded-lg bg-cyan-300 px-4 py-2 text-xs font-semibold text-slate-950 disabled:opacity-40">Check answer</button>{checked[index] && <span className={'inline-flex items-center gap-1 text-xs font-semibold ' + (answers[index] === current.answer ? 'text-emerald-300' : 'text-rose-300')}>{answers[index] === current.answer ? <CheckCircle2 size={14}/> : <XCircle size={14}/>}{answers[index] === current.answer ? 'Correct' : 'Not quite'} · Answer {String.fromCharCode(65 + current.answer)}</span>}</div>
-      {checked[index] && <div className="mt-4 space-y-2 rounded-xl border border-white/10 bg-[#0b1220] p-4"><p className="text-xs font-semibold uppercase tracking-wider text-cyan-200">Worked solution</p><ol className="list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-300">{current.steps.map(step => <li key={step}>{step}</li>)}</ol>{current.explanation && <p className="text-xs leading-5 text-amber-200/80">{current.explanation}</p>}</div>}
+  const reset = () => {
+    setIndex(0)
+    setAnswers({})
+    setChecked({})
+    setShowAll(false)
+  }
+
+  return <section className="min-w-0 space-y-4 overflow-hidden rounded-2xl border border-cyan-300/20 bg-[#101827] p-4 sm:p-5">
+    <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Original discipline practice</p>
+        <h2 className="mt-1 text-xl font-bold text-white">{fieldName} · Practice Bank</h2>
+        <p className="mt-2 text-sm leading-6 text-slate-400">Choose your own difficulty before starting. Questions include worked solutions and are not represented as official past licensure examination questions.</p>
+      </div>
+      {difficulty && <div className="rounded-xl bg-black/20 px-3 py-2 text-right">
+        <p className="text-xs text-slate-400">Score</p>
+        <p className="text-lg font-bold text-white">{correct}/{answered}</p>
+      </div>}
     </div>
-    <div className="flex items-center justify-between gap-2"><button type="button" onClick={() => setIndex(i => Math.max(0, i - 1))} disabled={index === 0} className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 disabled:opacity-30"><ChevronLeft size={14}/>Previous</button><div className="flex gap-1.5">{list.map((q, i) => <button key={i} type="button" aria-label={'Go to question ' + (i + 1)} onClick={() => setIndex(i)} className={'h-2.5 w-2.5 rounded-full ' + (index === i ? 'bg-cyan-300' : checked[i] ? 'bg-emerald-400' : 'bg-slate-600')}/>)}</div><button type="button" onClick={() => setIndex(i => Math.min(list.length - 1, i + 1))} disabled={index === list.length - 1} className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 disabled:opacity-30">Next<ChevronRight size={14}/></button></div>
-    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3"><button type="button" onClick={() => setShowAll(v => !v)} className="text-xs text-cyan-200 hover:underline">{showAll ? 'Hide answer key' : 'View answer key'}</button><button type="button" onClick={reset} className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300"><RotateCcw size={13}/>Reset bank</button></div>
-    {showAll && <div className="space-y-2">{list.map((q, i) => <div key={i} className="rounded-lg border border-white/10 p-3 text-xs text-slate-300"><p className="font-semibold text-white">{i + 1}. {q.topic}</p><p className="mt-1">Correct answer: {String.fromCharCode(65 + q.answer)}. {q.choices[q.answer]}</p></div>)}</div>}
+
+    <div className="space-y-2 rounded-xl border border-white/10 bg-black/15 p-3 sm:p-4">
+      <div>
+        <p className="text-sm font-semibold text-white">Choose difficulty</p>
+        <p className="mt-1 text-xs text-slate-400">You decide which level you want to practice.</p>
+      </div>
+      <div className="grid grid-cols-3 gap-2">
+        {[
+          { label: 'Easy', style: 'border-emerald-300/30 text-emerald-200' },
+          { label: 'Moderate', style: 'border-amber-300/30 text-amber-200' },
+          { label: 'Difficult', style: 'border-rose-300/30 text-rose-200' }
+        ].map(option => <button key={option.label} type="button" onClick={() => chooseDifficulty(option.label)}
+          aria-pressed={difficulty === option.label}
+          className={'min-w-0 rounded-lg border px-2 py-3 text-xs font-semibold transition ' + option.style + (difficulty === option.label ? ' bg-cyan-300/15 ring-2 ring-cyan-300' : ' bg-white/[0.02] hover:bg-white/[0.06]')}>
+          {option.label}
+        </button>)}
+      </div>
+      {difficulty && <p className="text-xs text-cyan-200">Selected: {difficulty} · {list.length} questions</p>}
+    </div>
+
+    {!difficulty ? <div className="rounded-xl border border-dashed border-white/15 p-6 text-center">
+      <p className="font-semibold text-white">Choose a difficulty to begin</p>
+      <p className="mt-1 text-sm text-slate-400">The question bank will show only the level you select.</p>
+    </div> : !current ? <p className="rounded-xl border border-white/10 p-4 text-sm text-slate-400">There are no questions at this difficulty yet.</p> : <>
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <span>Question {index + 1} of {list.length}</span>
+        <span className="text-right">{current.difficulty} · {current.topic}</span>
+      </div>
+      <div className="rounded-xl border border-white/10 bg-black/15 p-4">
+        <h3 className="text-sm font-semibold leading-6 text-white">{current.prompt}</h3>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          {current.choices.map((choice, i) => <button key={choice} type="button" disabled={!!checked[index]} onClick={() => choose(i)}
+            className={'min-w-0 rounded-xl border p-3 text-left text-sm ' + (checked[index] && i === current.answer ? 'border-emerald-300/40 bg-emerald-300/10 text-emerald-100' : answers[index] === i ? 'border-cyan-300/40 bg-cyan-300/10 text-white' : 'border-white/10 bg-white/[0.02] text-slate-300 hover:bg-white/5')}>
+            <span className="mr-2 font-semibold">{String.fromCharCode(65 + i)}.</span>{choice}
+          </button>)}
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <button type="button" onClick={check} disabled={answers[index] === undefined || checked[index]} className="rounded-lg bg-cyan-300 px-4 py-2 text-xs font-semibold text-slate-950 disabled:opacity-40">Check answer</button>
+          {checked[index] && <span className={'inline-flex items-center gap-1 text-xs font-semibold ' + (answers[index] === current.answer ? 'text-emerald-300' : 'text-rose-300')}>
+            {answers[index] === current.answer ? <CheckCircle2 size={14}/> : <XCircle size={14}/>}
+            {answers[index] === current.answer ? 'Correct' : 'Not quite'} · Answer {String.fromCharCode(65 + current.answer)}
+          </span>}
+        </div>
+        {checked[index] && <div className="mt-4 space-y-2 rounded-xl border border-white/10 bg-[#0b1220] p-4">
+          <p className="text-xs font-semibold uppercase tracking-wider text-cyan-200">Worked solution</p>
+          <ol className="list-decimal space-y-2 pl-5 text-sm leading-6 text-slate-300">{current.steps.map((step, stepIndex) => <li key={stepIndex}>{step}</li>)}</ol>
+          {current.explanation && <p className="text-xs leading-5 text-amber-200/80">{current.explanation}</p>}
+        </div>}
+      </div>
+
+      <div className="flex min-w-0 items-center gap-2">
+        <button type="button" onClick={() => setIndex(i => Math.max(0, i - 1))} disabled={index === 0}
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 disabled:opacity-30"><ChevronLeft size={14}/>Previous</button>
+        <div className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain py-2 [scrollbar-width:thin]">
+          <div className="flex w-max min-w-full items-center justify-center gap-1.5 px-1">
+            {list.map((q, i) => <button key={i} type="button" aria-label={'Go to question ' + (i + 1)} aria-current={index === i ? 'step' : undefined}
+              onClick={() => setIndex(i)}
+              className={'h-2.5 w-2.5 shrink-0 rounded-full ' + (index === i ? 'bg-cyan-300 ring-2 ring-cyan-300/30' : checked[i] ? 'bg-emerald-400' : 'bg-slate-600')}/>)}
+          </div>
+        </div>
+        <button type="button" onClick={() => setIndex(i => Math.min(list.length - 1, i + 1))} disabled={index === list.length - 1}
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 disabled:opacity-30">Next<ChevronRight size={14}/></button>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
+        <button type="button" onClick={() => setShowAll(v => !v)} className="text-xs text-cyan-200 hover:underline">{showAll ? 'Hide answer key' : 'View answer key'}</button>
+        <button type="button" onClick={reset} className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300"><RotateCcw size={13}/>Reset questions</button>
+      </div>
+      {showAll && <div className="max-h-96 space-y-2 overflow-y-auto">{list.map((q, i) => <div key={i} className="rounded-lg border border-white/10 p-3 text-xs text-slate-300">
+        <p className="font-semibold text-white">{i + 1}. {q.topic}</p>
+        <p className="mt-1">Correct answer: {String.fromCharCode(65 + q.answer)}. {q.choices[q.answer]}</p>
+      </div>)}</div>}
+    </>}
+
     <p className="text-[11px] leading-5 text-slate-500">These questions are independently authored educational exercises based on standard discipline fundamentals. For PRC-regulated pathways, verify the current official Table of Specifications and exam program. For other disciplines, use the relevant professional competency framework and applicable regulator or employer requirements.</p>
   </section>
 }
