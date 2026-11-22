@@ -241,6 +241,87 @@ function createComputerPracticeQuestions() {
   return questions
 }
 
+
+function createChemicalPracticeQuestions() {
+  const questions = []
+  const fmt = n => Number(n.toFixed(2)).toLocaleString('en-PH', { maximumFractionDigits: 2 })
+  const add = (topic, prompt, value, unit, steps, i, note = '') => {
+    const delta = Math.max(Math.abs(value) * 0.2, 0.1)
+    const candidates = [value, value + delta, Math.max(0, value - delta), value + 2 * delta]
+    const nums = []
+    candidates.forEach(n => { const rounded = Number(n.toFixed(2)); if (!nums.includes(rounded)) nums.push(rounded) })
+    let k = 1
+    while (nums.length < 4) { const n = Number((value + delta * (k + 2)).toFixed(2)); if (!nums.includes(n)) nums.push(n); k++ }
+    const shift = (i * 3) % 4
+    const options = nums.slice(0, 4).map(n => fmt(n) + ' ' + unit)
+    const rotated = options.map((_, j) => options[(j + shift) % 4])
+    const answer = rotated.findIndex(option => option === fmt(value) + ' ' + unit)
+    questions.push({ topic, difficulty: i < 50 ? 'Easy' : i < 150 ? 'Moderate' : 'Difficult', prompt, choices: rotated, answer, steps,
+      explanation: note || ('The calculated result is ' + fmt(value) + ' ' + unit + '. Keep a consistent basis and check dimensional consistency.') })
+  }
+  const n = Array.from({ length: 20 }, (_, i) => i)
+  n.forEach(i => {
+    const a = 10 + i * 2, b = 5 + (i % 8) * 1.5, total = a + b
+    add('Material balances · mass conservation', 'A steady mixer receives ' + a + ' kg/h of stream A and ' + b + ' kg/h of stream B. With no reaction or accumulation, find the outlet mass flow rate.', total, 'kg/h',
+      ['For a steady, nonreacting mixer: total mass in = total mass out.','mout = ' + a + ' + ' + b + ' kg/h.','mout = ' + fmt(total) + ' kg/h.'], i)
+  })
+  n.forEach(i => {
+    const feed = 100 + i * 10, unreacted = 20 + (i % 10) * 5, conversion = (feed - unreacted) / feed * 100
+    add('Reaction engineering · fractional conversion', 'A reactor is fed ' + feed + ' mol/h of A. The outlet contains ' + unreacted + ' mol/h of unreacted A. Find the single-pass conversion of A.', conversion, '%',
+      ['Conversion X = (moles of A reacted / moles of A fed) × 100%.','A reacted = ' + feed + ' − ' + unreacted + ' = ' + (feed-unreacted) + ' mol/h.','X = [' + (feed-unreacted) + '/' + feed + '] × 100% = ' + fmt(conversion) + '%.'], 20+i)
+  })
+  n.forEach(i => {
+    const h2 = 2 + i * 0.5, o2 = h2 / 2, actual = o2 * (1.1 + (i % 5) * 0.1)
+    add('Stoichiometry · limiting reactant requirement', 'For 2H₂ + O₂ → 2H₂O, ' + h2 + ' kmol/h of H₂ reacts completely. What stoichiometric O₂ feed is required?', o2, 'kmol/h',
+      ['From the balanced equation, 2 mol H₂ require 1 mol O₂.','nO₂ = nH₂ × (1/2) = ' + h2 + ' × 0.5.','Required O₂ = ' + fmt(o2) + ' kmol/h.'], 40+i,
+      'This is the stoichiometric requirement for complete reaction; excess oxygen would be added separately if specified.')
+  })
+  n.forEach(i => {
+    const p1 = 100 + i * 10, v1 = 2 + (i % 6) * 0.5, t1 = 300 + (i % 5) * 10, p2 = 150, t2 = t1 * p2 * v1 / (p1 * (2 + (i % 6) * 0.5))
+    const v2 = v1 * (p1 / p2) * (t1 / t1)
+    add('Gas laws · Boyle law at constant temperature', 'An ideal gas occupies ' + v1.toFixed(1) + ' m³ at ' + p1 + ' kPa. At constant temperature, what volume will it occupy at ' + p2 + ' kPa?', v1 * p1 / p2, 'm³',
+      ['At constant temperature, Boyle’s law gives P₁V₁ = P₂V₂.','V₂ = P₁V₁/P₂ = (' + p1 + ')(' + v1.toFixed(1) + ')/' + p2 + '.','V₂ = ' + fmt(v1*p1/p2) + ' m³.'], 60+i)
+  })
+  n.forEach(i => {
+    const p = 100 + i * 5, mw = 28 + (i % 5) * 2, t = 300 + (i % 8) * 10, rho = (p * 1000 * (mw / 1000)) / (8.314 * t)
+    add('Thermodynamics · ideal-gas density', 'An ideal gas has pressure ' + p + ' kPa, molar mass ' + mw + ' kg/kmol, and temperature ' + t + ' K. Using R = 8.314 kPa·m³/(kmol·K), find its density.', rho, 'kg/m³',
+      ['Use the ideal-gas density relation ρ = PM/(RT).','ρ = (' + p + ')(' + mw + ')/[8.314(' + t + ')].','ρ = ' + fmt(rho) + ' kg/m³.'], 80+i,
+      'The ideal-gas model is an approximation; real-gas deviations become important at high pressure or near condensation.')
+  })
+  n.forEach(i => {
+    const rho = 900 + i * 10, g = 9.81, h = 1 + (i % 8) * 0.5, pressure = rho*g*h/1000
+    add('Fluid mechanics · hydrostatic pressure', 'A liquid of density ' + rho + ' kg/m³ has a point ' + h.toFixed(1) + ' m below its free surface. Find the gauge pressure at that point using g = 9.81 m/s².', pressure, 'kPa',
+      ['For a static liquid, gauge pressure p = ρgh.','p = (' + rho + ')(9.81)(' + h.toFixed(1) + ') Pa.','p = ' + fmt(pressure) + ' kPa.'], 100+i,
+      'Gauge pressure is measured relative to the local atmospheric pressure; this excludes atmospheric pressure.')
+  })
+  n.forEach(i => {
+    const v1 = 1 + i * 0.25, d1 = 0.2, d2 = 0.1 + (i % 5) * 0.02, v2 = v1*(d1*d1)/(d2*d2)
+    add('Fluid mechanics · continuity equation', 'An incompressible fluid flows through a pipe that contracts from diameter ' + d1.toFixed(2) + ' m to ' + d2.toFixed(2) + ' m. If the upstream velocity is ' + v1.toFixed(2) + ' m/s, find the downstream velocity.', v2, 'm/s',
+      ['For steady incompressible flow, A₁v₁ = A₂v₂.','Because A ∝ D², v₂ = v₁(D₁/D₂)².','v₂ = ' + v1.toFixed(2) + '(' + d1.toFixed(2) + '/' + d2.toFixed(2) + ')² = ' + fmt(v2) + ' m/s.'], 120+i,
+      'Assumes steady incompressible flow and a full circular pipe; losses do not change the continuity relation.')
+  })
+  n.forEach(i => {
+    const m = 2 + i * 0.5, cp = 4.18, dt = 5 + (i % 10) * 2, q = m*cp*dt
+    add('Heat transfer · sensible heating', 'A process heats ' + m.toFixed(1) + ' kg of water by ' + dt + ' °C. Using cp = 4.18 kJ/(kg·K), calculate the heat required.', q, 'kJ',
+      ['For sensible heating with constant heat capacity, Q = mcpΔT.','Q = (' + m.toFixed(1) + ')(4.18)(' + dt + ') kJ.','Q = ' + fmt(q) + ' kJ.'], 140+i,
+      'Assumes no phase change, negligible heat loss, and constant specific heat over the temperature interval.')
+  })
+  n.forEach(i => {
+    const m = 1 + i * 0.25, cp = 2 + (i % 5) * 0.2, dt = 20 + (i % 8) * 5, q = m*cp*dt
+    add('Energy balances · steady heating duty', 'A steady process heats ' + m.toFixed(2) + ' kg/s of a liquid with cp = ' + cp.toFixed(1) + ' kJ/(kg·K) through ' + dt + ' K. Find the ideal heating duty.', q, 'kW',
+      ['For steady sensible heating, Q̇ = ṁcpΔT.','Q̇ = (' + m.toFixed(2) + ')(' + cp.toFixed(1) + ')(' + dt + ') kJ/s.','Q̇ = ' + fmt(q) + ' kW.'], 160+i,
+      'This is the ideal heat duty for the specified stream; actual utility duty may include heat losses and equipment inefficiency.')
+  })
+  n.forEach(i => {
+    const xf = 0.1 + (i % 8) * 0.05, xd = 0.8 + (i % 4) * 0.03, xb = 0.02 + (i % 5) * 0.01
+    const feed = 100 + i * 5, dist = feed*(xf-xb)/(xd-xb)
+    add('Separation processes · binary material balance', 'A binary feed of ' + feed + ' kmol/h has light-component mole fraction ' + xf.toFixed(2) + '. Distillate and bottoms mole fractions are ' + xd.toFixed(2) + ' and ' + xb.toFixed(2) + '. Using the component balance, find the distillate flow rate.', dist, 'kmol/h',
+      ['Overall balance: F = D + B. Light-component balance: FzF = DxD + BxB.','Eliminate B to obtain D = F(zF − xB)/(xD − xB).','D = ' + feed + '(' + xf.toFixed(2) + ' − ' + xb.toFixed(2) + ')/(' + xd.toFixed(2) + ' − ' + xb.toFixed(2) + ') = ' + fmt(dist) + ' kmol/h.'], 180+i,
+      'Assumes a steady binary separation with no reaction or accumulation and uses specified stream compositions on the same mole basis.')
+  })
+  return questions
+}
+
 const banks = {
   'Mechanical Engineering': [
     { topic:'Statics · moment equilibrium', difficulty:'Easy', prompt:'A 100 N downward force acts 2 m to the right of a pivot. What is the magnitude of its moment about the pivot?', choices:['50 N·m','100 N·m','200 N·m','400 N·m'], answer:2, steps:['Moment magnitude M = Fd for a perpendicular force.','M = 100(2).','M = 200 N·m.'] },
@@ -267,10 +348,7 @@ const banks = {
   'Electrical Engineering': createElectricalPracticeQuestions(),
   'Electronics Engineering': createElectronicsPracticeQuestions(),
   'Computer Engineering': createComputerPracticeQuestions(),
-  'Chemical Engineering': [
-    { topic:'Material balances · mass conservation', difficulty:'Easy', prompt:'A steady mixer receives 12 kg/min of stream A and 8 kg/min of stream B. With no reaction or accumulation, what is the outlet mass flow rate?', choices:['4 kg/min','12 kg/min','20 kg/min','96 kg/min'], answer:2, steps:['At steady state with no reaction: total mass in = total mass out.','Add the inlet rates: 12 + 8.','Outlet rate = 20 kg/min.'] },
-    { topic:'Reaction engineering · conversion', difficulty:'Moderate', prompt:'A reactor receives 100 mol of reactant A. If 65 mol of A leave unreacted, what is the single-pass conversion of A?', choices:['35%','50%','65%','85%'], answer:0, steps:['Conversion X = (moles reacted / moles fed) × 100%.','Moles reacted = 100 − 65 = 35 mol.','X = (35/100) × 100% = 35%.'] }
-  ],
+  'Chemical Engineering': createChemicalPracticeQuestions(),
   'Industrial Engineering': [
     { topic:'Work measurement · productivity', difficulty:'Easy', prompt:'A line produces 480 units during 8 labor-hours. What is its labor productivity?', choices:['40 units/labor-hour','50 units/labor-hour','60 units/labor-hour','80 units/labor-hour'], answer:2, steps:['Productivity = output / labor input.','480 units / 8 labor-hours = 60.','Productivity = 60 units per labor-hour.'] },
     { topic:'Production planning · EOQ', difficulty:'Moderate', prompt:'Annual demand is 800 units, ordering cost is ₱50/order, and annual holding cost is ₱2 per unit. Using EOQ = √(2DS/H), what is the approximate EOQ?', choices:['100 units','141 units','200 units','400 units'], answer:2, steps:['Substitute D = 800, S = 50 and H = 2.','EOQ = √[2(800)(50)/2] = √40,000.','EOQ = 200 units.'], explanation:'The correct choice is 200 units.' }
