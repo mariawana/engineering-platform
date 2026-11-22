@@ -1,5 +1,80 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight, RotateCcw, CheckCircle2, XCircle } from 'lucide-react'
+
+
+function createElectricalPracticeQuestions() {
+  const questions = []
+  const difficultyAt = i => i < 50 ? 'Easy' : i < 150 ? 'Moderate' : 'Difficult'
+  const fmt = n => Number(n.toFixed(2)).toLocaleString('en-PH', { maximumFractionDigits: 2 })
+  const add = (topic, prompt, value, unit, steps, i, explanation = '') => {
+    const raw = [value, value * 0.75, value * 1.25, value * 1.5]
+    const unique = [...new Set(raw.map(n => Number(n.toFixed(2))))]
+    while (unique.length < 4) unique.push(Number((value * (1.1 + unique.length * 0.13)).toFixed(2)))
+    const shift = (i * 3) % 4
+    const choices = unique.slice(0, 4).map(n => fmt(n) + ' ' + unit)
+    const correct = choices.findIndex(choice => choice === fmt(value) + ' ' + unit)
+    const rotated = choices.map((_, j) => choices[(j + shift) % 4])
+    const answer = rotated.findIndex(choice => choice === fmt(value) + ' ' + unit)
+    questions.push({ topic, difficulty: difficultyAt(i), prompt, choices: rotated, answer, steps,
+      explanation: explanation || ('The result is ' + fmt(value) + ' ' + unit + '. Check that substituted quantities use consistent units.') })
+  }
+  const values = Array.from({length:20}, (_,i)=>i)
+  values.forEach(i => {
+    const V = 12 + i * 6, R = 2 + (i % 10) * 2, I = V / R
+    add('DC circuits · Ohm’s law', 'A ' + V + ' V DC source is connected across a ' + R + ' Ω resistor. What current flows?', I, 'A',
+      ['Use Ohm’s law: I = V/R.','Substitute I = ' + V + ' V / ' + R + ' Ω.','I = ' + fmt(I) + ' A.'], i)
+  })
+  values.forEach(i => {
+    const V = 10 + i * 5, I = 1 + (i % 8) * 0.5, P = V * I
+    add('DC circuits · electrical power', 'A DC device operates at ' + V + ' V and draws ' + I + ' A. What electrical power does it consume?', P, 'W',
+      ['Use P = VI.','P = ' + V + ' V × ' + I + ' A.','P = ' + fmt(P) + ' W.'], 20+i)
+  })
+  values.forEach(i => {
+    const R1 = 2 + i, R2 = 3 + (i % 7) * 2, R3 = 4 + (i % 5) * 3, Rt = R1 + R2 + R3
+    add('DC circuits · series resistance', 'Three resistors of ' + R1 + ' Ω, ' + R2 + ' Ω, and ' + R3 + ' Ω are connected in series. Find the equivalent resistance.', Rt, 'Ω',
+      ['For series resistors, Rₜ = R₁ + R₂ + R₃.','Rₜ = ' + R1 + ' + ' + R2 + ' + ' + R3 + ' Ω.','Rₜ = ' + fmt(Rt) + ' Ω.'], 40+i)
+  })
+  values.forEach(i => {
+    const R1 = 4 + i * 2, R2 = 6 + (i % 9) * 3, Rt = (R1 * R2) / (R1 + R2)
+    add('DC circuits · parallel resistance', 'Two resistors, ' + R1 + ' Ω and ' + R2 + ' Ω, are connected in parallel. What is their equivalent resistance?', Rt, 'Ω',
+      ['For two parallel resistors, Rₜ = (R₁R₂)/(R₁ + R₂).','Rₜ = (' + R1 + ' × ' + R2 + ')/(' + R1 + ' + ' + R2 + ').','Rₜ = ' + fmt(Rt) + ' Ω, less than either branch resistance.'], 60+i)
+  })
+  values.forEach(i => {
+    const Vs = 12 + i * 3, R1 = 1 + (i % 6), R2 = 2 + (i % 8) * 2, V2 = Vs * R2 / (R1 + R2)
+    add('DC circuits · voltage divider', 'A ' + Vs + ' V source feeds series resistors R₁ = ' + R1 + ' kΩ and R₂ = ' + R2 + ' kΩ. Find the voltage across R₂.', V2, 'V',
+      ['Use V₂ = Vₛ[R₂/(R₁ + R₂)].','V₂ = ' + Vs + '[' + R2 + '/(' + R1 + ' + ' + R2 + ')].','V₂ = ' + fmt(V2) + ' V.'], 80+i)
+  })
+  values.forEach(i => {
+    const incoming = 3 + i * 1.5, out1 = 0.5 + (i % 5) * 0.5, out2 = 0.25 + (i % 4) * 0.5, unknown = incoming - out1 - out2
+    add('Circuit laws · Kirchhoff current law', 'At a node, ' + incoming + ' A enters while ' + out1 + ' A and ' + out2 + ' A leave through two branches. What current must leave through a third branch?', unknown, 'A',
+      ['Kirchhoff’s current law: total current entering equals total current leaving.','I₃ = Iin − I₁ − I₂ = ' + incoming + ' − ' + out1 + ' − ' + out2 + '.','I₃ = ' + fmt(unknown) + ' A.'], 100+i)
+  })
+  values.forEach(i => {
+    const C = 100 + i * 50, V = 5 + (i % 10) * 2, E = 0.5 * C * 1e-6 * V * V
+    add('Capacitance · stored energy', 'A ' + C + ' μF capacitor is charged to ' + V + ' V. How much energy is stored?', E * 1000, 'mJ',
+      ['Use E = ½CV². Convert C = ' + C + ' × 10⁻⁶ F.','E = ½(' + C + ' × 10⁻⁶)(' + V + ')² J.','E = ' + fmt(E*1000) + ' mJ.'], 120+i,
+      'Capacitor energy is proportional to capacitance and to the square of voltage.')
+  })
+  values.forEach(i => {
+    const L = 10 + i * 5, I = 1 + (i % 10) * 0.5, E = 0.5 * L * 1e-3 * I * I
+    add('Inductance · stored magnetic energy', 'An inductor of ' + L + ' mH carries a steady current of ' + I + ' A. Find its stored magnetic energy.', E * 1000, 'mJ',
+      ['Use E = ½LI². Convert L = ' + L + ' × 10⁻³ H.','E = ½(' + L + ' × 10⁻³)(' + I + ')² J.','E = ' + fmt(E*1000) + ' mJ.'], 140+i,
+      'The energy is stored in the inductor’s magnetic field; this ideal expression neglects losses and saturation.')
+  })
+  values.forEach(i => {
+    const R = 10 + i * 3, L = 20 + (i % 10) * 10, f = 50 + (i % 4) * 10
+    const XL = 2 * Math.PI * f * L / 1000, Z = Math.sqrt(R*R + XL*XL)
+    add('AC circuits · series RL impedance', 'A series RL circuit has R = ' + R + ' Ω and L = ' + L + ' mH at ' + f + ' Hz. What is the impedance magnitude?', Z, 'Ω',
+      ['Xₗ = 2πfL, with L in henries.','Xₗ = 2π(' + f + ')(' + L + '/1000) = ' + fmt(XL) + ' Ω.','|Z| = √(R² + Xₗ²) = √(' + R + '² + ' + fmt(XL) + '²) = ' + fmt(Z) + ' Ω.'], 160+i)
+  })
+  values.forEach(i => {
+    const Vp = 120 + i * 10, Np = 400 + (i % 8) * 100, Ns = 100 + (i % 10) * 50, Vs = Vp * Ns / Np
+    add('Transformers · ideal turns ratio', 'An ideal transformer has ' + Np + ' primary turns and ' + Ns + ' secondary turns. If the primary voltage is ' + Vp + ' V, find the secondary voltage magnitude.', Vs, 'V',
+      ['For an ideal transformer, Vs/Vp = Ns/Np.','Vs = Vp(Ns/Np) = ' + Vp + '(' + Ns + '/' + Np + ').','Vs = ' + fmt(Vs) + ' V.'], 180+i,
+      'This is the ideal voltage ratio. Winding resistance, leakage reactance, losses, and load affect real terminal voltage.')
+  })
+  return questions
+}
 
 const banks = {
   'Mechanical Engineering': [
@@ -24,10 +99,7 @@ const banks = {
     { topic:'Engineering economy · present worth', difficulty:'Moderate', prompt:'What is the present worth of ₱10,000 received exactly one year from now at an annual interest rate of 5%?', choices:['₱9,000.00','₱9,523.81','₱10,500.00','₱10,000.00'], answer:1, steps:['Use P = F/(1+i)^n.','P = 10,000/(1.05)^1.','P ≈ ₱9,523.81.'] },
     { topic:'Machine elements · factor of safety', difficulty:'Easy', prompt:'A component has an ultimate strength of 400 MPa and is designed for an allowable stress of 100 MPa. What factor of safety is implied by these values?', choices:['2','3','4','5'], answer:2, steps:['For this simple strength-to-allowable-stress definition, n = strength/allowable stress.','n = 400/100.','n = 4. Actual design criteria depend on material behavior, failure mode, codes, and load factors.'] }
   ],
-  'Electrical Engineering': [
-    { topic:'Circuit analysis · Ohm’s law', difficulty:'Easy', prompt:'A 12 Ω resistor is connected across a 24 V ideal DC source. What current flows through it?', choices:['0.5 A','2 A','12 A','288 A'], answer:1, steps:['Apply Ohm’s law: I = V/R.','Substitute V = 24 V and R = 12 Ω.','I = 24/12 = 2 A.'] },
-    { topic:'Three-phase power · balanced load', difficulty:'Moderate', prompt:'A balanced three-phase load draws 10 A from a 400 V line-to-line supply at 0.8 power factor. What is its real input power?', choices:['3.20 kW','4.00 kW','5.54 kW','6.93 kW'], answer:2, steps:['Use P = √3 VL IL cos φ.','P = √3(400)(10)(0.8).','P ≈ 5,542.6 W = 5.54 kW.'] }
-  ],
+  'Electrical Engineering': createElectricalPracticeQuestions(),
   'Electronics Engineering': [
     { topic:'Analog electronics · voltage divider', difficulty:'Easy', prompt:'A 12 V source is applied across two series resistors, R₁ = 2 kΩ and R₂ = 4 kΩ. What is the voltage across R₂?', choices:['4 V','6 V','8 V','10 V'], answer:2, steps:['Use the divider relation V₂ = Vs[R₂/(R₁ + R₂)].','V₂ = 12[4/(2 + 4)].','V₂ = 8 V.'] },
     { topic:'Digital electronics · binary arithmetic', difficulty:'Moderate', prompt:'What is the decimal value of the binary number 101101₂?', choices:['41','43','45','47'], answer:2, steps:['Expand by powers of two: 1(32) + 0(16) + 1(8) + 1(4) + 0(2) + 1(1).','Add the place values: 32 + 8 + 4 + 1.','The decimal value is 45.'] }
@@ -104,6 +176,7 @@ export default function EngineeringFieldPracticeBank({ fieldName }) {
   const [answers, setAnswers] = useState({})
   const [checked, setChecked] = useState({})
   const [showAll, setShowAll] = useState(false)
+  useEffect(() => { setIndex(0); setAnswers({}); setChecked({}); setShowAll(false) }, [fieldName])
   const list = useMemo(() => questions, [fieldName])
   const current = list[index]
   const correct = list.filter((q, i) => checked[i] && answers[i] === q.answer).length
