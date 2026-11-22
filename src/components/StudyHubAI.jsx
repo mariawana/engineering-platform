@@ -16,22 +16,62 @@ const ENGINEERING_FIELDS = [
   'Electronics Engineering',
   'Computer Engineering',
   'Chemical Engineering',
-  'Industrial Engineering'
+  'Industrial Engineering',
+  'Geodetic Engineering',
+  'Agricultural and Biosystems Engineering',
+  'Aerospace Engineering',
+  'Biomedical Engineering',
+  'Environmental Engineering',
+  'Geological Engineering',
+  'Marine Engineering',
+  'Mining Engineering',
+  'Metallurgical Engineering',
+  'Sanitary Engineering',
+  'Petroleum Engineering',
+  'Materials Engineering',
+  'Nuclear Engineering'
 ]
 
 const SUBJECT_CATEGORIES = [
-  'Mathematics',
+  'Mathematics and Applied Mathematics',
   'Engineering Mechanics',
-  'Engineering Materials',
-  'Structural Engineering',
-  'Geotechnical Engineering',
-  'Transportation Engineering',
+  'Engineering Materials and Metallurgy',
+  'Statics and Dynamics',
+  'Strength of Materials',
+  'Structural Analysis and Design',
+  'Reinforced Concrete Design',
+  'Steel and Timber Design',
+  'Geotechnical Engineering and Soil Mechanics',
+  'Foundation Engineering',
+  'Transportation and Highway Engineering',
   'Hydraulics and Fluid Mechanics',
-  'Surveying',
-  'Construction Management',
-  'Thermodynamics',
-  'Electrical Circuits',
-  'Programming and Computing',
+  'Hydrology and Water Resources',
+  'Surveying and Geomatics',
+  'Construction Methods and Management',
+  'Quantity Surveying and Cost Engineering',
+  'Thermodynamics and Heat Transfer',
+  'Machine Design and Mechanics',
+  'Electrical Circuits and Power Systems',
+  'Electronics and Communications',
+  'Computer Architecture and Organization',
+  'Programming and Software Engineering',
+  'Data Communications and Networking',
+  'Chemical Process Principles',
+  'Material and Energy Balances',
+  'Industrial Engineering and Operations Research',
+  'Geodesy and Photogrammetry',
+  'Irrigation and Drainage Engineering',
+  'Aerodynamics and Flight Mechanics',
+  'Biomedical Instrumentation',
+  'Environmental Engineering and Pollution Control',
+  'Engineering Geology and Rock Mechanics',
+  'Marine Power and Propulsion',
+  'Mine Planning and Ventilation',
+  'Extractive and Physical Metallurgy',
+  'Water Supply and Wastewater Engineering',
+  'Drilling and Reservoir Engineering',
+  'Materials Science and Testing',
+  'Nuclear Physics and Reactor Engineering',
   'Other'
 ]
 
@@ -276,8 +316,9 @@ export default function StudyHubAI({
       }, 0) / quizAttempts.length)
     : 0
 
+  const completedStudySetCount = sets.filter(set => completedIds.has(set.id)).length
   const completionPercentage = sets.length
-    ? Math.round(completedIds.size / sets.length * 100)
+    ? Math.min(100, Math.round(completedStudySetCount / sets.length * 100))
     : 0
 
   useEffect(() => {
@@ -807,7 +848,7 @@ export default function StudyHubAI({
           <div className="grid gap-4 border-t border-white/10 pt-5 sm:grid-cols-2">
             <label className="block min-w-0 space-y-2 text-sm">
               <span className="font-medium text-slate-300">Engineering field</span>
-              <select className={inputClass} value={selectedDiscipline} onChange={e => setSelectedDiscipline(e.target.value)}>
+              <select className={inputClass} value={selectedDiscipline} onChange={e => { setSelectedDiscipline(e.target.value); setSubject(''); setTopic('') }}>
                 {ENGINEERING_FIELDS.map(field => <option key={field} value={field}>{field}</option>)}
               </select>
             </label>
