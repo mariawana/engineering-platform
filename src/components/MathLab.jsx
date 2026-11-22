@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, PencilLine, Calculator, CheckCircle2, RotateCcw, Sigma } from 'lucide-react'
 
 const lessons = [
@@ -193,7 +193,64 @@ const practice = [
   })
 ]
 
-export default function MathLab() {
+export default function MathLab({ supabase, userId }) {
+  const [solved, setSolved] = useState({})
+  const [syncState, setSyncState] = useState('loading')
+  const [syncError, setSyncError] = useState('')
+  const [lastSaved, setLastSaved] = useState('')
+
+  useEffect(() => {
+    let active = true
+    async function restoreProgress() {
+      if (!supabase || !userId) {
+        if (active) setSyncState('unavailable')
+        return
+      }
+      const { data, error } = await supabase
+        .from('engineering_learning_progress')
+        .select('progress, updated_at')
+        .eq('user_id', userId)
+        .maybeSingle()
+      if (!active) return
+      if (error) {
+        setSyncError(error.message)
+        setSyncState('error')
+        return
+      }
+      const progress = data?.progress || {}
+      if (Number.isInteger(progress.selected) && progress.selected >= 0) setSelected(progress.selected)
+      if (Number.isInteger(progress.questionIndex) && progress.questionIndex >= 0) setQuestionIndex(progress.questionIndex)
+      if (progress.category) setCategory(progress.category)
+      if (progress.solved && typeof progress.solved === 'object') setSolved(progress.solved)
+      if (data?.updated_at) setLastSaved(new Date(data.updated_at).toLocaleString())
+      setSyncState('saved')
+    }
+    restoreProgress()
+    return () => { active = false }
+  }, [supabase, userId])
+
+  async function persistProgress(next = {}) {
+    if (!supabase || !userId) {
+      setSyncState('unavailable')
+      return false
+    }
+    setSyncState('saving')
+    setSyncError('')
+    const progress = { selected, questionIndex, category, solved, ...next }
+    const { data, error } = await supabase
+      .from('engineering_learning_progress')
+      .upsert({ user_id: userId, progress, updated_at: new Date().toISOString() }, { onConflict: 'user_id' })
+      .select('updated_at')
+      .single()
+    if (error) {
+      setSyncError(error.message)
+      setSyncState('error')
+      return false
+    }
+    setLastSaved(new Date(data.updated_at).toLocaleString())
+    setSyncState('saved')
+    return true
+  }
   const categories = useMemo(() => ['All', ...new Set(lessons.map(item => item.category))], [])
   const [category, setCategory] = useState('All')
   const [selected, setSelected] = useState(0)
@@ -217,7 +274,7 @@ export default function MathLab() {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#101827] px-4 py-3 text-xs"><div className="flex items-center gap-2"><span className="text-slate-300">{syncState === 'saved' ? 'Learning progress synced to your account' : syncState === 'saving' ? 'Saving progress…' : syncState === 'loading' ? 'Restoring saved progress…' : syncState === 'unavailable' ? 'Sign in to sync progress across devices' : 'Progress sync needs attention'}</span></div>{lastSaved && <span className="text-slate-500">Last saved: {lastSaved}</span>}{syncError && <span role="alert" className="w-full text-red-300">{syncError}</span>}</div><div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
         <aside className="rounded-2xl border border-white/10 bg-[#101827] p-4">
           <h2 className="mb-3 flex items-center gap-2 font-semibold text-white"><BookOpen size={17} className="text-cyan-300"/> Topics</h2>
           <div className="mb-3 flex flex-wrap gap-2">
@@ -253,9 +310,9 @@ export default function MathLab() {
           <label className="mt-4 block text-xs text-slate-400" htmlFor="math-lab-answer">Your final answer</label>
           <input id="math-lab-answer" value={answer} onChange={event => { setAnswer(event.target.value); setChecked(false) }} onKeyDown={event => { if (event.key === 'Enter') setChecked(true) }} placeholder="Write your answer here" className="field-input mt-2 max-w-md"/>
           <div className="mt-3 flex flex-wrap gap-2">
-            <button onClick={() => setChecked(true)} disabled={!answer.trim()} className="rounded-lg bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-950 disabled:opacity-40">Check answer</button>
+            <button onClick={async () => { setChecked(true); if (normalized(answer) === normalized(question.answer)) { const nextSolved = { ...solved, [questionIndex]: { answer, solvedAt: new Date().toISOString() } }; setSolved(nextSolved); await persistProgress({ solved: nextSolved }); } else { await persistProgress(); } }} disabled={!answer.trim()} className="rounded-lg bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-950 disabled:opacity-40">Check answer</button>
             <button onClick={() => { setAnswer(''); setChecked(false) }} className="flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2.5 text-sm text-slate-300"><RotateCcw size={14}/> Clear</button>
-            <button onClick={() => { setQuestionIndex(index => (index + 1) % practice.length); setAnswer(''); setChecked(false) }} className="rounded-lg border border-white/10 px-4 py-2.5 text-sm text-slate-300">Next problem</button>
+            <button onClick={async () => { const nextIndex = (questionIndex + 1) % practice.length; setQuestionIndex(nextIndex); setAnswer(''); setChecked(false); await persistProgress({ questionIndex: nextIndex }); }} className="rounded-lg border border-white/10 px-4 py-2.5 text-sm text-slate-300">Next problem</button>
           </div>
           {checked && <div className={`mt-4 rounded-xl border p-4 ${correct ? 'border-emerald-400/20 bg-emerald-400/5' : 'border-amber-400/20 bg-amber-400/5'}`}><p className="flex items-center gap-2 text-sm font-semibold text-white">{correct ? <CheckCircle2 size={16} className="text-emerald-300"/> : <Calculator size={16} className="text-amber-300"/>}{correct ? 'Correct!' : 'Not quite — review the steps below.'}</p><p className="mt-2 text-sm leading-6 text-slate-300">{question.solution}</p><p className="mt-2 text-xs text-slate-400">Expected answer: {question.answer}</p></div>}
         </div>
