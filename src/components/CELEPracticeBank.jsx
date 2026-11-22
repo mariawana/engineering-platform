@@ -95,6 +95,7 @@ const moreQuestions = [
 ].map(([id,group,topic,difficulty,prompt,choices,answer,solution,why])=>({id,group,topic,difficulty,prompt,choices,answer,solution,why,source:'Original practice item; competency aligned with PRC CELE TOS Annex A.',sourceUrl:officialTos}))
 
 questions.push(...moreQuestions)
+questions.push(...finalQuestionsTo100)
 questions.push(...additionalQuestions)
 
 // Normalize legacy IDs and difficulty labels so every item has stable identity.
