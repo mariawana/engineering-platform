@@ -21,7 +21,7 @@ import {
   FolderKanban, Settings, Search, Bell, Menu, HardHat, ArrowUpRight,
   Activity, Layers, ChartNoAxesCombined, Cpu, Zap, Factory, FlaskConical,
   Cog, CircuitBoard, ArrowLeft, Upload, Download, Trash2, FileText,
-  X, Plus, CheckCircle2, Circle, Gauge, Wrench, Pencil, Save, Copy, History, Inbox, CheckCheck, Sun, Moon, Mail, ExternalLink, Link2
+  X, Plus, CheckCircle2, Circle, Gauge, Wrench, Pencil, Save, Copy, History, Inbox, CheckCheck, Sun, Moon, Mail, ExternalLink, Link2, ShieldCheck
 } from 'lucide-react'
 
 const fields = [
