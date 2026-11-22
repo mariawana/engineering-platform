@@ -158,6 +158,89 @@ function createElectronicsPracticeQuestions() {
   return questions
 }
 
+
+function createComputerPracticeQuestions() {
+  const questions = []
+  const difficulty = i => i < 50 ? 'Easy' : i < 150 ? 'Moderate' : 'Difficult'
+  const fmt = n => Number(n.toFixed(3)).toLocaleString('en-PH', { maximumFractionDigits: 3 })
+  const add = (topic, prompt, value, unit, steps, i, note = '') => {
+    const delta = Math.max(Math.abs(value) * 0.2, 0.5)
+    const candidates = [value, value + delta, value - delta, value + 2 * delta]
+    const nums = []
+    candidates.forEach(n => { const rounded = Number(n.toFixed(3)); if (!nums.includes(rounded)) nums.push(rounded) })
+    let k = 1
+    while (nums.length < 4) { const n = Number((value + delta * (k + 2)).toFixed(3)); if (!nums.includes(n)) nums.push(n); k++ }
+    const shift = (i * 3) % 4
+    const options = nums.slice(0,4).map(n => fmt(n) + ' ' + unit)
+    const rotated = options.map((_,j) => options[(j + shift) % 4])
+    const answer = rotated.findIndex(s => s === fmt(value) + ' ' + unit)
+    questions.push({ topic, difficulty: difficulty(i), prompt, choices: rotated, answer,
+      steps, explanation: note || ('The computed result is ' + fmt(value) + ' ' + unit + '. Check the units and the assumptions stated in the problem.') })
+  }
+  Array.from({length:20},(_,i)=>i).forEach(i => {
+    const ic=1+(i%10)*0.5, cpi=1.2+(i%8)*0.25, mhz=400+i*100, ms=ic*1e6*cpi/(mhz*1e6)*1000
+    add('Processor architecture · CPU execution time', 'A processor executes ' + ic.toFixed(1) + ' million instructions at an average CPI of ' + cpi.toFixed(2) + '. Its clock rate is ' + mhz + ' MHz. Find CPU execution time.', ms, 'ms',
+      ['CPU time = instruction count × CPI / clock rate.','T = (' + ic.toFixed(1) + ' × 10⁶)(' + cpi.toFixed(2) + ')/(' + mhz + ' × 10⁶) seconds.','T = ' + fmt(ms) + ' ms.'], i)
+  })
+  Array.from({length:20},(_,i)=>i).forEach(i => {
+    const instr=(20+i*5)*1e6, sec=0.04+(i%10)*0.02, mips=instr/sec/1e6
+    add('Processor performance · MIPS rating', 'A processor completes ' + (instr/1e6) + ' million instructions in ' + sec.toFixed(2) + ' seconds. Calculate its average instruction rate in MIPS.', mips, 'MIPS',
+      ['MIPS = instruction count / execution time / 10⁶.','MIPS = ' + (instr/1e6) + '/' + sec.toFixed(2) + '.','MIPS = ' + fmt(mips) + '.'], 20+i,
+      'MIPS is an instruction-rate measure and does not by itself compare different instruction sets or workloads fairly.')
+  })
+  Array.from({length:20},(_,i)=>i).forEach(i => {
+    const hit=1+(i%5), miss=[0.02,0.04,0.05,0.08,0.1][i%5], penalty=20+i*5, amat=hit+miss*penalty
+    add('Memory hierarchy · average memory access time', 'A cache has a hit time of ' + hit + ' ns, a miss rate of ' + (miss*100) + '%, and a miss penalty of ' + penalty + ' ns. Find average memory access time.', amat, 'ns',
+      ['AMAT = hit time + (miss rate × miss penalty).','AMAT = ' + hit + ' + (' + miss + ' × ' + penalty + ') ns.','AMAT = ' + fmt(amat) + ' ns.'], 40+i,
+      'The simple AMAT model assumes one cache level and a miss penalty measured in addition to the hit time.')
+  })
+  Array.from({length:20},(_,i)=>i).forEach(i => {
+    const bits=16+(i%9)*2, bytes=2**bits, mib=bytes/(1024**2)
+    add('Memory systems · addressable capacity', 'A byte-addressable system uses ' + bits + '-bit addresses. What is its total addressable capacity in MiB?', mib, 'MiB',
+      ['A n-bit address identifies 2ⁿ distinct byte locations.','Capacity = 2^' + bits + ' bytes = ' + bytes.toLocaleString('en-PH') + ' bytes.','Capacity = ' + fmt(mib) + ' MiB (using 1 MiB = 2²⁰ bytes).'], 60+i,
+      'This assumes every unique address selects one byte and the full address space is implemented.')
+  })
+  Array.from({length:20},(_,i)=>i).forEach(i => {
+    const width=8*(1+(i%8)), mhz=50+i*25, transfers=1+(i%3), mbps=width/8*mhz*transfers
+    add('Memory systems · theoretical bus bandwidth', 'A memory bus is ' + width + ' bits wide, runs at ' + mhz + ' MHz, and transfers data ' + transfers + ' time(s) per clock cycle. Find theoretical bandwidth.', mbps, 'MB/s',
+      ['Bandwidth = (bus width / 8) × clock frequency × transfers per cycle.','B = (' + width + '/8) × ' + mhz + ' × ' + transfers + ' MB/s.','B = ' + fmt(mbps) + ' MB/s.'], 80+i,
+      'This is theoretical peak bandwidth; real throughput is lower due to protocol, refresh, wait states, and access patterns.')
+  })
+  Array.from({length:20},(_,i)=>i).forEach(i => {
+    const mb=10+(i*7), sec=2+(i%9), mbps=mb*8/sec
+    add('Computer networks · data throughput', 'A file transfer moves ' + mb + ' MB of payload in ' + sec + ' seconds. Using decimal MB, calculate the average data rate in Mbps.', mbps, 'Mbps',
+      ['Convert megabytes to megabits: data = ' + mb + ' × 8 = ' + (mb*8) + ' megabits.','Rate = data / time = ' + (mb*8) + '/' + sec + '.','Rate = ' + fmt(mbps) + ' Mbps.'], 100+i,
+      'The calculation uses decimal networking units (1 MB = 10⁶ bytes) and ignores protocol overhead.')
+  })
+  Array.from({length:20},(_,i)=>i).forEach(i => {
+    const hostBits=4+(i%9), hosts=2**hostBits-2
+    add('IP networking · IPv4 usable host addresses', 'An IPv4 subnet has ' + hostBits + ' host bits. Under the conventional subnet rule reserving network and broadcast addresses, how many usable host addresses are available?', hosts, 'hosts',
+      ['Usable hosts = 2ʰ − 2, where h is the number of host bits.','Usable hosts = 2^' + hostBits + ' − 2.','Usable hosts = ' + hosts + '.'], 120+i,
+      'The −2 rule applies to ordinary IPv4 subnets; /31 point-to-point links and /32 host routes are special cases.')
+  })
+  Array.from({length:20},(_,i)=>i).forEach(i => {
+    const dataBits=8+(i*7), r=1
+    let parity=r
+    while (2**parity < dataBits+parity+1) parity++
+    add('Digital systems · Hamming parity-bit count', 'A single-error-correcting Hamming code protects ' + dataBits + ' data bits. What is the minimum number of parity bits required?', parity, 'bits',
+      ['Choose the smallest r satisfying 2ʳ ≥ m + r + 1.','For m = ' + dataBits + ', test r = ' + parity + ': 2^' + parity + ' = ' + (2**parity) + ' and m + r + 1 = ' + (dataBits+parity+1) + '.','The minimum parity-bit count is ' + parity + '.'], 140+i,
+      'This is the standard Hamming bound for locating and correcting one erroneous bit; an additional overall parity bit is used for SECDED.')
+  })
+  Array.from({length:20},(_,i)=>i).forEach(i => {
+    const seek=3+(i%8)*0.5, rpm=3600+(i%5)*600, rot=30000/rpm, transfer=0.2+(i%6)*0.1, total=seek+rot+transfer
+    add('Storage systems · average disk access time', 'A magnetic disk has average seek time ' + seek.toFixed(1) + ' ms, rotational speed ' + rpm + ' rpm, and transfer time ' + transfer.toFixed(1) + ' ms. Estimate average access time using half a revolution as average rotational latency.', total, 'ms',
+      ['Average rotational latency = (60,000/rpm)/2 milliseconds = 30,000/rpm.','Latency = 30,000/' + rpm + ' = ' + fmt(rot) + ' ms.','Access time = seek + rotational latency + transfer = ' + seek.toFixed(1) + ' + ' + fmt(rot) + ' + ' + transfer.toFixed(1) + ' = ' + fmt(total) + ' ms.'], 160+i,
+      'This simplified model excludes controller overhead, queueing, caching, and track-to-track effects.')
+  })
+  Array.from({length:20},(_,i)=>i).forEach(i => {
+    const vref=3.3+(i%5)*0.5, bits=8+(i%7), lsb=vref/(2**bits)*1000
+    add('Embedded systems · ADC quantization step', 'An ideal unipolar ' + bits + '-bit ADC has a reference span of ' + vref.toFixed(1) + ' V. Using step size Vref/2ⁿ, calculate one LSB in millivolts.', lsb, 'mV',
+      ['LSB = Vref/2ⁿ.','LSB = ' + vref.toFixed(1) + '/' + (2**bits) + ' V.','LSB = ' + fmt(lsb) + ' mV.'], 180+i,
+      'The calculation uses the ideal Vref/2ⁿ step-size convention; actual converter specifications may define endpoint scaling differently.')
+  })
+  return questions
+}
+
 const banks = {
   'Mechanical Engineering': [
     { topic:'Statics · moment equilibrium', difficulty:'Easy', prompt:'A 100 N downward force acts 2 m to the right of a pivot. What is the magnitude of its moment about the pivot?', choices:['50 N·m','100 N·m','200 N·m','400 N·m'], answer:2, steps:['Moment magnitude M = Fd for a perpendicular force.','M = 100(2).','M = 200 N·m.'] },
@@ -183,10 +266,7 @@ const banks = {
   ],
   'Electrical Engineering': createElectricalPracticeQuestions(),
   'Electronics Engineering': createElectronicsPracticeQuestions(),
-  'Computer Engineering': [
-    { topic:'Computer architecture · CPU time', difficulty:'Moderate', prompt:'A processor executes 2 million instructions at an average CPI of 2.5. Its clock rate is 1 GHz. What is the CPU execution time?', choices:['0.5 ms','2 ms','5 ms','10 ms'], answer:2, steps:['CPU time = instruction count × CPI / clock rate.','T = 2,000,000 × 2.5 / 1,000,000,000 seconds.','T = 0.005 s = 5 ms.'] },
-    { topic:'Computer networks · data transfer', difficulty:'Easy', prompt:'How long does it take to transmit 24 megabits over a 6 megabit/s link, ignoring overhead?', choices:['2 s','4 s','6 s','12 s'], answer:1, steps:['Time = data size / data rate.','t = 24 megabits / 6 megabits per second.','t = 4 seconds.'] }
-  ],
+  'Computer Engineering': createComputerPracticeQuestions(),
   'Chemical Engineering': [
     { topic:'Material balances · mass conservation', difficulty:'Easy', prompt:'A steady mixer receives 12 kg/min of stream A and 8 kg/min of stream B. With no reaction or accumulation, what is the outlet mass flow rate?', choices:['4 kg/min','12 kg/min','20 kg/min','96 kg/min'], answer:2, steps:['At steady state with no reaction: total mass in = total mass out.','Add the inlet rates: 12 + 8.','Outlet rate = 20 kg/min.'] },
     { topic:'Reaction engineering · conversion', difficulty:'Moderate', prompt:'A reactor receives 100 mol of reactant A. If 65 mol of A leave unreacted, what is the single-pass conversion of A?', choices:['35%','50%','65%','85%'], answer:0, steps:['Conversion X = (moles reacted / moles fed) × 100%.','Moles reacted = 100 − 65 = 35 mol.','X = (35/100) × 100% = 35%.'] }
