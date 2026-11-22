@@ -4781,7 +4781,7 @@ function App({ accountEmail, onSignOut }) {
           {active === 'Calculators' && <CalculatorWorkspace />}
           {active === 'Engineering Problem Solver' && <EngineeringProblemSolver />}
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
-          {active === 'Math Lab' && <MathLab />}
+          {active === 'Math Lab' && <MathLab supabase={supabase} userId={userId} />}
           {active === 'Board Exam Resources' && <EngineeringBoardResourcesWorkspace />}
           {active === 'Civil Engineering Formula Library' && <CELEFormulaLibrary />}
           {active === 'CELE Source Library' && <CELESourceLibrary />}
