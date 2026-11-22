@@ -278,10 +278,10 @@ export default function MathLab({ supabase, userId }) {
         <aside className="rounded-2xl border border-white/10 bg-[#101827] p-4">
           <h2 className="mb-3 flex items-center gap-2 font-semibold text-white"><BookOpen size={17} className="text-cyan-300"/> Topics</h2>
           <div className="mb-3 flex flex-wrap gap-2">
-            {categories.map(item => <button key={item} onClick={() => { setCategory(item); const next = lessons.findIndex(lesson => item === 'All' || lesson.category === item); if (next >= 0) setSelected(next) }} className={`rounded-full border px-3 py-1.5 text-xs ${category === item ? 'border-cyan-300/40 bg-cyan-300/10 text-cyan-200' : 'border-white/10 text-slate-400 hover:text-white'}`}>{item}</button>)}
+            {categories.map(item => <button key={item} onClick={() => { setCategory(item); const next = lessons.findIndex(lesson => item === 'All' || lesson.category === item); if (next >= 0) { setSelected(next); persistProgress({ category: item, selected: next }) } else { persistProgress({ category: item }) } }} className={`rounded-full border px-3 py-1.5 text-xs ${category === item ? 'border-cyan-300/40 bg-cyan-300/10 text-cyan-200' : 'border-white/10 text-slate-400 hover:text-white'}`}>{item}</button>)}
           </div>
           <div className="space-y-1">
-            {visible.map(lesson => <button key={lesson.title} onClick={() => setSelected(lesson.index)} className={`w-full rounded-lg px-3 py-2.5 text-left text-sm ${selected === lesson.index ? 'bg-cyan-400/10 text-cyan-200' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>{lesson.title}</button>)}
+            {visible.map(lesson => <button key={lesson.title} onClick={() => { setSelected(lesson.index); persistProgress({ selected: lesson.index }) }} className={`w-full rounded-lg px-3 py-2.5 text-left text-sm ${selected === lesson.index ? 'bg-cyan-400/10 text-cyan-200' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>{lesson.title}</button>)}
           </div>
         </aside>
 
