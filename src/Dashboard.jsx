@@ -3,6 +3,7 @@ import { supabase } from './lib/supabase'
 import StudyHubAI from './components/StudyHubAI'
 import DisciplineToolsWorkspace from './components/DisciplineToolsWorkspace'
 import EngineeringProblemSolver from './components/EngineeringProblemSolver'
+import EngineeringFieldPracticeBank from './components/EngineeringFieldPracticeBank'
 import MathLab from './components/MathLab'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
 import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
@@ -4410,6 +4411,7 @@ function EngineeringBoardResourcesWorkspace({ onOpenCivil }) {
           <Panel className="p-5"><h2 className="font-semibold text-white">03 · Formula and technical quick reference</h2><p className="mt-1 text-xs leading-5 text-slate-500">Starter equations for revision. Check assumptions, units and governing standards before applying them.</p><div className="mt-4 space-y-3">{profile.formulas.map((formula,index) => <div key={index} className="rounded-lg border border-white/10 bg-white/[0.025] p-3 font-mono text-sm text-cyan-200">{formula}</div>)}</div></Panel>
           <Panel className="p-5"><h2 className="font-semibold text-white">04 · Practice and problem-solving plan</h2><ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-6 text-slate-300"><li>Build a topic checklist from the current official exam program or the competencies expected in your target role.</li><li>Attempt timed conceptual and numerical questions without viewing the solution first.</li><li>For calculations, write Given, Required, diagram, assumptions, governing equation, substitution, units and final interpretation.</li><li>Maintain an error log: concept gap, formula selection, unit conversion, algebra, calculator entry or time management.</li><li>Re-solve missed problems after a delay and verify technical answers against the cited textbook and current standards.</li></ol><p className="mt-4 text-xs leading-5 text-slate-500">Practice links and question banks should be added only when their source and relevance can be checked. This starter library does not label third-party material as actual past PRC examination questions.</p></Panel>
         </div>
+        <EngineeringFieldPracticeBank fieldName={selectedField} />
       </>}
     </section>
   )
