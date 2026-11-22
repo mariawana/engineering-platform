@@ -322,6 +322,114 @@ function createChemicalPracticeQuestions() {
   return questions
 }
 
+
+function createGeneratedDisciplineQuestions(specs) {
+  const questions = []
+  const fmt = n => Number(n.toFixed(2)).toLocaleString('en-PH', { maximumFractionDigits: 2 })
+  specs.forEach((spec, topicIndex) => {
+    for (let i = 0; i < 20; i++) {
+      const item = spec.make(i)
+      const value = Number(item.value)
+      const delta = Math.max(Math.abs(value) * 0.2, 0.1)
+      const raw = [value, value + delta, Math.max(0, value - delta), value + 2 * delta]
+      const nums = []
+      raw.forEach(n => { const rounded = Number(n.toFixed(2)); if (!nums.includes(rounded)) nums.push(rounded) })
+      let step = 3
+      while (nums.length < 4) { const n = Number((value + delta * step++).toFixed(2)); if (!nums.includes(n)) nums.push(n) }
+      const base = nums.slice(0, 4).map(n => fmt(n) + ' ' + item.unit)
+      const shift = (topicIndex * 2 + i) % 4
+      const choices = base.map((_, j) => base[(j + shift) % 4])
+      const answer = choices.indexOf(fmt(value) + ' ' + item.unit)
+      questions.push({
+        topic: spec.topic,
+        difficulty: questions.length < 50 ? 'Easy' : questions.length < 150 ? 'Moderate' : 'Difficult',
+        prompt: item.prompt,
+        choices,
+        answer,
+        steps: item.steps,
+        explanation: item.explanation || ('The computed result is ' + fmt(value) + ' ' + item.unit + '. Check the stated assumptions and units before applying the result.')
+      })
+    }
+  })
+  return questions
+}
+
+function createIndustrialPracticeQuestions() {
+  return createGeneratedDisciplineQuestions([
+    { topic:'Work study · labor productivity', make:i=>{const out=240+i*24,h=4+(i%8);const v=out/h;return{prompt:'A production cell completes '+out+' units in '+h+' labor-hours. Calculate labor productivity.',value:v,unit:'units/labor-hour',steps:['Productivity = output / labor input.','P = '+out+' / '+h+'.','P = '+fmtIndustrial(v)+' units/labor-hour.']}} },
+    { topic:'Production planning · takt time', make:i=>{const mins=360+i*10,demand=120+i*8;const v=mins/demand;return{prompt:'Net available production time is '+mins+' minutes per shift and customer demand is '+demand+' units per shift. Find takt time.',value:v,unit:'min/unit',steps:['Takt time = available production time / customer demand.','T = '+mins+' / '+demand+'.','T = '+fmtIndustrial(v)+' min/unit.']}} },
+    { topic:'Inventory · economic order quantity', make:i=>{const d=1000+i*100,s=40+(i%6)*10,h=2+(i%5);const v=Math.sqrt(2*d*s/h);return{prompt:'Annual demand is '+d+' units, ordering cost is ₱'+s+' per order, and annual holding cost is ₱'+h+' per unit. Calculate EOQ.',value:v,unit:'units',steps:['EOQ = √(2DS/H).','EOQ = √[2('+d+')('+s+')/'+h+'].','EOQ = '+fmtIndustrial(v)+' units.']}} },
+    { topic:'Inventory control · reorder point', make:i=>{const daily=20+i*2,lead=3+(i%7),safety=10+i*3;const v=daily*lead+safety;return{prompt:'Average demand is '+daily+' units/day, lead time is '+lead+' days, and safety stock is '+safety+' units. Find the reorder point.',value:v,unit:'units',steps:['ROP = demand during lead time + safety stock.','ROP = dL + SS = '+daily+'('+lead+') + '+safety+'.','ROP = '+fmtIndustrial(v)+' units.']}} },
+    { topic:'Operations management · utilization', make:i=>{const actual=60+i*4,design=100+i*5;const v=actual/design*100;return{prompt:'A facility produces '+actual+' units while its design capacity is '+design+' units for the same period. Calculate utilization.',value:v,unit:'%',steps:['Utilization = actual output / design capacity × 100%.','U = '+actual+' / '+design+' × 100%.','U = '+fmtIndustrial(v)+'%.']}} },
+    { topic:'Operations management · efficiency', make:i=>{const actual=70+i*3, effective=90+i*4;const v=actual/effective*100;return{prompt:'Actual output is '+actual+' units and effective capacity is '+effective+' units. Find capacity efficiency.',value:v,unit:'%',steps:['Efficiency = actual output / effective capacity × 100%.','E = '+actual+' / '+effective+' × 100%.','E = '+fmtIndustrial(v)+'%.']}} },
+    { topic:'Engineering economy · break-even quantity', make:i=>{const fixed=10000+i*1000,price=120+(i%5)*10,variable=60+(i%4)*5;const v=fixed/(price-variable);return{prompt:'Fixed cost is ₱'+fixed+', selling price is ₱'+price+'/unit, and variable cost is ₱'+variable+'/unit. Calculate the break-even quantity.',value:v,unit:'units',steps:['Break-even quantity Q = fixed cost / (selling price − variable cost).','Q = '+fixed+' / ('+price+' − '+variable+').','Q = '+fmtIndustrial(v)+' units.']}} },
+    { topic:'Quality control · upper control limit', make:i=>{const mean=20+i, sigma=1+(i%5)*0.5;const v=mean+3*sigma;return{prompt:'A process mean is '+mean+' units and the estimated standard deviation is '+sigma.toFixed(1)+' units. Using a three-sigma upper limit, calculate UCL.',value:v,unit:'units',steps:['For an individuals chart under the stated three-sigma model, UCL = mean + 3σ.','UCL = '+mean+' + 3('+sigma.toFixed(1)+').','UCL = '+fmtIndustrial(v)+' units.']}} },
+    { topic:'Project management · PERT expected time', make:i=>{const a=2+(i%5),m=4+i%7,b=m+4+(i%6);const v=(a+4*m+b)/6;return{prompt:'A project activity has optimistic time '+a+' days, most likely time '+m+' days, and pessimistic time '+b+' days. Find the PERT expected duration.',value:v,unit:'days',steps:['PERT expected time te = (a + 4m + b)/6.','te = ('+a+' + 4('+m+') + '+b+')/6.','te = '+fmtIndustrial(v)+' days.']}} },
+    { topic:'Facility planning · line balancing', make:i=>{const work=180+i*10,cycle=30+(i%6)*5;const v=work/cycle;return{prompt:'Total task time is '+work+' seconds and required cycle time is '+cycle+' seconds. Calculate the theoretical minimum number of workstations.',value:Math.ceil(v),unit:'workstations',steps:['Theoretical minimum stations N = total task time / cycle time.','N = '+work+' / '+cycle+' = '+fmtIndustrial(v)+'.','Round up to a whole station: '+Math.ceil(v)+' workstations.']}} }
+  ])
+}
+function fmtIndustrial(n) { return Number(n.toFixed(2)).toLocaleString('en-PH',{maximumFractionDigits:2}) }
+
+function createGeodeticPracticeQuestions() {
+  return createGeneratedDisciplineQuestions([
+    {topic:'Plane surveying · coordinate distance',make:i=>{const e=30+i*5,n=40+(i%7)*6,v=Math.hypot(e,n);return{prompt:'Two survey points differ by ΔE = '+e+' m and ΔN = '+n+' m. Calculate horizontal distance.',value:v,unit:'m',steps:['Horizontal distance D = √(ΔE² + ΔN²).','D = √('+e+'² + '+n+'²).','D = '+fmtIndustrial(v)+' m.']}}},
+    {topic:'Plane surveying · bearing azimuth',make:i=>{const e=20+i*3,n=80+(i%6)*7,v=Math.atan2(e,n)*180/Math.PI;return{prompt:'A line has coordinate differences ΔE = '+e+' m east and ΔN = '+n+' m north. Find its whole-circle azimuth from north clockwise.',value:v,unit:'°',steps:['For a northeast line, azimuth = tan⁻¹(ΔE/ΔN).','Azimuth = tan⁻¹('+e+'/'+n+').','Azimuth = '+fmtIndustrial(v)+'° clockwise from north.']}}},
+    {topic:'Differential leveling · height of instrument',make:i=>{const rl=100+i*2.5,bs=1.2+(i%8)*0.15,v=rl+bs;return{prompt:'A benchmark has RL '+rl.toFixed(3)+' m and backsight '+bs.toFixed(3)+' m. Calculate height of instrument.',value:v,unit:'m',steps:['HI = benchmark RL + backsight.','HI = '+rl.toFixed(3)+' + '+bs.toFixed(3)+'.','HI = '+fmtIndustrial(v)+' m.']}}},
+    {topic:'Differential leveling · reduced level',make:i=>{const hi=105+i*2,fs=0.8+(i%9)*0.2,v=hi-fs;return{prompt:'Height of instrument is '+hi.toFixed(3)+' m and foresight is '+fs.toFixed(3)+' m. Find the point reduced level.',value:v,unit:'m',steps:['RL = HI − foresight.','RL = '+hi.toFixed(3)+' − '+fs.toFixed(3)+'.','RL = '+fmtIndustrial(v)+' m.']}}},
+    {topic:'Stadia surveying · horizontal distance',make:i=>{const k=100,c=0,s=0.5+(i%10)*0.1,v=k*s+c;return{prompt:'A horizontal stadia sight has multiplying constant k = 100, additive constant c = 0, and staff intercept s = '+s.toFixed(2)+' m. Find horizontal distance.',value:v,unit:'m',steps:['For horizontal sight, D = ks + c.','D = 100('+s.toFixed(2)+') + 0.','D = '+fmtIndustrial(v)+' m.']}}},
+    {topic:'Surveying · slope percentage',make:i=>{const rise=2+i*0.4,run=50+i*3,v=rise/run*100;return{prompt:'A surveyed line rises '+rise.toFixed(2)+' m over a horizontal run of '+run+' m. Calculate slope in percent.',value:v,unit:'%',steps:['Slope (%) = rise / horizontal run × 100.','Slope = '+rise.toFixed(2)+' / '+run+' × 100.','Slope = '+fmtIndustrial(v)+'%.']}}},
+    {topic:'Plane surveying · trapezoidal area',make:i=>{const a=20+i*2,b=30+i*2.5,h=10+i%6*2,v=(a+b)*h/2;return{prompt:'Adjacent parallel offsets are '+a+' m and '+b+' m, separated by '+h+' m. Calculate area using the trapezoidal rule.',value:v,unit:'m²',steps:['Trapezoidal area A = (a + b)h/2.','A = ('+a+' + '+b+')('+h+')/2.','A = '+fmtIndustrial(v)+' m².']}}},
+    {topic:'Earthwork · average end area',make:i=>{const a=80+i*8,b=100+i*9,l=15+i%7*5,v=(a+b)/2*l;return{prompt:'End areas are '+a+' m² and '+b+' m², with a distance of '+l+' m between sections. Find earthwork volume by average end area.',value:v,unit:'m³',steps:['V = (A₁ + A₂)L/2.','V = ('+a+' + '+b+')('+l+')/2.','V = '+fmtIndustrial(v)+' m³.']}}},
+    {topic:'Map projections · representative fraction',make:i=>{const cm=2+i%8,ground=100+i*25,v=ground*100/cm;return{prompt:'A map distance of '+cm+' cm represents '+ground+' m on the ground. Express the representative fraction as 1:N.',value:v,unit:'',steps:['Convert ground distance to centimeters: '+ground+' m = '+(ground*100)+' cm.','N = ground distance / map distance = '+(ground*100)+' / '+cm+'.','Scale = 1:'+fmtIndustrial(v)+'.']}}},
+    {topic:'Traverse surveying · linear misclosure',make:i=>{const de=0.02+i*0.005,dn=0.03+i%6*0.006,v=Math.hypot(de,dn);return{prompt:'A closed traverse has coordinate misclosures ΔE = '+de.toFixed(3)+' m and ΔN = '+dn.toFixed(3)+' m. Calculate linear misclosure.',value:v,unit:'m',steps:['Linear misclosure e = √[(ΣΔE)² + (ΣΔN)²].','e = √('+de.toFixed(3)+'² + '+dn.toFixed(3)+'²).','e = '+fmtIndustrial(v)+' m.']}}}
+  ])
+}
+
+function createAgriculturalPracticeQuestions() {
+  return createGeneratedDisciplineQuestions([
+    {topic:'Irrigation engineering · channel discharge',make:i=>{const a=0.5+i*0.08,v=1+i%7*0.2,q=a*v;return{prompt:'An irrigation channel has flow area '+a.toFixed(2)+' m² and mean velocity '+v.toFixed(2)+' m/s. Calculate discharge.',value:q,unit:'m³/s',steps:['Continuity gives Q = AV.','Q = '+a.toFixed(2)+' × '+v.toFixed(2)+'.','Q = '+fmtIndustrial(q)+' m³/s.']}}},
+    {topic:'Hydraulic machinery · pump input power',make:i=>{const q=0.01+i*0.002,h=10+i%8*2,eta=0.6+i%5*0.05,v=1000*9.81*q*h/eta/1000;return{prompt:'A water pump delivers '+q.toFixed(3)+' m³/s against '+h+' m head at overall efficiency '+(eta*100).toFixed(0)+'%. Find input power. Use ρ = 1000 kg/m³ and g = 9.81 m/s².',value:v,unit:'kW',steps:['Hydraulic power = ρgQH.','Input power = ρgQH/η = 1000(9.81)('+q.toFixed(3)+')('+h+')/'+eta.toFixed(2)+'.','Input power = '+fmtIndustrial(v)+' kW.']}}},
+    {topic:'Irrigation scheduling · gross water depth',make:i=>{const net=20+i*2,eff=0.5+i%6*0.07,v=net/eff;return{prompt:'Net irrigation requirement is '+net+' mm and application efficiency is '+(eff*100).toFixed(0)+'%. Calculate gross depth to apply.',value:v,unit:'mm',steps:['Gross depth = net depth / application efficiency.','dg = '+net+' / '+eff.toFixed(2)+'.','dg = '+fmtIndustrial(v)+' mm.']}}},
+    {topic:'Soil-water relations · gravimetric moisture',make:i=>{const wet=120+i*5,dry=100+i*4,v=(wet-dry)/dry*100;return{prompt:'A soil sample weighs '+wet+' g moist and '+dry+' g oven-dry. Find gravimetric water content.',value:v,unit:'%',steps:['Gravimetric water content w = (moist mass − dry mass)/dry mass × 100%.','w = ('+wet+' − '+dry+')/'+dry+' × 100%.','w = '+fmtIndustrial(v)+'%.']}}},
+    {topic:'Crop water requirement · evapotranspiration',make:i=>{const et=3+i*0.15,k=0.7+i%6*0.05,v=et*k;return{prompt:'Reference evapotranspiration is '+et.toFixed(2)+' mm/day and crop coefficient Kc is '+k.toFixed(2)+'. Estimate crop evapotranspiration.',value:v,unit:'mm/day',steps:['Crop evapotranspiration ETc = Kc × ETo.','ETc = '+k.toFixed(2)+' × '+et.toFixed(2)+'.','ETc = '+fmtIndustrial(v)+' mm/day.']}}},
+    {topic:'Farm machinery · drawbar power',make:i=>{const f=2+i*0.3,v=3+i%7*0.5,p=f*v;return{prompt:'A tractor pulls an implement with draft force '+f.toFixed(2)+' kN at '+v.toFixed(2)+' m/s. Calculate drawbar power.',value:p,unit:'kW',steps:['Power = force × velocity.','P = '+f.toFixed(2)+' kN × '+v.toFixed(2)+' m/s.','P = '+fmtIndustrial(p)+' kW.']}}},
+    {topic:'Postharvest engineering · drying air heat',make:i=>{const m=0.5+i*0.1,cp=1.005,dt=10+i%8*3,v=m*cp*dt;return{prompt:'Drying air flows at '+m.toFixed(2)+' kg/s and is heated by '+dt+' K. Using cp = 1.005 kJ/(kg·K), calculate sensible heating rate.',value:v,unit:'kW',steps:['Sensible heat rate Q̇ = ṁcpΔT.','Q̇ = '+m.toFixed(2)+' × 1.005 × '+dt+'.','Q̇ = '+fmtIndustrial(v)+' kW.']}}},
+    {topic:'Renewable energy · photovoltaic output',make:i=>{const area=10+i*2,g=700+i%6*50,eta=0.12+i%5*0.03,v=area*g*eta/1000;return{prompt:'A solar array has active area '+area+' m², irradiance '+g+' W/m², and module efficiency '+(eta*100).toFixed(0)+'%. Estimate DC power output.',value:v,unit:'kW',steps:['PV output P = area × irradiance × efficiency.','P = '+area+' × '+g+' × '+eta.toFixed(2)+' W.','P = '+fmtIndustrial(v)+' kW.']}}},
+    {topic:'Bioprocess engineering · biomass energy',make:i=>{const m=50+i*10,h=12+i%6*1.5,eta=0.2+i%5*0.05,v=m*h*eta;return{prompt:'A biomass unit processes '+m+' kg/h with heating value '+h.toFixed(1)+' MJ/kg and conversion efficiency '+(eta*100).toFixed(0)+'%. Estimate useful energy rate.',value:v,unit:'MJ/h',steps:['Useful energy rate = mass rate × heating value × efficiency.','Ė = '+m+' × '+h.toFixed(1)+' × '+eta.toFixed(2)+'.','Ė = '+fmtIndustrial(v)+' MJ/h.']}}},
+    {topic:'Ventilation · air-change rate',make:i=>{const vol=100+i*20,flow=300+i*50,v=flow/vol;return{prompt:'A farm building has air volume '+vol+' m³ and ventilation flow '+flow+' m³/h. Calculate air changes per hour.',value:v,unit:'h⁻¹',steps:['Air changes per hour ACH = volumetric flow / room volume.','ACH = '+flow+' / '+vol+'.','ACH = '+fmtIndustrial(v)+' h⁻¹.']}}}
+  ])
+}
+
+function createAerospacePracticeQuestions() {
+  return createGeneratedDisciplineQuestions([
+    {topic:'Aerodynamics · dynamic pressure',make:i=>{const rho=1+i*0.025,v=40+i*2,q=0.5*rho*v*v;return{prompt:'Air density is '+rho.toFixed(3)+' kg/m³ and flight speed is '+v+' m/s. Calculate dynamic pressure.',value:q,unit:'Pa',steps:['Dynamic pressure q = ½ρV².','q = 0.5('+rho.toFixed(3)+')('+v+')².','q = '+fmtIndustrial(q)+' Pa.']}}},
+    {topic:'Aerodynamics · lift force',make:i=>{const q=400+i*30,s=15+i%8*2,cl=0.3+i%6*0.1,l=q*s*cl;return{prompt:'Dynamic pressure is '+q+' Pa, wing reference area is '+s+' m², and lift coefficient is '+cl.toFixed(2)+'. Find lift.',value:l,unit:'N',steps:['Lift equation L = qSCL.','L = '+q+' × '+s+' × '+cl.toFixed(2)+'.','L = '+fmtIndustrial(l)+' N.']}}},
+    {topic:'Aerodynamics · drag force',make:i=>{const q=300+i*25,s=12+i%7*2,cd=0.02+i%6*0.01,d=q*s*cd;return{prompt:'Dynamic pressure is '+q+' Pa, reference area is '+s+' m², and drag coefficient is '+cd.toFixed(2)+'. Calculate drag.',value:d,unit:'N',steps:['Drag equation D = qSCD.','D = '+q+' × '+s+' × '+cd.toFixed(2)+'.','D = '+fmtIndustrial(d)+' N.']}}},
+    {topic:'Compressible flow · Mach number',make:i=>{const v=180+i*10,a=300+i%5*5,m=v/a;return{prompt:'An aircraft travels at '+v+' m/s where local speed of sound is '+a+' m/s. Calculate Mach number.',value:m,unit:'Mach',steps:['Mach number M = flight speed / local speed of sound.','M = '+v+' / '+a+'.','M = '+fmtIndustrial(m)+' Mach.']}}},
+    {topic:'Fluid mechanics · Reynolds number',make:i=>{const rho=1.2, v=30+i*2, l=1+i%5*0.2, mu=1.8e-5, re=rho*v*l/mu;return{prompt:'Air has density 1.20 kg/m³ and dynamic viscosity 1.8 × 10⁻⁵ Pa·s. Flow speed is '+v+' m/s over characteristic length '+l.toFixed(2)+' m. Calculate Reynolds number.',value:re,unit:'',steps:['Re = ρVL/μ.','Re = 1.20('+v+')('+l.toFixed(2)+')/(1.8 × 10⁻⁵).','Re = '+fmtIndustrial(re)+'.']}}},
+    {topic:'Propulsion · thrust',make:i=>{const md=10+i*2,ve=500+i*25,v0=100+i*5,t=md*(ve-v0);return{prompt:'A jet engine has mass flow '+md+' kg/s, exhaust speed '+ve+' m/s, and flight speed '+v0+' m/s. Neglect pressure thrust. Calculate net thrust.',value:t,unit:'N',steps:['Simplified thrust T = ṁ(Ve − V0).','T = '+md+'('+ve+' − '+v0+').','T = '+fmtIndustrial(t)+' N.']}}},
+    {topic:'Aircraft performance · wing loading',make:i=>{const w=30000+i*2500,s=20+i*2,v=w/s;return{prompt:'Aircraft weight is '+w+' N and wing planform area is '+s+' m². Calculate wing loading.',value:v,unit:'N/m²',steps:['Wing loading = aircraft weight / wing area.','W/S = '+w+' / '+s+'.','W/S = '+fmtIndustrial(v)+' N/m².']}}},
+    {topic:'Flight mechanics · coordinated turn radius',make:i=>{const v=80+i*5,bank=20+i%6*5,g=9.81,r=v*v/(g*Math.tan(bank*Math.PI/180));return{prompt:'An aircraft flies at '+v+' m/s in a level coordinated turn with bank angle '+bank+'°. Using g = 9.81 m/s², calculate turn radius.',value:r,unit:'m',steps:['For a level coordinated turn, R = V²/[g tan(φ)].','R = '+v+'²/[9.81 tan('+bank+'°)].','R = '+fmtIndustrial(r)+' m.']}}},
+    {topic:'Aircraft performance · glide ratio',make:i=>{const h=500+i*50,range=3000+i*250,v=range/h;return{prompt:'An aircraft descends '+h+' m vertically while covering '+range+' m horizontally in still air. Calculate glide ratio (horizontal distance / altitude loss).',value:v,unit:':1',steps:['Glide ratio = horizontal distance / vertical altitude loss.','G = '+range+' / '+h+'.','Glide ratio = '+fmtIndustrial(v)+':1.']}}},
+    {topic:'Propulsion · specific fuel consumption',make:i=>{const mf=0.4+i*0.05,t=4000+i*250,v=mf/(t/1000);return{prompt:'An engine consumes fuel at '+mf.toFixed(2)+' kg/s and produces '+t+' N thrust. Calculate thrust-specific fuel consumption in kg/(N·s) × 10⁻⁴.',value:v*1e4,unit:'×10⁻⁴ kg/(N·s)',steps:['TSFC = fuel mass flow / thrust.','TSFC = '+mf.toFixed(2)+' / '+t+'.','TSFC = '+fmtIndustrial(v*1e4)+' × 10⁻⁴ kg/(N·s).']}}}
+  ])
+}
+
+function createBiomedicalPracticeQuestions() {
+  return createGeneratedDisciplineQuestions([
+    {topic:'Biomedical signals · Nyquist sampling',make:i=>{const f=50+i*10,v=2*f;return{prompt:'A biomedical signal contains frequency components up to '+f+' Hz. What is the Nyquist minimum sampling frequency (theoretical boundary)?',value:v,unit:'samples/s',steps:['Nyquist boundary fs = 2fmax.','fs = 2('+f+').','The theoretical boundary is '+fmtIndustrial(v)+' samples/s; practical sampling should be higher with anti-alias filtering.']}}},
+    {topic:'Medical instrumentation · ADC resolution',make:i=>{const ref=3.3,bits=8+i%5,v=ref/(2**bits)*1000;return{prompt:'An ideal ADC has reference range '+ref.toFixed(1)+' V and '+bits+' bits. Using step size Vref/2ⁿ, calculate one LSB in mV.',value:v,unit:'mV/LSB',steps:['LSB = Vref / 2ⁿ.','LSB = 3.3 / 2^'+bits+' V.','LSB = '+fmtIndustrial(v)+' mV/LSB.']}}},
+    {topic:'Biomedical instrumentation · amplifier gain',make:i=>{const r1=10+i*2,r2=20+i*3,v=r2/r1;return{prompt:'A non-inverting amplifier has feedback resistance Rf = '+r2+' kΩ and ground resistance Rg = '+r1+' kΩ. Calculate ideal voltage gain.',value:1+v,unit:'V/V',steps:['Non-inverting gain Av = 1 + Rf/Rg.','Av = 1 + '+r2+'/'+r1+'.','Av = '+fmtIndustrial(1+v)+' V/V.']}}},
+    {topic:'Biomechanics · axial normal stress',make:i=>{const f=500+i*100,a=20+i*2,v=f/a;return{prompt:'A biomedical implant specimen carries axial force '+f+' N over cross-sectional area '+a+' mm². Find average normal stress.',value:v,unit:'MPa',steps:['Average normal stress σ = F/A.','σ = '+f+' / '+a+' N/mm².','σ = '+fmtIndustrial(v)+' MPa because 1 N/mm² = 1 MPa.']}}},
+    {topic:'Hemodynamics · volumetric flow rate',make:i=>{const area=2+i*0.2,vel=0.1+i%6*0.05,v=area*vel;return{prompt:'A vessel cross-section is '+area.toFixed(2)+' cm² and mean blood velocity is '+vel.toFixed(2)+' m/s. Calculate flow rate in mL/s.',value:v*100,unit:'mL/s',steps:['Q = Av. Convert area: '+area.toFixed(2)+' cm² = '+(area*1e-4).toExponential(3)+' m².','Q = '+(area*1e-4).toExponential(3)+' × '+vel.toFixed(2)+' m³/s.','Q = '+fmtIndustrial(v*100)+' mL/s.']}}},
+    {topic:'Hemodynamics · Poiseuille flow resistance',make:i=>{const mu=0.003,l=0.2+i*0.02,r=0.002+i%5*0.0002,v=8*mu*l/(Math.PI*r**4);return{prompt:'For laminar flow in a cylindrical vessel, use R = 8μL/(πr⁴). With viscosity 0.003 Pa·s, length '+l.toFixed(2)+' m, and radius '+(r*1000).toFixed(2)+' mm, calculate hydraulic resistance.',value:v,unit:'Pa·s/m³',steps:['Poiseuille resistance R = 8μL/(πr⁴).','R = 8(0.003)('+l.toFixed(2) + ')/[π('+r.toFixed(4)+')⁴].','R = '+fmtIndustrial(v)+' Pa·s/m³.']}}},
+    {topic:'Clinical chemistry · dilution',make:i=>{const c1=10+i*2,v1=2+i%5, v2=10+i%7*2, v=c1*v1/v2;return{prompt:'A stock solution concentration is '+c1+' mg/mL. What concentration results when '+v1+' mL is diluted to a final volume of '+v2+' mL?',value:v,unit:'mg/mL',steps:['Use conservation of solute: C1V1 = C2V2.','C2 = C1V1/V2 = '+c1+'('+v1+')/'+v2+'.','C2 = '+fmtIndustrial(v)+' mg/mL.']}}},
+    {topic:'Medical sensors · calibration slope',make:i=>{const y1=0.5+i*0.1,y2=2+i*0.2,x1=10+i,x2=30+i*2,v=(y2-y1)/(x2-x1);return{prompt:'A sensor output changes from '+y1.toFixed(2)+' V at '+x1+' units to '+y2.toFixed(2)+' V at '+x2+' units. Calculate calibration sensitivity (slope).',value:v,unit:'V/unit',steps:['Sensitivity = change in output / change in measurand.','S = ('+y2.toFixed(2)+' − '+y1.toFixed(2)+')/('+x2+' − '+x1+').','S = '+fmtIndustrial(v)+' V/unit.']}}},
+    {topic:'Medical imaging · spatial resolution',make:i=>{const f=2+i*0.5, v=1/(2*f);return{prompt:'An imaging system has limiting spatial frequency '+f.toFixed(1)+' line pairs/mm. Using the half-period relation, estimate line width resolution.',value:v,unit:'mm',steps:['Line width resolution Δx = 1/(2f).','Δx = 1/[2('+f.toFixed(1)+')].','Δx = '+fmtIndustrial(v)+' mm.']}}},
+    {topic:'Medical instrumentation · common-mode rejection',make:i=>{const ad=80+i*5,ac=0.02+i%5*0.01,v=20*Math.log10(ad/ac);return{prompt:'An instrumentation amplifier has differential gain '+ad+' and common-mode gain '+ac.toFixed(2)+'. Calculate CMRR in dB.',value:v,unit:'dB',steps:['CMRR = Ad/Acm. In decibels, CMRR(dB) = 20 log10(Ad/Acm).','CMRR = 20 log10('+ad+'/'+ac.toFixed(2)+').','CMRR = '+fmtIndustrial(v)+' dB.']}}}
+  ])
+}
+
 const banks = {
   'Mechanical Engineering': [
     { topic:'Statics · moment equilibrium', difficulty:'Easy', prompt:'A 100 N downward force acts 2 m to the right of a pivot. What is the magnitude of its moment about the pivot?', choices:['50 N·m','100 N·m','200 N·m','400 N·m'], answer:2, steps:['Moment magnitude M = Fd for a perpendicular force.','M = 100(2).','M = 200 N·m.'] },
@@ -349,26 +457,11 @@ const banks = {
   'Electronics Engineering': createElectronicsPracticeQuestions(),
   'Computer Engineering': createComputerPracticeQuestions(),
   'Chemical Engineering': createChemicalPracticeQuestions(),
-  'Industrial Engineering': [
-    { topic:'Work measurement · productivity', difficulty:'Easy', prompt:'A line produces 480 units during 8 labor-hours. What is its labor productivity?', choices:['40 units/labor-hour','50 units/labor-hour','60 units/labor-hour','80 units/labor-hour'], answer:2, steps:['Productivity = output / labor input.','480 units / 8 labor-hours = 60.','Productivity = 60 units per labor-hour.'] },
-    { topic:'Production planning · EOQ', difficulty:'Moderate', prompt:'Annual demand is 800 units, ordering cost is ₱50/order, and annual holding cost is ₱2 per unit. Using EOQ = √(2DS/H), what is the approximate EOQ?', choices:['100 units','141 units','200 units','400 units'], answer:2, steps:['Substitute D = 800, S = 50 and H = 2.','EOQ = √[2(800)(50)/2] = √40,000.','EOQ = 200 units.'], explanation:'The correct choice is 200 units.' }
-  ],
-  'Geodetic Engineering': [
-    { topic:'Plane surveying · coordinate distance', difficulty:'Easy', prompt:'Two points have coordinates A(100, 200) m and B(160, 280) m. What is the horizontal distance AB?', choices:['80 m','90 m','100 m','120 m'], answer:2, steps:['ΔE = 160 − 100 = 60 m; ΔN = 280 − 200 = 80 m.','D = √(ΔE² + ΔN²).','D = √(60² + 80²) = √10,000 = 100 m.'] },
-    { topic:'Differential leveling · height of instrument', difficulty:'Moderate', prompt:'A benchmark RL is 125.500 m and the backsight is 1.325 m. What is the height of instrument?', choices:['124.175 m','125.500 m','126.825 m','127.150 m'], answer:2, steps:['Use HI = RLbenchmark + BS.','HI = 125.500 + 1.325.','HI = 126.825 m.'] }
-  ],
-  'Agricultural and Biosystems Engineering': [
-    { topic:'Irrigation · discharge', difficulty:'Easy', prompt:'An irrigation channel has a cross-sectional flow area of 0.8 m² and mean velocity of 1.5 m/s. What is its discharge?', choices:['0.53 m³/s','1.2 m³/s','2.3 m³/s','3.0 m³/s'], answer:1, steps:['Use Q = AV.','Q = 0.8 × 1.5.','Q = 1.2 m³/s.'] },
-    { topic:'Pump systems · input power', difficulty:'Moderate', prompt:'A pump delivers water at 0.02 m³/s against a 15 m head. If overall efficiency is 75%, what input power is required? Use ρ = 1000 kg/m³ and g = 9.81 m/s².', choices:['2.94 kW','3.92 kW','4.91 kW','5.89 kW'], answer:1, steps:['Hydraulic power = ρgQH.','Input power = hydraulic power / η = 1000(9.81)(0.02)(15)/0.75.','Input power = 3,924 W ≈ 3.92 kW.'] }
-  ],
-  'Aerospace Engineering': [
-    { topic:'Aerodynamics · dynamic pressure', difficulty:'Easy', prompt:'At an air density of 1.2 kg/m³, an aircraft moves at 50 m/s. What is the dynamic pressure?', choices:['750 Pa','1,000 Pa','1,500 Pa','3,000 Pa'], answer:2, steps:['Dynamic pressure q = ½ρV².','q = 0.5(1.2)(50²).','q = 0.6 × 2,500 = 1,500 Pa.'] },
-    { topic:'Aircraft performance · lift', difficulty:'Moderate', prompt:'An aircraft wing has area 20 m², lift coefficient 0.5, and dynamic pressure 600 Pa. What lift is produced?', choices:['3,000 N','4,000 N','6,000 N','12,000 N'], answer:2, steps:['Use L = q S CL.','L = 600 × 20 × 0.5.','L = 6,000 N.'] }
-  ],
-  'Biomedical Engineering': [
-    { topic:'Biomedical instrumentation · sampling', difficulty:'Easy', prompt:'A physiological signal contains frequency components up to 150 Hz. What is the minimum ideal sampling frequency under the Nyquist criterion?', choices:['75 Hz','150 Hz','300 Hz','600 Hz'], answer:2, steps:['Nyquist criterion requires sampling frequency greater than twice the highest signal frequency.','fₛ > 2(150 Hz).','The theoretical boundary is 300 samples/s; practical systems use a rate above this and appropriate anti-alias filtering.'] },
-    { topic:'Biomechanics · normal stress', difficulty:'Moderate', prompt:'A test specimen carries an axial force of 500 N over a cross-sectional area of 25 mm². What is its average normal stress?', choices:['5 MPa','10 MPa','20 MPa','25 MPa'], answer:2, steps:['Use σ = P/A.','σ = 500 N / 25 mm² = 20 N/mm².','Since 1 N/mm² = 1 MPa, σ = 20 MPa.'] }
-  ],
+  'Industrial Engineering': createIndustrialPracticeQuestions(),
+  'Geodetic Engineering': createGeodeticPracticeQuestions(),
+  'Agricultural and Biosystems Engineering': createAgriculturalPracticeQuestions(),
+  'Aerospace Engineering': createAerospacePracticeQuestions(),
+  'Biomedical Engineering': createBiomedicalPracticeQuestions(),
   'Environmental Engineering': [
     { topic:'Water quality · dilution', difficulty:'Moderate', prompt:'A 2 L sample contains 40 mg/L of a conservative pollutant. It is mixed with 6 L of pollutant-free water. What is the final concentration?', choices:['5 mg/L','10 mg/L','20 mg/L','30 mg/L'], answer:1, steps:['Pollutant mass is conserved: M = C₁V₁ = 40 × 2 = 80 mg.','Final volume = 2 + 6 = 8 L.','C₂ = 80/8 = 10 mg/L.'] },
     { topic:'Wastewater · detention time', difficulty:'Easy', prompt:'A treatment tank has a working volume of 900 m³ and receives a flow of 300 m³/day. What is the hydraulic detention time?', choices:['1 day','2 days','3 days','4 days'], answer:2, steps:['Detention time t = tank volume / flow rate.','t = 900 / 300 days.','t = 3 days.'] }
