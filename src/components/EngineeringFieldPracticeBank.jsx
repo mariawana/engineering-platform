@@ -76,6 +76,88 @@ function createElectricalPracticeQuestions() {
   return questions
 }
 
+
+function createElectronicsPracticeQuestions() {
+  const questions = []
+  const difficulty = i => i < 50 ? 'Easy' : i < 150 ? 'Moderate' : 'Difficult'
+  const fmt = n => Number(n.toFixed(3)).toLocaleString('en-PH', { maximumFractionDigits: 3 })
+  const add = (topic, prompt, value, unit, steps, i, explanation = '') => {
+    const delta = Math.max(Math.abs(value) * 0.2, 0.25)
+    const candidates = [value, value + delta, value - delta, value + 2 * delta]
+    const nums = []
+    candidates.forEach(n => { const rounded = Number(n.toFixed(3)); if (!nums.includes(rounded)) nums.push(rounded) })
+    let k = 1
+    while (nums.length < 4) { const n = Number((value + delta * (k + 2)).toFixed(3)); if (!nums.includes(n)) nums.push(n); k++ }
+    const shift = (i * 3) % 4
+    const options = nums.slice(0,4).map(n => fmt(n) + ' ' + unit)
+    const rotated = options.map((_,j) => options[(j + shift) % 4])
+    const answer = rotated.findIndex(s => s === fmt(value) + ' ' + unit)
+    questions.push({ topic, difficulty: difficulty(i), prompt, choices: rotated, answer, steps,
+      explanation: explanation || ('The calculated value is ' + fmt(value) + ' ' + unit + '. Keep units consistent and check the result against the circuit conditions.') })
+  }
+  const n = Array.from({length:20},(_,i)=>i)
+  n.forEach(i => {
+    const Vs=5+i*0.5, Vf=0.65+(i%4)*0.05, R=220+(i%10)*100, I=(Vs-Vf)/R*1000
+    add('Semiconductor devices · diode current', 'A silicon diode with forward drop ' + Vf.toFixed(2) + ' V is in series with a ' + R + ' Ω resistor and a ' + Vs.toFixed(1) + ' V source. Assuming the diode is forward biased, find the current.', I, 'mA',
+      ['Apply KVL: Vs = Vf + IR.','I = (Vs − Vf)/R = (' + Vs.toFixed(1) + ' − ' + Vf.toFixed(2) + ')/' + R + ' A.','I = ' + fmt(I) + ' mA.'], i)
+  })
+  n.forEach(i => {
+    const Vm=10+i*2, Vdc=Vm/Math.PI
+    add('Rectifiers · half-wave average output', 'An ideal half-wave rectifier is supplied by a sinusoid with peak voltage ' + Vm + ' V. What is the average output voltage over a complete cycle?', Vdc, 'V',
+      ['For an ideal half-wave rectifier, VDC = Vm/π.','VDC = ' + Vm + '/π.','VDC = ' + fmt(Vdc) + ' V.'], 20+i,
+      'This is the ideal average output without diode forward drop or transformer/source resistance.')
+  })
+  n.forEach(i => {
+    const Vm=12+i*2, Vdc=2*Vm/Math.PI
+    add('Rectifiers · full-wave average output', 'An ideal full-wave rectifier has a sinusoidal input peak of ' + Vm + ' V. Find its average output voltage over a complete cycle.', Vdc, 'V',
+      ['For an ideal full-wave rectified sine wave, VDC = 2Vm/π.','VDC = 2(' + Vm + ')/π.','VDC = ' + fmt(Vdc) + ' V.'], 40+i,
+      'The expression assumes ideal diodes. A bridge has two conducting diode drops in each half-cycle in a practical circuit.')
+  })
+  n.forEach(i => {
+    const Vcc=5+i, Vbe=0.7, Rb=10000+(i%10)*5000, Ib=(Vcc-Vbe)/Rb*1e6
+    add('BJT circuits · base current', 'A silicon NPN transistor has VCC = ' + Vcc + ' V, base-emitter voltage 0.70 V, and base resistor ' + (Rb/1000) + ' kΩ. Find the base current using the fixed-bias approximation.', Ib, 'μA',
+      ['Use IB = (VCC − VBE)/RB.','IB = (' + Vcc + ' − 0.70)/' + Rb + ' A.','IB = ' + fmt(Ib) + ' μA.'], 60+i,
+      'This simplified calculation assumes the emitter is grounded and ignores source resistance and transistor loading.')
+  })
+  n.forEach(i => {
+    const beta=40+i*5, Ib=20+(i%10)*5, Ic=beta*Ib/1000
+    add('BJT circuits · collector current', 'A transistor operates in its forward-active region with current gain β = ' + beta + ' and base current ' + Ib + ' μA. Estimate collector current.', Ic, 'mA',
+      ['In the forward-active region, IC ≈ βIB.','IC = ' + beta + ' × ' + Ib + ' μA.','IC = ' + fmt(Ic) + ' mA.'], 80+i,
+      'The β relation applies only in the forward-active region; collector current is limited by the load and supply in saturation.')
+  })
+  n.forEach(i => {
+    const Rin=2+(i%8), Rf=10+i*2, Vin=0.2+(i%10)*0.1, Vout=-(Rf/Rin)*Vin
+    add('Operational amplifiers · inverting amplifier', 'An ideal inverting op-amp has Rin = ' + Rin + ' kΩ, Rf = ' + Rf + ' kΩ, and input ' + Vin.toFixed(1) + ' V. Find the output voltage.', Vout, 'V',
+      ['For an ideal inverting amplifier, Vout = −(Rf/Rin)Vin.','Vout = −(' + Rf + '/' + Rin + ')(' + Vin.toFixed(1) + ') V.','Vout = ' + fmt(Vout) + ' V.'], 100+i,
+      'The output is inverted. Confirm that the result is within the op-amp supply rails; otherwise the real output clips.')
+  })
+  n.forEach(i => {
+    const R1=2+(i%6), Rf=4+i*2, Vin=0.2+(i%8)*0.1, Vout=(1+Rf/R1)*Vin
+    add('Operational amplifiers · non-inverting amplifier', 'An ideal non-inverting op-amp has R1 = ' + R1 + ' kΩ from the inverting input to ground, Rf = ' + Rf + ' kΩ in feedback, and Vin = ' + Vin.toFixed(1) + ' V. Find Vout.', Vout, 'V',
+      ['For a non-inverting amplifier, Av = 1 + Rf/R1.','Vout = [1 + ' + Rf + '/' + R1 + '](' + Vin.toFixed(1) + ') V.','Vout = ' + fmt(Vout) + ' V.'], 120+i,
+      'The ideal result assumes negative feedback and operation within the output swing limits.')
+  })
+  n.forEach(i => {
+    const R=1000+(i%10)*1000, C=(0.01+(i%10)*0.01)*1e-6, fc=1/(2*Math.PI*R*C)
+    add('Analog filters · RC cutoff frequency', 'A first-order RC low-pass filter has R = ' + (R/1000) + ' kΩ and C = ' + (C*1e6).toFixed(2) + ' μF. Find its cutoff frequency.', fc, 'Hz',
+      ['Use fc = 1/(2πRC).','fc = 1/[2π(' + R + ')(' + C.toExponential(2) + ')].','fc = ' + fmt(fc) + ' Hz.'], 140+i,
+      'At cutoff, the magnitude is 1/√2 of the passband value (−3.01 dB) for a first-order RC filter.')
+  })
+  n.forEach(i => {
+    const Vref=2.5+(i%6)*0.5, bits=8+(i%5), lsb=Vref/(2**bits)
+    add('Data converters · ADC resolution', 'An ideal unipolar ' + bits + '-bit ADC has a reference span of ' + Vref.toFixed(1) + ' V. What is the ideal voltage step size Vref/2ⁿ?', lsb*1000, 'mV',
+      ['For an n-bit converter, there are 2ⁿ quantization intervals in this ideal step-size model.','LSB = Vref/2ⁿ = ' + Vref.toFixed(1) + '/' + (2**bits) + ' V.','LSB = ' + fmt(lsb*1000) + ' mV.'], 160+i,
+      'Some ADC data sheets define code width and endpoint scaling with slightly different conventions; this question uses Vref/2ⁿ.')
+  })
+  n.forEach(i => {
+    const Amax=2+i*0.25, Amin=0.2+(i%8)*0.1, m=(Amax-Amin)/(Amax+Amin)
+    add('Communication systems · AM modulation index', 'An AM signal has envelope maximum ' + Amax.toFixed(2) + ' V and minimum ' + Amin.toFixed(2) + ' V. Find its modulation index as a percentage.', m*100, '%',
+      ['Use m = (Amax − Amin)/(Amax + Amin).','m = (' + Amax.toFixed(2) + ' − ' + Amin.toFixed(2) + ')/(' + Amax.toFixed(2) + ' + ' + Amin.toFixed(2) + ').','m = ' + fmt(m*100) + '%.'], 180+i,
+      'For conventional AM without overmodulation, 0 ≤ m ≤ 1 (0% to 100%).')
+  })
+  return questions
+}
+
 const banks = {
   'Mechanical Engineering': [
     { topic:'Statics · moment equilibrium', difficulty:'Easy', prompt:'A 100 N downward force acts 2 m to the right of a pivot. What is the magnitude of its moment about the pivot?', choices:['50 N·m','100 N·m','200 N·m','400 N·m'], answer:2, steps:['Moment magnitude M = Fd for a perpendicular force.','M = 100(2).','M = 200 N·m.'] },
@@ -100,10 +182,7 @@ const banks = {
     { topic:'Machine elements · factor of safety', difficulty:'Easy', prompt:'A component has an ultimate strength of 400 MPa and is designed for an allowable stress of 100 MPa. What factor of safety is implied by these values?', choices:['2','3','4','5'], answer:2, steps:['For this simple strength-to-allowable-stress definition, n = strength/allowable stress.','n = 400/100.','n = 4. Actual design criteria depend on material behavior, failure mode, codes, and load factors.'] }
   ],
   'Electrical Engineering': createElectricalPracticeQuestions(),
-  'Electronics Engineering': [
-    { topic:'Analog electronics · voltage divider', difficulty:'Easy', prompt:'A 12 V source is applied across two series resistors, R₁ = 2 kΩ and R₂ = 4 kΩ. What is the voltage across R₂?', choices:['4 V','6 V','8 V','10 V'], answer:2, steps:['Use the divider relation V₂ = Vs[R₂/(R₁ + R₂)].','V₂ = 12[4/(2 + 4)].','V₂ = 8 V.'] },
-    { topic:'Digital electronics · binary arithmetic', difficulty:'Moderate', prompt:'What is the decimal value of the binary number 101101₂?', choices:['41','43','45','47'], answer:2, steps:['Expand by powers of two: 1(32) + 0(16) + 1(8) + 1(4) + 0(2) + 1(1).','Add the place values: 32 + 8 + 4 + 1.','The decimal value is 45.'] }
-  ],
+  'Electronics Engineering': createElectronicsPracticeQuestions(),
   'Computer Engineering': [
     { topic:'Computer architecture · CPU time', difficulty:'Moderate', prompt:'A processor executes 2 million instructions at an average CPI of 2.5. Its clock rate is 1 GHz. What is the CPU execution time?', choices:['0.5 ms','2 ms','5 ms','10 ms'], answer:2, steps:['CPU time = instruction count × CPI / clock rate.','T = 2,000,000 × 2.5 / 1,000,000,000 seconds.','T = 0.005 s = 5 ms.'] },
     { topic:'Computer networks · data transfer', difficulty:'Easy', prompt:'How long does it take to transmit 24 megabits over a 6 megabit/s link, ignoring overhead?', choices:['2 s','4 s','6 s','12 s'], answer:1, steps:['Time = data size / data rate.','t = 24 megabits / 6 megabits per second.','t = 4 seconds.'] }
