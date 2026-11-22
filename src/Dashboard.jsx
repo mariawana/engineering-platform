@@ -3,6 +3,9 @@ import { supabase } from './lib/supabase'
 import StudyHubAI from './components/StudyHubAI'
 import DisciplineToolsWorkspace from './components/DisciplineToolsWorkspace'
 import EngineeringProblemSolver from './components/EngineeringProblemSolver'
+import CELEFormulaLibrary from './components/CELEFormulaLibrary'
+import CELEPracticeBank from './components/CELEPracticeBank'
+import CELESourceLibrary from './components/CELESourceLibrary'
 import EngineeringFieldPracticeBank from './components/EngineeringFieldPracticeBank'
 import MathLab from './components/MathLab'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
@@ -171,6 +174,9 @@ const navigation = [
   { name: 'StudyHub', icon: BookOpen, group: 'Learning' },
   { name: 'Math Lab', icon: PencilLine, group: 'Learning' },
   { name: 'Board Exam Resources', icon: ClipboardList, group: 'Learning' },
+  { name: 'Civil Engineering Formula Library', icon: Calculator, group: 'Learning' },
+  { name: 'CELE Source Library', icon: BookOpen, group: 'Learning' },
+  { name: 'Board-exam Practice Bank', icon: ClipboardList, group: 'Learning' },
   { name: 'My Materials', icon: FileText, group: 'Learning' },
   { name: 'Projects', icon: FolderKanban, group: 'Workspace' },
   { name: 'Engineering Analysis', icon: Activity, group: 'Tools' },
@@ -4746,6 +4752,9 @@ function App({ accountEmail, onSignOut }) {
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
           {active === 'Math Lab' && <MathLab />}
           {active === 'Board Exam Resources' && <EngineeringBoardResourcesWorkspace />}
+          {active === 'Civil Engineering Formula Library' && <CELEFormulaLibrary />}
+          {active === 'CELE Source Library' && <CELESourceLibrary />}
+          {active === 'Board-exam Practice Bank' && <CELEPracticeBank />}
           {active === 'My Materials' && <MaterialsWorkspace />}
           {active === 'Projects' && <ProjectsWorkspace />}
           {active === 'Engineering Analysis' && <AnalysisWorkspace />}
