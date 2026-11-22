@@ -122,7 +122,7 @@ export default function CELEPracticeBank(){
   useEffect(()=>{if(examMode&&secondsLeft===0)setExamSubmitted(true)},[examMode,secondsLeft])
   const topics=useMemo(()=>['All topics',...new Set(questions.filter(q=>group===groups[0]||q.group===group).map(q=>q.topic))],[group])
   const [topic,setTopic]=useState('All topics')
-  const filtered=useMemo(()=>questions.filter(q=>(group===groups[0]||q.group===group)&&(difficulty==='All difficulties'||q.difficulty===difficulty)&&(topic==='All topics'||q.topic===topic)&&(!reviewIncorrect||(answers[q.id]!==undefined&&answers[q.id]!==q.answer))),[group,difficulty,topic,reviewIncorrect,answers])
+  const filtered=useMemo(()=>questions.filter(q=>(group===groups[0]||q.group===group)&&(difficulty==='All difficulties'||q.difficulty===difficulty)&&(topic==='All topics'||q.topic===topic)&&(!reviewIncorrect||(answers[q.id]!==undefined&&answers[q.id]!==q.answer))&&(!reviewBookmarked||bookmarks[q.id])),[group,difficulty,topic,reviewIncorrect,answers,reviewBookmarked,bookmarks])
   const current=filtered[Math.min(index,filtered.length-1)]
   const answered=filtered.filter(q=>answers[q.id]!==undefined).length
   const correct=filtered.filter(q=>answers[q.id]===q.answer).length
