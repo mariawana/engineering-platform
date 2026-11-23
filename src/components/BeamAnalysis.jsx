@@ -54,8 +54,8 @@ export default function BeamAnalysis() {
     // E is in GPa and I is in cm^4; EI = E × 10^9 × I × 10^-8 = 10EI N·m².
     const EI = E * I * 10
     const deflectionM = kind === 'Central point load'
-      ? (P*1000)*Math.pow(L,3)/(48*EI*1e9)
-      : (P*1000)*Math.pow(L,4)/(384*EI*1e9)
+      ? (P*1000)*Math.pow(L,3)/(48*EI)
+      : (P*1000)*Math.pow(L,4)/(384*EI)
     setSolved({ kind, load:P, span:L, reactions, maxShear, maxMoment, deflectionMm:deflectionM*1000 })
   }
   return <section className="space-y-4">
