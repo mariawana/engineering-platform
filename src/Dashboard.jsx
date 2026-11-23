@@ -2318,11 +2318,27 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const [progressError, setProgressError] = useState('')
   const currentField = studyCurriculum.find(item => item.field === fieldName) || studyCurriculum[0]
   const curriculumSubjectNames = getEngineeringSubjects(fieldName, academicYear, semester)
+  const geodeticSubjectDescriptions = {
+    'GEOE 111 — General Surveying 1': 'Introduces the principles, instruments, measurements, field procedures, and quality practices used to determine relative positions and elevations on the Earth’s surface.',
+    'GEOE 112 — Introduction to the Laws on Private and Public Land': 'Examines Philippine land classification, ownership, titling, registration, cadastral records, boundary evidence, and the legal responsibilities that guide land and geodetic practice.',
+    'GEOE 113 — General Surveying 2': 'Develops applied surveying methods for differential leveling, traverses, coordinate computation, parcel area determination, topographic surveys, and field adjustment.',
+    'GEOE 114 — Cartography': 'Studies the design, compilation, interpretation, and evaluation of maps, including scale, projections, coordinate grids, symbolization, generalization, and digital map production.',
+    'GEOE 115 — Principles of Geology': 'Introduces Earth materials and processes relevant to geodetic work, including minerals, rocks, structures, landforms, geologic time, and the interpretation of terrain.',
+    'GEOE 121 — Engineering Surveys': 'Covers survey control, route and construction surveys, setting-out, as-built measurements, earthwork quantities, deformation monitoring, and project tolerances.',
+    'GEOE 122 — Geometric Geodesy': 'Studies the mathematical geometry of the Earth, reference ellipsoids, geodetic coordinates, datums, ellipsoidal distances, azimuths, and geodesic computations.',
+    'GEOE 123 — Theory of Errors and Adjustments': 'Develops statistical methods for evaluating observations and uncertainty, including probability, error propagation, least-squares estimation, residual analysis, and network reliability.',
+    'GEOE 124 — Hydrographic Surveying': 'Introduces the planning and execution of surveys in rivers, lakes, coastal waters, and seas, including water-level datums, depth measurement, positioning, bathymetry, and data quality.',
+    'GEOE 125 — Physical Geodesy': 'Examines the Earth’s gravity field and its use in geodesy, including gravitational potential, normal gravity, geoid models, height systems, gravity observations, and reductions.',
+    'GEOE 126 — Geodetic Engineering Laws, Obligations, Contracts and Ethics': 'Explores the legal framework and professional responsibilities of geodetic engineers, including licensure, obligations, contracts, ethical conduct, and accountability in practice.',
+    'GEOE 127 — Satellite Geodesy': 'Studies satellite-based positioning and geodetic observation, with emphasis on GNSS constellations, signals, measurement models, reference frames, precise positioning, and error control.',
+    'GEOE 128 — Geodetic Computations and Adjustments': 'Applies numerical and computational techniques to coordinate transformations, projections, traverse and network adjustment, area and volume calculations, and uncertainty reporting.',
+    'GEOE 129 — Geodetic Surveying': 'Integrates geodetic control design, horizontal and vertical observations, network establishment, terrestrial and satellite methods, monumentation, adjustment, and technical reporting.'
+  }
   const activeSubjects = curriculumSubjectNames.map(name => {
     const existing = currentField.subjects.find(subject => subject[0].toLowerCase() === name.toLowerCase())
     return existing || [
       name,
-      `Core principles, methods, and engineering applications in ${name}.`,
+      geodeticSubjectDescriptions[name] || `Core principles, methods, and engineering applications in ${name}.`,
       subjectTopicCatalog[name] || ['Introduction and scope', 'Fundamental concepts and terminology', 'Engineering principles and assumptions', 'Units, dimensions, and measurements', 'Governing equations and variables', 'Step-by-step problem-solving method', 'Worked engineering application', 'Common errors and practical limitations']
     ]
   })
