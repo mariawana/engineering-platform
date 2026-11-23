@@ -8,7 +8,8 @@ export const subjectTopicCatalog = {
     "Horizontal direction and angle observations: meridians, bearings, azimuths, angle measurement, and instrument orientation",
     "Elementary leveling and vertical control: leveling equipment, benchmarks, backsights, foresights, and reduced levels",
     "Survey data integrity: field-book conventions, observation redundancy, precision, accuracy, blunders, and field checks",
-    "Field instrument operation and calibration practice: total stations, automatic levels, GNSS receivers, setup checks, collimation, and instrument care"
+    "Field instrument operation and calibration practice: total stations, automatic levels, GNSS receivers, setup checks, collimation, and instrument care",
+    "Survey field procedures and instrument uncertainty: reconnaissance, station selection, centering, leveling, calibration checks, field-book standards, and repeatability assessment"
   ],
   "GEOE 112 — Introduction to the Laws on Private and Public Land": [
     "Philippine land administration: legal foundations, agencies, and land classification",
@@ -16,7 +17,8 @@ export const subjectTopicCatalog = {
     "Private land and patrimonial property: ownership, acquisition, and limits",
     "Land registration and titling: deeds, certificates of title, cadastral records, and evidence",
     "Boundary and land-record practice: legal descriptions, survey evidence, and professional duties",
-    "Land tenure and disposition procedures: public land applications, patents, agrarian considerations, easements, and due diligence in records review"
+    "Land tenure and disposition procedures: public land applications, patents, agrarian considerations, easements, and due diligence in records review",
+    "Philippine land administration and cadastral evidence: land classification, public land disposition, title records, cadastral surveys, boundary disputes, and responsible professional documentation"
   ],
   "GEOE 113 — General Surveying 2": [
     "Leveling computations and control: differential leveling, arithmetic checks, misclosure, and adjustment principles",
@@ -24,7 +26,8 @@ export const subjectTopicCatalog = {
     "Traverse design and observations: open and closed traverses, angular measurement, distance control, and closure",
     "Traverse computation and coordinate geometry: bearings, azimuths, latitudes, departures, coordinate closure, and area",
     "Topographic surveying and deliverables: detail collection, contour interpolation, mapping, quality checks, and documentation",
-    "Area and volume computation: coordinate-based areas, average end-area and prismoidal methods, contour-based volumes, and computational verification"
+    "Area and volume computation: coordinate-based areas, average end-area and prismoidal methods, contour-based volumes, and computational verification",
+    "Advanced traverse and topographic computation: coordinate geometry, traverse adjustment, area computation, contour interpolation, earthwork quantities, and computational verification"
   ],
   "GEOE 114 — Cartography": [
     "Cartographic purpose and communication: map users, scale, content, and design decisions",
@@ -32,7 +35,8 @@ export const subjectTopicCatalog = {
     "Cartographic representation: symbols, color, visual hierarchy, and typography",
     "Map compilation and generalization: topographic, cadastral, and thematic mapping",
     "Digital cartography and map quality: data accuracy, metadata, layout, and publication",
-    "Geospatial data acquisition and GIS integration: vector and raster models, attribute design, spatial reference handling, and map production workflows"
+    "Geospatial data acquisition and GIS integration: vector and raster models, attribute design, spatial reference handling, and map production workflows",
+    "Map design, spatial reference, and geovisualization: projection selection, scale and generalization, coordinate reference systems, symbol hierarchy, thematic mapping, and map accuracy"
   ],
   "GEOE 115 — Principles of Geology": [
     "Minerals and mineral identification: physical properties, composition, and field recognition",
@@ -40,7 +44,8 @@ export const subjectTopicCatalog = {
     "Geologic time and stratigraphy: relative dating, geologic succession, and Earth history",
     "Structural geology: stress, strain, folds, faults, joints, and rock deformation",
     "Geologic maps and terrain interpretation: landforms, site conditions, and engineering relevance",
-    "Engineering geological investigation: weathering profiles, discontinuity surveys, groundwater conditions, rock-mass descriptions, and site suitability"
+    "Engineering geological investigation: weathering profiles, discontinuity surveys, groundwater conditions, rock-mass descriptions, and site suitability",
+    "Geologic field interpretation for surveying and infrastructure: rock and soil mapping, structural measurements, geomorphology, geologic cross-sections, hazard indicators, and site reporting"
   ],
   "GEOE 126 — Geodetic Engineering Laws, Obligations, Contracts and Ethics": [
     "Professional foundations: geodetic engineering practice, scope of work, licensure, and public accountability in the Philippines",
@@ -48,7 +53,8 @@ export const subjectTopicCatalog = {
     "Professional obligations and ethics: competence, independence, conflicts of interest, confidentiality, and responsible reporting",
     "Engineering contracts and project administration: scope, deliverables, fees, procurement, documentation, and dispute awareness",
     "Legal responsibility and case analysis: negligence, liability, evidence, boundary disputes, and ethical decision-making",
-    "Survey plans and legal boundary evidence: plan approval, technical descriptions, retracement principles, records authentication, and dispute documentation"
+    "Survey plans and legal boundary evidence: plan approval, technical descriptions, retracement principles, records authentication, and dispute documentation",
+    "Professional accountability in geodetic practice: scope of professional services, contract administration, liability, evidence preservation, conflicts of interest, and ethical decision-making"
   ],
   "GEOE 121 — Engineering Surveys": [
     "Engineering survey planning: control networks, specifications, tolerances, and project datums",
@@ -56,7 +62,8 @@ export const subjectTopicCatalog = {
     "Construction surveying: control transfer, setting-out, grade staking, and as-built verification",
     "Earthwork surveys: spot levels, sections, cut-and-fill computation, and quantity checks",
     "Deformation and monitoring surveys: movement detection, uncertainty, reporting, and quality control",
-    "Machine guidance and digital construction layout: GNSS and robotic total-station workflows, model-based staking, tolerances, and as-built data exchange"
+    "Machine guidance and digital construction layout: GNSS and robotic total-station workflows, model-based staking, tolerances, and as-built data exchange",
+    "Engineering survey control and construction verification: control densification, alignment surveys, deformation monitoring, machine guidance, as-built surveys, and tolerance reporting"
   ],
   "GEOE 122 — Geometric Geodesy": [
     "Earth models and reference surfaces: sphere, ellipsoid, geoid, and geodetic datum concepts",
@@ -64,7 +71,8 @@ export const subjectTopicCatalog = {
     "Ellipsoidal geometry: curvature, radii, surface distance, and azimuth relationships",
     "Geodetic reference frames and transformations: datum realization, epochs, and coordinate changes",
     "Geodesic computation: direct and inverse problems, algorithms, and practical applications",
-    "Geodetic coordinate transformations in practice: Cartesian and curvilinear coordinates, rotation parameters, scale, residual assessment, and transformation limitations"
+    "Geodetic coordinate transformations in practice: Cartesian and curvilinear coordinates, rotation parameters, scale, residual assessment, and transformation limitations",
+    "Geodetic reference frames and coordinate transformation: ellipsoidal geometry, geodetic datums, Cartesian and curvilinear coordinates, transformation parameters, and epoch considerations"
   ],
   "GEOE 123 — Theory of Errors and Adjustments": [
     "Observation quality: blunders, systematic effects, random errors, precision, and accuracy",
@@ -72,7 +80,8 @@ export const subjectTopicCatalog = {
     "Observation models and least squares: functional models, stochastic models, and weighted estimates",
     "Adjustment methods: direct observations, indirect observations, and condition equations",
     "Residual and reliability analysis: standard deviations, outliers, error propagation, and network checks",
-    "Geodetic network design and reliability: datum constraints, redundancy, error ellipses, sensitivity, detectability, and optimal observation planning"
+    "Geodetic network design and reliability: datum constraints, redundancy, error ellipses, sensitivity, detectability, and optimal observation planning",
+    "Least-squares network adjustment and statistical inference: observation models, weight matrices, residual testing, covariance propagation, reliability, and outlier investigation"
   ],
   "GEOE 124 — Hydrographic Surveying": [
     "Hydrographic survey design: purpose, standards, coverage, equipment, and field planning",
@@ -80,7 +89,8 @@ export const subjectTopicCatalog = {
     "Depth measurement systems: echo sounding, transducers, sound velocity, and calibration",
     "Hydrographic positioning and acquisition: GNSS, vessel motion, line planning, and soundings",
     "Bathymetric processing and deliverables: uncertainty, surfaces, charting, and quality assessment",
-    "Hydrographic uncertainty and survey standards: total propagated uncertainty, calibration records, sounding coverage, feature detection, and survey-order selection"
+    "Hydrographic uncertainty and survey standards: total propagated uncertainty, calibration records, sounding coverage, feature detection, and survey-order selection",
+    "Hydrographic data acquisition and uncertainty management: sounding systems, positioning, motion and tide corrections, datum reduction, bathymetric surfaces, and survey quality standards"
   ],
   "GEOE 125 — Physical Geodesy": [
     "Earth's gravity field: gravitational attraction, potential, and equipotential surfaces",
