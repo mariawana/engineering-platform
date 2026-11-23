@@ -2,15 +2,13 @@ import { useMemo, useState } from 'react'
 import { Activity, Calculator, Info } from 'lucide-react'
 
 function buildSeries(kind, load, span, samples = 40) {
-  return Array.from({ length: samples + 1 }, (_, i) => {
-    const x = span * i / samples
-    if (kind === 'Central point load') {
-      const shear = x < span / 2 ? load / 2 : x > span / 2 ? -load / 2 : 0
-      const moment = x <= span / 2 ? load * x / 2 : load * (span - x) / 2
-      return { x, shear, moment }
-    }
-    return { x, shear: load * (span / 2 - x), moment: load * x * (span - x) / 2 }
-  })
+  if (kind === 'Central point load') {
+    const half = span / 2
+    const left = Array.from({ length: samples / 2 + 1 }, (_, i) => { const x = half * i / (samples / 2); return { x, shear: load / 2, moment: load * x / 2 } })
+    const right = Array.from({ length: samples / 2 + 1 }, (_, i) => { const x = half + half * i / (samples / 2); return { x, shear: -load / 2, moment: load * (span - x) / 2 } })
+    return [...left, ...right]
+  }
+  return Array.from({ length: samples + 1 }, (_, i) => { const x = span * i / samples; return { x, shear: load * (span / 2 - x), moment: load * x * (span - x) / 2 } })
 }
 
 function Diagram({ points, field, label, unit }) {
