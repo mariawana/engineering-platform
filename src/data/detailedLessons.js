@@ -38,11 +38,11 @@ export const subjectTopicCatalog = {
     "Geologic maps and terrain interpretation: landforms, site conditions, and engineering relevance"
   ],
   "GEOE 126 — Geodetic Engineering Laws, Obligations, Contracts and Ethics": [
-    "Philippine legal framework for geodetic engineering and professional regulation",
-    "Professional licensure, scope of practice, and accountability",
-    "Contracts, obligations, liabilities, and responsibilities in surveying projects",
-    "Land, property, cadastral, and boundary-related legal principles",
-    "Professional ethics, conflicts of interest, public welfare, and responsible practice"
+    "Professional foundations: geodetic engineering practice, scope of work, licensure, and public accountability in the Philippines",
+    "Legal framework for land and geospatial practice: relevant statutes, regulations, agencies, and professional requirements",
+    "Professional obligations and ethics: competence, independence, conflicts of interest, confidentiality, and responsible reporting",
+    "Engineering contracts and project administration: scope, deliverables, fees, procurement, documentation, and dispute awareness",
+    "Legal responsibility and case analysis: negligence, liability, evidence, boundary disputes, and ethical decision-making"
   ],
   "GEOE 121 — Engineering Surveys": [
     "Engineering survey planning: control networks, specifications, tolerances, and project datums",
@@ -276,13 +276,11 @@ export const subjectTopicCatalog = {
     "Production and supply chain systems: forecasting, inventory, scheduling, logistics, and performance measurement"
   ],
   "Introduction to Civil Engineering": [
-    "Civil engineering profession: scope, responsibilities, licensure context, and public-service role",
-    "Civil engineering disciplines: structural, geotechnical, transportation, water, construction, and environmental systems",
-    "Engineering design process: problem definition, criteria, alternatives, analysis, and verification",
-    "Infrastructure systems: buildings, roads, bridges, water resources, and public utilities",
-    "Construction materials and sustainability: material selection, life-cycle thinking, resilience, and environmental impact",
-    "Project delivery and construction life cycle: planning, design, procurement, construction, and operation",
-    "Professional ethics and public safety: risk, codes, accountability, and responsible engineering decisions"
+    "Civil engineering profession and public responsibility: disciplines, licensure context, ethics, and project roles",
+    "Built-environment systems: structural, geotechnical, transportation, water, construction, and environmental infrastructure",
+    "Engineering design and project delivery: requirements, alternatives, calculations, drawings, specifications, and verification",
+    "Construction materials and methods: concrete, steel, masonry, earthworks, equipment, and quality control",
+    "Public safety, resilience, and sustainability: codes, hazards, climate adaptation, asset life cycle, and community impacts"
   ],
   "Purposive Communication": [
     "Principles of effective technical communication",
@@ -292,7 +290,13 @@ export const subjectTopicCatalog = {
     "Research, citation, and academic integrity",
     "Professional correspondence and teamwork"
   ],
-  "Surveying Fundamentals": ["Surveying principles, reference systems, and measurement"],
+  "Surveying Fundamentals": [
+    "Surveying science and spatial reference: measurement principles, datums, coordinate systems, accuracy, and precision",
+    "Field measurement methods: distance, angles, bearings, azimuths, EDM, and instrument setup",
+    "Vertical control: leveling instruments, benchmarks, differential leveling, profiles, and closure adjustment",
+    "Horizontal control and computations: traverses, coordinate calculations, area, and elementary error adjustment",
+    "Topographic mapping and construction layout: detail surveys, contours, setting-out, checks, and field records"
+  ],
   "Introduction to Agricultural and Biosystems Engineering": [
     "Agricultural and biosystems engineering scope: farm systems, biological resources, and engineering responsibilities",
     "Soil, water, and land systems: soil properties, irrigation, drainage, erosion control, and watershed considerations",
@@ -328,13 +332,55 @@ export const subjectTopicCatalog = {
     "Site investigation and geohazards: field mapping, subsurface exploration, landslides, earthquakes, and slope stability",
     "Engineering applications: foundations, tunnels, dams, excavations, and geological risk mitigation"
   ],
-  "Introduction to Marine Engineering": ["Marine systems, propulsion, and shipboard engineering"],
-  "Introduction to Mining Engineering": ["Mine systems, resources, and engineering responsibilities"],
-  "Introduction to Metallurgical Engineering": ["Metallurgical systems and materials processing"],
-  "Introduction to Sanitary Engineering": ["Public health, water, and sanitation systems"],
-  "Introduction to Petroleum Engineering": ["Petroleum systems and subsurface energy resources"],
-  "Introduction to Materials Engineering": ["Materials engineering and structure–property relationships"],
-  "Introduction to Nuclear Engineering": ["Nuclear systems, energy, and radiation fundamentals"]
+  "Introduction to Marine Engineering": [
+    "Marine engineering profession: vessel systems, operational environments, responsibilities, and regulatory context",
+    "Marine power plants: diesel engines, gas turbines, propulsion arrangements, and energy efficiency",
+    "Shipboard auxiliary systems: pumps, compressors, cooling, lubrication, fuel, steering, and electrical services",
+    "Marine structures and fluid systems: hull fundamentals, hydrostatics, stability concepts, and resistance",
+    "Marine safety and environmental protection: fire response, pollution prevention, maintenance, and emergency systems"
+  ],
+  "Introduction to Mining Engineering": [
+    "Mining engineering foundations: mineral resources, mining life cycle, professional roles, and responsible extraction",
+    "Exploration and resource evaluation: geological information, sampling, grade, tonnage, and uncertainty",
+    "Surface mining systems: benches, haulage, equipment selection, production planning, and slope considerations",
+    "Underground mining systems: access, development, stoping methods, ground support, and ventilation",
+    "Mine safety and environmental management: risk control, water, tailings, rehabilitation, and closure planning"
+  ],
+  "Introduction to Metallurgical Engineering": [
+    "Metallurgical engineering foundations: metals, ores, process routes, and structure-property-performance relationships",
+    "Extractive metallurgy: mineral processing, comminution, concentration, and ore preparation",
+    "Pyrometallurgy and hydrometallurgy: thermal processing, leaching, solution purification, and metal recovery",
+    "Physical metallurgy: phase diagrams, solidification, heat treatment, and microstructure control",
+    "Materials performance and sustainability: corrosion, failure, recycling, process safety, and quality assurance"
+  ],
+  "Introduction to Sanitary Engineering": [
+    "Sanitary engineering foundations: public health, environmental sanitation, and engineering service systems",
+    "Water supply engineering: source assessment, demand, intake, treatment, storage, and distribution",
+    "Water quality and treatment processes: physical, chemical, and biological treatment principles",
+    "Sanitation and wastewater engineering: collection networks, treatment units, effluent, and sludge management",
+    "Solid waste and public health protection: collection, resource recovery, disposal, monitoring, and risk control"
+  ],
+  "Introduction to Petroleum Engineering": [
+    "Petroleum engineering foundations: petroleum systems, reservoirs, energy resources, and project life cycle",
+    "Reservoir geology and properties: porosity, permeability, fluids, pressure, and reservoir characterization",
+    "Drilling engineering fundamentals: well planning, drilling systems, casing, cementing, and well control",
+    "Production engineering: completion design, artificial lift, flow assurance, and production optimization",
+    "Reservoir management and responsible operations: recovery methods, uncertainty, safety, and environmental stewardship"
+  ],
+  "Introduction to Materials Engineering": [
+    "Materials engineering foundations: material classes, engineering requirements, and selection methodology",
+    "Atomic structure and bonding: crystal structures, defects, diffusion, and their effects on properties",
+    "Mechanical and physical properties: stress-strain behavior, hardness, toughness, fatigue, and testing",
+    "Materials processing and performance: metals, ceramics, polymers, composites, and manufacturing routes",
+    "Degradation and sustainable materials: corrosion, wear, failure analysis, recycling, and life-cycle considerations"
+  ],
+  "Introduction to Nuclear Engineering": [
+    "Nuclear engineering foundations: atomic structure, nuclear reactions, radiation, and engineering applications",
+    "Nuclear physics and radiation interactions: decay, fission, neutron behavior, and radiation units",
+    "Reactor principles: neutron balance, moderation, control, heat generation, and reactor components",
+    "Nuclear systems and applications: thermal conversion, power generation, medicine, industry, and research",
+    "Radiation protection and nuclear safety: shielding, dose, defense in depth, waste management, and regulation"
+  ]
 };
 
 export const detailedLessonCatalog = {
