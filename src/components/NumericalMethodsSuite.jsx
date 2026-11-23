@@ -87,7 +87,7 @@ export default function NumericalMethodsSuite() {
     try {
       const rows = parsePairs(points), sorted = [...rows].sort((a, b) => a[0] - b[0]), x = Number(target)
       if (!Number.isFinite(x) || x < sorted[0][0] || x > sorted[sorted.length - 1][0]) throw new Error('Target x must be within the supplied data range.')
-      const k = sorted.findIndex((p, i) => i < sorted.length - 1 && x >= p[0] && x <= sorted[i + 1][0])
+      const k = x === sorted[sorted.length - 1][0] ? sorted.length - 2 : sorted.findIndex((p, i) => i < sorted.length - 1 && x >= p[0] && x <= sorted[i + 1][0])
       const p = sorted[Math.max(0, Math.min(k, sorted.length - 2))], q = sorted[Math.max(0, Math.min(k, sorted.length - 2)) + 1]
       const interpolated = p[1] + (x - p[0]) * (q[1] - p[1]) / (q[0] - p[0])
       const n = rows.length, mx = rows.reduce((s, r) => s + r[0], 0) / n, my = rows.reduce((s, r) => s + r[1], 0) / n
