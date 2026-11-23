@@ -3,11 +3,11 @@
 
 export const subjectTopicCatalog = {
   "GEOE 111 — General Surveying 1": [
-    "Surveying fundamentals: purpose, scope, principles, and field workflow",
-    "Linear measurement: tapes, EDM instruments, calibration, and field corrections",
-    "Horizontal direction measurement: bearings, azimuths, and angle conventions",
-    "Basic leveling: benchmarks, backsights, foresights, and elevation differences",
-    "Survey observations and records: field books, precision, accuracy, and error control"
+    "Surveying foundations and field operations: purpose, classifications, reference systems, procedures, and quality objectives",
+    "Linear measurement and distance control: tapes, EDM principles, calibration, temperature, pull, slope, and correction concepts",
+    "Horizontal direction and angle observations: meridians, bearings, azimuths, angle measurement, and instrument orientation",
+    "Elementary leveling and vertical control: leveling equipment, benchmarks, backsights, foresights, and reduced levels",
+    "Survey data integrity: field-book conventions, observation redundancy, precision, accuracy, blunders, and field checks"
   ],
   "GEOE 112 — Introduction to the Laws on Private and Public Land": [
     "Philippine land administration: legal foundations, agencies, and land classification",
@@ -17,11 +17,11 @@ export const subjectTopicCatalog = {
     "Boundary and land-record practice: legal descriptions, survey evidence, and professional duties"
   ],
   "GEOE 113 — General Surveying 2": [
-    "Differential leveling: procedures, booking, arithmetic checks, and elevation transfer",
-    "Profile and cross-section leveling: ground representation for engineering projects",
-    "Traverse surveying: angle observation, distance measurement, and traverse closure",
-    "Coordinate computation: bearings, azimuths, latitudes, departures, and parcel area",
-    "Topographic fieldwork and computation: contours, adjustments, and survey quality assurance"
+    "Leveling computations and control: differential leveling, arithmetic checks, misclosure, and adjustment principles",
+    "Engineering profiles and cross sections: stationing, longitudinal profiles, earthwork sections, and field applications",
+    "Traverse design and observations: open and closed traverses, angular measurement, distance control, and closure",
+    "Traverse computation and coordinate geometry: bearings, azimuths, latitudes, departures, coordinate closure, and area",
+    "Topographic surveying and deliverables: detail collection, contour interpolation, mapping, quality checks, and documentation"
   ],
   "GEOE 114 — Cartography": [
     "Cartographic purpose and communication: map users, scale, content, and design decisions",
@@ -136,11 +136,11 @@ export const subjectTopicCatalog = {
     "Transportation and assignment models: balanced problems, initial solutions, optimization, and practical interpretation"
   ],
   "Engineering Mechanics: Statics": [
-    "Statics foundations: force systems, idealizations, units, vectors, and equilibrium conditions",
-    "Force resultants and moments: components, couples, moment calculation, and equivalent systems",
-    "Equilibrium of particles and rigid bodies: free-body diagrams, support reactions, and equilibrium equations",
-    "Distributed loads and internal forces: centroids, distributed-force resultants, and structural force analysis",
-    "Friction and structural applications: dry friction, trusses, frames, machines, and engineering checks"
+    "Foundations of engineering statics: idealized bodies, force vectors, units, coordinate systems, and equilibrium assumptions",
+    "Force systems and equivalent resultants: vector resolution, moments about a point and axis, couples, and force-couple systems",
+    "Particle and rigid-body equilibrium: free-body diagrams, two- and three-dimensional equations, supports, and reaction forces",
+    "Distributed loading and geometric properties: load resultants, centroids, centers of gravity, and area moments of inertia",
+    "Analysis of structures and friction: trusses by joints and sections, frames, machines, dry friction, and engineering verification"
   ],
   "Fundamentals of Surveying": [
     "Surveying principles and reference systems: datums, control networks, units, precision, and accuracy",
@@ -164,74 +164,62 @@ export const subjectTopicCatalog = {
     "Second-law foundations: entropy, reversible and irreversible processes, heat engines, refrigerators, and efficiency"
   ],
   "Fluid Mechanics": [
-    "Fluid properties and hydrostatics",
-    "Fluid kinematics and conservation laws",
-    "Pipe flow, losses, and hydraulic machines",
-    "Dimensional analysis and external flows"
+    "Fluid properties and continuum models: density, specific weight, viscosity, compressibility, surface tension, and dimensional units",
+    "Fluid statics: pressure variation, manometry, hydrostatic forces on plane and curved surfaces, buoyancy, and stability",
+    "Fluid kinematics and conservation principles: flow fields, streamlines, continuity, control volumes, and momentum equation",
+    "Energy equation and internal flows: Bernoulli equation, pipe-flow regimes, friction factors, minor losses, and network analysis",
+    "Dimensional analysis and fluid machinery: similitude, Buckingham Pi theorem, pumps, turbines, and performance curves"
   ],
   "Calculus 1": [
-    "Functions and engineering models: variables, domains, graphs, and model limitations",
-    "Limits and one-sided limits: numerical, graphical, and algebraic evaluation",
-    "Continuity: conditions, discontinuities, and engineering interpretation",
-    "Derivative foundations: average and instantaneous rates of change and tangent lines",
-    "Differentiation rules: power, product, quotient, and chain rules",
-    "Implicit differentiation: related variables and derivatives of implicitly defined curves",
-    "Related rates: translating physical situations into differentiated relationships",
-    "Derivative applications: optimization, critical points, and engineering constraints",
-    "Curve analysis: increasing and decreasing intervals, concavity, and curve sketching",
-    "Antiderivative foundations: reverse differentiation and introductory accumulation concepts"
+    "Functions and engineering models: function notation, domains, ranges, transformations, composite functions, and model assumptions",
+    "Limits and continuity: one-sided and infinite limits, limit laws, indeterminate forms, continuity tests, and discontinuities",
+    "Derivative concepts: average and instantaneous rates, tangent lines, differentiability, and physical interpretations",
+    "Differentiation techniques: power, product, quotient, chain, implicit, and logarithmic differentiation",
+    "Derivative applications: related rates, linear approximation, extrema, optimization, curve sketching, and engineering constraints",
+    "Antiderivatives and introductory integration: indefinite integrals, basic rules, initial conditions, and accumulation"
   ],
   "Differential Equations": [
-    "Classification of differential equations: order, degree, linearity, and initial or boundary conditions",
-    "Separable equations: separation, integration, solution families, and verification",
-    "First-order linear equations: integrating factors and initial-value problems",
-    "Exact equations: exactness tests, potential functions, and solution procedures",
-    "Engineering applications: exponential growth and decay, mixing, cooling, and simple dynamic models",
-    "Second-order linear equations: homogeneous equations and constant-coefficient characteristic roots"
+    "Foundations and classification: ordinary and partial equations, order, degree, linearity, solution families, and conditions",
+    "First-order separable and homogeneous equations: solution methods, domains, and verification by substitution",
+    "First-order linear and exact equations: integrating factors, exactness tests, potential functions, and initial-value problems",
+    "Modeling with first-order equations: growth and decay, mixing, cooling, tank problems, and mechanical or electrical responses",
+    "Second-order linear equations: homogeneous constant-coefficient equations, characteristic roots, and independent solutions",
+    "Engineering response models: forced equations, resonance concepts, initial conditions, and interpretation of model limitations"
   ],
   "Engineering Mathematics 1": [
-    "Algebraic foundations: real numbers, expressions, factoring, and equation solving",
-    "Functions and graphs: domains, ranges, transformations, and mathematical modeling",
-    "Trigonometry: angle measure, unit circle, identities, and engineering applications",
-    "Exponential and logarithmic functions: laws, equations, and growth models",
-    "Analytic geometry: lines, circles, conics, and coordinate-based problem solving",
-    "Vectors: components, magnitude, direction, dot product, and engineering interpretation",
-    "Linear systems: elimination, substitution, consistency, and applied problems",
-    "Matrices and determinants: matrix operations, inverses, determinants, and linear-system solutions"
+    "Algebra and mathematical reasoning: real-number properties, factoring, rational expressions, inequalities, and equation solving",
+    "Functions and mathematical modeling: domains, ranges, transformations, inverse and composite functions, and graphs",
+    "Trigonometry for engineering: radians, unit circle, identities, trigonometric equations, and applications",
+    "Exponential and logarithmic models: laws, equations, continuous growth, decay, and logarithmic scales",
+    "Analytic geometry and conic sections: coordinate systems, lines, circles, parabolas, ellipses, and hyperbolas",
+    "Vectors and linear systems: components, dot product, geometric meaning, elimination, and applied systems",
+    "Matrices and determinants: matrix algebra, inverses, determinant properties, and solving simultaneous equations"
   ],
   "Chemistry for Engineers": [
-    "Matter and measurement: physical properties, SI units, dimensional consistency, and significant figures",
-    "Atomic structure and periodic trends: subatomic particles, electron arrangement, and element behavior",
-    "Chemical bonding and molecular structure: ionic, covalent, metallic bonding, and intermolecular forces",
-    "Chemical equations and stoichiometry: balancing, mole relationships, limiting reactants, and yield",
-    "Gases and gas laws: pressure, temperature, volume, ideal behavior, and engineering limitations",
-    "Thermochemistry: heat, work, enthalpy, calorimetry, and energy changes in processes",
-    "Chemical equilibrium: equilibrium constants, reaction quotient, and response to changing conditions",
-    "Acids, bases, and pH: strength, neutralization, buffers, and aqueous calculations",
-    "Electrochemistry and corrosion: redox reactions, cells, corrosion mechanisms, and protection",
-    "Engineering materials and environmental chemistry: polymers, metals, cement chemistry, water, and pollution"
+    "Measurement and chemical foundations: matter, properties, SI units, dimensional analysis, uncertainty, and significant figures",
+    "Atomic structure and periodic behavior: electron configuration, periodic trends, isotopes, and chemical reactivity",
+    "Bonding and molecular structure: ionic, covalent, and metallic bonds, molecular geometry, polarity, and intermolecular forces",
+    "Stoichiometry and reaction calculations: balanced equations, mole concept, limiting reactants, yield, and solution concentration",
+    "States of matter and thermochemistry: gas laws, phase changes, heat capacity, enthalpy, and energy balances",
+    "Equilibrium and aqueous chemistry: equilibrium constants, Le Chatelier's principle, acids, bases, buffers, and pH",
+    "Electrochemistry and engineering materials: oxidation-reduction, cells, corrosion, cement, metals, polymers, and environmental chemistry"
   ],
   "Physics for Engineers": [
-    "Physical quantities and measurement: SI units, dimensions, uncertainty, and significant figures",
-    "Vectors and coordinate systems: components, resultants, and vector operations",
-    "One-dimensional kinematics: position, displacement, velocity, and acceleration",
-    "Two-dimensional motion: projectile motion and relative motion",
-    "Newton's laws: force diagrams, equilibrium, and translational dynamics",
-    "Work, energy, and power: work-energy principles and conservation of mechanical energy",
-    "Linear momentum and collisions: impulse, momentum conservation, and impact analysis",
-    "Rotational motion: angular variables, torque, moment of inertia, and rotational energy",
-    "Waves and oscillations: periodic motion, simple harmonic motion, and wave properties",
-    "Thermal physics: temperature, heat transfer, thermal expansion, and introductory thermodynamics"
+    "Measurement, dimensions, and vectors: SI units, uncertainty, significant figures, components, and vector operations",
+    "Linear and planar kinematics: displacement, velocity, acceleration, projectile motion, and relative motion",
+    "Newtonian mechanics: free-body diagrams, laws of motion, friction, circular motion, and connected systems",
+    "Work, energy, and momentum: conservation laws, power, impulse, collisions, and engineering applications",
+    "Rotational mechanics and equilibrium: angular motion, torque, moment of inertia, rolling, and static balance",
+    "Oscillations, waves, and thermal physics: simple harmonic motion, wave behavior, temperature, heat, and expansion",
+    "Electricity and magnetism foundations: charge, electric fields, potential, current, circuits, and magnetic effects"
   ],
   "Engineering Drawing": [
-    "Drawing instruments and technical standards: sheet setup, line conventions, and drawing discipline",
-    "Lettering, scales, and dimensioning: readable annotation and complete measurement communication",
-    "Orthographic projection: principal views, alignment, and interpretation of three-dimensional objects",
-    "Isometric and pictorial drawing: axonometric representation and visualization",
-    "Sectional views: cutting planes, hatch conventions, and internal features",
-    "Auxiliary views: true shape, inclined surfaces, and supplemental projection",
-    "Geometric construction: angles, tangencies, curves, and standard construction techniques",
-    "Engineering plan reading: symbols, notes, dimensions, tolerances, and drawing coordination"
+    "Technical drawing foundations: instruments, sheet formats, line types, lettering, scales, and drafting standards",
+    "Geometric construction and dimensioning: constructions, tangencies, symbols, tolerances, and clear annotation",
+    "Orthographic projection: first- and third-angle methods, principal views, alignment, and visualization",
+    "Isometric and auxiliary projection: pictorial representation, inclined surfaces, and true-length or true-shape views",
+    "Sectional views and conventions: cutting planes, hatch patterns, removed sections, and hidden internal details",
+    "Engineering drawing interpretation: plans, elevations, sections, schedules, notes, and coordination of technical information"
   ],
   "Introduction to Mechanical Engineering": [
     "Mechanical engineering profession: scope, responsibilities, industries, and engineering systems",
