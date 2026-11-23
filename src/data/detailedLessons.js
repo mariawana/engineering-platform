@@ -87,70 +87,80 @@ export const subjectTopicCatalog = {
     "Normal gravity and reference ellipsoid: theoretical field and gravity variation",
     "Geoid and height systems: orthometric height, ellipsoidal height, and height anomalies",
     "Gravity observations and reductions: instruments, corrections, disturbances, and anomalies",
-    "Physical geodesy applications: vertical datums, geoid models, and height-system realization"
+    "Physical geodesy applications: vertical datums, geoid models, and height-system realization",
+    "Gravity field modeling and computation: spherical harmonics, gravity anomalies, geoid determination, reference models, and model validation"
   ],
   "GEOE 127 — Satellite Geodesy": [
     "Satellite geodesy foundations: orbital motion, reference frames, and positioning principles",
     "GNSS constellations and signal structure: carriers, codes, observables, and satellite geometry",
     "GNSS error sources: satellite clocks and orbits, atmosphere, multipath, and receiver effects",
     "GNSS positioning methods: autonomous point positioning, differential methods, and carrier-phase techniques",
-    "Geodetic GNSS applications: reference stations, precise positioning, field planning, processing, and validation"
+    "Geodetic GNSS applications: reference stations, precise positioning, field planning, processing, and validation",
+    "Precise GNSS processing and reference services: carrier-phase ambiguity resolution, network RTK, PPP, baseline quality, and coordinate time series"
   ],
   "GEOE 128 — Geodetic Computations and Adjustments": [
     "Computational foundations: coordinate geometry, numerical precision, units, and data validation",
     "Coordinate transformations: local and geocentric systems, datum changes, and map projections",
     "Traverse computation: azimuths, latitudes, departures, coordinate closure, and balancing methods",
     "Geodetic measurement computations: parcel area, earthwork volume, and surface calculations",
-    "Adjustment workflows: uncertainty propagation, computational checks, reproducibility, and technical reporting"
+    "Adjustment workflows: uncertainty propagation, computational checks, reproducibility, and technical reporting",
+    "Geospatial computation automation: spreadsheet and programming workflows, matrix-based solutions, numerical conditioning, independent checks, and audit trails"
   ],
   "GEOE 129 — Geodetic Surveying": [
     "Geodetic survey design: project purpose, accuracy classes, control hierarchy, and specifications",
     "Horizontal and vertical control: GNSS, total station, precise leveling, and observation planning",
     "Geodetic network establishment: reconnaissance, monumentation, field procedures, and redundancy",
     "Integrated geodetic observations: terrestrial measurements, satellite positioning, and reference-frame consistency",
-    "Network adjustment and delivery: quality assessment, coordinate publication, metadata, and reporting"
+    "Network adjustment and delivery: quality assessment, coordinate publication, metadata, and reporting",
+    "Geodetic control maintenance and modernization: monument recovery, epoch updates, crustal motion, reference-frame maintenance, and control-network densification"
   ],
   "Circuit Theory 1": [
     "Electrical circuit models and quantities: charge, current, voltage, power, energy, references, and sign conventions",
     "Resistive DC networks: series-parallel reduction, voltage and current division, and measurement loading",
     "Systematic network analysis: node-voltage method, mesh-current method, and dependent sources",
     "Network theorems: superposition, source transformation, Thevenin, Norton, and maximum power transfer",
-    "Capacitance, inductance, and first-order transients: natural and forced response, time constants, and switching"
+    "Capacitance, inductance, and first-order transients: natural and forced response, time constants, and switching",
+    "Sinusoidal steady-state and frequency response: complex impedance, phasor-domain analysis, resonance, average and reactive power, and frequency-dependent behavior"
   ],
   "Digital Logic Design": [
     "Digital number systems and codes: binary, octal, hexadecimal, signed representation, and arithmetic",
     "Boolean algebra and logic minimization: identities, canonical forms, Karnaugh maps, and hazards",
     "Combinational logic design: arithmetic circuits, comparators, encoders, decoders, multiplexers, and timing",
     "Sequential logic design: latches, flip-flops, registers, counters, and finite-state machines",
-    "Programmable logic and verification: HDL concepts, simulation, timing constraints, and hardware testing"
+    "Programmable logic and verification: HDL concepts, simulation, timing constraints, and hardware testing",
+    "Sequential circuit timing and implementation: setup and hold times, propagation delay, clocking, state assignment, race conditions, and hardware resource constraints"
   ],
   "Computer Organization": [
     "Computer system foundations: abstraction layers, data representation, instruction formats, and performance measures",
     "Processor datapath and control: arithmetic logic unit, registers, buses, instruction cycles, and control signals",
     "Instruction set architecture: addressing modes, assembly-level operations, procedures, and interrupts",
     "Memory organization: SRAM, DRAM, cache mapping, virtual memory, and memory hierarchy performance",
-    "Input/output and system performance: buses, peripherals, storage, pipelining, hazards, and benchmarking"
+    "Input/output and system performance: buses, peripherals, storage, pipelining, hazards, and benchmarking",
+    "Performance optimization and parallel execution: CPI, pipelining, branch prediction, cache performance, multicore concepts, and benchmark interpretation"
   ],
   "Material and Energy Balances": [
     "Process analysis foundations: process-flow diagrams, system boundaries, basis selection, units, and stream variables",
     "Nonreactive material balances: conservation equations, multiple-unit processes, mixing, splitting, and recycle",
     "Reactive material balances: stoichiometry, limiting reactants, conversion, yield, selectivity, and combustion",
     "Energy balances: enthalpy, heat capacity, phase change, reaction heat, and thermochemical reference states",
-    "Integrated process calculations: combined mass-energy balances, psychrometrics, and consistency checks"
+    "Integrated process calculations: combined mass-energy balances, psychrometrics, and consistency checks",
+    "Balance calculations for nonideal and complex processes: humidification, drying, combustion gas analysis, phase equilibrium data, and degrees-of-freedom analysis"
   ],
   "Operations Research 1": [
     "Operations research foundations: decision problems, model formulation, assumptions, and validation",
     "Linear programming models: decision variables, objective functions, constraints, and feasible regions",
     "Graphical and simplex methods: solution procedures, optimality, infeasibility, and unboundedness",
     "Duality and sensitivity analysis: shadow prices, resource values, and changes in model parameters",
-    "Transportation and assignment models: balanced problems, initial solutions, optimization, and practical interpretation"
+    "Transportation and assignment models: balanced problems, initial solutions, optimization, and practical interpretation",
+    "Network optimization and project scheduling: shortest paths, minimum spanning trees, maximum flow, critical path method, and schedule sensitivity"
   ],
   "Engineering Mechanics: Statics": [
     "Foundations of engineering statics: idealized bodies, force vectors, units, coordinate systems, and equilibrium assumptions",
     "Force systems and equivalent resultants: vector resolution, moments about a point and axis, couples, and force-couple systems",
     "Particle and rigid-body equilibrium: free-body diagrams, two- and three-dimensional equations, supports, and reaction forces",
     "Distributed loading and geometric properties: load resultants, centroids, centers of gravity, and area moments of inertia",
-    "Analysis of structures and friction: trusses by joints and sections, frames, machines, dry friction, and engineering verification"
+    "Analysis of structures and friction: trusses by joints and sections, frames, machines, dry friction, and engineering verification",
+    "Internal forces and structural idealization: section cuts, shear and moment diagrams, cables, distributed reactions, and stability of equilibrium"
   ],
   "Fundamentals of Surveying": [
     "Surveying principles and reference systems: datums, control networks, units, precision, and accuracy",
