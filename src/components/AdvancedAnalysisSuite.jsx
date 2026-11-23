@@ -20,7 +20,7 @@ function solveLinear(A, b, threshold=1e-12) {
 function parseMatrix(text,augmented=true){
   const rows=text.trim().split(/\n+/).map(line=>line.trim().split(/[ ,;]+/).map(Number))
   const n=rows.length
-  if(!n||rows.some(r=>r.some(v=>!Number.isFinite(v))||r.length!==(augmented?n+1:n)))throw new Error(augmented?'Enter an n by (n+1) augmented matrix.':'Enter a square numeric matrix.')
+  if(!n||!rows[0]?.length||rows.some(r=>r.some(v=>!Number.isFinite(v))||r.length!==(augmented?n+1:rows[0].length)))throw new Error(augmented?'Enter an n by (n+1) augmented matrix.':'Enter a square numeric matrix.')
   return augmented?{A:rows.map(r=>r.slice(0,n)),b:rows.map(r=>r[n])}:rows
 }
 function expression2(source,x,y){
@@ -55,7 +55,7 @@ function NewtonSystem(){
  return <article className="space-y-3 rounded-2xl border border-white/10 bg-[#101827] p-5"><div className="flex items-center gap-2"><GitBranch className="text-cyan-300"/><h3 className="font-semibold text-white">Newton–Raphson for two nonlinear equations</h3></div><p className="text-xs text-slate-400">Solve f(x,y)=0 and g(x,y)=0. Supports arithmetic, powers and sin, cos, tan, exp, ln and sqrt.</p><div className="grid gap-3 sm:grid-cols-2"><Field label="f(x,y)" value={f} onChange={setF}/><Field label="g(x,y)" value={g} onChange={setG}/><Field label="Initial x" value={x0} onChange={setX0}/><Field label="Initial y" value={y0} onChange={setY0}/></div><button onClick={run} className="rounded-xl bg-cyan-400 px-4 py-2 text-sm font-bold text-slate-950">Solve nonlinear system</button>{err&&<p role="alert" className="text-sm text-red-300">{err}</p>}{out&&<div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-3"><p className="font-semibold text-white">x = {fmt(out.x)}, y = {fmt(out.y)}</p><p className="text-xs text-slate-400">Residual: {out.residual.toExponential(3)} · Iterations: {out.rows.length}</p></div>}</article>
 }
 function TrussSolver(){
- const [nodes,setNodes]=useState('0,0\n4,0\n2,3'),[members,setMembers]=useState('1,2\n2,3\n1,3'),[supports,setSupports]=useState('1,1,1\n2,0,1'),[loads,setLoads]=useState('3,0,-20'),[E,setE]=useState('200'),[area,setArea]=useState('1000'),[sectionNodes,setSectionNodes]=useState('1'),[sectionMembers,setSectionMembers]=useState('2,3'),[momentPoint,setMomentPoint]=useState('0,0'),[out,setOut]=useState(null),[err,setErr]=useState('')
+ const [nodes,setNodes]=useState('0,0\n4,0\n2,3'),[members,setMembers]=useState('1,2\n2,3\n1,3'),[supports,setSupports]=useState('1,1,1\n2,0,1'),[loads,setLoads]=useState('3,0,-20'),[E,setE]=useState('200'),[area,setArea]=useState('1000'),[sectionNodes,setSectionNodes]=useState('1'),[sectionMembers,setSectionMembers]=useState('1,3'),[momentPoint,setMomentPoint]=useState('0,0'),[out,setOut]=useState(null),[err,setErr]=useState('')
  function run(){setErr('');setOut(null);try{
   const nd=nodes.trim().split(/\n+/).map(r=>r.split(/[ ,;]+/).map(Number)),mb=members.trim().split(/\n+/).map(r=>r.split(/[ ,;]+/).map(Number)),sp=supports.trim().split(/\n+/).map(r=>r.split(/[ ,;]+/).map(Number)),ld=loads.trim().split(/\n+/).map(r=>r.split(/[ ,;]+/).map(Number))
   if(nd.length<3||nd.some(r=>r.length!==2||r.some(v=>!Number.isFinite(v))))throw new Error('Nodes need x,y coordinates (m), one node per line.')
