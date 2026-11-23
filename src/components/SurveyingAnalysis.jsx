@@ -1,0 +1,50 @@
+import { useState } from 'react'
+import { MapPinned, Ruler } from 'lucide-react'
+
+export default function SurveyingAnalysis() {
+  const [startE,setStartE]=useState('500000')
+  const [startN,setStartN]=useState('1000000')
+  const [rows,setRows]=useState('100, 45\n80, 135\n100, 225\n80, 315')
+  const [result,setResult]=useState(null)
+  const [error,setError]=useState('')
+  function adjust() {
+    setError(''); setResult(null)
+    try {
+      const E=Number(startE),N=Number(startN)
+      const legs=rows.trim().split(/\n+/).map((line,i)=>{
+        const values=line.trim().split(/[ ,;]+/).map(Number)
+        if(values.length!==2||values.some(v=>!Number.isFinite(v))||values[0]<=0) throw new Error('Leg '+(i+1)+': enter a positive length and a finite azimuth in degrees.')
+        return {length:values[0],azimuth:((values[1]%360)+360)%360}
+      })
+      if(!Number.isFinite(E)||!Number.isFinite(N)||legs.length<2) throw new Error('Enter valid starting coordinates and at least two traverse legs.')
+      const perimeter=legs.reduce((sum,leg)=>sum+leg.length,0)
+      const raw=legs.map(leg=>({ ...leg, departure:leg.length*Math.sin(leg.azimuth*Math.PI/180), latitude:leg.length*Math.cos(leg.azimuth*Math.PI/180) }))
+      const sumDep=raw.reduce((sum,leg)=>sum+leg.departure,0),sumLat=raw.reduce((sum,leg)=>sum+leg.latitude,0)
+      const misclosure=Math.hypot(sumDep,sumLat),relative=misclosure===0?'Perfect closure':`1:${Math.round(perimeter/misclosure).toLocaleString()}`
+      let east=E,north=N
+      const adjusted=raw.map(leg=>{
+        const corrDep=-sumDep*leg.length/perimeter,corrLat=-sumLat*leg.length/perimeter
+        const adjDep=leg.departure+corrDep,adjLat=leg.latitude+corrLat
+        east+=adjDep;north+=adjLat
+        return {...leg,corrDep,corrLat,adjDep,adjLat,east,north}
+      })
+      setResult({legs:adjusted,perimeter,sumDep,sumLat,misclosure,relative,unadjustedE:E+sumDep,unadjustedN:N+sumLat,adjustedE:east,adjustedN:north})
+    } catch(e) { setError(e.message) }
+  }
+  return <section className="space-y-4">
+    <header className="flex items-center gap-2"><MapPinned className="text-cyan-300"/><div><h2 className="text-lg font-semibold text-white">Traverse computation and Bowditch adjustment</h2><p className="text-sm text-slate-400">Compute departures, latitudes, linear misclosure and length-proportional corrections.</p></div></header>
+    <article className="space-y-4 rounded-2xl border border-white/10 bg-[#101827] p-5">
+      <div className="grid gap-3 sm:grid-cols-2"><label className="text-xs text-slate-400">Starting Easting (m)<input type="number" value={startE} onChange={e=>setStartE(e.target.value)} className="field-input mt-1 w-full"/></label><label className="text-xs text-slate-400">Starting Northing (m)<input type="number" value={startN} onChange={e=>setStartN(e.target.value)} className="field-input mt-1 w-full"/></label></div>
+      <label className="block text-xs text-slate-400">Traverse legs — one per line: distance (m), azimuth (degrees clockwise from north)<textarea rows={6} value={rows} onChange={e=>setRows(e.target.value)} className="field-input mt-1 w-full font-mono"/></label>
+      <button onClick={adjust} className="flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 text-sm font-bold text-slate-950"><Ruler size={16}/> Compute and adjust traverse</button>
+      {error&&<p role="alert" className="rounded-lg border border-red-400/20 bg-red-400/5 p-3 text-sm text-red-300">{error}</p>}
+    </article>
+    {result&&<>
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {[['Linear misclosure',result.misclosure.toFixed(5)+' m'],['Relative precision',result.relative],['Total traverse length',result.perimeter.toFixed(3)+' m'],['Unadjusted endpoint',result.unadjustedE.toFixed(3)+', '+result.unadjustedN.toFixed(3)]].map(([label,value])=><div key={label} className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-3"><p className="text-xs text-slate-400">{label}</p><p className="mt-1 break-words font-semibold text-white">{value}</p></div>)}
+      </div>
+      <div className="overflow-x-auto rounded-2xl border border-white/10 bg-[#101827]"><table className="w-full min-w-[900px] text-left text-xs"><thead className="bg-white/5 text-slate-400"><tr>{['Leg','Distance','Azimuth','Departure','Latitude','Corr. dep.','Corr. lat.','Adjusted E','Adjusted N'].map(h=><th key={h} className="px-3 py-3">{h}</th>)}</tr></thead><tbody>{result.legs.map((leg,i)=><tr key={i} className="border-t border-white/5 text-slate-200"><td className="px-3 py-3">{i+1}</td>{[leg.length,leg.azimuth,leg.departure,leg.latitude,leg.corrDep,leg.corrLat,leg.east,leg.north].map((v,j)=><td key={j} className="px-3 py-3 tabular-nums">{v.toFixed(4)}</td>)}</tr>)}</tbody></table></div>
+      <p className="rounded-lg border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-200">Bowditch (compass) rule distributes closure error in proportion to leg length. It is appropriate only when the method's assumptions suit the survey. Check angular closure, observations, instrument calibration, control quality and applicable survey specifications before accepting adjusted coordinates.</p>
+    </>}
+  </section>
+}
