@@ -91,6 +91,45 @@ const projectWorkflow = [
   ['Review and issue','Complete qualified technical review, resolve comments, record approvals and issue controlled documents. Never use an educational estimate as an approved construction design.']
 ]
 
+function validateCivilInputs(name,v){
+  const positive=(keys)=>keys.forEach(k=>{if(v[k]<=0)throw new Error(k+' must be greater than zero.')});
+  const nonnegative=(keys)=>keys.forEach(k=>{if(v[k]<0)throw new Error(k+' cannot be negative.')});
+  switch(name){
+    case 'Beam bending stress': positive(['y','I']); break;
+    case 'Euler column buckling': positive(['E','I','L','K']); break;
+    case 'Circular shaft torsional shear': positive(['r','J']); break;
+    case 'RC one-way shear estimate': positive(['fc','bw','d']); nonnegative(['Vu']); break;
+    case 'One-way slab load per metre': positive(['b']); nonnegative(['q']); break;
+    case 'Soil plasticity index': nonnegative(['LL','PL']); if(v.LL<v.PL)throw new Error('Liquid limit must be at least the plastic limit.'); break;
+    case 'Relative compaction': positive(['max']); nonnegative(['field']); break;
+    case 'Consolidation settlement': nonnegative(['Cc','H']); if(v.e<=-1||v.s0<=0||v.sf<=v.s0)throw new Error('Use e₀ > −1 and final effective stress greater than positive initial effective stress.'); break;
+    case 'Rankine active earth pressure': nonnegative(['gamma','z']); if(v.phi<0||v.phi>=90)throw new Error('Friction angle must be from 0° to below 90°.'); break;
+    case 'Darcy seepage discharge': nonnegative(['k','dh']); positive(['L','A']); break;
+    case 'Stopping sight distance': positive(['V','t','f']); nonnegative(['G']); break;
+    case 'Horizontal curve geometry': positive(['R']); if(v.D<=0||v.D>=180)throw new Error('Central angle must be greater than 0° and less than 180°.'); break;
+    case 'Superelevation rate': positive(['R']); nonnegative(['V','f']); break;
+    case 'Traffic flow and density': nonnegative(['q']); positive(['v']); break;
+    case 'Rational Method runoff': nonnegative(['i','A']); if(v.C<0||v.C>1)throw new Error('Runoff coefficient C must be between 0 and 1.'); break;
+    case 'Manning open-channel discharge': positive(['b','y','n','S']); nonnegative(['z']); break;
+    case 'Pipe velocity and Reynolds number': nonnegative(['Q']); positive(['D','rho','mu']); break;
+    case 'Reservoir / tank detention time': nonnegative(['V']); positive(['Q']); break;
+    case 'Concrete material volume estimate': nonnegative(['L','W','T','w']); break;
+    case 'Earthwork cut/fill average-end-area': nonnegative(['A1','A2']); positive(['L']); break;
+    case 'Construction productivity': nonnegative(['q']); positive(['t','n']); break;
+    case 'PERT activity duration': nonnegative(['a','m','b']); if(v.a>v.m||v.m>v.b)throw new Error('Enter optimistic ≤ most likely ≤ pessimistic durations.'); break;
+    case 'Water-cement ratio': nonnegative(['w']); positive(['c']); break;
+    case 'Aggregate moisture correction': nonnegative(['ssd','mc','abs']); break;
+    case 'Chlorine dose and mass': nonnegative(['dose','V']); break;
+    case 'Wastewater organic loading': nonnegative(['Q','C']); break;
+    case 'Singly reinforced RC beam flexural estimate': if(v.Mu<=0||v.phi<=0||v.phi>1||v.fc<=0||v.fy<=0||v.b<=0||v.d<=0)throw new Error('Moment, strengths and dimensions must be positive; φ must be greater than 0 and no greater than 1.'); break;
+    case 'Preliminary one-way slab strip moment': nonnegative(['w']); positive(['L','b']); break;
+    case 'Vesic strip footing bearing estimate': nonnegative(['c','Df']); positive(['gamma','B','FS']); if(v.phi<0||v.phi>=45)throw new Error('For this simplified tool, use a friction angle from 0° to below 45°.'); break;
+    case 'Preliminary isolated footing area': positive(['P','q','ratio']); break;
+    case 'Prismoidal earthwork volume': nonnegative(['A1','Am','A2']); positive(['L']); break;
+    case 'Rectangular gravity retaining wall stability': positive(['H','B','gc']); nonnegative(['gs','mu','q']); if(v.phi<0||v.phi>=90)throw new Error('Backfill friction angle must be from 0° to below 90°.'); break;
+  }
+}
+
 function runCalculatorChecks(){
   const defaults=tools.map(tool=>{
     try{
@@ -122,7 +161,7 @@ export default function CivilEngineeringWorkspace() {
   const [saved,setSaved]=useState(()=>{try{return JSON.parse(localStorage.getItem('eh_civil_design_log')||'[]')}catch{return []}})
   const activeTool=tools.find(t=>t.name===selected)||tools[0]
   const filtered=useMemo(()=>tools.filter(t=>(section==='Overview'||section==='All tools'||t.group===section)&&t.name.toLowerCase().includes(query.toLowerCase())),[section,query])
-  function calculate(){try{const v=Object.fromEntries(activeTool.fields.map(([k,label])=>{const raw=values[activeTool.name+':'+k];if(raw===undefined||raw==='')throw new Error('Enter a value for '+label+'.');const n=Number(raw);if(!Number.isFinite(n))throw new Error('Enter a valid number for '+label+'.');return [k,n]}));const r=activeTool.solve(v);if(r.rows.some(row=>typeof row[1]==='number'&&!Number.isFinite(row[1])))throw new Error('The result is not finite. Recheck the input range and assumptions.');setResult({...r,tool:activeTool.name,inputs:v,at:new Date().toISOString()});setError('')}catch(e){setResult(null);setError(e.message||'Unable to calculate. Check the inputs.')}} 
+  function calculate(){try{const v=Object.fromEntries(activeTool.fields.map(([k,label])=>{const raw=values[activeTool.name+':'+k];if(raw===undefined||raw==='')throw new Error('Enter a value for '+label+'.');const n=Number(raw);if(!Number.isFinite(n))throw new Error('Enter a valid number for '+label+'.');return [k,n]}));validateCivilInputs(activeTool.name,v);const r=activeTool.solve(v);if(r.rows.some(row=>typeof row[1]==='number'&&!Number.isFinite(row[1])))throw new Error('The result is not finite. Recheck the input range and assumptions.');setResult({...r,tool:activeTool.name,inputs:v,at:new Date().toISOString()});setError('')}catch(e){setResult(null);setError(e.message||'Unable to calculate. Check the inputs.')}} 
   function saveResult(){if(!result)return;const next=[{...result,id:Date.now()},...saved].slice(0,50);setSaved(next);localStorage.setItem('eh_civil_design_log',JSON.stringify(next))}
   function removeSaved(id){const next=saved.filter(x=>x.id!==id);setSaved(next);localStorage.setItem('eh_civil_design_log',JSON.stringify(next))}
   function exportResult(){if(!result)return;const lines=[['Civil Engineering calculation report'],['Tool',result.tool],['Date',result.at],['Inputs',JSON.stringify(result.inputs)],[],['Result','Value','Unit'],...result.rows,['Steps'],...result.steps.map(x=>[x]),['Limitations',result.note]];const csv=lines.map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='civil-engineering-calculation-report.csv';a.click();URL.revokeObjectURL(url)}
