@@ -20,7 +20,7 @@ import { getAdditionalEngineeringLesson, getAdditionalEngineeringBook } from './
 import {
   LayoutDashboard, Calculator, BookOpen, ClipboardList, Building2, Ruler, PencilLine,
   FolderKanban, Settings, Search, Bell, Menu, HardHat, ArrowUpRight,
-  Activity, Layers, ChartNoAxesCombined, Cpu, Zap, Factory, FlaskConical,
+  Activity, Layers, ChartNoAxesCombined, Cpu, Zap, Factory, FlaskConical, Sigma,
   Cog, CircuitBoard, ArrowLeft, Upload, Download, Trash2, FileText,
   X, Plus, CheckCircle2, Circle, Gauge, Wrench, Pencil, Save, Copy, History, Inbox, CheckCheck, Sun, Moon, Mail, ExternalLink, Link2, ShieldCheck
 } from 'lucide-react'
@@ -134,7 +134,7 @@ const fields = [
 
 const modules = [
   { name: 'Calculators', desc: 'Solve and convert engineering measurements', icon: Calculator },
-  { name: 'Computation Center', desc: 'Numerical methods, engineering computations and unit conversion', icon: Sigma }
+  { name: 'Computation Center', desc: 'Numerical methods, engineering computations and unit conversion', icon: Sigma },
   { name: 'StudyHub', desc: 'Lessons, flashcards, quizzes and formulas', icon: BookOpen },
   { name: 'Math Lab', desc: 'Traditional mathematics and manual step-by-step calculations', icon: PencilLine },
   { name: 'My Materials', desc: 'Upload and organize study files', icon: FileText },
@@ -172,7 +172,7 @@ const navigation = [
   { name: 'Contact Us', icon: Mail, group: 'Workspace' },
   { name: 'Engineering Fields', icon: Layers, group: 'Workspace' },
   { name: 'Calculators', icon: Calculator, group: 'Tools' },
-  { name: 'Computation Center', icon: Sigma, group: 'Tools' }
+  { name: 'Computation Center', icon: Sigma, group: 'Tools' },
   { name: 'Engineering Problem Solver', icon: ClipboardList, group: 'Tools' },
   { name: 'StudyHub', icon: BookOpen, group: 'Learning' },
   { name: 'Math Lab', icon: PencilLine, group: 'Learning' },
