@@ -80,25 +80,25 @@ export const subjectTopicCatalog = {
     "Physical geodesy applications: vertical datums, geoid models, and height-system realization"
   ],
   "GEOE 127 — Satellite Geodesy": [
-    "Satellite positioning concepts and observation models",
-    "GNSS constellations, signals, observables, and error sources",
-    "Point positioning, differential positioning, and relative methods",
-    "GNSS reference frames, precise positioning, and geodetic networks",
-    "Field planning, processing, validation, and GNSS quality control"
+    "Satellite geodesy foundations: orbital motion, reference frames, and positioning principles",
+    "GNSS constellations and signal structure: carriers, codes, observables, and satellite geometry",
+    "GNSS error sources: satellite clocks and orbits, atmosphere, multipath, and receiver effects",
+    "GNSS positioning methods: autonomous point positioning, differential methods, and carrier-phase techniques",
+    "Geodetic GNSS applications: reference stations, precise positioning, field planning, processing, and validation"
   ],
   "GEOE 128 — Geodetic Computations and Adjustments": [
-    "Coordinate geometry and geodetic computational workflow",
-    "Coordinate transformations and map projection computations",
-    "Traverse and network adjustment computations",
-    "Area, volume, and surface computations",
-    "Computational validation, uncertainty reporting, and reproducibility"
+    "Computational foundations: coordinate geometry, numerical precision, units, and data validation",
+    "Coordinate transformations: local and geocentric systems, datum changes, and map projections",
+    "Traverse computation: azimuths, latitudes, departures, coordinate closure, and balancing methods",
+    "Geodetic measurement computations: parcel area, earthwork volume, and surface calculations",
+    "Adjustment workflows: uncertainty propagation, computational checks, reproducibility, and technical reporting"
   ],
   "GEOE 129 — Geodetic Surveying": [
-    "Geodetic survey design, control hierarchy, and specifications",
-    "Horizontal and vertical geodetic control observations",
-    "Geodetic network establishment and field procedures",
-    "Integration of terrestrial and satellite observations",
-    "Network adjustment, monumentation, and technical reporting"
+    "Geodetic survey design: project purpose, accuracy classes, control hierarchy, and specifications",
+    "Horizontal and vertical control: GNSS, total station, precise leveling, and observation planning",
+    "Geodetic network establishment: reconnaissance, monumentation, field procedures, and redundancy",
+    "Integrated geodetic observations: terrestrial measurements, satellite positioning, and reference-frame consistency",
+    "Network adjustment and delivery: quality assessment, coordinate publication, metadata, and reporting"
   ],
   "Circuit Theory 1": [
     "Electrical quantities and circuit laws",
@@ -161,68 +161,68 @@ export const subjectTopicCatalog = {
     "Dimensional analysis and external flows"
   ],
   "Calculus 1": [
-    "Functions and engineering models",
-    "Limits and one-sided limits",
-    "Continuity of functions",
-    "The derivative and its geometric meaning",
-    "Rules of differentiation",
-    "Implicit differentiation",
-    "Related rates",
-    "Applications of derivatives: optimization",
-    "Curve sketching and engineering interpretation",
-    "Introduction to antiderivatives"
+    "Functions and engineering models: variables, domains, graphs, and model limitations",
+    "Limits and one-sided limits: numerical, graphical, and algebraic evaluation",
+    "Continuity: conditions, discontinuities, and engineering interpretation",
+    "Derivative foundations: average and instantaneous rates of change and tangent lines",
+    "Differentiation rules: power, product, quotient, and chain rules",
+    "Implicit differentiation: related variables and derivatives of implicitly defined curves",
+    "Related rates: translating physical situations into differentiated relationships",
+    "Derivative applications: optimization, critical points, and engineering constraints",
+    "Curve analysis: increasing and decreasing intervals, concavity, and curve sketching",
+    "Antiderivative foundations: reverse differentiation and introductory accumulation concepts"
   ],
   "Differential Equations": [
-    "Differential equations: order, degree, and classification",
-    "Separable differential equations",
-    "First-order linear equations and integrating factors",
-    "Exact differential equations",
-    "Applications: exponential growth and decay",
-    "Second-order linear equations with constant coefficients"
+    "Classification of differential equations: order, degree, linearity, and initial or boundary conditions",
+    "Separable equations: separation, integration, solution families, and verification",
+    "First-order linear equations: integrating factors and initial-value problems",
+    "Exact equations: exactness tests, potential functions, and solution procedures",
+    "Engineering applications: exponential growth and decay, mixing, cooling, and simple dynamic models",
+    "Second-order linear equations: homogeneous equations and constant-coefficient characteristic roots"
   ],
   "Engineering Mathematics 1": [
-    "Algebraic manipulation and equations",
-    "Functions, graphs, and transformations",
-    "Trigonometric functions and identities",
-    "Exponential and logarithmic functions",
-    "Analytic geometry",
-    "Vectors and components",
-    "Systems of linear equations",
-    "Matrices and determinants"
+    "Algebraic foundations: real numbers, expressions, factoring, and equation solving",
+    "Functions and graphs: domains, ranges, transformations, and mathematical modeling",
+    "Trigonometry: angle measure, unit circle, identities, and engineering applications",
+    "Exponential and logarithmic functions: laws, equations, and growth models",
+    "Analytic geometry: lines, circles, conics, and coordinate-based problem solving",
+    "Vectors: components, magnitude, direction, dot product, and engineering interpretation",
+    "Linear systems: elimination, substitution, consistency, and applied problems",
+    "Matrices and determinants: matrix operations, inverses, determinants, and linear-system solutions"
   ],
   "Chemistry for Engineers": [
-    "Matter, measurement, and significant figures",
-    "Atomic structure and the periodic table",
-    "Chemical bonding and molecular structure",
-    "Chemical equations and stoichiometry",
-    "Gases and gas laws",
-    "Thermochemistry",
-    "Chemical equilibrium",
-    "Acids, bases, and pH",
-    "Electrochemistry and corrosion",
-    "Materials and environmental applications"
+    "Matter and measurement: physical properties, SI units, dimensional consistency, and significant figures",
+    "Atomic structure and periodic trends: subatomic particles, electron arrangement, and element behavior",
+    "Chemical bonding and molecular structure: ionic, covalent, metallic bonding, and intermolecular forces",
+    "Chemical equations and stoichiometry: balancing, mole relationships, limiting reactants, and yield",
+    "Gases and gas laws: pressure, temperature, volume, ideal behavior, and engineering limitations",
+    "Thermochemistry: heat, work, enthalpy, calorimetry, and energy changes in processes",
+    "Chemical equilibrium: equilibrium constants, reaction quotient, and response to changing conditions",
+    "Acids, bases, and pH: strength, neutralization, buffers, and aqueous calculations",
+    "Electrochemistry and corrosion: redox reactions, cells, corrosion mechanisms, and protection",
+    "Engineering materials and environmental chemistry: polymers, metals, cement chemistry, water, and pollution"
   ],
   "Physics for Engineers": [
-    "Physical quantities, units, and measurement",
-    "Vectors and coordinate systems",
-    "One-dimensional kinematics",
-    "Two-dimensional motion",
-    "Newton's laws of motion",
-    "Work, energy, and power",
-    "Linear momentum and collisions",
-    "Rotational motion",
-    "Waves and oscillations",
-    "Thermal physics"
+    "Physical quantities and measurement: SI units, dimensions, uncertainty, and significant figures",
+    "Vectors and coordinate systems: components, resultants, and vector operations",
+    "One-dimensional kinematics: position, displacement, velocity, and acceleration",
+    "Two-dimensional motion: projectile motion and relative motion",
+    "Newton's laws: force diagrams, equilibrium, and translational dynamics",
+    "Work, energy, and power: work-energy principles and conservation of mechanical energy",
+    "Linear momentum and collisions: impulse, momentum conservation, and impact analysis",
+    "Rotational motion: angular variables, torque, moment of inertia, and rotational energy",
+    "Waves and oscillations: periodic motion, simple harmonic motion, and wave properties",
+    "Thermal physics: temperature, heat transfer, thermal expansion, and introductory thermodynamics"
   ],
   "Engineering Drawing": [
-    "Drawing instruments, standards, and line types",
-    "Lettering, scales, and dimensioning",
-    "Orthographic projection",
-    "Isometric drawing",
-    "Sectional views",
-    "Auxiliary views",
-    "Geometric construction",
-    "Reading engineering plans"
+    "Drawing instruments and technical standards: sheet setup, line conventions, and drawing discipline",
+    "Lettering, scales, and dimensioning: readable annotation and complete measurement communication",
+    "Orthographic projection: principal views, alignment, and interpretation of three-dimensional objects",
+    "Isometric and pictorial drawing: axonometric representation and visualization",
+    "Sectional views: cutting planes, hatch conventions, and internal features",
+    "Auxiliary views: true shape, inclined surfaces, and supplemental projection",
+    "Geometric construction: angles, tangencies, curves, and standard construction techniques",
+    "Engineering plan reading: symbols, notes, dimensions, tolerances, and drawing coordination"
   ],
   "Introduction to Mechanical Engineering": [
     "Mechanical engineering scope and systems",
@@ -262,13 +262,13 @@ export const subjectTopicCatalog = {
     "Quality, production, and supply chains"
   ],
   "Introduction to Civil Engineering": [
-    "Civil engineering scope and professional roles",
-    "Major civil engineering subdisciplines",
-    "Engineering design process",
-    "Infrastructure systems and the built environment",
-    "Materials, sustainability, and resilience",
-    "Construction project life cycle",
-    "Ethics, public safety, and professional responsibility"
+    "Civil engineering profession: scope, responsibilities, licensure context, and public-service role",
+    "Civil engineering disciplines: structural, geotechnical, transportation, water, construction, and environmental systems",
+    "Engineering design process: problem definition, criteria, alternatives, analysis, and verification",
+    "Infrastructure systems: buildings, roads, bridges, water resources, and public utilities",
+    "Construction materials and sustainability: material selection, life-cycle thinking, resilience, and environmental impact",
+    "Project delivery and construction life cycle: planning, design, procurement, construction, and operation",
+    "Professional ethics and public safety: risk, codes, accountability, and responsible engineering decisions"
   ],
   "Purposive Communication": [
     "Principles of effective technical communication",
