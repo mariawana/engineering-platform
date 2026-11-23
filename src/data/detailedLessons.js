@@ -120,7 +120,8 @@ export const subjectTopicCatalog = {
     "Systematic network analysis: node-voltage method, mesh-current method, and dependent sources",
     "Network theorems: superposition, source transformation, Thevenin, Norton, and maximum power transfer",
     "Capacitance, inductance, and first-order transients: natural and forced response, time constants, and switching",
-    "Sinusoidal steady-state and frequency response: complex impedance, phasor-domain analysis, resonance, average and reactive power, and frequency-dependent behavior"
+    "Sinusoidal steady-state and frequency response: complex impedance, phasor-domain analysis, resonance, average and reactive power, and frequency-dependent behavior",
+    "Two-port networks and circuit modeling: impedance and admittance parameters, network interconnection, equivalent models, and practical measurement"
   ],
   "Digital Logic Design": [
     "Digital number systems and codes: binary, octal, hexadecimal, signed representation, and arithmetic",
@@ -128,7 +129,8 @@ export const subjectTopicCatalog = {
     "Combinational logic design: arithmetic circuits, comparators, encoders, decoders, multiplexers, and timing",
     "Sequential logic design: latches, flip-flops, registers, counters, and finite-state machines",
     "Programmable logic and verification: HDL concepts, simulation, timing constraints, and hardware testing",
-    "Sequential circuit timing and implementation: setup and hold times, propagation delay, clocking, state assignment, race conditions, and hardware resource constraints"
+    "Sequential circuit timing and implementation: setup and hold times, propagation delay, clocking, state assignment, race conditions, and hardware resource constraints",
+    "Digital system implementation and fault analysis: logic-family characteristics, fan-out, noise margins, power-delay trade-offs, and systematic fault isolation"
   ],
   "Computer Organization": [
     "Computer system foundations: abstraction layers, data representation, instruction formats, and performance measures",
@@ -136,7 +138,8 @@ export const subjectTopicCatalog = {
     "Instruction set architecture: addressing modes, assembly-level operations, procedures, and interrupts",
     "Memory organization: SRAM, DRAM, cache mapping, virtual memory, and memory hierarchy performance",
     "Input/output and system performance: buses, peripherals, storage, pipelining, hazards, and benchmarking",
-    "Performance optimization and parallel execution: CPI, pipelining, branch prediction, cache performance, multicore concepts, and benchmark interpretation"
+    "Performance optimization and parallel execution: CPI, pipelining, branch prediction, cache performance, multicore concepts, and benchmark interpretation",
+    "Reliable computer architecture and memory systems: error detection and correction, cache coherence, storage interfaces, and reliability trade-offs"
   ],
   "Material and Energy Balances": [
     "Process analysis foundations: process-flow diagrams, system boundaries, basis selection, units, and stream variables",
@@ -258,7 +261,8 @@ export const subjectTopicCatalog = {
     "Engineering materials and manufacturing: material properties, selection, processes, tolerances, and quality",
     "Thermodynamics and energy conversion: energy forms, cycles, efficiency, and practical systems",
     "Fluid mechanics and heat transfer: fluid behavior, flow systems, conduction, convection, and radiation",
-    "Machine elements and system design: shafts, bearings, gears, fasteners, load paths, design factors, and failure prevention"
+    "Machine elements and system design: shafts, bearings, gears, fasteners, load paths, design factors, and failure prevention",
+    "Mechanical system analysis and engineering maintenance: vibration fundamentals, condition monitoring, lubrication, reliability, and preventive maintenance"
   ],
   "Introduction to Electrical Engineering": [
     "Electrical engineering foundations: charge, current, voltage, power, energy, and circuit models",
@@ -266,7 +270,8 @@ export const subjectTopicCatalog = {
     "AC circuit fundamentals: sinusoidal quantities, phasors, impedance, power factor, and electrical power",
     "Electrical installations and systems: generation, transmission, distribution, protection, and grounding",
     "Electrical safety and professional practice: shock and arc hazards, safe work procedures, codes, and ethics",
-    "Electrical machines and power conversion: transformers, motors, generators, efficiency, equivalent circuits, and operating characteristics"
+    "Electrical machines and power conversion: transformers, motors, generators, efficiency, equivalent circuits, and operating characteristics",
+    "Power system analysis and protection coordination: load flow concepts, fault current, circuit breakers, relays, grounding, and selectivity"
   ],
   "Introduction to Electronics Engineering": [
     "Electronics engineering foundations: electronic systems, signals, components, and semiconductor physics",
@@ -274,7 +279,8 @@ export const subjectTopicCatalog = {
     "Analog electronics: biasing, amplifier operation, frequency response, and feedback fundamentals",
     "Digital electronics: number systems, Boolean logic, combinational circuits, and sequential circuits",
     "Electronic measurement and communications: instruments, signal integrity, modulation concepts, and system testing",
-    "Electronic system design and reliability: power supplies, filters, oscillators, printed circuit boards, thermal management, and troubleshooting"
+    "Electronic system design and reliability: power supplies, filters, oscillators, printed circuit boards, thermal management, and troubleshooting",
+    "Electronic instrumentation and signal acquisition: sensors, transducers, conditioning circuits, ADC resolution, sampling, noise, and calibration"
   ],
   "Introduction to Computer Engineering": [
     "Computer engineering foundations: hardware-software integration, computer systems, and digital representation",
@@ -282,7 +288,8 @@ export const subjectTopicCatalog = {
     "Computer architecture: processor organization, instruction execution, buses, memory hierarchy, and I/O",
     "Digital systems and embedded computing: logic devices, microcontrollers, sensors, and interfacing",
     "Computer networks and systems integration: communication layers, protocols, cybersecurity basics, and reliability",
-    "Embedded system development: processor selection, firmware structure, real-time constraints, communication interfaces, debugging, and verification"
+    "Embedded system development: processor selection, firmware structure, real-time constraints, communication interfaces, debugging, and verification",
+    "Computer networks and hardware security implementation: network interface design, secure boot, firmware vulnerabilities, hardware trust, and system validation"
   ],
   "Introduction to Chemical Engineering": [
     "Chemical engineering profession: process industries, systems thinking, responsibilities, and design objectives",
@@ -290,7 +297,8 @@ export const subjectTopicCatalog = {
     "Chemical engineering thermodynamics: properties, phase behavior, energy changes, and equilibrium foundations",
     "Separation and reaction processes: mass transfer, distillation, absorption, reactors, and process fundamentals",
     "Process safety and environmental responsibility: hazard identification, pollution prevention, and safe design",
-    "Transport phenomena and unit operations: momentum, heat, and mass transfer, equipment functions, scale-up, and process limitations"
+    "Transport phenomena and unit operations: momentum, heat, and mass transfer, equipment functions, scale-up, and process limitations",
+    "Chemical reactor analysis and process design: rate laws, ideal reactor models, residence time, conversion, selectivity, and reactor sizing"
   ],
   "Introduction to Industrial Engineering": [
     "Industrial engineering foundations: systems thinking, productivity, value, and professional roles",
@@ -298,7 +306,8 @@ export const subjectTopicCatalog = {
     "Operations research and optimization: decision models, linear programming, and resource allocation",
     "Quality and process improvement: variation, statistical quality concepts, lean systems, and continuous improvement",
     "Production and supply chain systems: forecasting, inventory, scheduling, logistics, and performance measurement",
-    "Facility planning and systems engineering: process flow, layout, capacity, line balancing, simulation, and operational risk"
+    "Facility planning and systems engineering: process flow, layout, capacity, line balancing, simulation, and operational risk",
+    "Reliability engineering and decision analytics: failure distributions, maintainability, availability, risk-based maintenance, and data-driven decisions"
   ],
   "Introduction to Civil Engineering": [
     "Civil engineering profession and public responsibility: disciplines, licensure context, ethics, and project roles",
@@ -306,7 +315,8 @@ export const subjectTopicCatalog = {
     "Engineering design and project delivery: requirements, alternatives, calculations, drawings, specifications, and verification",
     "Construction materials and methods: concrete, steel, masonry, earthworks, equipment, and quality control",
     "Public safety, resilience, and sustainability: codes, hazards, climate adaptation, asset life cycle, and community impacts",
-    "Structural and infrastructure behavior: load paths, serviceability, durability, geotechnical interaction, and preliminary design checks"
+    "Structural and infrastructure behavior: load paths, serviceability, durability, geotechnical interaction, and preliminary design checks",
+    "Civil infrastructure inspection and asset management: condition assessment, deterioration mechanisms, maintenance prioritization, lifecycle cost, and rehabilitation planning"
   ],
   "Purposive Communication": [
     "Principles of effective technical communication",
