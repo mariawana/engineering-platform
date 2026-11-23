@@ -118,5 +118,14 @@ export const lessonBlueprint = {
   ]
 };
 
+// Show engineering, technical foundation, and professional-practice subjects
+// in the Engineering Hub course navigator. General-education, fitness, and
+// national-service requirements remain outside the engineering subject list.
+const isEngineeringCourseSubject = (subject) => {
+  const code = String(subject).split(" — ")[0].trim().toUpperCase();
+  return !/^(GE(?:\s|$)|NSTP(?:\s|$)|PATHFIT(?:\s|$)|JEEP(?:\s|$))/.test(code);
+};
+
 export const getEngineeringSubjects = (field, year, semester) =>
-  engineeringCurricula[field]?.years?.[year]?.[semester] ?? [];
+  (engineeringCurricula[field]?.years?.[year]?.[semester] ?? [])
+    .filter(isEngineeringCourseSubject);
