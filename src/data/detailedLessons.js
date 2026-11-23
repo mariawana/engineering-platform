@@ -3,39 +3,39 @@
 
 export const subjectTopicCatalog = {
   "GEOE 111 — General Surveying 1": [
-    "Surveying principles, units, and measurement fundamentals",
-    "Distance measurement, taping, and field corrections",
-    "Direction, bearings, azimuths, and angle measurement",
-    "Leveling fundamentals and introductory field procedures",
-    "Survey field notes, precision, accuracy, and error sources"
+    "Surveying fundamentals: purpose, scope, principles, and field workflow",
+    "Linear measurement: tapes, EDM instruments, calibration, and field corrections",
+    "Horizontal direction measurement: bearings, azimuths, and angle conventions",
+    "Basic leveling: benchmarks, backsights, foresights, and elevation differences",
+    "Survey observations and records: field books, precision, accuracy, and error control"
   ],
   "GEOE 112 — Introduction to the Laws on Private and Public Land": [
-    "Foundations of land ownership and land classification in the Philippines",
-    "Public domain, patrimonial property, and private land",
-    "Land titles, deeds, registration, and cadastral records",
-    "Land surveying practice, boundary evidence, and legal descriptions",
-    "Professional duties, ethics, and responsible handling of land records"
+    "Philippine land administration: legal foundations, agencies, and land classification",
+    "Land of the public domain: forest, agricultural, mineral, and national-park classifications",
+    "Private land and patrimonial property: ownership, acquisition, and limits",
+    "Land registration and titling: deeds, certificates of title, cadastral records, and evidence",
+    "Boundary and land-record practice: legal descriptions, survey evidence, and professional duties"
   ],
   "GEOE 113 — General Surveying 2": [
-    "Differential leveling, profiles, and cross-sections",
-    "Traverse surveying, angular observations, and linear closure",
-    "Coordinate computation, bearings, azimuths, and parcel areas",
-    "Topographic surveying and contour representation",
-    "Survey computations, field adjustments, and quality control"
+    "Differential leveling: procedures, booking, arithmetic checks, and elevation transfer",
+    "Profile and cross-section leveling: ground representation for engineering projects",
+    "Traverse surveying: angle observation, distance measurement, and traverse closure",
+    "Coordinate computation: bearings, azimuths, latitudes, departures, and parcel area",
+    "Topographic fieldwork and computation: contours, adjustments, and survey quality assurance"
   ],
   "GEOE 114 — Cartography": [
-    "Cartographic communication, map purpose, and map design",
-    "Map scales, coordinate grids, projections, and reference systems",
-    "Symbolization, visual hierarchy, labels, and map generalization",
-    "Topographic and thematic map compilation",
-    "Digital cartography, map accuracy, and quality assessment"
+    "Cartographic purpose and communication: map users, scale, content, and design decisions",
+    "Map reference frameworks: coordinate systems, datums, grids, and map projections",
+    "Cartographic representation: symbols, color, visual hierarchy, and typography",
+    "Map compilation and generalization: topographic, cadastral, and thematic mapping",
+    "Digital cartography and map quality: data accuracy, metadata, layout, and publication"
   ],
   "GEOE 115 — Principles of Geology": [
-    "Earth materials: minerals, rock-forming minerals, and mineral identification",
-    "Igneous, sedimentary, and metamorphic rocks and the rock cycle",
-    "Geologic time, stratigraphy, and interpretation of geologic history",
-    "Structural geology: folds, faults, joints, and rock deformation",
-    "Geologic maps, landforms, and engineering applications of geology"
+    "Minerals and mineral identification: physical properties, composition, and field recognition",
+    "Igneous, sedimentary, and metamorphic rocks: origins, textures, classification, and the rock cycle",
+    "Geologic time and stratigraphy: relative dating, geologic succession, and Earth history",
+    "Structural geology: stress, strain, folds, faults, joints, and rock deformation",
+    "Geologic maps and terrain interpretation: landforms, site conditions, and engineering relevance"
   ],
   "GEOE 126 — Geodetic Engineering Laws, Obligations, Contracts and Ethics": [
     "Philippine legal framework for geodetic engineering and professional regulation",
@@ -45,39 +45,39 @@ export const subjectTopicCatalog = {
     "Professional ethics, conflicts of interest, public welfare, and responsible practice"
   ],
   "GEOE 121 — Engineering Surveys": [
-    "Engineering survey control and project specifications",
-    "Route, profile, and cross-section surveys",
-    "Construction layout, setting-out, and as-built surveys",
-    "Earthwork quantity surveys and grade control",
-    "Deformation monitoring, tolerances, and survey reporting"
+    "Engineering survey planning: control networks, specifications, tolerances, and project datums",
+    "Route surveys: alignment, longitudinal profiles, cross-sections, and corridor mapping",
+    "Construction surveying: control transfer, setting-out, grade staking, and as-built verification",
+    "Earthwork surveys: spot levels, sections, cut-and-fill computation, and quantity checks",
+    "Deformation and monitoring surveys: movement detection, uncertainty, reporting, and quality control"
   ],
   "GEOE 122 — Geometric Geodesy": [
-    "Earth geometry, ellipsoids, and geodetic reference surfaces",
-    "Geodetic latitude, longitude, azimuth, and ellipsoidal distance",
-    "Geodetic coordinate systems and datum transformations",
-    "Geodesic problems and computational methods",
-    "Geometric geodesy applications in national and project control"
+    "Earth models and reference surfaces: sphere, ellipsoid, geoid, and geodetic datum concepts",
+    "Geodetic coordinates: latitude, longitude, ellipsoidal height, and coordinate conventions",
+    "Ellipsoidal geometry: curvature, radii, surface distance, and azimuth relationships",
+    "Geodetic reference frames and transformations: datum realization, epochs, and coordinate changes",
+    "Geodesic computation: direct and inverse problems, algorithms, and practical applications"
   ],
   "GEOE 123 — Theory of Errors and Adjustments": [
-    "Measurement errors, uncertainty, precision, and accuracy",
-    "Probability, random variables, and statistical foundations",
-    "Least-squares principles and observation models",
-    "Adjustment of direct, indirect, and conditional observations",
-    "Residual analysis, precision estimates, and network reliability"
+    "Observation quality: blunders, systematic effects, random errors, precision, and accuracy",
+    "Probability and statistics for surveying: distributions, expectation, variance, and covariance",
+    "Observation models and least squares: functional models, stochastic models, and weighted estimates",
+    "Adjustment methods: direct observations, indirect observations, and condition equations",
+    "Residual and reliability analysis: standard deviations, outliers, error propagation, and network checks"
   ],
   "GEOE 124 — Hydrographic Surveying": [
-    "Hydrographic surveying purpose, standards, and planning",
-    "Water-level datums, tides, and vertical referencing",
-    "Depth measurement, sound velocity, and sonar principles",
-    "Positioning, sounding lines, and bathymetric data processing",
-    "Hydrographic charting, uncertainty, and survey deliverables"
+    "Hydrographic survey design: purpose, standards, coverage, equipment, and field planning",
+    "Water-level reference: tides, gauges, chart datum, vertical datums, and reductions",
+    "Depth measurement systems: echo sounding, transducers, sound velocity, and calibration",
+    "Hydrographic positioning and acquisition: GNSS, vessel motion, line planning, and soundings",
+    "Bathymetric processing and deliverables: uncertainty, surfaces, charting, and quality assessment"
   ],
   "GEOE 125 — Physical Geodesy": [
-    "Gravity field, gravitational potential, and equipotential surfaces",
-    "Earth's gravity field and normal gravity",
-    "Geoid, quasigeoid, and height systems",
-    "Gravity observations, reductions, and anomalies",
-    "Physical geodesy applications in vertical reference systems"
+    "Earth's gravity field: gravitational attraction, potential, and equipotential surfaces",
+    "Normal gravity and reference ellipsoid: theoretical field and gravity variation",
+    "Geoid and height systems: orthometric height, ellipsoidal height, and height anomalies",
+    "Gravity observations and reductions: instruments, corrections, disturbances, and anomalies",
+    "Physical geodesy applications: vertical datums, geoid models, and height-system realization"
   ],
   "GEOE 127 — Satellite Geodesy": [
     "Satellite positioning concepts and observation models",
