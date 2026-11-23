@@ -1,12 +1,23 @@
 import { useMemo, useState } from 'react'
-import { Activity, Calculator, Info } from 'lucide-react'
+import { Activity, Calculator, Info, Download } from 'lucide-react'
 
-function buildSeries(kind, load, span, position = span / 2, samples = 40) {
+function buildSeries(solved, samples = 100) {
+  const { kind, load, span, position, loads = [] } = solved
   if (kind === 'Point load') {
     const a = position, b = span - a, RA = load * b / span, RB = load * a / span
     const left = Array.from({ length: samples + 1 }, (_, i) => { const x = a * i / samples; return { x, shear: RA, moment: RA * x } })
     const right = Array.from({ length: samples + 1 }, (_, i) => { const x = a + b * i / samples; return { x, shear: -RB, moment: RB * (span - x) } })
     return [...left, ...right]
+  }
+  if (kind === 'Multiple point loads') {
+    const total = loads.reduce((s, p) => s + p.P, 0)
+    const RA = loads.reduce((s, p) => s + p.P * (span - p.a) / span, 0)
+    return Array.from({ length: samples + 1 }, (_, i) => {
+      const x = span * i / samples
+      const shear = RA - loads.reduce((s, p) => s + (x >= p.a ? p.P : 0), 0)
+      const moment = RA * x - loads.reduce((s, p) => s + (x >= p.a ? p.P * (x - p.a) : 0), 0)
+      return { x, shear, moment }
+    })
   }
   return Array.from({ length: samples + 1 }, (_, i) => { const x = span * i / samples; return { x, shear: load * (span / 2 - x), moment: load * x * (span - x) / 2 } })
 }
@@ -32,51 +43,71 @@ export default function BeamAnalysis() {
   const [position, setPosition] = useState('3')
   const [load, setLoad] = useState('20')
   const [span, setSpan] = useState('6')
+  const [loadRows, setLoadRows] = useState('20, 2\n15, 4.5')
   const [elasticity, setElasticity] = useState('200')
   const [inertia, setInertia] = useState('8000')
   const [error, setError] = useState('')
   const [solved, setSolved] = useState(null)
-  const result = useMemo(() => {
-    if (!solved) return null
-    return buildSeries(solved.kind, solved.load, solved.span, solved.position)
-  }, [solved])
+  const result = useMemo(() => solved ? buildSeries(solved) : null, [solved])
   function solve() {
     setError(''); setSolved(null)
     const P = Number(load), L = Number(span), E = Number(elasticity), I = Number(inertia), a = Number(position)
-    if (![P,L,E,I,a].every(Number.isFinite) || P <= 0 || L <= 0 || E <= 0 || I <= 0 || (kind==='Point load' && (a<=0 || a>=L))) {
-      setError('Enter positive finite values for load, span, elastic modulus and second moment of area.')
+    if (![P,L,E,I,a].every(Number.isFinite) || L <= 0 || E <= 0 || I <= 0 || (kind !== 'Multiple point loads' && P <= 0) || (kind==='Point load' && (a<=0 || a>=L))) {
+      setError('Enter positive finite values for load, span, elastic modulus and second moment of area. A point load must be between the supports.')
+      return
+    }
+    if (kind === 'Multiple point loads') {
+      let loads
+      try {
+        loads = loadRows.trim().split(/\n+/).map((line,i) => {
+          const parts = line.split(/[,;\s]+/).filter(Boolean).map(Number)
+          if (parts.length !== 2 || !parts.every(Number.isFinite) || parts[0] <= 0 || parts[1] <= 0 || parts[1] >= L) throw new Error(`Load row ${i+1}: enter positive load (kN), position (m), and keep the position inside the span.`)
+          return { P: parts[0], a: parts[1] }
+        })
+        if (!loads.length) throw new Error('Enter at least one point load.')
+      } catch(e) { setError(e.message); return }
+      const RA = loads.reduce((s,p)=>s+p.P*(L-p.a)/L,0)
+      const RB = loads.reduce((s,p)=>s+p.P*p.a/L,0)
+      const points = buildSeries({kind,span:L,loads})
+      const peakShear = Math.max(...points.map(p=>Math.abs(p.shear)))
+      const peakMomentPoint = points.reduce((best,p)=>Math.abs(p.moment)>Math.abs(best.moment)?p:best,points[0])
+      setSolved({kind,load:0,span:L,loads,reactions:RA,rightReaction:RB,maxShear:peakShear,maxMoment:Math.abs(peakMomentPoint.moment),maxMomentAt:peakMomentPoint.x,deflectionMm:null})
       return
     }
     const reactions = kind === 'Point load' ? P*(L-a)/L : P*L/2
     const rightReaction = kind === 'Point load' ? P*a/L : reactions
     const maxShear = Math.max(reactions,rightReaction)
     const maxMoment = kind === 'Point load' ? P*a*(L-a)/L : P*L*L/8
-    // E is in GPa and I is in cm^4; EI = E × 10^9 × I × 10^-8 = 10EI N·m².
     const EI = E * I * 10
-    const deflectionM = kind === 'Point load'
-      ? (P*1000)*a*a*Math.pow(L-a,2)/(3*EI*L)
-      : (P*1000)*Math.pow(L,4)/(384*EI)
-    setSolved({ kind, load:P, span:L, position:a, reactions, rightReaction, maxShear, maxMoment, deflectionMm:deflectionM*1000 })
+    const deflectionM = kind === 'Point load' ? (P*1000)*a*a*Math.pow(L-a,2)/(3*EI*L) : (P*1000)*Math.pow(L,4)/(384*EI)
+    setSolved({kind,load:P,span:L,position:a,reactions,rightReaction,maxShear,maxMoment,deflectionMm:deflectionM*1000})
+  }
+  function exportCsv() {
+    if (!solved || !result) return
+    const rows = [['x_m','shear_kN','moment_kNm'], ...result.map(p=>[p.x,p.shear,p.moment])]
+    const blob = new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'})
+    const url = URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download='beam-analysis-results.csv';a.click();URL.revokeObjectURL(url)
   }
   return <section className="space-y-4">
-    <header><div className="flex items-center gap-2"><Activity className="text-cyan-300"/><h2 className="text-lg font-semibold text-white">Beam analysis and diagrams</h2></div><p className="mt-1 text-sm text-slate-400">Elastic, prismatic, simply supported beam models. Point loads may be positioned anywhere between the supports; diagrams use the actual load location.</p></header>
+    <header><div className="flex items-center gap-2"><Activity className="text-cyan-300"/><h2 className="text-lg font-semibold text-white">Beam analysis and diagrams</h2></div><p className="mt-1 text-sm text-slate-400">Elastic, prismatic, simply supported beam models with point loads, multiple point loads and full-span uniformly distributed loads.</p></header>
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <article className="space-y-3 rounded-2xl border border-white/10 bg-[#101827] p-5">
-        <label className="block text-xs text-slate-400">Load case<select value={kind} onChange={e=>{setKind(e.target.value);setSolved(null)}} className="field-input mt-1 w-full"><option>Point load</option><option>Full-span uniformly distributed load</option></select></label>
-        <label className="block text-xs text-slate-400">{kind==='Point load'?'Point load (kN)':'Uniform load (kN/m)'}<input type="number" min="0" step="any" value={load} onChange={e=>setLoad(e.target.value)} className="field-input mt-1 w-full"/></label>
+        <label className="block text-xs text-slate-400">Load case<select value={kind} onChange={e=>{setKind(e.target.value);setSolved(null)}} className="field-input mt-1 w-full"><option>Point load</option><option>Multiple point loads</option><option>Full-span uniformly distributed load</option></select></label>
+        {kind==='Multiple point loads' ? <label className="block text-xs text-slate-400">Loads — one per line: load (kN), position from left support (m)<textarea rows={4} value={loadRows} onChange={e=>setLoadRows(e.target.value)} className="field-input mt-1 w-full font-mono text-sm"/><span className="mt-1 block text-[11px] text-slate-500">Example: 20, 2 means 20 kN at 2 m from the left support.</span></label> : <label className="block text-xs text-slate-400">{kind==='Point load'?'Point load (kN)':'Uniform load (kN/m)'}<input type="number" min="0" step="any" value={load} onChange={e=>setLoad(e.target.value)} className="field-input mt-1 w-full"/></label>}
         {kind==='Point load'&&<label className="block text-xs text-slate-400">Point load distance from left support a (m)<input type="number" min="0" step="any" value={position} onChange={e=>setPosition(e.target.value)} className="field-input mt-1 w-full"/></label>}
         <label className="block text-xs text-slate-400">Span L (m)<input type="number" min="0" step="any" value={span} onChange={e=>setSpan(e.target.value)} className="field-input mt-1 w-full"/></label>
         <label className="block text-xs text-slate-400">Elastic modulus E (GPa)<input type="number" min="0" step="any" value={elasticity} onChange={e=>setElasticity(e.target.value)} className="field-input mt-1 w-full"/></label>
         <label className="block text-xs text-slate-400">Second moment of area I (cm⁴)<input type="number" min="0" step="any" value={inertia} onChange={e=>setInertia(e.target.value)} className="field-input mt-1 w-full"/></label>
         <button onClick={solve} className="flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 text-sm font-bold text-slate-950"><Calculator size={16}/> Analyze beam</button>
         {error&&<p role="alert" className="rounded-lg border border-red-400/20 bg-red-400/5 p-3 text-sm text-red-300">{error}</p>}
-        <div className="flex gap-2 rounded-lg border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-200"><Info size={16} className="shrink-0"/>Deflection assumes linear-elastic Euler–Bernoulli behavior, constant EI, small displacement and ideal simple supports. For an eccentric point load, the displayed deflection is at the load location, not necessarily the maximum along the span. Not a code design check.</div>
+        <div className="flex gap-2 rounded-lg border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-200"><Info size={16} className="shrink-0"/>Deflection assumes linear-elastic Euler–Bernoulli behavior, constant EI, small displacement and ideal simple supports. For multiple point loads, shear and moment diagrams are generated by superposition; deflection is not yet calculated for that combined case. Not a code design check.</div>
       </article>
       <div className="space-y-3">
         {solved ? <>
           <div className="grid grid-cols-2 gap-3">
-            {[['Left reaction',solved.reactions,'kN'],['Right reaction',solved.rightReaction,'kN'],['Maximum shear',solved.maxShear,'kN'],['Maximum moment',solved.maxMoment,'kN·m'],[solved.kind==='Point load'?'Deflection at load point':'Maximum deflection',solved.deflectionMm,'mm']].map(([label,value,unit])=><div key={label} className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-3"><p className="text-xs text-slate-400">{label}</p><p className="mt-1 text-lg font-bold text-white">{value.toLocaleString(undefined,{maximumFractionDigits:6})} <span className="text-xs text-cyan-200">{unit}</span></p></div>)}
+            {[['Left reaction',solved.reactions,'kN'],['Right reaction',solved.rightReaction,'kN'],['Maximum shear',solved.maxShear,'kN'],['Maximum moment',solved.maxMoment,'kN·m'],...(solved.deflectionMm===null?[]:[[ 'Peak moment location',solved.maxMomentAt,'m'],['Total applied load',solved.loads.reduce((s,p)=>s+p.P,0),'kN']]),...(solved.deflectionMm===null?[]:[[solved.kind==='Point load'?'Deflection at load point':'Maximum deflection',solved.deflectionMm,'mm']])].map(([label,value,unit])=><div key={label} className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-3"><p className="text-xs text-slate-400">{label}</p><p className="mt-1 text-lg font-bold text-white">{value.toLocaleString(undefined,{maximumFractionDigits:6})} <span className="text-xs text-cyan-200">{unit}</span></p></div>)}
           </div>
+          <div className="flex justify-end"><button onClick={exportCsv} className="flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-xs text-cyan-300 hover:bg-white/5"><Download size={14}/> Export diagram data (CSV)</button></div>
           <Diagram points={result} field="shear" label="Shear force diagram (SFD)" unit="kN"/>
           <Diagram points={result} field="moment" label="Bending moment diagram (BMD)" unit="kN·m"/>
         </> : <div className="flex min-h-56 items-center justify-center rounded-2xl border border-dashed border-white/10 p-6 text-center text-sm text-slate-500">Enter the beam properties and run the analysis to generate reactions, shear and moment diagrams, and an elastic deflection estimate.</div>}
