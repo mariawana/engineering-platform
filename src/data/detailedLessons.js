@@ -339,7 +339,8 @@ export const subjectTopicCatalog = {
     "Agricultural machinery and power: machine systems, traction, field capacity, energy use, and maintenance",
     "Postharvest and biosystems facilities: drying, storage, processing, ventilation, and facility planning",
     "Environmental and precision agriculture: sensors, automation, resource efficiency, safety, and sustainable design",
-    "Engineering analysis of agricultural systems: hydraulic power, pump selection, machinery sizing, energy audits, and field-performance calculations"
+    "Engineering analysis of agricultural systems: hydraulic power, pump selection, machinery sizing, energy audits, and field-performance calculations",
+    "Agricultural water management and irrigation system design: crop water requirements, conveyance efficiency, scheduling, drainage design, and water-use assessment"
   ],
   "Introduction to Aerospace Engineering": [
     "Aerospace engineering foundations: aeronautical and astronautical systems, missions, constraints, and safety",
@@ -347,7 +348,8 @@ export const subjectTopicCatalog = {
     "Flight mechanics and propulsion: equations of motion, performance, engines, and propulsion-system comparison",
     "Structures and materials: airframe loads, fatigue, lightweight materials, and structural integrity",
     "Space systems and operations: orbital concepts, spacecraft subsystems, mission design, and systems integration",
-    "Aircraft performance and stability analysis: atmosphere models, lift-to-drag ratio, weight balance, trim, control response, and flight-envelope limits"
+    "Aircraft performance and stability analysis: atmosphere models, lift-to-drag ratio, weight balance, trim, control response, and flight-envelope limits",
+    "Aerospace systems testing and certification principles: ground and flight testing, instrumentation, verification evidence, airworthiness, and configuration control"
   ],
   "Introduction to Biomedical Engineering": [
     "Biomedical engineering foundations: healthcare needs, engineering design, ethics, and interdisciplinary practice",
@@ -355,7 +357,8 @@ export const subjectTopicCatalog = {
     "Biomedical instrumentation: sensors, signal acquisition, physiological signals, and measurement reliability",
     "Biomaterials and medical devices: material compatibility, implants, device design, and risk management",
     "Medical imaging and rehabilitation technologies: imaging principles, assistive systems, validation, and safety",
-    "Clinical engineering and device lifecycle: needs assessment, design controls, verification, validation, maintenance, usability, and patient safety"
+    "Clinical engineering and device lifecycle: needs assessment, design controls, verification, validation, maintenance, usability, and patient safety",
+    "Biomedical signal processing and clinical data interpretation: filtering, sampling, artifact removal, feature extraction, and limits of diagnostic measurements"
   ],
   "Introduction to Environmental Engineering": [
     "Environmental engineering foundations: ecosystems, environmental media, sustainability, and public health",
@@ -363,7 +366,8 @@ export const subjectTopicCatalog = {
     "Wastewater and sanitation systems: collection, treatment, discharge, reuse, and sludge management",
     "Air pollution and solid waste: emission sources, control technologies, waste minimization, and disposal",
     "Environmental assessment and regulation: monitoring, impact assessment, risk, compliance, and resilient design",
-    "Environmental systems design and quantitative analysis: mass balances, contaminant fate and transport, treatment selection, monitoring data, and performance evaluation"
+    "Environmental systems design and quantitative analysis: mass balances, contaminant fate and transport, treatment selection, monitoring data, and performance evaluation",
+    "Environmental monitoring and pollution control design: sampling plans, sensor selection, emissions measurement, treatment efficiency, and regulatory reporting"
   ],
   "Introduction to Geological Engineering": [
     "Geological engineering foundations: earth materials, geologic processes, and engineering decision-making",
@@ -371,7 +375,8 @@ export const subjectTopicCatalog = {
     "Structural geology and geomorphology: folds, faults, landforms, and interpretation of geologic maps",
     "Site investigation and geohazards: field mapping, subsurface exploration, landslides, earthquakes, and slope stability",
     "Engineering applications: foundations, tunnels, dams, excavations, and geological risk mitigation",
-    "Rock mechanics and geotechnical characterization: discontinuity surveys, rock mass classification, laboratory testing, groundwater interaction, and design parameters"
+    "Rock mechanics and geotechnical characterization: discontinuity surveys, rock mass classification, laboratory testing, groundwater interaction, and design parameters",
+    "Geological hazard assessment and mitigation design: landslide mechanisms, seismic site effects, risk mapping, monitoring systems, and mitigation alternatives"
   ],
   "Introduction to Marine Engineering": [
     "Marine engineering profession: vessel systems, operational environments, responsibilities, and regulatory context",
@@ -379,7 +384,8 @@ export const subjectTopicCatalog = {
     "Shipboard auxiliary systems: pumps, compressors, cooling, lubrication, fuel, steering, and electrical services",
     "Marine structures and fluid systems: hull fundamentals, hydrostatics, stability concepts, and resistance",
     "Marine safety and environmental protection: fire response, pollution prevention, maintenance, and emergency systems",
-    "Marine machinery operation and condition monitoring: engine performance, vibration, thermal trends, lubrication analysis, and planned maintenance"
+    "Marine machinery operation and condition monitoring: engine performance, vibration, thermal trends, lubrication analysis, and planned maintenance",
+    "Ship stability, resistance, and propulsion performance: hydrostatic curves, loading conditions, propeller characteristics, fuel efficiency, and sea-trial interpretation"
   ],
   "Introduction to Mining Engineering": [
     "Mining engineering foundations: mineral resources, mining life cycle, professional roles, and responsible extraction",
@@ -387,7 +393,8 @@ export const subjectTopicCatalog = {
     "Surface mining systems: benches, haulage, equipment selection, production planning, and slope considerations",
     "Underground mining systems: access, development, stoping methods, ground support, and ventilation",
     "Mine safety and environmental management: risk control, water, tailings, rehabilitation, and closure planning",
-    "Mine planning and production optimization: pit limits, cut-off grade, equipment productivity, haulage cycles, and economic trade-offs"
+    "Mine planning and production optimization: pit limits, cut-off grade, equipment productivity, haulage cycles, and economic trade-offs",
+    "Mine ventilation and occupational exposure control: airflow networks, contaminant dilution, heat stress, dust monitoring, and ventilation planning"
   ],
   "Introduction to Metallurgical Engineering": [
     "Metallurgical engineering foundations: metals, ores, process routes, and structure-property-performance relationships",
@@ -395,7 +402,8 @@ export const subjectTopicCatalog = {
     "Pyrometallurgy and hydrometallurgy: thermal processing, leaching, solution purification, and metal recovery",
     "Physical metallurgy: phase diagrams, solidification, heat treatment, and microstructure control",
     "Materials performance and sustainability: corrosion, failure, recycling, process safety, and quality assurance",
-    "Metallurgical process control and plant evaluation: mass balances, recovery, grade, process sampling, instrumentation, and operational troubleshooting"
+    "Metallurgical process control and plant evaluation: mass balances, recovery, grade, process sampling, instrumentation, and operational troubleshooting",
+    "Mechanical processing and metal forming design: rolling, forging, extrusion, forming limits, process defects, and microstructure-property effects"
   ],
   "Introduction to Sanitary Engineering": [
     "Sanitary engineering foundations: public health, environmental sanitation, and engineering service systems",
@@ -403,7 +411,8 @@ export const subjectTopicCatalog = {
     "Water quality and treatment processes: physical, chemical, and biological treatment principles",
     "Sanitation and wastewater engineering: collection networks, treatment units, effluent, and sludge management",
     "Solid waste and public health protection: collection, resource recovery, disposal, monitoring, and risk control",
-    "Hydraulic design of water and wastewater networks: demand patterns, pipe sizing, pumping, sewer gradients, transient considerations, and network operation"
+    "Hydraulic design of water and wastewater networks: demand patterns, pipe sizing, pumping, sewer gradients, transient considerations, and network operation",
+    "Wastewater process selection and treatment plant performance: organic loading, biological kinetics, nutrient removal, disinfection, and effluent compliance"
   ],
   "Introduction to Petroleum Engineering": [
     "Petroleum engineering foundations: petroleum systems, reservoirs, energy resources, and project life cycle",
@@ -411,7 +420,8 @@ export const subjectTopicCatalog = {
     "Drilling engineering fundamentals: well planning, drilling systems, casing, cementing, and well control",
     "Production engineering: completion design, artificial lift, flow assurance, and production optimization",
     "Reservoir management and responsible operations: recovery methods, uncertainty, safety, and environmental stewardship",
-    "Well testing and production data analysis: pressure-transient behavior, deliverability, decline curves, nodal analysis, and uncertainty"
+    "Well testing and production data analysis: pressure-transient behavior, deliverability, decline curves, nodal analysis, and uncertainty",
+    "Drilling hazards and well integrity management: kick indicators, barrier philosophy, casing design, cement evaluation, and well abandonment"
   ],
   "Introduction to Materials Engineering": [
     "Materials engineering foundations: material classes, engineering requirements, and selection methodology",
