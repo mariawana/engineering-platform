@@ -101,28 +101,32 @@ export const subjectTopicCatalog = {
     "Network adjustment and delivery: quality assessment, coordinate publication, metadata, and reporting"
   ],
   "Circuit Theory 1": [
-    "Electrical quantities and circuit laws",
-    "Series, parallel, and resistive networks",
-    "Network theorems and equivalent circuits",
-    "Capacitors, inductors, and first-order transients"
+    "Electrical circuit models and quantities: charge, current, voltage, power, energy, references, and sign conventions",
+    "Resistive DC networks: series-parallel reduction, voltage and current division, and measurement loading",
+    "Systematic network analysis: node-voltage method, mesh-current method, and dependent sources",
+    "Network theorems: superposition, source transformation, Thevenin, Norton, and maximum power transfer",
+    "Capacitance, inductance, and first-order transients: natural and forced response, time constants, and switching"
   ],
   "Digital Logic Design": [
-    "Binary arithmetic and Boolean algebra",
-    "Logic simplification and combinational circuits",
-    "Sequential circuits and state machines",
-    "Programmable logic and hardware verification"
+    "Digital number systems and codes: binary, octal, hexadecimal, signed representation, and arithmetic",
+    "Boolean algebra and logic minimization: identities, canonical forms, Karnaugh maps, and hazards",
+    "Combinational logic design: arithmetic circuits, comparators, encoders, decoders, multiplexers, and timing",
+    "Sequential logic design: latches, flip-flops, registers, counters, and finite-state machines",
+    "Programmable logic and verification: HDL concepts, simulation, timing constraints, and hardware testing"
   ],
   "Computer Organization": [
-    "Computer systems and data representation",
-    "Processor datapath and instruction execution",
-    "Memory hierarchy and caching",
-    "Input/output and system performance"
+    "Computer system foundations: abstraction layers, data representation, instruction formats, and performance measures",
+    "Processor datapath and control: arithmetic logic unit, registers, buses, instruction cycles, and control signals",
+    "Instruction set architecture: addressing modes, assembly-level operations, procedures, and interrupts",
+    "Memory organization: SRAM, DRAM, cache mapping, virtual memory, and memory hierarchy performance",
+    "Input/output and system performance: buses, peripherals, storage, pipelining, hazards, and benchmarking"
   ],
   "Material and Energy Balances": [
-    "Process diagrams and material balances",
-    "Reactive balances and recycle",
-    "Energy balances and thermochemical data",
-    "Psychrometrics and combustion calculations"
+    "Process analysis foundations: process-flow diagrams, system boundaries, basis selection, units, and stream variables",
+    "Nonreactive material balances: conservation equations, multiple-unit processes, mixing, splitting, and recycle",
+    "Reactive material balances: stoichiometry, limiting reactants, conversion, yield, selectivity, and combustion",
+    "Energy balances: enthalpy, heat capacity, phase change, reaction heat, and thermochemical reference states",
+    "Integrated process calculations: combined mass-energy balances, psychrometrics, and consistency checks"
   ],
   "Operations Research 1": [
     "Operations research foundations: decision problems, model formulation, assumptions, and validation",
@@ -139,10 +143,11 @@ export const subjectTopicCatalog = {
     "Friction and structural applications: dry friction, trusses, frames, machines, and engineering checks"
   ],
   "Fundamentals of Surveying": [
-    "Surveying principles, distance, and direction",
-    "Leveling and elevation control",
-    "Traverses, coordinates, and adjustment",
-    "Topographic surveying and construction setting-out"
+    "Surveying principles and reference systems: datums, control networks, units, precision, and accuracy",
+    "Distance and direction measurement: taping, electronic distance measurement, bearings, azimuths, and angles",
+    "Leveling and elevation control: instruments, benchmark transfer, differential leveling, and closure checks",
+    "Traversing and coordinate computation: open and closed traverses, latitude-departure, and adjustment basics",
+    "Topographic and construction surveys: detail collection, contouring, setting-out, and field documentation"
   ],
   "Mechanics of Deformable Bodies": [
     "Stress and strain foundations: internal force, normal and shear stress, deformation, and sign conventions",
@@ -288,11 +293,41 @@ export const subjectTopicCatalog = {
     "Professional correspondence and teamwork"
   ],
   "Surveying Fundamentals": ["Surveying principles, reference systems, and measurement"],
-  "Introduction to Agricultural and Biosystems Engineering": ["Scope and systems of agricultural and biosystems engineering"],
-  "Introduction to Aerospace Engineering": ["Aircraft and spacecraft engineering systems"],
-  "Introduction to Biomedical Engineering": ["Biomedical engineering systems and design process"],
-  "Introduction to Environmental Engineering": ["Environmental systems, pollution pathways, and sustainability"],
-  "Introduction to Geological Engineering": ["Engineering geology, earth materials, and site interpretation"],
+  "Introduction to Agricultural and Biosystems Engineering": [
+    "Agricultural and biosystems engineering scope: farm systems, biological resources, and engineering responsibilities",
+    "Soil, water, and land systems: soil properties, irrigation, drainage, erosion control, and watershed considerations",
+    "Agricultural machinery and power: machine systems, traction, field capacity, energy use, and maintenance",
+    "Postharvest and biosystems facilities: drying, storage, processing, ventilation, and facility planning",
+    "Environmental and precision agriculture: sensors, automation, resource efficiency, safety, and sustainable design"
+  ],
+  "Introduction to Aerospace Engineering": [
+    "Aerospace engineering foundations: aeronautical and astronautical systems, missions, constraints, and safety",
+    "Aircraft configuration and aerodynamics: lift, drag, stability, control surfaces, and performance fundamentals",
+    "Flight mechanics and propulsion: equations of motion, performance, engines, and propulsion-system comparison",
+    "Structures and materials: airframe loads, fatigue, lightweight materials, and structural integrity",
+    "Space systems and operations: orbital concepts, spacecraft subsystems, mission design, and systems integration"
+  ],
+  "Introduction to Biomedical Engineering": [
+    "Biomedical engineering foundations: healthcare needs, engineering design, ethics, and interdisciplinary practice",
+    "Human physiology for engineers: major organ systems, biomechanics, and physiological measurement",
+    "Biomedical instrumentation: sensors, signal acquisition, physiological signals, and measurement reliability",
+    "Biomaterials and medical devices: material compatibility, implants, device design, and risk management",
+    "Medical imaging and rehabilitation technologies: imaging principles, assistive systems, validation, and safety"
+  ],
+  "Introduction to Environmental Engineering": [
+    "Environmental engineering foundations: ecosystems, environmental media, sustainability, and public health",
+    "Water quality and treatment: physical, chemical, and biological characteristics and treatment processes",
+    "Wastewater and sanitation systems: collection, treatment, discharge, reuse, and sludge management",
+    "Air pollution and solid waste: emission sources, control technologies, waste minimization, and disposal",
+    "Environmental assessment and regulation: monitoring, impact assessment, risk, compliance, and resilient design"
+  ],
+  "Introduction to Geological Engineering": [
+    "Geological engineering foundations: earth materials, geologic processes, and engineering decision-making",
+    "Minerals, rocks, and soil formation: identification, weathering, discontinuities, and engineering properties",
+    "Structural geology and geomorphology: folds, faults, landforms, and interpretation of geologic maps",
+    "Site investigation and geohazards: field mapping, subsurface exploration, landslides, earthquakes, and slope stability",
+    "Engineering applications: foundations, tunnels, dams, excavations, and geological risk mitigation"
+  ],
   "Introduction to Marine Engineering": ["Marine systems, propulsion, and shipboard engineering"],
   "Introduction to Mining Engineering": ["Mine systems, resources, and engineering responsibilities"],
   "Introduction to Metallurgical Engineering": ["Metallurgical systems and materials processing"],
