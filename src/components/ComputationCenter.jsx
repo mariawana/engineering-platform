@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Activity, Calculator, ChevronDown, FlaskConical, Gauge, Grid3X3, Ruler, Sigma, Zap } from 'lucide-react'
+import NumericalMethodsSuite from './NumericalMethodsSuite'
 
 const groups = [
   { name: 'Civil & Structural', tools: [
