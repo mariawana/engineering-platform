@@ -226,49 +226,56 @@ export const subjectTopicCatalog = {
     "Mechanical design process: requirements, constraints, concept generation, analysis, prototyping, and verification",
     "Engineering materials and manufacturing: material properties, selection, processes, tolerances, and quality",
     "Thermodynamics and energy conversion: energy forms, cycles, efficiency, and practical systems",
-    "Fluid mechanics and heat transfer: fluid behavior, flow systems, conduction, convection, and radiation"
+    "Fluid mechanics and heat transfer: fluid behavior, flow systems, conduction, convection, and radiation",
+    "Machine elements and system design: shafts, bearings, gears, fasteners, load paths, design factors, and failure prevention"
   ],
   "Introduction to Electrical Engineering": [
     "Electrical engineering foundations: charge, current, voltage, power, energy, and circuit models",
     "DC circuit analysis: Ohm's law, Kirchhoff's laws, series-parallel networks, and equivalent circuits",
     "AC circuit fundamentals: sinusoidal quantities, phasors, impedance, power factor, and electrical power",
     "Electrical installations and systems: generation, transmission, distribution, protection, and grounding",
-    "Electrical safety and professional practice: shock and arc hazards, safe work procedures, codes, and ethics"
+    "Electrical safety and professional practice: shock and arc hazards, safe work procedures, codes, and ethics",
+    "Electrical machines and power conversion: transformers, motors, generators, efficiency, equivalent circuits, and operating characteristics"
   ],
   "Introduction to Electronics Engineering": [
     "Electronics engineering foundations: electronic systems, signals, components, and semiconductor physics",
     "Semiconductor devices: diodes, bipolar junction transistors, field-effect transistors, and switching behavior",
     "Analog electronics: biasing, amplifier operation, frequency response, and feedback fundamentals",
     "Digital electronics: number systems, Boolean logic, combinational circuits, and sequential circuits",
-    "Electronic measurement and communications: instruments, signal integrity, modulation concepts, and system testing"
+    "Electronic measurement and communications: instruments, signal integrity, modulation concepts, and system testing",
+    "Electronic system design and reliability: power supplies, filters, oscillators, printed circuit boards, thermal management, and troubleshooting"
   ],
   "Introduction to Computer Engineering": [
     "Computer engineering foundations: hardware-software integration, computer systems, and digital representation",
     "Programming and algorithmic problem solving: data types, control structures, abstraction, and testing",
     "Computer architecture: processor organization, instruction execution, buses, memory hierarchy, and I/O",
     "Digital systems and embedded computing: logic devices, microcontrollers, sensors, and interfacing",
-    "Computer networks and systems integration: communication layers, protocols, cybersecurity basics, and reliability"
+    "Computer networks and systems integration: communication layers, protocols, cybersecurity basics, and reliability",
+    "Embedded system development: processor selection, firmware structure, real-time constraints, communication interfaces, debugging, and verification"
   ],
   "Introduction to Chemical Engineering": [
     "Chemical engineering profession: process industries, systems thinking, responsibilities, and design objectives",
     "Material and energy balances: process diagrams, basis selection, conservation laws, and recycle systems",
     "Chemical engineering thermodynamics: properties, phase behavior, energy changes, and equilibrium foundations",
     "Separation and reaction processes: mass transfer, distillation, absorption, reactors, and process fundamentals",
-    "Process safety and environmental responsibility: hazard identification, pollution prevention, and safe design"
+    "Process safety and environmental responsibility: hazard identification, pollution prevention, and safe design",
+    "Transport phenomena and unit operations: momentum, heat, and mass transfer, equipment functions, scale-up, and process limitations"
   ],
   "Introduction to Industrial Engineering": [
     "Industrial engineering foundations: systems thinking, productivity, value, and professional roles",
     "Work study and human factors: method study, time study, ergonomics, and workplace design",
     "Operations research and optimization: decision models, linear programming, and resource allocation",
     "Quality and process improvement: variation, statistical quality concepts, lean systems, and continuous improvement",
-    "Production and supply chain systems: forecasting, inventory, scheduling, logistics, and performance measurement"
+    "Production and supply chain systems: forecasting, inventory, scheduling, logistics, and performance measurement",
+    "Facility planning and systems engineering: process flow, layout, capacity, line balancing, simulation, and operational risk"
   ],
   "Introduction to Civil Engineering": [
     "Civil engineering profession and public responsibility: disciplines, licensure context, ethics, and project roles",
     "Built-environment systems: structural, geotechnical, transportation, water, construction, and environmental infrastructure",
     "Engineering design and project delivery: requirements, alternatives, calculations, drawings, specifications, and verification",
     "Construction materials and methods: concrete, steel, masonry, earthworks, equipment, and quality control",
-    "Public safety, resilience, and sustainability: codes, hazards, climate adaptation, asset life cycle, and community impacts"
+    "Public safety, resilience, and sustainability: codes, hazards, climate adaptation, asset life cycle, and community impacts",
+    "Structural and infrastructure behavior: load paths, serviceability, durability, geotechnical interaction, and preliminary design checks"
   ],
   "Purposive Communication": [
     "Principles of effective technical communication",
@@ -290,21 +297,24 @@ export const subjectTopicCatalog = {
     "Soil, water, and land systems: soil properties, irrigation, drainage, erosion control, and watershed considerations",
     "Agricultural machinery and power: machine systems, traction, field capacity, energy use, and maintenance",
     "Postharvest and biosystems facilities: drying, storage, processing, ventilation, and facility planning",
-    "Environmental and precision agriculture: sensors, automation, resource efficiency, safety, and sustainable design"
+    "Environmental and precision agriculture: sensors, automation, resource efficiency, safety, and sustainable design",
+    "Engineering analysis of agricultural systems: hydraulic power, pump selection, machinery sizing, energy audits, and field-performance calculations"
   ],
   "Introduction to Aerospace Engineering": [
     "Aerospace engineering foundations: aeronautical and astronautical systems, missions, constraints, and safety",
     "Aircraft configuration and aerodynamics: lift, drag, stability, control surfaces, and performance fundamentals",
     "Flight mechanics and propulsion: equations of motion, performance, engines, and propulsion-system comparison",
     "Structures and materials: airframe loads, fatigue, lightweight materials, and structural integrity",
-    "Space systems and operations: orbital concepts, spacecraft subsystems, mission design, and systems integration"
+    "Space systems and operations: orbital concepts, spacecraft subsystems, mission design, and systems integration",
+    "Aircraft performance and stability analysis: atmosphere models, lift-to-drag ratio, weight balance, trim, control response, and flight-envelope limits"
   ],
   "Introduction to Biomedical Engineering": [
     "Biomedical engineering foundations: healthcare needs, engineering design, ethics, and interdisciplinary practice",
     "Human physiology for engineers: major organ systems, biomechanics, and physiological measurement",
     "Biomedical instrumentation: sensors, signal acquisition, physiological signals, and measurement reliability",
     "Biomaterials and medical devices: material compatibility, implants, device design, and risk management",
-    "Medical imaging and rehabilitation technologies: imaging principles, assistive systems, validation, and safety"
+    "Medical imaging and rehabilitation technologies: imaging principles, assistive systems, validation, and safety",
+    "Clinical engineering and device lifecycle: needs assessment, design controls, verification, validation, maintenance, usability, and patient safety"
   ],
   "Introduction to Environmental Engineering": [
     "Environmental engineering foundations: ecosystems, environmental media, sustainability, and public health",
