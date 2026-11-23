@@ -8,7 +8,6 @@ import CELEPracticeBank from './components/CELEPracticeBank'
 import CELESourceLibrary from './components/CELESourceLibrary'
 import EngineeringFieldPracticeBank from './components/EngineeringFieldPracticeBank'
 import MathLab from './components/MathLab'
-import EngineeringProspectusWorkspace from './components/EngineeringProspectusWorkspace'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
 import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
 import { buildComprehensiveLesson } from './data/comprehensiveLessonEngine'
@@ -175,7 +174,6 @@ const navigation = [
   { name: 'StudyHub', icon: BookOpen, group: 'Learning' },
   { name: 'Math Lab', icon: PencilLine, group: 'Learning' },
   { name: 'Board Exam Resources', icon: ClipboardList, group: 'Learning' },
-  { name: 'Engineering Prospectus', icon: BookOpen, group: 'Learning' },
   { name: 'Civil Engineering Formula Library', icon: Calculator, group: 'Learning' },
   { name: 'CELE Source Library', icon: BookOpen, group: 'Learning' },
   { name: 'Board-exam Practice Bank', icon: ClipboardList, group: 'Learning' },
@@ -1284,6 +1282,25 @@ function StudyHubWorkspace() {
 
 
 const studyCurriculum = [
+  {
+    field: 'Geodetic Engineering',
+    icon: Ruler,
+    color: 'violet',
+    subjects: [
+      ['General Surveying', 'Fundamentals of land measurement, field procedures, instruments, and survey computations.', ['Surveying scope and principles', 'Linear measurement and taping', 'Compass surveying and bearings', 'Leveling and reduced levels', 'Traversing and coordinate calculations', 'Survey errors and precision']],
+      ['Cartography', 'Map design, representation, scale, symbols, and spatial communication.', ['Map types and purposes', 'Map scale and projections', 'Coordinate reference systems', 'Cartographic symbols and lettering', 'Map compilation and layout']],
+      ['Principles of Geology', 'Earth materials, geological structures, and processes relevant to surveying.', ['Minerals and rocks', 'Weathering and erosion', 'Geological structures', 'Geologic maps and interpretation']],
+      ['Engineering Surveys', 'Survey methods supporting engineering planning, construction, and monitoring.', ['Control surveys', 'Construction layout', 'Profile and cross-section surveys', 'As-built and deformation surveys']],
+      ['Geometric Geodesy', 'Mathematical representation of the Earth and geodetic reference systems.', ['Earth geometry and ellipsoids', 'Geodetic latitude and longitude', 'Datums and reference ellipsoids', 'Geodetic coordinate transformations']],
+      ['Theory of Errors and Adjustments', 'Measurement uncertainty, error propagation, and least-squares adjustment.', ['Types and sources of errors', 'Precision and accuracy', 'Error propagation', 'Weighted observations', 'Least-squares adjustment']],
+      ['Hydrographic Surveying', 'Surveying water bodies and mapping underwater topography.', ['Hydrographic survey planning', 'Sounding methods and equipment', 'Tide observations and reductions', 'Bathymetric data processing']],
+      ['Physical Geodesy', 'Earth gravity field, geoid, and physical reference surfaces.', ['Gravity and gravitational potential', 'Geoid and mean sea level', 'Gravity observations', 'Height systems']],
+      ['Geodetic Engineering Laws, Obligations, Contracts and Ethics', 'Professional responsibilities, legal practice, contracts, and ethical duties.', ['Professional regulation and scope', 'Land and property legal framework', 'Contracts and obligations', 'Professional ethics and liability']],
+      ['Satellite Geodesy', 'Satellite-based positioning and geodetic observation systems.', ['GNSS constellation fundamentals', 'Satellite orbits and signals', 'Positioning techniques', 'GNSS error sources and corrections']],
+      ['Geodetic Computations and Adjustments', 'Computational methods for geodetic coordinates and observations.', ['Coordinate computations', 'Traverse adjustment', 'Area computations', 'Network adjustment and reporting']],
+      ['Geodetic Surveying', 'Integrated geodetic field methods and precision survey practice.', ['Geodetic control networks', 'Horizontal and vertical control', 'Field observation procedures', 'Data reduction and quality assurance']]
+    ]
+  },
   {
     field: 'Civil Engineering',
     icon: Building2,
@@ -4785,7 +4802,6 @@ function App({ accountEmail, onSignOut }) {
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
           {active === 'Math Lab' && <MathLab supabase={supabase} userId={userId} />}
           {active === 'Board Exam Resources' && <EngineeringBoardResourcesWorkspace />}
-          {active === 'Engineering Prospectus' && <EngineeringProspectusWorkspace />}
           {active === 'Civil Engineering Formula Library' && <CELEFormulaLibrary />}
           {active === 'CELE Source Library' && <CELESourceLibrary />}
           {active === 'Board-exam Practice Bank' && <CELEPracticeBank />}
