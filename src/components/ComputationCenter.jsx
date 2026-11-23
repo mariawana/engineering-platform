@@ -177,7 +177,7 @@ export default function ComputationCenter() {
   }
   function integrate(){
     setError('');setIntegralResult(null)
-    try{const a=Number(intA),b=Number(intB),n=Number(intervals);if(![a,b,n].every(Number.isFinite)||!Number.isInteger(n)||n<2||n>100000)throw new Error('Use finite bounds and 2–100,000 intervals.');if(integrationMethod==='Simpson'&&n%2)throw new Error('Simpson’s 1/3 rule requires an even number of intervals.');const fn=x=>parseExpression(integrand,x),h=(b-a)/n;let sum=fn(a)+fn(b);for(let i=1;i<n;i++)sum+=(method==='Simpson'?(i%2?4:2):2)*fn(a+i*h);const value=integrationMethod==='Simpson'?sum*h/3:sum*h/2;if(!Number.isFinite(value))throw new Error('Integral is not finite.');setIntegralResult(value)}catch(e){setError(e.message)}
+    try{const a=Number(intA),b=Number(intB),n=Number(intervals);if(![a,b,n].every(Number.isFinite)||!Number.isInteger(n)||n<2||n>100000)throw new Error('Use finite bounds and 2–100,000 intervals.');if(integrationMethod==='Simpson'&&n%2)throw new Error('Simpson’s 1/3 rule requires an even number of intervals.');const fn=x=>parseExpression(integrand,x),h=(b-a)/n;let sum=fn(a)+fn(b);for(let i=1;i<n;i++)sum+=(integrationMethod==='Simpson'?(i%2?4:2):2)*fn(a+i*h);const value=integrationMethod==='Simpson'?sum*h/3:sum*h/2;if(!Number.isFinite(value))throw new Error('Integral is not finite.');setIntegralResult(value)}catch(e){setError(e.message)}
   }
   const nav=['Engineering Calculators','Numerical Methods','Unit Converter','Engineering Analysis']
   return <section className="space-y-5">
