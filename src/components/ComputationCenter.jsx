@@ -1,0 +1,201 @@
+import { useMemo, useState } from 'react'
+import { Activity, Calculator, ChevronDown, FlaskConical, Gauge, Grid3X3, Ruler, Sigma, Zap } from 'lucide-react'
+
+const groups = [
+  { name: 'Civil & Structural', tools: [
+    { name: 'Concrete volume', formula: 'V = L × B × H', fields: [['L','Length (m)',5],['B','Width (m)',3],['H','Thickness/depth (m)',0.2],['w','Waste allowance (%)',5]], calculate: v => ({value:v.L*v.B*v.H*(1+v.w/100),unit:'m³',steps:[`Gross volume = ${v.L} × ${v.B} × ${v.H} = ${v.L*v.B*v.H} m³`,`Including waste = gross × (1 + ${v.w}/100)`],note:'Geometric estimate only. Confirm dimensions, placement losses and project specifications.'}) },
+    { name: 'Normal stress', formula: 'σ = P / A', fields: [['P','Axial load (kN)',100],['A','Area (mm²)',5000]], calculate:v=>({value:v.P*1000/v.A,unit:'MPa',steps:[`Convert load: P = ${v.P} × 1000 = ${v.P*1000} N`,`σ = ${v.P*1000} / ${v.A} = ${v.P*1000/v.A} N/mm²`],note:'N/mm² is numerically equal to MPa. This is average direct stress, not a complete member design check.'}) },
+    { name: 'Simply supported beam · central point load', formula: 'RA = RB = P/2; Mmax = PL/4', fields: [['P','Central point load (kN)',20],['L','Span (m)',6]], calculate:v=>({value:v.P*v.L/4,unit:'kN·m maximum moment',steps:[`RA = RB = ${v.P}/2 = ${v.P/2} kN`,`Maximum moment at midspan = PL/4 = ${v.P} × ${v.L}/4`],note:`Support reactions are ${v.P/2} kN each. Ideal simply supported beam, single central point load, linear elastic behavior.`}) },
+    { name: 'Simply supported beam · full-span UDL', formula: 'RA = RB = wL/2; Mmax = wL²/8', fields: [['w','Uniform load (kN/m)',8],['L','Span (m)',6]], calculate:v=>({value:v.w*v.L**2/8,unit:'kN·m maximum moment',steps:[`Total load = wL = ${v.w*v.L} kN`,`Each reaction = wL/2 = ${v.w*v.L/2} kN`,`Maximum moment = wL²/8`],note:'Ideal simply supported beam with a uniform load over the full span.'}) },
+    { name: 'Soil bearing pressure', formula: 'q = P / (B × L)', fields: [['P','Vertical service load (kN)',500],['B','Footing width (m)',2],['L','Footing length (m)',2]], calculate:v=>({value:v.P/(v.B*v.L),unit:'kPa',steps:[`Footing area = ${v.B} × ${v.L} = ${v.B*v.L} m²`,`Average pressure = ${v.P} / ${v.B*v.L}`],note:'Average gross pressure only. Does not establish allowable bearing capacity, settlement, eccentricity or code compliance.'}) },
+    { name: 'Slope geometry', formula: 'θ = tan⁻¹(rise/run)', fields: [['rise','Vertical rise (m)',3],['run','Horizontal run (m)',10]], calculate:v=>({value:Math.atan(v.rise/v.run)*180/Math.PI,unit:'degrees',steps:[`Slope ratio = ${v.rise}/${v.run} = ${v.rise/v.run}`, 'Angle measured from horizontal using inverse tangent.'],note:'Geometric angle only; not a slope stability assessment.'}) },
+  ]},
+  { name: 'Geodetic & Surveying', tools: [
+    { name:'Coordinate distance',formula:'D = √[(E₂−E₁)² + (N₂−N₁)²]',fields:[['E1','Easting 1 (m)',0],['N1','Northing 1 (m)',0],['E2','Easting 2 (m)',100],['N2','Northing 2 (m)',100]],calculate:v=>({value:Math.hypot(v.E2-v.E1,v.N2-v.N1),unit:'m',steps:[`ΔE = ${v.E2-v.E1} m; ΔN = ${v.N2-v.N1} m`,'D = √(ΔE² + ΔN²)'],note:'Planar grid distance. Use an appropriate projected coordinate system and account for scale factors where required.'}) },
+    { name:'Azimuth from coordinates',formula:'Az = atan2(ΔE, ΔN)',fields:[['E1','Easting 1 (m)',0],['N1','Northing 1 (m)',0],['E2','Easting 2 (m)',100],['N2','Northing 2 (m)',100]],calculate:v=>({value:(Math.atan2(v.E2-v.E1,v.N2-v.N1)*180/Math.PI+360)%360,unit:'° clockwise from grid north',steps:[`ΔE = ${v.E2-v.E1}; ΔN = ${v.N2-v.N1}`,'Azimuth = atan2(ΔE, ΔN), normalized to 0°–360°.'],note:'Grid azimuth, not automatically a true or geodetic azimuth.'}) },
+    { name:'Leveling reduced level',formula:'RL₂ = RL₁ + BS − FS',fields:[['RL','Known reduced level (m)',100],['BS','Backsight (m)',1.5],['FS','Foresight (m)',1.2]],calculate:v=>({value:v.RL+v.BS-v.FS,unit:'m RL',steps:[`Height of instrument = RL₁ + BS = ${v.RL+v.BS} m`,`RL₂ = HI − FS = ${v.RL+v.BS} − ${v.FS}`],note:'One instrument setup only. Apply closing checks and appropriate misclosure distribution to a full leveling run.'}) },
+    { name:'Circular curve · tangent length',formula:'T = R tan(Δ/2)',fields:[['R','Curve radius (m)',150],['D','Intersection/central angle Δ (degrees)',30]],calculate:v=>({value:v.R*Math.tan(v.D*Math.PI/360),unit:'m',steps:[`Half angle = ${v.D/2}°`,'T = R tan(Δ/2)'],note:'Simple circular curve with equal tangents and angle in degrees.'}) },
+  ]},
+  { name:'Mechanical & Thermal',tools:[
+    {name:'Shaft power',formula:'P = 2πNT / 60',fields:[['N','Rotational speed (rpm)',1200],['T','Torque (N·m)',50]],calculate:v=>({value:2*Math.PI*v.N*v.T/60,unit:'W',steps:[`ω = 2πN/60 = ${2*Math.PI*v.N/60} rad/s`,'P = Tω'],note:'Mechanical power at the shaft; does not include drivetrain losses.'})},
+    {name:'Kinetic energy',formula:'KE = ½mv²',fields:[['m','Mass (kg)',10],['v','Speed (m/s)',5]],calculate:v=>({value:0.5*v.m*v.v**2,unit:'J',steps:[`KE = 0.5 × ${v.m} × ${v.v}²`],note:'Classical kinetic energy at speeds much lower than the speed of light.'})},
+    {name:'Sensible heat',formula:'Q = mcΔT',fields:[['m','Mass (kg)',5],['c','Specific heat (kJ/kg·K)',4.18],['dT','Temperature change (K)',20]],calculate:v=>({value:v.m*v.c*v.dT,unit:'kJ',steps:[`Q = ${v.m} × ${v.c} × ${v.dT}`],note:'Assumes constant specific heat and no phase change.'})},
+    {name:'Ideal gas state',formula:'P₂ = P₁T₂/T₁ at constant volume',fields:[['P1','Initial absolute pressure (kPa)',100],['T1','Initial temperature (K)',300],['T2','Final temperature (K)',350]],calculate:v=>({value:v.P1*v.T2/v.T1,unit:'kPa absolute',steps:[`P₂ = ${v.P1} × ${v.T2}/${v.T1}`],note:'Fixed mass and volume; temperatures must be absolute (kelvin). Real gases may deviate.'})},
+  ]},
+  {name:'Electrical & Electronics',tools:[
+    {name:'Ohm’s law · solve voltage',formula:'V = IR',fields:[['I','Current (A)',2],['R','Resistance (Ω)',12]],calculate:v=>({value:v.I*v.R,unit:'V',steps:[`V = ${v.I} × ${v.R}`],note:'Linear resistive element under stated operating conditions.'})},
+    {name:'Three-phase real power',formula:'P = √3 Vᴸ Iᴸ PF',fields:[['V','Line voltage (V)',400],['I','Line current (A)',10],['PF','Power factor (0–1)',0.9]],calculate:v=>({value:Math.sqrt(3)*v.V*v.I*v.PF,unit:'W',steps:[`P = √3 × ${v.V} × ${v.I} × ${v.PF}`],note:'Balanced three-phase system using RMS line quantities.'})},
+    {name:'RC time constant',formula:'τ = RC',fields:[['R','Resistance (kΩ)',10],['C','Capacitance (µF)',100]],calculate:v=>({value:v.R*v.C/1000,unit:'ms',steps:[`τ = (${v.R} × 1000 Ω)(${v.C} × 10⁻⁶ F)`],note:'First-order ideal RC circuit time constant.'})},
+    {name:'LED series resistor',formula:'R = (Vs − Vf) / I',fields:[['Vs','Supply voltage (V)',5],['Vf','LED forward voltage (V)',2],['I','Target current (mA)',20]],calculate:v=>({value:(v.Vs-v.Vf)/(v.I/1000),unit:'Ω minimum calculated',steps:[`R = (${v.Vs} − ${v.Vf}) / ${v.I/1000}`],note:'Select a suitable standard resistor at or above the calculated value and verify LED and resistor power ratings.'})},
+  ]},
+  {name:'Chemical & Process',tools:[
+    {name:'Molarity',formula:'M = n / V',fields:[['n','Solute amount (mol)',0.5],['V','Final solution volume (L)',2]],calculate:v=>({value:v.n/v.V,unit:'mol/L',steps:[`M = ${v.n} / ${v.V}`],note:'Use final solution volume, not solvent volume.'})},
+    {name:'Dilution',formula:'C₁V₁ = C₂V₂',fields:[['C1','Initial concentration',1000],['V1','Initial volume (mL)',100],['C2','Target concentration',100]],calculate:v=>({value:v.C1*v.V1/v.C2,unit:'mL final volume',steps:[`V₂ = C₁V₁/C₂ = ${v.C1} × ${v.V1}/${v.C2}`],note:'Assumes conserved solute and compatible concentration units.'})},
+    {name:'Ideal gas amount',formula:'n = PV / RT',fields:[['P','Absolute pressure (kPa)',101.325],['V','Volume (L)',24.465],['T','Temperature (K)',298.15]],calculate:v=>({value:v.P*v.V/(8.314462618*v.T),unit:'mol',steps:[`Convert volume: ${v.V} L = ${v.V/1000} m³`,'Use R = 8.314 kPa·L/(mol·K)'],note:'Ideal gas assumption; use absolute pressure and kelvin.'})},
+    {name:'Percent yield',formula:'% yield = actual / theoretical × 100',fields:[['actual','Actual product mass (g)',85],['theoretical','Theoretical product mass (g)',100]],calculate:v=>({value:v.actual/v.theoretical*100,unit:'%',steps:[`Yield = ${v.actual}/${v.theoretical} × 100`],note:'Actual and theoretical yields must use the same product basis and units.'})},
+  ]},
+  {name:'Industrial & Operations',tools:[
+    {name:'Takt time',formula:'Takt = available production time / demand',fields:[['time','Available time (min/shift)',450],['demand','Required units per shift',150]],calculate:v=>({value:v.time/v.demand,unit:'min/unit',steps:[`Takt = ${v.time}/${v.demand}`],note:'Available net production time should exclude planned breaks and downtime as defined by the operation.'})},
+    {name:'Break-even quantity',formula:'Q = Fixed cost / (Price − variable cost)',fields:[['fixed','Fixed cost (₱)',50000],['price','Selling price per unit (₱)',500],['variable','Variable cost per unit (₱)',300]],calculate:v=>({value:v.fixed/(v.price-v.variable),unit:'units',steps:[`Contribution per unit = ₱${v.price-v.variable}`,'Break-even quantity = fixed cost / contribution'],note:'Requires selling price greater than variable cost; result is theoretical units before whole-unit rounding.'})},
+    {name:'Economic order quantity',formula:'EOQ = √(2DS/H)',fields:[['D','Annual demand (units/year)',12000],['S','Order cost (₱/order)',250],['H','Annual holding cost (₱/unit/year)',20]],calculate:v=>({value:Math.sqrt(2*v.D*v.S/v.H),unit:'units/order',steps:[`EOQ = √(2 × ${v.D} × ${v.S} / ${v.H})`],note:'Basic EOQ assumptions: steady demand, fixed order and holding costs, and no quantity discounts or stockouts.'})},
+  ]},
+  {name:'Environmental, Water & Sanitary',tools:[
+    {name:'Volumetric flow',formula:'Q = A × v',fields:[['A','Flow area (m²)',0.08],['v','Mean velocity (m/s)',1.2]],calculate:v=>({value:v.A*v.v,unit:'m³/s',steps:[`Q = ${v.A} × ${v.v}`],note:'Mean velocity over the wetted flow area.'})},
+    {name:'Tank detention time',formula:'t = V / Q',fields:[['V','Effective tank volume (m³)',500],['Q','Flow rate (m³/h)',50]],calculate:v=>({value:v.V/v.Q,unit:'h',steps:[`t = ${v.V}/${v.Q}`],note:'Nominal hydraulic detention time; short-circuiting and effective volume can change actual performance.'})},
+    {name:'Pollutant removal efficiency',formula:'η = (Cin − Cout) / Cin × 100%',fields:[['Cin','Influent concentration (mg/L)',120],['Cout','Effluent concentration (mg/L)',20]],calculate:v=>({value:(v.Cin-v.Cout)/v.Cin*100,unit:'%',steps:[`η = (${v.Cin} − ${v.Cout})/${v.Cin} × 100`],note:'Requires comparable sampling and a positive influent concentration.'})},
+  ]},
+  {name:'Specialized Engineering',tools:[
+    {name:'Aerodynamic lift',formula:'L = ½ρV²SCᴸ',fields:[['rho','Air density (kg/m³)',1.225],['V','Air speed (m/s)',50],['S','Reference area (m²)',16],['CL','Lift coefficient',0.8]],calculate:v=>({value:0.5*v.rho*v.V**2*v.S*v.CL,unit:'N',steps:['L = 0.5ρV²SCᴸ'],note:'Steady incompressible-flow estimate using a supplied lift coefficient.'})},
+    {name:'Nyquist minimum sampling rate',formula:'fs ≥ 2fmax',fields:[['f','Highest signal frequency (Hz)',100]],calculate:v=>({value:2*v.f,unit:'samples/s minimum',steps:[`fs ≥ 2 × ${v.f}`],note:'Practical systems require anti-alias filtering and a suitable sampling margin.'})},
+    {name:'Mine ventilation airflow',formula:'Q = A × v',fields:[['A','Airway area (m²)',8],['v','Air velocity (m/s)',2.5]],calculate:v=>({value:v.A*v.v,unit:'m³/s',steps:[`Q = ${v.A} × ${v.v}`],note:'Cross-sectional average estimate; does not verify statutory ventilation requirements or contaminant limits.'})},
+    {name:'Metal recovery',formula:'R = (product mass × product grade)/(feed mass × feed grade) × 100%',fields:[['Mp','Product mass (kg)',80],['Gp','Product grade (%)',90],['Mf','Feed mass (kg)',200],['Gf','Feed grade (%)',40]],calculate:v=>({value:v.Mp*v.Gp/(v.Mf*v.Gf)*100,unit:'%',steps:['Use the same grade basis for feed and product.'],note:'Contained-metal recovery estimate; ensure consistent dry/wet mass basis.'})},
+    {name:'Hydrostatic pressure',formula:'p = ρgh',fields:[['rho','Fluid density (kg/m³)',1000],['g','Gravity (m/s²)',9.80665],['h','Fluid depth (m)',10]],calculate:v=>({value:v.rho*v.g*v.h/1000,unit:'kPa gauge',steps:[`p = ${v.rho} × ${v.g} × ${v.h}`,'Divide pascals by 1000 to obtain kPa.'],note:'Static gauge pressure for a uniform-density fluid.'})},
+    {name:'Thermal expansion',formula:'ΔL = αL₀ΔT',fields:[['alpha','Expansion coefficient (1/K)',0.000012],['L','Original length (m)',2],['dT','Temperature change (K)',80]],calculate:v=>({value:v.alpha*v.L*v.dT,unit:'m',steps:[`ΔL = ${v.alpha} × ${v.L} × ${v.dT}`],note:'Free linear expansion with constant coefficient and uniform temperature.'})},
+    {name:'Radioactive half-life',formula:'N = N₀(½)^(t/T½)',fields:[['N0','Initial quantity',1000],['t','Elapsed time',12],['T','Half-life (same time unit)',4]],calculate:v=>({value:v.N0*Math.pow(0.5,v.t/v.T),unit:'same as initial quantity',steps:[`Number of half-lives = ${v.t}/${v.T} = ${v.t/v.T}`],note:'Ideal exponential decay. Use consistent time units; educational calculation only.'})},
+  ]}
+]
+
+const unitGroups = {
+  Length:{m:1,km:1000,cm:0.01,mm:0.001,ft:0.3048,in:0.0254,mi:1609.344},
+  Area:{'m²':1,'km²':1e6,'cm²':1e-4,'mm²':1e-6,ha:10000,acre:4046.8564224,'ft²':0.09290304},
+  Volume:{'m³':1,L:0.001,mL:1e-6,'cm³':1e-6,'ft³':0.0283168466,gal:0.0037854118},
+  Mass:{kg:1,g:0.001,mg:1e-6,t:1000,lb:0.45359237},
+  Force:{N:1,kN:1000,MN:1e6,lbf:4.4482216153},
+  Pressure:{Pa:1,kPa:1000,MPa:1e6,GPa:1e9,bar:100000,psi:6894.757293,atm:101325},
+  Energy:{J:1,kJ:1000,MJ:1e6,Wh:3600,kWh:3600000,cal:4.184},
+  Power:{W:1,kW:1000,MW:1e6,hp:745.699872},
+  Time:{s:1,min:60,h:3600,day:86400},
+  Speed:{'m/s':1,'km/h':1/3.6,mph:0.44704},
+  Density:{'kg/m³':1,'g/cm³':1000,'g/mL':1000,'lb/ft³':16.018463},
+  Flow:{'m³/s':1,'m³/h':1/3600,'L/s':0.001,'L/min':1/60000,'L/h':1/3600000},
+  Angle:{rad:1,deg:Math.PI/180,gon:Math.PI/200}
+}
+function toBaseTemp(x,u){return u==='°C'?x+273.15:u==='°F'?(x-32)*5/9+273.15:x}
+function fromBaseTemp(x,u){return u==='°C'?x-273.15:u==='°F'?(x-273.15)*9/5+32:x}
+function parseExpression(source, xValue) {
+  const tokens = source.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[a-zA-Z]+|[()+\-*/^]/gi) || []
+  if (tokens.join('').toLowerCase() !== source.replace(/\s+/g,'').toLowerCase()) throw new Error('Use a supported expression with explicit multiplication, such as x^2 + 3*x - 4.')
+  let i=0
+  const peek=()=>tokens[i]
+  const take=()=>tokens[i++]
+  function primary(){
+    const t=take()
+    if(t===undefined) throw new Error('Incomplete expression.')
+    if(t==='+' ) return primary()
+    if(t==='-') return -primary()
+    if(t==='('){const v=expression();if(take()!==')')throw new Error('Missing closing parenthesis.');return v}
+    if(/^\d/.test(t)||/^\./.test(t)) return Number(t)
+    if(t.toLowerCase()==='x') return xValue
+    if(t.toLowerCase()==='pi') return Math.PI
+    if(t.toLowerCase()==='e') return Math.E
+    const fn={sin:Math.sin,cos:Math.cos,tan:Math.tan,sqrt:Math.sqrt,abs:Math.abs,exp:Math.exp,ln:Math.log,log:Math.log10}
+    const f=fn[t.toLowerCase()]
+    if(f){if(take()!=='(')throw new Error('Function must be followed by parentheses.');const v=expression();if(take()!==')')throw new Error('Missing function parenthesis.');return f(v)}
+    throw new Error('Unknown symbol: '+t)
+  }
+  function power(){let v=primary();if(peek()==='^'){take();v=v**power()}return v}
+  function term(){let v=power();while(peek()==='*'||peek()==='/'){const op=take(),r=power();v=op==='*'?v*r:v/r}return v}
+  function expression(){let v=term();while(peek()==='+'||peek()==='-'){const op=take(),r=term();v=op==='+'?v+r:v-r}return v}
+  const value=expression()
+  if(i!==tokens.length||!Number.isFinite(value)) throw new Error('Expression is undefined or not finite at this x value.')
+  return value
+}
+function solveRoot(method, fn, a, b, tolerance, limit) {
+  let x=a, history=[]
+  if(method==='Bisection'||method==='False Position'){
+    let fa=fn(a),fb=fn(b)
+    if(fa*fb>0)throw new Error('The interval endpoints must have opposite signs (or one endpoint must be a root).')
+    for(let k=1;k<=limit;k++){
+      x=method==='Bisection'?(a+b)/2:(a*fb-b*fa)/(fb-fa)
+      const fx=fn(x);history.push({iteration:k,x,fx})
+      if(Math.abs(fx)<=tolerance||Math.abs(b-a)<=tolerance)return {x,history}
+      if(fa*fx<0){b=x;fb=fx}else{a=x;fa=fx}
+    }
+  } else if(method==='Secant'){
+    let x0=a,x1=b
+    for(let k=1;k<=limit;k++){const f0=fn(x0),f1=fn(x1);if(Math.abs(f1-f0)<1e-15)throw new Error('Secant slope is too small. Choose different starting values.');x=x1-f1*(x1-x0)/(f1-f0);const fx=fn(x);history.push({iteration:k,x,fx});if(Math.abs(fx)<=tolerance)return{x,history};x0=x1;x1=x}
+  } else {
+    x=a
+    for(let k=1;k<=limit;k++){const fx=fn(x),h=1e-6*Math.max(1,Math.abs(x)),d=(fn(x+h)-fn(x-h))/(2*h);if(Math.abs(d)<1e-14)throw new Error('Derivative is near zero. Choose another initial guess.');const next=x-fx/d;history.push({iteration:k,x:next,fx:fn(next)});if(!Number.isFinite(next))throw new Error('Iteration diverged.');if(Math.abs(next-x)<=tolerance||Math.abs(fn(next))<=tolerance)return{x:next,history};x=next}
+  }
+  throw new Error('Maximum iterations reached. Try a different interval or initial guess.')
+}
+
+export default function ComputationCenter() {
+  const [section,setSection]=useState('Engineering Calculators')
+  const [group,setGroup]=useState(groups[0].name)
+  const [selected,setSelected]=useState(groups[0].tools[0].name)
+  const [values,setValues]=useState({})
+  const [result,setResult]=useState(null)
+  const [error,setError]=useState('')
+  const activeGroup=groups.find(g=>g.name===group)||groups[0]
+  const tool=activeGroup.tools.find(t=>t.name===selected)||activeGroup.tools[0]
+  const [unitCategory,setUnitCategory]=useState('Length')
+  const [unitValue,setUnitValue]=useState('1')
+  const [unitFrom,setUnitFrom]=useState('m')
+  const [unitTo,setUnitTo]=useState('km')
+  const units=unitGroups[unitCategory]||unitGroups.Length
+  const unitResult=unitCategory==='Temperature'?fromBaseTemp(toBaseTemp(Number(unitValue),unitFrom),unitTo):Number(unitValue)*units[unitFrom]/units[unitTo]
+  const [expression,setExpression]=useState('x^2 - 9')
+  const [method,setMethod]=useState('Bisection')
+  const [lower,setLower]=useState('0')
+  const [upper,setUpper]=useState('5')
+  const [tolerance,setTolerance]=useState('0.000001')
+  const [iterations,setIterations]=useState('100')
+  const [root,setRoot]=useState(null)
+  const [matrix,setMatrix]=useState('2,1,-1,8\n-3,-1,2,-11\n-2,1,2,-3')
+  const [matrixResult,setMatrixResult]=useState(null)
+  const [integrand,setIntegrand]=useState('x^2')
+  const [intA,setIntA]=useState('0')
+  const [intB,setIntB]=useState('1')
+  const [intervals,setIntervals]=useState('100')
+  const [integralResult,setIntegralResult]=useState(null)
+
+  function calculateTool(){
+    setError('');setResult(null)
+    try{
+      const v=Object.fromEntries(tool.fields.map(([key])=>[key,Number(values[group+'|'+tool.name+'|'+key]??tool.fields.find(f=>f[0]===key)[2])]))
+      if(Object.values(v).some(n=>!Number.isFinite(n)))throw new Error('Enter valid finite numbers in every field.')
+      const positiveFields=['L','B','H','A','R','m','v','N','T','c','T1','T2','I','V','P','n','D','S','H','demand','time','rho','f','Mp','Mf','Gp','Gf','T','N0']
+      for(const key of positiveFields) if(key in v && v[key]<=0)throw new Error('Values for lengths, areas, rates, temperatures, masses and denominators must be positive.')
+      if(tool.name==='LED series resistor'&&v.Vs<=v.Vf)throw new Error('Supply voltage must exceed LED forward voltage.')
+      if(tool.name==='Pollutant removal efficiency'&&v.Cout>v.Cin)throw new Error('Effluent concentration cannot exceed influent concentration for a positive removal result.')
+      if(tool.name==='Three-phase real power'&&(v.PF<=0||v.PF>1))throw new Error('Power factor must be greater than 0 and no greater than 1.')
+      const out=tool.calculate(v)
+      if(!Number.isFinite(out.value))throw new Error('Calculation did not produce a finite result. Check the inputs.')
+      setResult(out)
+    }catch(e){setError(e.message||'Unable to calculate.')}
+  }
+  function calculateRoot(){
+    setError('');setRoot(null)
+    try{const a=Number(lower),b=Number(upper),tol=Number(tolerance),max=Number(iterations);if(!expression.trim()||![a,b,tol,max].every(Number.isFinite)||tol<=0||!Number.isInteger(max)||max<1||max>1000)throw new Error('Check the expression, interval, tolerance and iteration limit.');const fn=x=>parseExpression(expression,x);const out=solveRoot(method,fn,a,b,tol,max);setRoot(out)}catch(e){setError(e.message)}
+  }
+  function solveMatrix(){
+    setError('');setMatrixResult(null)
+    try{const rows=matrix.trim().split(/\n+/).map(line=>line.trim().split(/[ ,;]+/).map(Number));const n=rows.length;if(!n||rows.some(r=>r.length!==n+1)||rows.some(r=>r.some(v=>!Number.isFinite(v))))throw new Error('Enter an n × (n+1) augmented matrix, one row per line.');for(let k=0;k<n;k++){let p=k;for(let r=k+1;r<n;r++)if(Math.abs(rows[r][k])>Math.abs(rows[p][k]))p=r;if(Math.abs(rows[p][k])<1e-12)throw new Error('Matrix is singular or poorly conditioned.');[rows[k],rows[p]]=[rows[p],rows[k]];const pivot=rows[k][k];for(let j=k;j<=n;j++)rows[k][j]/=pivot;for(let r=0;r<n;r++){if(r===k)continue;const factor=rows[r][k];for(let j=k;j<=n;j++)rows[r][j]-=factor*rows[k][j]}}setMatrixResult(rows.map(r=>r[n]))}catch(e){setError(e.message)}
+  }
+  function integrate(){
+    setError('');setIntegralResult(null)
+    try{const a=Number(intA),b=Number(intB),n=Number(intervals);if(![a,b,n].every(Number.isFinite)||!Number.isInteger(n)||n<2||n>100000)throw new Error('Use finite bounds and 2–100,000 intervals.');if(method==='Simpson'&&n%2)throw new Error('Simpson’s 1/3 rule requires an even number of intervals.');const fn=x=>parseExpression(integrand,x),h=(b-a)/n;let sum=fn(a)+fn(b);for(let i=1;i<n;i++)sum+=(method==='Simpson'?(i%2?4:2):2)*fn(a+i*h);const value=method==='Simpson'?sum*h/3:sum*h/2;if(!Number.isFinite(value))throw new Error('Integral is not finite.');setIntegralResult(value)}catch(e){setError(e.message)}
+  }
+  const nav=['Engineering Calculators','Numerical Methods','Unit Converter','Engineering Analysis']
+  return <section className="space-y-5">
+    <header><p className="text-xs uppercase tracking-[.18em] text-cyan-300">Engineering tools</p><h1 className="mt-1 text-2xl font-bold text-white">Computation Center</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">A unified workspace for engineering formulas, numerical computation, unit conversion and preliminary analysis. Every result includes its governing relationship and important assumptions.</p></header>
+    <div className="flex flex-wrap gap-2">{nav.map(item=><button key={item} onClick={()=>{setSection(item);setError('')}} className={`rounded-xl px-4 py-2 text-sm ${section===item?'bg-cyan-400 font-semibold text-slate-950':'border border-white/10 bg-[#101827] text-slate-300'}`}>{item}</button>)}</div>
+    {section==='Engineering Calculators'&&<div className="space-y-4">
+      <div className="flex flex-wrap gap-2">{groups.map(g=><button key={g.name} onClick={()=>{setGroup(g.name);setSelected(g.tools[0].name);setResult(null);setError('')}} className={`rounded-lg px-3 py-2 text-xs ${group===g.name?'bg-cyan-400/15 text-cyan-200 border border-cyan-400/30':'bg-[#101827] text-slate-400 border border-white/10'}`}>{g.name}</button>)}</div>
+      <div className="grid gap-4 lg:grid-cols-[260px_1fr]"><aside className="space-y-2 rounded-2xl border border-white/10 bg-[#101827] p-3">{activeGroup.tools.map(t=><button key={t.name} onClick={()=>{setSelected(t.name);setResult(null);setError('')}} className={`w-full rounded-lg px-3 py-3 text-left text-sm ${selected===t.name?'bg-cyan-400/10 text-cyan-200':'text-slate-300 hover:bg-white/5'}`}>{t.name}</button>)}</aside>
+        <article className="rounded-2xl border border-white/10 bg-[#101827] p-5"><div className="flex items-center gap-2"><Calculator className="text-cyan-300" size={20}/><h2 className="font-semibold text-white">{tool.name}</h2></div><p className="mt-3 rounded-lg bg-black/25 p-3 font-mono text-sm text-cyan-200">{tool.formula}</p><div className="mt-4 grid gap-3 sm:grid-cols-2">{tool.fields.map(([key,label,initial])=><label key={key} className="text-xs text-slate-400">{label}<input type="number" step="any" value={values[group+'|'+tool.name+'|'+key]??String(initial)} onChange={e=>setValues(old=>({...old,[group+'|'+tool.name+'|'+key]:e.target.value}))} className="field-input mt-1 w-full"/></label>)}</div><button onClick={calculateTool} className="mt-4 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950">Calculate result</button>
+          {error&&<p className="mt-4 rounded-lg border border-red-400/20 bg-red-400/5 p-3 text-sm text-red-300">{error}</p>}
+          {result&&<div className="mt-4 space-y-3 rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4"><p className="text-xs text-cyan-200">Calculated result</p><p className="break-words text-2xl font-bold text-white">{result.value.toLocaleString(undefined,{maximumFractionDigits:8})} <span className="text-base font-medium text-cyan-200">{result.unit}</span></p><div className="space-y-1 text-sm text-slate-300"><p className="font-semibold text-white">Calculation</p>{result.steps.map((step,i)=><p key={i}>{i+1}. {step}</p>)}</div><p className="text-xs leading-5 text-slate-400">{result.note}</p></div>}
+        </article></div></div>}
+    {section==='Numerical Methods'&&<div className="grid gap-4 xl:grid-cols-2">
+      <article className="space-y-4 rounded-2xl border border-white/10 bg-[#101827] p-5"><div className="flex items-center gap-2"><Sigma className="text-cyan-300"/><h2 className="font-semibold text-white">Root finding</h2></div><p className="text-xs leading-5 text-slate-400">Supported expression syntax: x, numbers, + − × ÷, powers, parentheses, sin, cos, tan, sqrt, abs, exp, ln, log, pi and e. Use explicit multiplication.</p><label className="block text-xs text-slate-400">f(x)<input value={expression} onChange={e=>setExpression(e.target.value)} className="field-input mt-1 w-full"/></label><label className="block text-xs text-slate-400">Method<select value={method} onChange={e=>setMethod(e.target.value)} className="field-input mt-1 w-full">{['Bisection','False Position','Newton-Raphson','Secant'].map(x=><option key={x}>{x}</option>)}</select></label><div className="grid grid-cols-2 gap-3"><label className="text-xs text-slate-400">{method==='Newton-Raphson'?'Initial guess':'Lower / first value'}<input type="number" value={lower} onChange={e=>setLower(e.target.value)} className="field-input mt-1 w-full"/></label><label className="text-xs text-slate-400">{method==='Newton-Raphson'?'(unused)':'Upper / second value'}<input type="number" value={upper} onChange={e=>setUpper(e.target.value)} className="field-input mt-1 w-full"/></label><label className="text-xs text-slate-400">Tolerance<input type="number" step="any" value={tolerance} onChange={e=>setTolerance(e.target.value)} className="field-input mt-1 w-full"/></label><label className="text-xs text-slate-400">Maximum iterations<input type="number" value={iterations} onChange={e=>setIterations(e.target.value)} className="field-input mt-1 w-full"/></label></div><button onClick={calculateRoot} className="rounded-xl bg-cyan-400 px-4 py-3 text-sm font-bold text-slate-950">Find root</button>{root&&<div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4"><p className="text-xs text-cyan-200">Approximate root</p><p className="text-2xl font-bold text-white">x = {root.x.toPrecision(10)}</p><p className="text-xs text-slate-400">Iterations: {root.history.length} · Residual: {parseExpression(expression,root.x).toExponential(4)}</p><div className="mt-3 max-h-48 overflow-auto text-xs text-slate-300">{root.history.map(row=><p key={row.iteration}>Iteration {row.iteration}: x = {row.x.toPrecision(8)}, f(x) = {row.fx.toExponential(3)}</p>)}</div></div>}</article>
+      <article className="space-y-3 rounded-2xl border border-white/10 bg-[#101827] p-5"><div className="flex items-center gap-2"><Grid3X3 className="text-cyan-300"/><h2 className="font-semibold text-white">Gaussian elimination · partial pivoting</h2></div><p className="text-xs text-slate-400">Enter an augmented matrix. Each row contains the coefficients followed by the right-hand-side value. Example: 2,1,-1,8</p><textarea value={matrix} onChange={e=>setMatrix(e.target.value)} rows={6} className="field-input w-full font-mono text-sm"/><button onClick={solveMatrix} className="rounded-xl bg-cyan-400 px-4 py-3 text-sm font-bold text-slate-950">Solve linear system</button>{matrixResult&&<div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4"><p className="font-semibold text-white">Solution vector</p>{matrixResult.map((x,i)=><p key={i} className="text-sm text-cyan-200">x{i+1} = {x.toPrecision(10)}</p>)}</div>}<p className="text-xs text-slate-500">A near-singular matrix may produce unstable results; assess conditioning before relying on the solution.</p></article>
+      <article className="space-y-3 rounded-2xl border border-white/10 bg-[#101827] p-5 xl:col-span-2"><h2 className="font-semibold text-white">Numerical integration</h2><div className="grid gap-3 sm:grid-cols-2"><label className="text-xs text-slate-400">Integrand f(x)<input value={integrand} onChange={e=>setIntegrand(e.target.value)} className="field-input mt-1 w-full"/></label><label className="text-xs text-slate-400">Method<select value={method==='Simpson'?'Simpson':'Trapezoidal'} onChange={e=>setMethod(e.target.value)} className="field-input mt-1 w-full"><option>Trapezoidal</option><option>Simpson</option></select></label><label className="text-xs text-slate-400">Lower bound<input type="number" value={intA} onChange={e=>setIntA(e.target.value)} className="field-input mt-1 w-full"/></label><label className="text-xs text-slate-400">Upper bound<input type="number" value={intB} onChange={e=>setIntB(e.target.value)} className="field-input mt-1 w-full"/></label><label className="text-xs text-slate-400">Intervals (Simpson requires even)<input type="number" value={intervals} onChange={e=>setIntervals(e.target.value)} className="field-input mt-1 w-full"/></label></div><button onClick={integrate} className="rounded-xl bg-cyan-400 px-4 py-3 text-sm font-bold text-slate-950">Integrate numerically</button>{integralResult!==null&&<p className="rounded-lg bg-cyan-400/5 p-3 text-xl font-bold text-cyan-200">Approximate integral = {integralResult.toPrecision(12)}</p>}</article>
+    </div>}
+    {section==='Unit Converter'&&<article className="grid gap-4 rounded-2xl border border-white/10 bg-[#101827] p-5 lg:grid-cols-2"><div className="space-y-3"><h2 className="font-semibold text-white">Engineering unit conversion</h2><label className="block text-xs text-slate-400">Measurement category<select value={unitCategory} onChange={e=>{const c=e.target.value;setUnitCategory(c);const keys=c==='Temperature'?['°C','°F','K']:Object.keys(unitGroups[c]);setUnitFrom(keys[0]);setUnitTo(keys[1])}} className="field-input mt-1 w-full">{[...Object.keys(unitGroups),'Temperature'].map(x=><option key={x}>{x}</option>)}</select></label><label className="block text-xs text-slate-400">Value<input type="number" value={unitValue} onChange={e=>setUnitValue(e.target.value)} className="field-input mt-1 w-full"/></label><div className="grid grid-cols-2 gap-3"><label className="text-xs text-slate-400">From<select value={unitFrom} onChange={e=>setUnitFrom(e.target.value)} className="field-input mt-1 w-full">{(unitCategory==='Temperature'?['°C','°F','K']:Object.keys(units)).map(x=><option key={x}>{x}</option>)}</select></label><label className="text-xs text-slate-400">To<select value={unitTo} onChange={e=>setUnitTo(e.target.value)} className="field-input mt-1 w-full">{(unitCategory==='Temperature'?['°C','°F','K']:Object.keys(units)).map(x=><option key={x}>{x}</option>)}</select></label></div></div><div className="flex flex-col justify-center rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-5"><p className="text-sm text-cyan-200">Converted value</p><p className="mt-2 break-all text-3xl font-bold text-white">{Number.isFinite(unitResult)?unitResult.toLocaleString(undefined,{maximumFractionDigits:10}):'Enter a valid value'}</p><p className="text-sm text-slate-400">{unitTo}</p><p className="mt-4 text-xs leading-5 text-slate-500">Includes length, area, volume, mass, force, pressure, energy, power, time, speed, density, flow, angle and temperature.</p></div></article>}
+    {section==='Engineering Analysis'&&<div className="grid gap-4 md:grid-cols-2"><article className="rounded-2xl border border-white/10 bg-[#101827] p-5"><Activity className="mb-3 text-cyan-300"/><h2 className="font-semibold text-white">Beam analysis</h2><p className="mt-2 text-sm text-slate-400">Use the Civil & Structural calculators for simply supported beams with a central point load or a full-span uniformly distributed load. Results include support reactions and maximum bending moment.</p><p className="mt-3 text-xs text-slate-500">Next extension: shear-force and bending-moment diagram plotting, deflection, continuous beams and frame analysis.</p></article><article className="rounded-2xl border border-white/10 bg-[#101827] p-5"><Ruler className="mb-3 text-cyan-300"/><h2 className="font-semibold text-white">Surveying analysis</h2><p className="mt-2 text-sm text-slate-400">Coordinate distance, grid azimuth, reduced level and simple circular-curve tangent calculations are available under Geodetic & Surveying.</p></article><article className="rounded-2xl border border-white/10 bg-[#101827] p-5"><Zap className="mb-3 text-cyan-300"/><h2 className="font-semibold text-white">Electrical analysis</h2><p className="mt-2 text-sm text-slate-400">Ohm’s law, balanced three-phase real power, RC time constant and LED resistor estimation are available under Electrical & Electronics.</p></article><article className="rounded-2xl border border-white/10 bg-[#101827] p-5"><Gauge className="mb-3 text-cyan-300"/><h2 className="font-semibold text-white">Fluid and process analysis</h2><p className="mt-2 text-sm text-slate-400">Flow rate, detention time, pollutant removal, hydrostatic pressure, gas state and concentration calculations are grouped by discipline.</p></article></div>}
+    <p className="rounded-xl border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-200">Educational computation tools only. Verify assumptions, units, applicable Philippine regulations and current engineering standards. Do not use these outputs as the sole basis for construction, clinical, operational, radiation-safety or other regulated decisions.</p>
+  </section>
+}
