@@ -8,6 +8,7 @@ import CELEPracticeBank from './components/CELEPracticeBank'
 import CELESourceLibrary from './components/CELESourceLibrary'
 import EngineeringFieldPracticeBank from './components/EngineeringFieldPracticeBank'
 import MathLab from './components/MathLab'
+import EngineeringProspectusWorkspace from './components/EngineeringProspectusWorkspace'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
 import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
 import { buildComprehensiveLesson } from './data/comprehensiveLessonEngine'
@@ -174,6 +175,7 @@ const navigation = [
   { name: 'StudyHub', icon: BookOpen, group: 'Learning' },
   { name: 'Math Lab', icon: PencilLine, group: 'Learning' },
   { name: 'Board Exam Resources', icon: ClipboardList, group: 'Learning' },
+  { name: 'Engineering Prospectus', icon: BookOpen, group: 'Learning' },
   { name: 'Civil Engineering Formula Library', icon: Calculator, group: 'Learning' },
   { name: 'CELE Source Library', icon: BookOpen, group: 'Learning' },
   { name: 'Board-exam Practice Bank', icon: ClipboardList, group: 'Learning' },
@@ -4783,6 +4785,7 @@ function App({ accountEmail, onSignOut }) {
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
           {active === 'Math Lab' && <MathLab supabase={supabase} userId={userId} />}
           {active === 'Board Exam Resources' && <EngineeringBoardResourcesWorkspace />}
+          {active === 'Engineering Prospectus' && <EngineeringProspectusWorkspace />}
           {active === 'Civil Engineering Formula Library' && <CELEFormulaLibrary />}
           {active === 'CELE Source Library' && <CELESourceLibrary />}
           {active === 'Board-exam Practice Bank' && <CELEPracticeBank />}
