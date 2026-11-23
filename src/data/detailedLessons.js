@@ -144,7 +144,8 @@ export const subjectTopicCatalog = {
     "Reactive material balances: stoichiometry, limiting reactants, conversion, yield, selectivity, and combustion",
     "Energy balances: enthalpy, heat capacity, phase change, reaction heat, and thermochemical reference states",
     "Integrated process calculations: combined mass-energy balances, psychrometrics, and consistency checks",
-    "Balance calculations for nonideal and complex processes: humidification, drying, combustion gas analysis, phase equilibrium data, and degrees-of-freedom analysis"
+    "Balance calculations for nonideal and complex processes: humidification, drying, combustion gas analysis, phase equilibrium data, and degrees-of-freedom analysis",
+    "Integrated process balance and design calculations: recycle, bypass, purge, combustion, humidification, phase separation, and degrees of freedom"
   ],
   "Operations Research 1": [
     "Operations research foundations: decision problems, model formulation, assumptions, and validation",
@@ -351,63 +352,72 @@ export const subjectTopicCatalog = {
     "Water quality and treatment: physical, chemical, and biological characteristics and treatment processes",
     "Wastewater and sanitation systems: collection, treatment, discharge, reuse, and sludge management",
     "Air pollution and solid waste: emission sources, control technologies, waste minimization, and disposal",
-    "Environmental assessment and regulation: monitoring, impact assessment, risk, compliance, and resilient design"
+    "Environmental assessment and regulation: monitoring, impact assessment, risk, compliance, and resilient design",
+    "Environmental systems design and quantitative analysis: mass balances, contaminant fate and transport, treatment selection, monitoring data, and performance evaluation"
   ],
   "Introduction to Geological Engineering": [
     "Geological engineering foundations: earth materials, geologic processes, and engineering decision-making",
     "Minerals, rocks, and soil formation: identification, weathering, discontinuities, and engineering properties",
     "Structural geology and geomorphology: folds, faults, landforms, and interpretation of geologic maps",
     "Site investigation and geohazards: field mapping, subsurface exploration, landslides, earthquakes, and slope stability",
-    "Engineering applications: foundations, tunnels, dams, excavations, and geological risk mitigation"
+    "Engineering applications: foundations, tunnels, dams, excavations, and geological risk mitigation",
+    "Rock mechanics and geotechnical characterization: discontinuity surveys, rock mass classification, laboratory testing, groundwater interaction, and design parameters"
   ],
   "Introduction to Marine Engineering": [
     "Marine engineering profession: vessel systems, operational environments, responsibilities, and regulatory context",
     "Marine power plants: diesel engines, gas turbines, propulsion arrangements, and energy efficiency",
     "Shipboard auxiliary systems: pumps, compressors, cooling, lubrication, fuel, steering, and electrical services",
     "Marine structures and fluid systems: hull fundamentals, hydrostatics, stability concepts, and resistance",
-    "Marine safety and environmental protection: fire response, pollution prevention, maintenance, and emergency systems"
+    "Marine safety and environmental protection: fire response, pollution prevention, maintenance, and emergency systems",
+    "Marine machinery operation and condition monitoring: engine performance, vibration, thermal trends, lubrication analysis, and planned maintenance"
   ],
   "Introduction to Mining Engineering": [
     "Mining engineering foundations: mineral resources, mining life cycle, professional roles, and responsible extraction",
     "Exploration and resource evaluation: geological information, sampling, grade, tonnage, and uncertainty",
     "Surface mining systems: benches, haulage, equipment selection, production planning, and slope considerations",
     "Underground mining systems: access, development, stoping methods, ground support, and ventilation",
-    "Mine safety and environmental management: risk control, water, tailings, rehabilitation, and closure planning"
+    "Mine safety and environmental management: risk control, water, tailings, rehabilitation, and closure planning",
+    "Mine planning and production optimization: pit limits, cut-off grade, equipment productivity, haulage cycles, and economic trade-offs"
   ],
   "Introduction to Metallurgical Engineering": [
     "Metallurgical engineering foundations: metals, ores, process routes, and structure-property-performance relationships",
     "Extractive metallurgy: mineral processing, comminution, concentration, and ore preparation",
     "Pyrometallurgy and hydrometallurgy: thermal processing, leaching, solution purification, and metal recovery",
     "Physical metallurgy: phase diagrams, solidification, heat treatment, and microstructure control",
-    "Materials performance and sustainability: corrosion, failure, recycling, process safety, and quality assurance"
+    "Materials performance and sustainability: corrosion, failure, recycling, process safety, and quality assurance",
+    "Metallurgical process control and plant evaluation: mass balances, recovery, grade, process sampling, instrumentation, and operational troubleshooting"
   ],
   "Introduction to Sanitary Engineering": [
     "Sanitary engineering foundations: public health, environmental sanitation, and engineering service systems",
     "Water supply engineering: source assessment, demand, intake, treatment, storage, and distribution",
     "Water quality and treatment processes: physical, chemical, and biological treatment principles",
     "Sanitation and wastewater engineering: collection networks, treatment units, effluent, and sludge management",
-    "Solid waste and public health protection: collection, resource recovery, disposal, monitoring, and risk control"
+    "Solid waste and public health protection: collection, resource recovery, disposal, monitoring, and risk control",
+    "Hydraulic design of water and wastewater networks: demand patterns, pipe sizing, pumping, sewer gradients, transient considerations, and network operation"
   ],
   "Introduction to Petroleum Engineering": [
     "Petroleum engineering foundations: petroleum systems, reservoirs, energy resources, and project life cycle",
     "Reservoir geology and properties: porosity, permeability, fluids, pressure, and reservoir characterization",
     "Drilling engineering fundamentals: well planning, drilling systems, casing, cementing, and well control",
     "Production engineering: completion design, artificial lift, flow assurance, and production optimization",
-    "Reservoir management and responsible operations: recovery methods, uncertainty, safety, and environmental stewardship"
+    "Reservoir management and responsible operations: recovery methods, uncertainty, safety, and environmental stewardship",
+    "Well testing and production data analysis: pressure-transient behavior, deliverability, decline curves, nodal analysis, and uncertainty"
   ],
   "Introduction to Materials Engineering": [
     "Materials engineering foundations: material classes, engineering requirements, and selection methodology",
     "Atomic structure and bonding: crystal structures, defects, diffusion, and their effects on properties",
     "Mechanical and physical properties: stress-strain behavior, hardness, toughness, fatigue, and testing",
     "Materials processing and performance: metals, ceramics, polymers, composites, and manufacturing routes",
-    "Degradation and sustainable materials: corrosion, wear, failure analysis, recycling, and life-cycle considerations"
+    "Degradation and sustainable materials: corrosion, wear, failure analysis, recycling, and life-cycle considerations",
+    "Materials selection and engineering failure analysis: fracture surfaces, fatigue, creep, corrosion mechanisms, testing evidence, and corrective design"
   ],
   "Introduction to Nuclear Engineering": [
     "Nuclear engineering foundations: atomic structure, nuclear reactions, radiation, and engineering applications",
     "Nuclear physics and radiation interactions: decay, fission, neutron behavior, and radiation units",
     "Reactor principles: neutron balance, moderation, control, heat generation, and reactor components",
     "Nuclear systems and applications: thermal conversion, power generation, medicine, industry, and research",
-    "Radiation protection and nuclear safety: shielding, dose, defense in depth, waste management, and regulation"
+    "Radiation protection and nuclear safety: shielding, dose, defense in depth, waste management, and regulation",
+    "Nuclear reactor fundamentals and radiation engineering: fission chain reactions, neutron moderation, reactor components, shielding, and radiation protection"
   ]
 };
 
