@@ -13,8 +13,8 @@ function buildSeries(kind, load, span, position = span / 2, samples = 40) {
 
 function Diagram({ points, field, label, unit }) {
   const max = Math.max(1e-12, ...points.map(p => Math.abs(p[field])))
-  const width = 640, height = 170, pad = 24, mid = height / 2
-  const coords = points.map((p, i) => [pad + i * (width - 2 * pad) / (points.length - 1), mid - p[field] / max * (height * .39)])
+  const width = 640, height = 170, pad = 24, mid = height / 2, minX = points[0].x, maxX = points[points.length-1].x
+  const coords = points.map(p => [pad + (p.x-minX) / (maxX-minX || 1) * (width - 2 * pad), mid - p[field] / max * (height * .39)])
   const path = coords.map((p, i) => `${i ? 'L' : 'M'} ${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(' ')
   return <div className="rounded-xl border border-white/10 bg-black/20 p-3">
     <div className="mb-2 flex items-center justify-between gap-2"><p className="text-sm font-semibold text-white">{label}</p><p className="text-xs text-slate-500">Peak magnitude: {max.toLocaleString(undefined,{maximumFractionDigits:5})} {unit}</p></div>
@@ -22,7 +22,7 @@ function Diagram({ points, field, label, unit }) {
       <line x1={pad} y1={mid} x2={width-pad} y2={mid} stroke="currentColor" opacity=".35" strokeDasharray="4 4"/>
       <path d={path} fill="none" stroke="#22d3ee" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"/>
       <text x={pad} y={height-5} fill="currentColor" opacity=".6" fontSize="11">0 m</text>
-      <text x={width-pad} y={height-5} fill="currentColor" opacity=".6" fontSize="11" textAnchor="end">L m</text>
+      <text x={width-pad} y={height-5} fill="currentColor" opacity=".6" fontSize="11" textAnchor="end">{maxX.toFixed(2)} m</text>
     </svg>
   </div>
 }
@@ -59,7 +59,7 @@ export default function BeamAnalysis() {
     setSolved({ kind, load:P, span:L, position:a, reactions, rightReaction, maxShear, maxMoment, deflectionMm:deflectionM*1000 })
   }
   return <section className="space-y-4">
-    <header><div className="flex items-center gap-2"><Activity className="text-cyan-300"/><h2 className="text-lg font-semibold text-white">Beam analysis and diagrams</h2></div><p className="mt-1 text-sm text-slate-400">Elastic, prismatic, simply supported beam models. Diagrams are calculated from the selected idealized load case.</p></header>
+    <header><div className="flex items-center gap-2"><Activity className="text-cyan-300"/><h2 className="text-lg font-semibold text-white">Beam analysis and diagrams</h2></div><p className="mt-1 text-sm text-slate-400">Elastic, prismatic, simply supported beam models. Point loads may be positioned anywhere between the supports; diagrams use the actual load location.</p></header>
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <article className="space-y-3 rounded-2xl border border-white/10 bg-[#101827] p-5">
         <label className="block text-xs text-slate-400">Load case<select value={kind} onChange={e=>{setKind(e.target.value);setSolved(null)}} className="field-input mt-1 w-full"><option>Point load</option><option>Full-span uniformly distributed load</option></select></label>
@@ -70,7 +70,7 @@ export default function BeamAnalysis() {
         <label className="block text-xs text-slate-400">Second moment of area I (cm⁴)<input type="number" min="0" step="any" value={inertia} onChange={e=>setInertia(e.target.value)} className="field-input mt-1 w-full"/></label>
         <button onClick={solve} className="flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 text-sm font-bold text-slate-950"><Calculator size={16}/> Analyze beam</button>
         {error&&<p role="alert" className="rounded-lg border border-red-400/20 bg-red-400/5 p-3 text-sm text-red-300">{error}</p>}
-        <div className="flex gap-2 rounded-lg border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-200"><Info size={16} className="shrink-0"/>Deflection assumes linear-elastic Euler–Bernoulli behavior, constant EI, small displacement and ideal simple supports. Not a code design check.</div>
+        <div className="flex gap-2 rounded-lg border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-200"><Info size={16} className="shrink-0"/>Deflection assumes linear-elastic Euler–Bernoulli behavior, constant EI, small displacement and ideal simple supports. For an eccentric point load, the displayed deflection is at the load location, not necessarily the maximum along the span. Not a code design check.</div>
       </article>
       <div className="space-y-3">
         {solved ? <>
