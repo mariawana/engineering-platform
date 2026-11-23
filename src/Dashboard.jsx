@@ -8,6 +8,7 @@ import CELEPracticeBank from './components/CELEPracticeBank'
 import CELESourceLibrary from './components/CELESourceLibrary'
 import EngineeringFieldPracticeBank from './components/EngineeringFieldPracticeBank'
 import MathLab from './components/MathLab'
+import ComputationCenter from './components/ComputationCenter'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
 import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
 import { buildComprehensiveLesson } from './data/comprehensiveLessonEngine'
@@ -133,6 +134,7 @@ const fields = [
 
 const modules = [
   { name: 'Calculators', desc: 'Solve and convert engineering measurements', icon: Calculator },
+  { name: 'Computation Center', desc: 'Numerical methods, engineering computations and unit conversion', icon: Sigma }
   { name: 'StudyHub', desc: 'Lessons, flashcards, quizzes and formulas', icon: BookOpen },
   { name: 'Math Lab', desc: 'Traditional mathematics and manual step-by-step calculations', icon: PencilLine },
   { name: 'My Materials', desc: 'Upload and organize study files', icon: FileText },
@@ -170,6 +172,7 @@ const navigation = [
   { name: 'Contact Us', icon: Mail, group: 'Workspace' },
   { name: 'Engineering Fields', icon: Layers, group: 'Workspace' },
   { name: 'Calculators', icon: Calculator, group: 'Tools' },
+  { name: 'Computation Center', icon: Sigma, group: 'Tools' }
   { name: 'Engineering Problem Solver', icon: ClipboardList, group: 'Tools' },
   { name: 'StudyHub', icon: BookOpen, group: 'Learning' },
   { name: 'Math Lab', icon: PencilLine, group: 'Learning' },
@@ -4862,6 +4865,7 @@ function App({ accountEmail, onSignOut }) {
 
           {active === 'Field Workspace' && <FieldWorkspace field={currentField} onBack={() => navigate('Engineering Fields')} onOpenModule={navigate} />}
           {active === 'Calculators' && <CalculatorWorkspace />}
+          {active === 'Computation Center' && <ComputationCenter />}
           {active === 'Engineering Problem Solver' && <EngineeringProblemSolver />}
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
           {active === 'Math Lab' && <MathLab supabase={supabase} userId={userId} />}
