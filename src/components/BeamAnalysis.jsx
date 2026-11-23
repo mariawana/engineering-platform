@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Activity, Calculator, Info } from 'lucide-react'
 
-function buildSeries(kind, load, span, samples = 40) {
-  if (kind === 'Central point load') {
-    const half = span / 2
-    const left = Array.from({ length: samples / 2 + 1 }, (_, i) => { const x = half * i / (samples / 2); return { x, shear: load / 2, moment: load * x / 2 } })
-    const right = Array.from({ length: samples / 2 + 1 }, (_, i) => { const x = half + half * i / (samples / 2); return { x, shear: -load / 2, moment: load * (span - x) / 2 } })
+function buildSeries(kind, load, span, position = span / 2, samples = 40) {
+  if (kind === 'Point load') {
+    const a = position, b = span - a, RA = load * b / span, RB = load * a / span
+    const left = Array.from({ length: samples + 1 }, (_, i) => { const x = a * i / samples; return { x, shear: RA, moment: RA * x } })
+    const right = Array.from({ length: samples + 1 }, (_, i) => { const x = a + b * i / samples; return { x, shear: -RB, moment: RB * (span - x) } })
     return [...left, ...right]
   }
   return Array.from({ length: samples + 1 }, (_, i) => { const x = span * i / samples; return { x, shear: load * (span / 2 - x), moment: load * x * (span - x) / 2 } })
@@ -28,7 +28,8 @@ function Diagram({ points, field, label, unit }) {
 }
 
 export default function BeamAnalysis() {
-  const [kind, setKind] = useState('Central point load')
+  const [kind, setKind] = useState('Point load')
+  const [position, setPosition] = useState('3')
   const [load, setLoad] = useState('20')
   const [span, setSpan] = useState('6')
   const [elasticity, setElasticity] = useState('200')
@@ -37,31 +38,33 @@ export default function BeamAnalysis() {
   const [solved, setSolved] = useState(null)
   const result = useMemo(() => {
     if (!solved) return null
-    return buildSeries(solved.kind, solved.load, solved.span)
+    return buildSeries(solved.kind, solved.load, solved.span, solved.position)
   }, [solved])
   function solve() {
     setError(''); setSolved(null)
-    const P = Number(load), L = Number(span), E = Number(elasticity), I = Number(inertia)
-    if (![P,L,E,I].every(Number.isFinite) || P <= 0 || L <= 0 || E <= 0 || I <= 0) {
+    const P = Number(load), L = Number(span), E = Number(elasticity), I = Number(inertia), a = Number(position)
+    if (![P,L,E,I,a].every(Number.isFinite) || P <= 0 || L <= 0 || E <= 0 || I <= 0 || (kind==='Point load' && (a<=0 || a>=L))) {
       setError('Enter positive finite values for load, span, elastic modulus and second moment of area.')
       return
     }
-    const reactions = kind === 'Central point load' ? P/2 : P*L/2
-    const maxShear = reactions
-    const maxMoment = kind === 'Central point load' ? P*L/4 : P*L*L/8
+    const reactions = kind === 'Point load' ? P*(L-a)/L : P*L/2
+    const rightReaction = kind === 'Point load' ? P*a/L : reactions
+    const maxShear = Math.max(reactions,rightReaction)
+    const maxMoment = kind === 'Point load' ? P*a*(L-a)/L : P*L*L/8
     // E is in GPa and I is in cm^4; EI = E × 10^9 × I × 10^-8 = 10EI N·m².
     const EI = E * I * 10
-    const deflectionM = kind === 'Central point load'
-      ? (P*1000)*Math.pow(L,3)/(48*EI)
+    const deflectionM = kind === 'Point load'
+      ? (P*1000)*a*a*Math.pow(L-a,2)/(3*EI*L)
       : (P*1000)*Math.pow(L,4)/(384*EI)
-    setSolved({ kind, load:P, span:L, reactions, maxShear, maxMoment, deflectionMm:deflectionM*1000 })
+    setSolved({ kind, load:P, span:L, position:a, reactions, rightReaction, maxShear, maxMoment, deflectionMm:deflectionM*1000 })
   }
   return <section className="space-y-4">
     <header><div className="flex items-center gap-2"><Activity className="text-cyan-300"/><h2 className="text-lg font-semibold text-white">Beam analysis and diagrams</h2></div><p className="mt-1 text-sm text-slate-400">Elastic, prismatic, simply supported beam models. Diagrams are calculated from the selected idealized load case.</p></header>
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <article className="space-y-3 rounded-2xl border border-white/10 bg-[#101827] p-5">
-        <label className="block text-xs text-slate-400">Load case<select value={kind} onChange={e=>{setKind(e.target.value);setSolved(null)}} className="field-input mt-1 w-full"><option>Central point load</option><option>Full-span uniformly distributed load</option></select></label>
-        <label className="block text-xs text-slate-400">{kind==='Central point load'?'Central point load (kN)':'Uniform load (kN/m)'}<input type="number" min="0" step="any" value={load} onChange={e=>setLoad(e.target.value)} className="field-input mt-1 w-full"/></label>
+        <label className="block text-xs text-slate-400">Load case<select value={kind} onChange={e=>{setKind(e.target.value);setSolved(null)}} className="field-input mt-1 w-full"><option>Point load</option><option>Full-span uniformly distributed load</option></select></label>
+        <label className="block text-xs text-slate-400">{kind==='Point load'?'Point load (kN)':'Uniform load (kN/m)'}<input type="number" min="0" step="any" value={load} onChange={e=>setLoad(e.target.value)} className="field-input mt-1 w-full"/></label>
+        {kind==='Point load'&&<label className="block text-xs text-slate-400">Point load distance from left support a (m)<input type="number" min="0" step="any" value={position} onChange={e=>setPosition(e.target.value)} className="field-input mt-1 w-full"/></label>}
         <label className="block text-xs text-slate-400">Span L (m)<input type="number" min="0" step="any" value={span} onChange={e=>setSpan(e.target.value)} className="field-input mt-1 w-full"/></label>
         <label className="block text-xs text-slate-400">Elastic modulus E (GPa)<input type="number" min="0" step="any" value={elasticity} onChange={e=>setElasticity(e.target.value)} className="field-input mt-1 w-full"/></label>
         <label className="block text-xs text-slate-400">Second moment of area I (cm⁴)<input type="number" min="0" step="any" value={inertia} onChange={e=>setInertia(e.target.value)} className="field-input mt-1 w-full"/></label>
@@ -72,7 +75,7 @@ export default function BeamAnalysis() {
       <div className="space-y-3">
         {solved ? <>
           <div className="grid grid-cols-2 gap-3">
-            {[['Left reaction',solved.reactions,'kN'],['Right reaction',solved.reactions,'kN'],['Maximum shear',solved.maxShear,'kN'],['Maximum moment',solved.maxMoment,'kN·m'],['Maximum deflection',solved.deflectionMm,'mm']].map(([label,value,unit])=><div key={label} className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-3"><p className="text-xs text-slate-400">{label}</p><p className="mt-1 text-lg font-bold text-white">{value.toLocaleString(undefined,{maximumFractionDigits:6})} <span className="text-xs text-cyan-200">{unit}</span></p></div>)}
+            {[['Left reaction',solved.reactions,'kN'],['Right reaction',solved.rightReaction,'kN'],['Maximum shear',solved.maxShear,'kN'],['Maximum moment',solved.maxMoment,'kN·m'],[solved.kind==='Point load'?'Deflection at load point':'Maximum deflection',solved.deflectionMm,'mm']].map(([label,value,unit])=><div key={label} className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-3"><p className="text-xs text-slate-400">{label}</p><p className="mt-1 text-lg font-bold text-white">{value.toLocaleString(undefined,{maximumFractionDigits:6})} <span className="text-xs text-cyan-200">{unit}</span></p></div>)}
           </div>
           <Diagram points={result} field="shear" label="Shear force diagram (SFD)" unit="kN"/>
           <Diagram points={result} field="moment" label="Bending moment diagram (BMD)" unit="kN·m"/>
