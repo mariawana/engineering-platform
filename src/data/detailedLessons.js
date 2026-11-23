@@ -30,6 +30,20 @@ export const subjectTopicCatalog = {
     "Topographic and thematic map compilation",
     "Digital cartography, map accuracy, and quality assessment"
   ],
+  "GEOE 115 — Principles of Geology": [
+    "Earth materials: minerals, rock-forming minerals, and mineral identification",
+    "Igneous, sedimentary, and metamorphic rocks and the rock cycle",
+    "Geologic time, stratigraphy, and interpretation of geologic history",
+    "Structural geology: folds, faults, joints, and rock deformation",
+    "Geologic maps, landforms, and engineering applications of geology"
+  ],
+  "GEOE 126 — Geodetic Engineering Laws, Obligations, Contracts and Ethics": [
+    "Philippine legal framework for geodetic engineering and professional regulation",
+    "Professional licensure, scope of practice, and accountability",
+    "Contracts, obligations, liabilities, and responsibilities in surveying projects",
+    "Land, property, cadastral, and boundary-related legal principles",
+    "Professional ethics, conflicts of interest, public welfare, and responsible practice"
+  ],
   "GEOE 121 — Engineering Surveys": [
     "Engineering survey control and project specifications",
     "Route, profile, and cross-section surveys",
