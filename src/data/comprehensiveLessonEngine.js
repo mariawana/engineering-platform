@@ -181,14 +181,74 @@ export function buildComprehensiveLesson(fieldName, subjectName, topicName, inde
     "For a linear proportional relationship, a 10% input increase produces a 10% output increase when all other variables remain fixed. For nonlinear models, recalculate using the full equation rather than assuming proportionality.",
     "Examples include friction, heat loss, leakage, nonuniform material properties, instrument error, human factors, component tolerances, transient loads, and local code requirements. Select the limitation that is relevant to the actual topic."
   ] : [];
+  const learningObjectives = [
+    `Explain the purpose and engineering scope of ${topicName} within ${subjectName}.`,
+    `Identify the governing principles, variables, and boundary conditions relevant to ${topicName}.`,
+    `Select and justify an appropriate analysis method for a clearly defined ${fieldName.toLowerCase()} problem.`,
+    `Carry out a traceable solution using consistent SI units, stated assumptions, and independent checks.`,
+    `Interpret the result and explain its practical limitations, safety implications, and relevance to engineering decisions.`
+  ];
+  const prerequisites = [
+    "Algebraic rearrangement, ratios, scientific notation, and dimensional consistency.",
+    "SI base and derived units, prefixes, significant figures, and unit conversion.",
+    `Basic concepts from ${subjectName}; review the preceding course topic and instructor-provided notes.`
+  ];
+  const keyTerms = profile.terms.split(", ").map(term => ({
+    term: term.trim(),
+    meaning: `A technical term used when describing or analyzing ${topicName.toLowerCase()} in ${fieldName.toLowerCase()}. Confirm its precise discipline-specific definition in the assigned textbook before using it in a design report.`
+  }));
+  const equationNotes = equations.map((equation, equationIndex) => ({
+    equation,
+    variables: "Define each symbol from the original reference and attach its SI unit before substitution.",
+    assumptions: "Use only when the physical model, boundary conditions, and stated assumptions match the problem. Check the source for restrictions and applicable coefficients.",
+    limitation: "A reference equation is not automatically a complete design check; verify the governing standard, material or equipment data, and required safety factors."
+  }));
+  const derivationSteps = [
+    "Write the governing physical law, definition, or balance in its general form before simplifying.",
+    "Draw and label the system, define the boundary, and identify every input, output, reaction, and unknown.",
+    "State the assumptions explicitly and explain which real effects are neglected.",
+    "Substitute the topic-appropriate constitutive relationship or geometry only after the governing model is established.",
+    "Rearrange symbolically, preserve signs and units, then substitute numerical values.",
+    "Check dimensional homogeneity, limiting behavior, and the physical plausibility of the result."
+  ];
+  const engineeringCaseStudy = {
+    context: `A project team working in ${profile.focus} must evaluate a problem involving ${topicName.toLowerCase()} before selecting a practical course of action.`,
+    investigation: "The team first confirms source data, site or operating conditions, equipment and material properties, the applicable acceptance criteria, and the limits of the available measurements.",
+    decision: "The analysis is documented with a labeled model, traceable calculations, sensitivity checks, and a comparison of feasible alternatives. A qualified reviewer checks assumptions and applicable requirements before implementation.",
+    lesson: "The case demonstrates that an engineering calculation supports a decision but does not replace field verification, risk assessment, code compliance, or professional judgment."
+  };
+  const commonMistakes = [
+    "Choosing a formula before defining the system and the requested quantity.",
+    "Mixing units, using inconsistent sign conventions, or rounding intermediate values too early.",
+    "Treating assumptions or idealized boundary conditions as if they were measured facts.",
+    "Reporting a numerical answer without dimensional, plausibility, or independent verification.",
+    "Applying a simplified educational model as a final design or safety certification."
+  ];
+  const reviewQuestions = [
+    `Define ${topicName} and explain its role in ${subjectName}.`,
+    "Which governing principle controls the problem, and what assumptions are required?",
+    "What variables, SI units, boundary conditions, and measurements must be established?",
+    "How would you check the calculation independently and interpret the result?",
+    "Which real-world effects, safety concerns, or standards could change the engineering decision?"
+  ];
+  const sectionSummary = `In this part, connect the concepts of ${topicName.toLowerCase()} to the engineering purpose of ${subjectName}. Retain the governing model, its assumptions, the meaning and units of each variable, and the method used to validate a result. A defensible engineering explanation states both what the analysis establishes and what remains outside its scope.`;
   return {
     heading:sectionTitles[index] || sectionTitles[0],
     body,
     detail:detailSets[index] || detailSets[0],
+    learningObjectives,
+    prerequisites,
+    keyTerms,
+    equationNotes,
+    derivationSteps,
     workedExamples,
+    engineeringCaseStudy,
     applications:index === 7 ? profile.applications : [],
+    commonMistakes,
     practiceExercises,
     answerKey,
+    reviewQuestions,
+    sectionSummary,
     sources
   };
 }
