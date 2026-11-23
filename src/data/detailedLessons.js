@@ -167,28 +167,32 @@ export const subjectTopicCatalog = {
     "Distance and direction measurement: taping, electronic distance measurement, bearings, azimuths, and angles",
     "Leveling and elevation control: instruments, benchmark transfer, differential leveling, and closure checks",
     "Traversing and coordinate computation: open and closed traverses, latitude-departure, and adjustment basics",
-    "Topographic and construction surveys: detail collection, contouring, setting-out, and field documentation"
+    "Topographic and construction surveys: detail collection, contouring, setting-out, and field documentation",
+    "Survey computation and field quality assurance: leveling and traverse closures, coordinate checks, measurement corrections, uncertainty records, and field-to-office validation"
   ],
   "Mechanics of Deformable Bodies": [
     "Stress and strain foundations: internal force, normal and shear stress, deformation, and sign conventions",
     "Axial loading: elastic deformation, Poisson effect, thermal stress, and statically indeterminate members",
     "Torsion of circular members: shear stress, angle of twist, power transmission, and design checks",
     "Beam behavior: shear-force and bending-moment relationships, flexural stress, and transverse shear",
-    "Combined loading and failure: stress transformation, principal stresses, deflection concepts, and failure criteria"
+    "Combined loading and failure: stress transformation, principal stresses, deflection concepts, and failure criteria",
+    "Elastic beam deflection and energy methods: differential equation of the elastic curve, superposition, strain energy, Castigliano's theorem, and compatibility"
   ],
   "Thermodynamics 1": [
     "Thermodynamic systems and properties: boundaries, state, equilibrium, pressure, temperature, and specific properties",
     "Energy, work, and heat: energy transfer modes, sign conventions, and the first law",
     "Properties of pure substances: phase diagrams, property tables, quality, and equation-of-state use",
     "First-law analysis of closed and open systems: control masses, control volumes, and steady-flow devices",
-    "Second-law foundations: entropy, reversible and irreversible processes, heat engines, refrigerators, and efficiency"
+    "Second-law foundations: entropy, reversible and irreversible processes, heat engines, refrigerators, and efficiency",
+    "Thermodynamic cycles and device performance: vapor and gas power cycles, refrigeration, heat pumps, component efficiencies, and cycle diagrams"
   ],
   "Fluid Mechanics": [
     "Fluid properties and continuum models: density, specific weight, viscosity, compressibility, surface tension, and dimensional units",
     "Fluid statics: pressure variation, manometry, hydrostatic forces on plane and curved surfaces, buoyancy, and stability",
     "Fluid kinematics and conservation principles: flow fields, streamlines, continuity, control volumes, and momentum equation",
     "Energy equation and internal flows: Bernoulli equation, pipe-flow regimes, friction factors, minor losses, and network analysis",
-    "Dimensional analysis and fluid machinery: similitude, Buckingham Pi theorem, pumps, turbines, and performance curves"
+    "Dimensional analysis and fluid machinery: similitude, Buckingham Pi theorem, pumps, turbines, and performance curves",
+    "Open-channel flow and hydraulic structures: specific energy, critical depth, uniform flow, Manning equation, gradually varied flow, and hydraulic jumps"
   ],
   "Calculus 1": [
     "Functions and engineering models: function notation, domains, ranges, transformations, composite functions, and model assumptions",
@@ -196,7 +200,8 @@ export const subjectTopicCatalog = {
     "Derivative concepts: average and instantaneous rates, tangent lines, differentiability, and physical interpretations",
     "Differentiation techniques: power, product, quotient, chain, implicit, and logarithmic differentiation",
     "Derivative applications: related rates, linear approximation, extrema, optimization, curve sketching, and engineering constraints",
-    "Antiderivatives and introductory integration: indefinite integrals, basic rules, initial conditions, and accumulation"
+    "Antiderivatives and introductory integration: indefinite integrals, basic rules, initial conditions, and accumulation",
+    "Definite integration and engineering applications: Riemann sums, Fundamental Theorem of Calculus, substitution, area, volume, work, and average value"
   ],
   "Differential Equations": [
     "Foundations and classification: ordinary and partial equations, order, degree, linearity, solution families, and conditions",
@@ -204,7 +209,8 @@ export const subjectTopicCatalog = {
     "First-order linear and exact equations: integrating factors, exactness tests, potential functions, and initial-value problems",
     "Modeling with first-order equations: growth and decay, mixing, cooling, tank problems, and mechanical or electrical responses",
     "Second-order linear equations: homogeneous constant-coefficient equations, characteristic roots, and independent solutions",
-    "Engineering response models: forced equations, resonance concepts, initial conditions, and interpretation of model limitations"
+    "Engineering response models: forced equations, resonance concepts, initial conditions, and interpretation of model limitations",
+    "Laplace transforms and system response: transform properties, inverse transforms, step and impulse inputs, transfer functions, and initial-value solutions"
   ],
   "Engineering Mathematics 1": [
     "Algebra and mathematical reasoning: real-number properties, factoring, rational expressions, inequalities, and equation solving",
@@ -213,7 +219,8 @@ export const subjectTopicCatalog = {
     "Exponential and logarithmic models: laws, equations, continuous growth, decay, and logarithmic scales",
     "Analytic geometry and conic sections: coordinate systems, lines, circles, parabolas, ellipses, and hyperbolas",
     "Vectors and linear systems: components, dot product, geometric meaning, elimination, and applied systems",
-    "Matrices and determinants: matrix algebra, inverses, determinant properties, and solving simultaneous equations"
+    "Matrices and determinants: matrix algebra, inverses, determinant properties, and solving simultaneous equations",
+    "Complex numbers and numerical methods: polar form, complex arithmetic, roots, approximation error, root-finding, and numerical solution checks"
   ],
   "Chemistry for Engineers": [
     "Measurement and chemical foundations: matter, properties, SI units, dimensional analysis, uncertainty, and significant figures",
@@ -222,7 +229,8 @@ export const subjectTopicCatalog = {
     "Stoichiometry and reaction calculations: balanced equations, mole concept, limiting reactants, yield, and solution concentration",
     "States of matter and thermochemistry: gas laws, phase changes, heat capacity, enthalpy, and energy balances",
     "Equilibrium and aqueous chemistry: equilibrium constants, Le Chatelier's principle, acids, bases, buffers, and pH",
-    "Electrochemistry and engineering materials: oxidation-reduction, cells, corrosion, cement, metals, polymers, and environmental chemistry"
+    "Electrochemistry and engineering materials: oxidation-reduction, cells, corrosion, cement, metals, polymers, and environmental chemistry",
+    "Electrochemical corrosion and materials degradation: galvanic cells, corrosion mechanisms, Pourbaix concepts, protection methods, and engineering selection"
   ],
   "Physics for Engineers": [
     "Measurement, dimensions, and vectors: SI units, uncertainty, significant figures, components, and vector operations",
@@ -231,7 +239,8 @@ export const subjectTopicCatalog = {
     "Work, energy, and momentum: conservation laws, power, impulse, collisions, and engineering applications",
     "Rotational mechanics and equilibrium: angular motion, torque, moment of inertia, rolling, and static balance",
     "Oscillations, waves, and thermal physics: simple harmonic motion, wave behavior, temperature, heat, and expansion",
-    "Electricity and magnetism foundations: charge, electric fields, potential, current, circuits, and magnetic effects"
+    "Electricity and magnetism foundations: charge, electric fields, potential, current, circuits, and magnetic effects",
+    "Electromagnetic induction and introductory optics: Faraday and Lenz laws, inductance, AC generation, reflection, refraction, and wave interference"
   ],
   "Engineering Drawing": [
     "Technical drawing foundations: instruments, sheet formats, line types, lettering, scales, and drafting standards",
@@ -239,7 +248,8 @@ export const subjectTopicCatalog = {
     "Orthographic projection: first- and third-angle methods, principal views, alignment, and visualization",
     "Isometric and auxiliary projection: pictorial representation, inclined surfaces, and true-length or true-shape views",
     "Sectional views and conventions: cutting planes, hatch patterns, removed sections, and hidden internal details",
-    "Engineering drawing interpretation: plans, elevations, sections, schedules, notes, and coordination of technical information"
+    "Engineering drawing interpretation: plans, elevations, sections, schedules, notes, and coordination of technical information",
+    "Computer-aided drafting and model coordination: CAD layers, constraints, blocks, plotting, drawing exchange, 3D models, and revision control"
   ],
   "Introduction to Mechanical Engineering": [
     "Mechanical engineering profession: scope, responsibilities, industries, and engineering systems",
