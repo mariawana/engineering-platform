@@ -98,7 +98,8 @@ export const subjectTopicCatalog = {
     "Geoid and height systems: orthometric height, ellipsoidal height, and height anomalies",
     "Gravity observations and reductions: instruments, corrections, disturbances, and anomalies",
     "Physical geodesy applications: vertical datums, geoid models, and height-system realization",
-    "Gravity field modeling and computation: spherical harmonics, gravity anomalies, geoid determination, reference models, and model validation"
+    "Gravity field modeling and computation: spherical harmonics, gravity anomalies, geoid determination, reference models, and model validation",
+    "Geopotential numbers and vertical datum realization: height-system definitions, leveling networks, gravity corrections, datum offsets, and consistency checks"
   ],
   "GEOE 127 — Satellite Geodesy": [
     "Satellite geodesy foundations: orbital motion, reference frames, and positioning principles",
@@ -106,7 +107,8 @@ export const subjectTopicCatalog = {
     "GNSS error sources: satellite clocks and orbits, atmosphere, multipath, and receiver effects",
     "GNSS positioning methods: autonomous point positioning, differential methods, and carrier-phase techniques",
     "Geodetic GNSS applications: reference stations, precise positioning, field planning, processing, and validation",
-    "Precise GNSS processing and reference services: carrier-phase ambiguity resolution, network RTK, PPP, baseline quality, and coordinate time series"
+    "Precise GNSS processing and reference services: carrier-phase ambiguity resolution, network RTK, PPP, baseline quality, and coordinate time series",
+    "Multi-GNSS integration and precise positioning strategy: constellation compatibility, inter-system biases, observation weighting, quality indicators, and field decision-making"
   ],
   "GEOE 128 — Geodetic Computations and Adjustments": [
     "Computational foundations: coordinate geometry, numerical precision, units, and data validation",
@@ -114,7 +116,8 @@ export const subjectTopicCatalog = {
     "Traverse computation: azimuths, latitudes, departures, coordinate closure, and balancing methods",
     "Geodetic measurement computations: parcel area, earthwork volume, and surface calculations",
     "Adjustment workflows: uncertainty propagation, computational checks, reproducibility, and technical reporting",
-    "Geospatial computation automation: spreadsheet and programming workflows, matrix-based solutions, numerical conditioning, independent checks, and audit trails"
+    "Geospatial computation automation: spreadsheet and programming workflows, matrix-based solutions, numerical conditioning, independent checks, and audit trails",
+    "Geodetic data uncertainty propagation: Jacobians, covariance matrices, correlated observations, Monte Carlo checks, and interpretation of computed precision"
   ],
   "GEOE 129 — Geodetic Surveying": [
     "Geodetic survey design: project purpose, accuracy classes, control hierarchy, and specifications",
@@ -122,7 +125,8 @@ export const subjectTopicCatalog = {
     "Geodetic network establishment: reconnaissance, monumentation, field procedures, and redundancy",
     "Integrated geodetic observations: terrestrial measurements, satellite positioning, and reference-frame consistency",
     "Network adjustment and delivery: quality assessment, coordinate publication, metadata, and reporting",
-    "Geodetic control maintenance and modernization: monument recovery, epoch updates, crustal motion, reference-frame maintenance, and control-network densification"
+    "Geodetic control maintenance and modernization: monument recovery, epoch updates, crustal motion, reference-frame maintenance, and control-network densification",
+    "Geodetic control for infrastructure and deformation studies: reference stability, repeated campaigns, velocity estimation, coordinate epochs, and long-term monitoring reports"
   ],
   "Circuit Theory 1": [
     "Electrical circuit models and quantities: charge, current, voltage, power, energy, references, and sign conventions",
@@ -166,7 +170,8 @@ export const subjectTopicCatalog = {
     "Graphical and simplex methods: solution procedures, optimality, infeasibility, and unboundedness",
     "Duality and sensitivity analysis: shadow prices, resource values, and changes in model parameters",
     "Transportation and assignment models: balanced problems, initial solutions, optimization, and practical interpretation",
-    "Network optimization and project scheduling: shortest paths, minimum spanning trees, maximum flow, critical path method, and schedule sensitivity"
+    "Network optimization and project scheduling: shortest paths, minimum spanning trees, maximum flow, critical path method, and schedule sensitivity",
+    "Integer and goal programming for engineering decisions: binary variables, logical constraints, multi-objective priorities, and interpretation of feasible solutions"
   ],
   "Engineering Mechanics: Statics": [
     "Foundations of engineering statics: idealized bodies, force vectors, units, coordinate systems, and equilibrium assumptions",
@@ -174,7 +179,8 @@ export const subjectTopicCatalog = {
     "Particle and rigid-body equilibrium: free-body diagrams, two- and three-dimensional equations, supports, and reaction forces",
     "Distributed loading and geometric properties: load resultants, centroids, centers of gravity, and area moments of inertia",
     "Analysis of structures and friction: trusses by joints and sections, frames, machines, dry friction, and engineering verification",
-    "Internal forces and structural idealization: section cuts, shear and moment diagrams, cables, distributed reactions, and stability of equilibrium"
+    "Internal forces and structural idealization: section cuts, shear and moment diagrams, cables, distributed reactions, and stability of equilibrium",
+    "Three-dimensional force systems and equilibrium applications: vector moments, force-couple reduction, support modeling, and equilibrium verification"
   ],
   "Fundamentals of Surveying": [
     "Surveying principles and reference systems: datums, control networks, units, precision, and accuracy",
@@ -182,7 +188,8 @@ export const subjectTopicCatalog = {
     "Leveling and elevation control: instruments, benchmark transfer, differential leveling, and closure checks",
     "Traversing and coordinate computation: open and closed traverses, latitude-departure, and adjustment basics",
     "Topographic and construction surveys: detail collection, contouring, setting-out, and field documentation",
-    "Survey computation and field quality assurance: leveling and traverse closures, coordinate checks, measurement corrections, uncertainty records, and field-to-office validation"
+    "Survey computation and field quality assurance: leveling and traverse closures, coordinate checks, measurement corrections, uncertainty records, and field-to-office validation",
+    "Setting-out calculations and construction layout control: coordinate stakeout, offsets, grade transfer, tolerance checks, and as-built comparison"
   ],
   "Mechanics of Deformable Bodies": [
     "Stress and strain foundations: internal force, normal and shear stress, deformation, and sign conventions",
@@ -190,7 +197,8 @@ export const subjectTopicCatalog = {
     "Torsion of circular members: shear stress, angle of twist, power transmission, and design checks",
     "Beam behavior: shear-force and bending-moment relationships, flexural stress, and transverse shear",
     "Combined loading and failure: stress transformation, principal stresses, deflection concepts, and failure criteria",
-    "Elastic beam deflection and energy methods: differential equation of the elastic curve, superposition, strain energy, Castigliano's theorem, and compatibility"
+    "Elastic beam deflection and energy methods: differential equation of the elastic curve, superposition, strain energy, Castigliano's theorem, and compatibility",
+    "Pressure vessels and thin-walled members: hoop and longitudinal stress, strain response, combined loading, and limits of thin-wall assumptions"
   ],
   "Thermodynamics 1": [
     "Thermodynamic systems and properties: boundaries, state, equilibrium, pressure, temperature, and specific properties",
@@ -198,7 +206,8 @@ export const subjectTopicCatalog = {
     "Properties of pure substances: phase diagrams, property tables, quality, and equation-of-state use",
     "First-law analysis of closed and open systems: control masses, control volumes, and steady-flow devices",
     "Second-law foundations: entropy, reversible and irreversible processes, heat engines, refrigerators, and efficiency",
-    "Thermodynamic cycles and device performance: vapor and gas power cycles, refrigeration, heat pumps, component efficiencies, and cycle diagrams"
+    "Thermodynamic cycles and device performance: vapor and gas power cycles, refrigeration, heat pumps, component efficiencies, and cycle diagrams",
+    "Gas mixtures and psychrometric properties: partial pressure, humidity ratio, relative humidity, moist-air enthalpy, and HVAC process calculations"
   ],
   "Fluid Mechanics": [
     "Fluid properties and continuum models: density, specific weight, viscosity, compressibility, surface tension, and dimensional units",
@@ -206,7 +215,8 @@ export const subjectTopicCatalog = {
     "Fluid kinematics and conservation principles: flow fields, streamlines, continuity, control volumes, and momentum equation",
     "Energy equation and internal flows: Bernoulli equation, pipe-flow regimes, friction factors, minor losses, and network analysis",
     "Dimensional analysis and fluid machinery: similitude, Buckingham Pi theorem, pumps, turbines, and performance curves",
-    "Open-channel flow and hydraulic structures: specific energy, critical depth, uniform flow, Manning equation, gradually varied flow, and hydraulic jumps"
+    "Open-channel flow and hydraulic structures: specific energy, critical depth, uniform flow, Manning equation, gradually varied flow, and hydraulic jumps",
+    "Boundary layers and external flow: viscous effects, drag and lift, flow separation, Reynolds-number scaling, and engineering applications"
   ],
   "Calculus 1": [
     "Functions and engineering models: function notation, domains, ranges, transformations, composite functions, and model assumptions",
