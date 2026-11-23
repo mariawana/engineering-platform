@@ -125,16 +125,18 @@ export const subjectTopicCatalog = {
     "Psychrometrics and combustion calculations"
   ],
   "Operations Research 1": [
-    "Decision modeling and linear programming",
-    "Simplex method and sensitivity",
-    "Transportation, assignment, and network models",
-    "Decision analysis, queues, and inventory"
+    "Operations research foundations: decision problems, model formulation, assumptions, and validation",
+    "Linear programming models: decision variables, objective functions, constraints, and feasible regions",
+    "Graphical and simplex methods: solution procedures, optimality, infeasibility, and unboundedness",
+    "Duality and sensitivity analysis: shadow prices, resource values, and changes in model parameters",
+    "Transportation and assignment models: balanced problems, initial solutions, optimization, and practical interpretation"
   ],
   "Engineering Mechanics: Statics": [
-    "Force vectors and resultants",
-    "Moments, couples, and equivalent systems",
-    "Rigid-body equilibrium",
-    "Trusses, frames, and friction"
+    "Statics foundations: force systems, idealizations, units, vectors, and equilibrium conditions",
+    "Force resultants and moments: components, couples, moment calculation, and equivalent systems",
+    "Equilibrium of particles and rigid bodies: free-body diagrams, support reactions, and equilibrium equations",
+    "Distributed loads and internal forces: centroids, distributed-force resultants, and structural force analysis",
+    "Friction and structural applications: dry friction, trusses, frames, machines, and engineering checks"
   ],
   "Fundamentals of Surveying": [
     "Surveying principles, distance, and direction",
@@ -143,16 +145,18 @@ export const subjectTopicCatalog = {
     "Topographic surveying and construction setting-out"
   ],
   "Mechanics of Deformable Bodies": [
-    "Stress, strain, and material response",
-    "Axial members and torsion",
-    "Shear force and bending moment",
-    "Combined stress and failure theories"
+    "Stress and strain foundations: internal force, normal and shear stress, deformation, and sign conventions",
+    "Axial loading: elastic deformation, Poisson effect, thermal stress, and statically indeterminate members",
+    "Torsion of circular members: shear stress, angle of twist, power transmission, and design checks",
+    "Beam behavior: shear-force and bending-moment relationships, flexural stress, and transverse shear",
+    "Combined loading and failure: stress transformation, principal stresses, deflection concepts, and failure criteria"
   ],
   "Thermodynamics 1": [
-    "Thermodynamic systems and properties",
-    "Energy, heat, and work",
-    "Thermodynamic cycles and efficiency",
-    "Gas power, vapor power, and refrigeration systems"
+    "Thermodynamic systems and properties: boundaries, state, equilibrium, pressure, temperature, and specific properties",
+    "Energy, work, and heat: energy transfer modes, sign conventions, and the first law",
+    "Properties of pure substances: phase diagrams, property tables, quality, and equation-of-state use",
+    "First-law analysis of closed and open systems: control masses, control volumes, and steady-flow devices",
+    "Second-law foundations: entropy, reversible and irreversible processes, heat engines, refrigerators, and efficiency"
   ],
   "Fluid Mechanics": [
     "Fluid properties and hydrostatics",
@@ -225,41 +229,46 @@ export const subjectTopicCatalog = {
     "Engineering plan reading: symbols, notes, dimensions, tolerances, and drawing coordination"
   ],
   "Introduction to Mechanical Engineering": [
-    "Mechanical engineering scope and systems",
-    "Mechanical design process",
-    "Manufacturing and mechanical materials",
-    "Thermodynamics and energy conversion",
-    "Fluid mechanics and heat transfer foundations"
+    "Mechanical engineering profession: scope, responsibilities, industries, and engineering systems",
+    "Mechanical design process: requirements, constraints, concept generation, analysis, prototyping, and verification",
+    "Engineering materials and manufacturing: material properties, selection, processes, tolerances, and quality",
+    "Thermodynamics and energy conversion: energy forms, cycles, efficiency, and practical systems",
+    "Fluid mechanics and heat transfer: fluid behavior, flow systems, conduction, convection, and radiation"
   ],
   "Introduction to Electrical Engineering": [
-    "Electrical quantities and circuit models",
-    "Circuit laws and network analysis",
-    "AC fundamentals and electrical power",
-    "Electrical safety and professional practice"
+    "Electrical engineering foundations: charge, current, voltage, power, energy, and circuit models",
+    "DC circuit analysis: Ohm's law, Kirchhoff's laws, series-parallel networks, and equivalent circuits",
+    "AC circuit fundamentals: sinusoidal quantities, phasors, impedance, power factor, and electrical power",
+    "Electrical installations and systems: generation, transmission, distribution, protection, and grounding",
+    "Electrical safety and professional practice: shock and arc hazards, safe work procedures, codes, and ethics"
   ],
   "Introduction to Electronics Engineering": [
-    "Electronic systems and semiconductor foundations",
-    "Transistors and amplifier principles",
-    "Digital electronics and logic",
-    "Signals, measurement, and communications"
+    "Electronics engineering foundations: electronic systems, signals, components, and semiconductor physics",
+    "Semiconductor devices: diodes, bipolar junction transistors, field-effect transistors, and switching behavior",
+    "Analog electronics: biasing, amplifier operation, frequency response, and feedback fundamentals",
+    "Digital electronics: number systems, Boolean logic, combinational circuits, and sequential circuits",
+    "Electronic measurement and communications: instruments, signal integrity, modulation concepts, and system testing"
   ],
   "Introduction to Computer Engineering": [
-    "Computer systems and digital representation",
-    "Programming and algorithmic thinking",
-    "Processor architecture and memory",
-    "Embedded systems and networks"
+    "Computer engineering foundations: hardware-software integration, computer systems, and digital representation",
+    "Programming and algorithmic problem solving: data types, control structures, abstraction, and testing",
+    "Computer architecture: processor organization, instruction execution, buses, memory hierarchy, and I/O",
+    "Digital systems and embedded computing: logic devices, microcontrollers, sensors, and interfacing",
+    "Computer networks and systems integration: communication layers, protocols, cybersecurity basics, and reliability"
   ],
   "Introduction to Chemical Engineering": [
-    "Chemical engineering and process systems",
-    "Material and energy balance foundations",
-    "Thermodynamics, phases, and separations",
-    "Process safety and environmental responsibility"
+    "Chemical engineering profession: process industries, systems thinking, responsibilities, and design objectives",
+    "Material and energy balances: process diagrams, basis selection, conservation laws, and recycle systems",
+    "Chemical engineering thermodynamics: properties, phase behavior, energy changes, and equilibrium foundations",
+    "Separation and reaction processes: mass transfer, distillation, absorption, reactors, and process fundamentals",
+    "Process safety and environmental responsibility: hazard identification, pollution prevention, and safe design"
   ],
   "Introduction to Industrial Engineering": [
-    "Industrial engineering and systems thinking",
-    "Work study and human factors",
-    "Operations research and optimization",
-    "Quality, production, and supply chains"
+    "Industrial engineering foundations: systems thinking, productivity, value, and professional roles",
+    "Work study and human factors: method study, time study, ergonomics, and workplace design",
+    "Operations research and optimization: decision models, linear programming, and resource allocation",
+    "Quality and process improvement: variation, statistical quality concepts, lean systems, and continuous improvement",
+    "Production and supply chain systems: forecasting, inventory, scheduling, logistics, and performance measurement"
   ],
   "Introduction to Civil Engineering": [
     "Civil engineering profession: scope, responsibilities, licensure context, and public-service role",
