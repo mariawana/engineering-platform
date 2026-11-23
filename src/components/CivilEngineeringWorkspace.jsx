@@ -146,7 +146,8 @@ function runCalculatorChecks(){
     {name:'Plasticity index benchmark',passed:approx(find('Soil plasticity index').solve({LL:48,PL:22}).rows[0][1],26),expected:'26% for LL 48% and PL 22%'},
     {name:'Relative compaction benchmark',passed:approx(find('Relative compaction').solve({field:18.2,max:19.1}).rows[0][1],18.2/19.1*100),expected:'Field dry unit weight / maximum dry unit weight × 100'},
     {name:'Manning rectangular channel benchmark',passed:approx(find('Manning open-channel discharge').solve({b:2,y:1,z:0,n:.015,S:.001}).rows[3][1],2/.015*Math.pow(2/4,2/3)*Math.sqrt(.001)),expected:'Rectangular channel geometry and Manning equation'},
-    {name:'Rational Method benchmark',passed:approx(find('Rational Method runoff').solve({C:.65,i:100,A:5}).rows[0][1],.9025),expected:'0.9025 m³/s for C=0.65, i=100 mm/h, A=5 ha'}
+    {name:'Rational Method benchmark',passed:approx(find('Rational Method runoff').solve({C:.65,i:100,A:5}).rows[0][1],.9035),expected:'0.9035 m³/s for C=0.65, i=100 mm/h, A=5 ha'},
+    {name:'RC flexural equilibrium benchmark',passed:approx(find('Singly reinforced RC beam flexural estimate').solve({Mu:180,phi:.9,fc:28,fy:420,b:300,d:500}).rows[6][1],180),expected:'Calculated φMn should reproduce the entered 180 kN·m target for the solved As'}
   ];
   return {defaults,benchmarks};
 }
