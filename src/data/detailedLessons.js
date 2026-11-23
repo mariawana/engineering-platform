@@ -2,6 +2,90 @@
 // Lesson modules are educational material; verify methods against course texts and current standards.
 
 export const subjectTopicCatalog = {
+  "GEOE 111 — General Surveying 1": [
+    "Surveying principles, units, and measurement fundamentals",
+    "Distance measurement, taping, and field corrections",
+    "Direction, bearings, azimuths, and angle measurement",
+    "Leveling fundamentals and introductory field procedures",
+    "Survey field notes, precision, accuracy, and error sources"
+  ],
+  "GEOE 112 — Introduction to the Laws on Private and Public Land": [
+    "Foundations of land ownership and land classification in the Philippines",
+    "Public domain, patrimonial property, and private land",
+    "Land titles, deeds, registration, and cadastral records",
+    "Land surveying practice, boundary evidence, and legal descriptions",
+    "Professional duties, ethics, and responsible handling of land records"
+  ],
+  "GEOE 113 — General Surveying 2": [
+    "Differential leveling, profiles, and cross-sections",
+    "Traverse surveying, angular observations, and linear closure",
+    "Coordinate computation, bearings, azimuths, and parcel areas",
+    "Topographic surveying and contour representation",
+    "Survey computations, field adjustments, and quality control"
+  ],
+  "GEOE 114 — Cartography": [
+    "Cartographic communication, map purpose, and map design",
+    "Map scales, coordinate grids, projections, and reference systems",
+    "Symbolization, visual hierarchy, labels, and map generalization",
+    "Topographic and thematic map compilation",
+    "Digital cartography, map accuracy, and quality assessment"
+  ],
+  "GEOE 121 — Engineering Surveys": [
+    "Engineering survey control and project specifications",
+    "Route, profile, and cross-section surveys",
+    "Construction layout, setting-out, and as-built surveys",
+    "Earthwork quantity surveys and grade control",
+    "Deformation monitoring, tolerances, and survey reporting"
+  ],
+  "GEOE 122 — Geometric Geodesy": [
+    "Earth geometry, ellipsoids, and geodetic reference surfaces",
+    "Geodetic latitude, longitude, azimuth, and ellipsoidal distance",
+    "Geodetic coordinate systems and datum transformations",
+    "Geodesic problems and computational methods",
+    "Geometric geodesy applications in national and project control"
+  ],
+  "GEOE 123 — Theory of Errors and Adjustments": [
+    "Measurement errors, uncertainty, precision, and accuracy",
+    "Probability, random variables, and statistical foundations",
+    "Least-squares principles and observation models",
+    "Adjustment of direct, indirect, and conditional observations",
+    "Residual analysis, precision estimates, and network reliability"
+  ],
+  "GEOE 124 — Hydrographic Surveying": [
+    "Hydrographic surveying purpose, standards, and planning",
+    "Water-level datums, tides, and vertical referencing",
+    "Depth measurement, sound velocity, and sonar principles",
+    "Positioning, sounding lines, and bathymetric data processing",
+    "Hydrographic charting, uncertainty, and survey deliverables"
+  ],
+  "GEOE 125 — Physical Geodesy": [
+    "Gravity field, gravitational potential, and equipotential surfaces",
+    "Earth's gravity field and normal gravity",
+    "Geoid, quasigeoid, and height systems",
+    "Gravity observations, reductions, and anomalies",
+    "Physical geodesy applications in vertical reference systems"
+  ],
+  "GEOE 127 — Satellite Geodesy": [
+    "Satellite positioning concepts and observation models",
+    "GNSS constellations, signals, observables, and error sources",
+    "Point positioning, differential positioning, and relative methods",
+    "GNSS reference frames, precise positioning, and geodetic networks",
+    "Field planning, processing, validation, and GNSS quality control"
+  ],
+  "GEOE 128 — Geodetic Computations and Adjustments": [
+    "Coordinate geometry and geodetic computational workflow",
+    "Coordinate transformations and map projection computations",
+    "Traverse and network adjustment computations",
+    "Area, volume, and surface computations",
+    "Computational validation, uncertainty reporting, and reproducibility"
+  ],
+  "GEOE 129 — Geodetic Surveying": [
+    "Geodetic survey design, control hierarchy, and specifications",
+    "Horizontal and vertical geodetic control observations",
+    "Geodetic network establishment and field procedures",
+    "Integration of terrestrial and satellite observations",
+    "Network adjustment, monumentation, and technical reporting"
+  ],
   "Circuit Theory 1": [
     "Electrical quantities and circuit laws",
     "Series, parallel, and resistive networks",
