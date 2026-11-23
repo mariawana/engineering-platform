@@ -209,7 +209,8 @@ export const subjectTopicCatalog = {
     "Traversing and coordinate computation: open and closed traverses, latitude-departure, and adjustment basics",
     "Topographic and construction surveys: detail collection, contouring, setting-out, and field documentation",
     "Survey computation and field quality assurance: leveling and traverse closures, coordinate checks, measurement corrections, uncertainty records, and field-to-office validation",
-    "Setting-out calculations and construction layout control: coordinate stakeout, offsets, grade transfer, tolerance checks, and as-built comparison"
+    "Setting-out calculations and construction layout control: coordinate stakeout, offsets, grade transfer, tolerance checks, and as-built comparison",
+    "Survey control networks and coordinate reference practice: datum selection, control hierarchy, traverse and leveling integration, redundancy, and field-to-office quality assurance"
   ],
   "Mechanics of Deformable Bodies": [
     "Stress and strain foundations: internal force, normal and shear stress, deformation, and sign conventions",
@@ -218,7 +219,8 @@ export const subjectTopicCatalog = {
     "Beam behavior: shear-force and bending-moment relationships, flexural stress, and transverse shear",
     "Combined loading and failure: stress transformation, principal stresses, deflection concepts, and failure criteria",
     "Elastic beam deflection and energy methods: differential equation of the elastic curve, superposition, strain energy, Castigliano's theorem, and compatibility",
-    "Pressure vessels and thin-walled members: hoop and longitudinal stress, strain response, combined loading, and limits of thin-wall assumptions"
+    "Pressure vessels and thin-walled members: hoop and longitudinal stress, strain response, combined loading, and limits of thin-wall assumptions",
+    "Stress transformation and Mohr's circle applications: plane stress, principal stresses, maximum shear stress, strain transformation, and interpretation of material response"
   ],
   "Thermodynamics 1": [
     "Thermodynamic systems and properties: boundaries, state, equilibrium, pressure, temperature, and specific properties",
@@ -227,7 +229,8 @@ export const subjectTopicCatalog = {
     "First-law analysis of closed and open systems: control masses, control volumes, and steady-flow devices",
     "Second-law foundations: entropy, reversible and irreversible processes, heat engines, refrigerators, and efficiency",
     "Thermodynamic cycles and device performance: vapor and gas power cycles, refrigeration, heat pumps, component efficiencies, and cycle diagrams",
-    "Gas mixtures and psychrometric properties: partial pressure, humidity ratio, relative humidity, moist-air enthalpy, and HVAC process calculations"
+    "Gas mixtures and psychrometric properties: partial pressure, humidity ratio, relative humidity, moist-air enthalpy, and HVAC process calculations",
+    "Thermodynamic property relations and real-gas behavior: compressibility factor, generalized charts, equations of state, property estimation, and applicability limits"
   ],
   "Fluid Mechanics": [
     "Fluid properties and continuum models: density, specific weight, viscosity, compressibility, surface tension, and dimensional units",
@@ -236,7 +239,8 @@ export const subjectTopicCatalog = {
     "Energy equation and internal flows: Bernoulli equation, pipe-flow regimes, friction factors, minor losses, and network analysis",
     "Dimensional analysis and fluid machinery: similitude, Buckingham Pi theorem, pumps, turbines, and performance curves",
     "Open-channel flow and hydraulic structures: specific energy, critical depth, uniform flow, Manning equation, gradually varied flow, and hydraulic jumps",
-    "Boundary layers and external flow: viscous effects, drag and lift, flow separation, Reynolds-number scaling, and engineering applications"
+    "Boundary layers and external flow: viscous effects, drag and lift, flow separation, Reynolds-number scaling, and engineering applications",
+    "Pipe system design and hydraulic grade analysis: series and parallel networks, pump operating points, energy losses, cavitation risk, and system curve interpretation"
   ],
   "Calculus 1": [
     "Functions and engineering models: function notation, domains, ranges, transformations, composite functions, and model assumptions",
@@ -245,7 +249,8 @@ export const subjectTopicCatalog = {
     "Differentiation techniques: power, product, quotient, chain, implicit, and logarithmic differentiation",
     "Derivative applications: related rates, linear approximation, extrema, optimization, curve sketching, and engineering constraints",
     "Antiderivatives and introductory integration: indefinite integrals, basic rules, initial conditions, and accumulation",
-    "Definite integration and engineering applications: Riemann sums, Fundamental Theorem of Calculus, substitution, area, volume, work, and average value"
+    "Definite integration and engineering applications: Riemann sums, Fundamental Theorem of Calculus, substitution, area, volume, work, and average value",
+    "Applications of derivatives in engineering optimization: extrema, constrained practical domains, sensitivity, marginal rates, and interpretation of model assumptions"
   ],
   "Differential Equations": [
     "Foundations and classification: ordinary and partial equations, order, degree, linearity, solution families, and conditions",
@@ -254,7 +259,8 @@ export const subjectTopicCatalog = {
     "Modeling with first-order equations: growth and decay, mixing, cooling, tank problems, and mechanical or electrical responses",
     "Second-order linear equations: homogeneous constant-coefficient equations, characteristic roots, and independent solutions",
     "Engineering response models: forced equations, resonance concepts, initial conditions, and interpretation of model limitations",
-    "Laplace transforms and system response: transform properties, inverse transforms, step and impulse inputs, transfer functions, and initial-value solutions"
+    "Laplace transforms and system response: transform properties, inverse transforms, step and impulse inputs, transfer functions, and initial-value solutions",
+    "First- and second-order system modeling: mechanical vibration, electrical transients, initial conditions, characteristic roots, and physical interpretation of response"
   ],
   "Engineering Mathematics 1": [
     "Algebra and mathematical reasoning: real-number properties, factoring, rational expressions, inequalities, and equation solving",
@@ -293,7 +299,8 @@ export const subjectTopicCatalog = {
     "Isometric and auxiliary projection: pictorial representation, inclined surfaces, and true-length or true-shape views",
     "Sectional views and conventions: cutting planes, hatch patterns, removed sections, and hidden internal details",
     "Engineering drawing interpretation: plans, elevations, sections, schedules, notes, and coordination of technical information",
-    "Computer-aided drafting and model coordination: CAD layers, constraints, blocks, plotting, drawing exchange, 3D models, and revision control"
+    "Computer-aided drafting and model coordination: CAD layers, constraints, blocks, plotting, drawing exchange, 3D models, and revision control",
+    "Geometric dimensioning and tolerancing fundamentals: datum references, feature control frames, fit classes, tolerance stack-up, and inspection interpretation"
   ],
   "Introduction to Mechanical Engineering": [
     "Mechanical engineering profession: scope, responsibilities, industries, and engineering systems",
@@ -302,7 +309,8 @@ export const subjectTopicCatalog = {
     "Thermodynamics and energy conversion: energy forms, cycles, efficiency, and practical systems",
     "Fluid mechanics and heat transfer: fluid behavior, flow systems, conduction, convection, and radiation",
     "Machine elements and system design: shafts, bearings, gears, fasteners, load paths, design factors, and failure prevention",
-    "Mechanical system analysis and engineering maintenance: vibration fundamentals, condition monitoring, lubrication, reliability, and preventive maintenance"
+    "Mechanical system analysis and engineering maintenance: vibration fundamentals, condition monitoring, lubrication, reliability, and preventive maintenance",
+    "Mechanical design process and engineering decision-making: requirements, concept selection, safety factors, material choice, prototyping, and design verification"
   ],
   "Introduction to Electrical Engineering": [
     "Electrical engineering foundations: charge, current, voltage, power, energy, and circuit models",
@@ -311,7 +319,8 @@ export const subjectTopicCatalog = {
     "Electrical installations and systems: generation, transmission, distribution, protection, and grounding",
     "Electrical safety and professional practice: shock and arc hazards, safe work procedures, codes, and ethics",
     "Electrical machines and power conversion: transformers, motors, generators, efficiency, equivalent circuits, and operating characteristics",
-    "Power system analysis and protection coordination: load flow concepts, fault current, circuit breakers, relays, grounding, and selectivity"
+    "Power system analysis and protection coordination: load flow concepts, fault current, circuit breakers, relays, grounding, and selectivity",
+    "Electrical power fundamentals and energy systems: single- and three-phase quantities, power factor, load estimation, protection concepts, and safe system interpretation"
   ],
   "Introduction to Electronics Engineering": [
     "Electronics engineering foundations: electronic systems, signals, components, and semiconductor physics",
@@ -320,7 +329,8 @@ export const subjectTopicCatalog = {
     "Digital electronics: number systems, Boolean logic, combinational circuits, and sequential circuits",
     "Electronic measurement and communications: instruments, signal integrity, modulation concepts, and system testing",
     "Electronic system design and reliability: power supplies, filters, oscillators, printed circuit boards, thermal management, and troubleshooting",
-    "Electronic instrumentation and signal acquisition: sensors, transducers, conditioning circuits, ADC resolution, sampling, noise, and calibration"
+    "Electronic instrumentation and signal acquisition: sensors, transducers, conditioning circuits, ADC resolution, sampling, noise, and calibration",
+    "Analog electronic device characteristics: diode and transistor operation, biasing, amplifier behavior, operating limits, and basic circuit verification"
   ],
   "Introduction to Computer Engineering": [
     "Computer engineering foundations: hardware-software integration, computer systems, and digital representation",
@@ -329,7 +339,8 @@ export const subjectTopicCatalog = {
     "Digital systems and embedded computing: logic devices, microcontrollers, sensors, and interfacing",
     "Computer networks and systems integration: communication layers, protocols, cybersecurity basics, and reliability",
     "Embedded system development: processor selection, firmware structure, real-time constraints, communication interfaces, debugging, and verification",
-    "Computer networks and hardware security implementation: network interface design, secure boot, firmware vulnerabilities, hardware trust, and system validation"
+    "Computer networks and hardware security implementation: network interface design, secure boot, firmware vulnerabilities, hardware trust, and system validation",
+    "Digital hardware description and programmable logic: combinational and sequential modeling, HDL simulation, synthesis concepts, timing constraints, and verification"
   ],
   "Introduction to Chemical Engineering": [
     "Chemical engineering profession: process industries, systems thinking, responsibilities, and design objectives",
@@ -338,7 +349,8 @@ export const subjectTopicCatalog = {
     "Separation and reaction processes: mass transfer, distillation, absorption, reactors, and process fundamentals",
     "Process safety and environmental responsibility: hazard identification, pollution prevention, and safe design",
     "Transport phenomena and unit operations: momentum, heat, and mass transfer, equipment functions, scale-up, and process limitations",
-    "Chemical reactor analysis and process design: rate laws, ideal reactor models, residence time, conversion, selectivity, and reactor sizing"
+    "Chemical reactor analysis and process design: rate laws, ideal reactor models, residence time, conversion, selectivity, and reactor sizing",
+    "Chemical process flow diagrams and process instrumentation: unit-operation symbols, stream tables, control loops, process variables, and safe documentation"
   ],
   "Introduction to Industrial Engineering": [
     "Industrial engineering foundations: systems thinking, productivity, value, and professional roles",
@@ -347,7 +359,8 @@ export const subjectTopicCatalog = {
     "Quality and process improvement: variation, statistical quality concepts, lean systems, and continuous improvement",
     "Production and supply chain systems: forecasting, inventory, scheduling, logistics, and performance measurement",
     "Facility planning and systems engineering: process flow, layout, capacity, line balancing, simulation, and operational risk",
-    "Reliability engineering and decision analytics: failure distributions, maintainability, availability, risk-based maintenance, and data-driven decisions"
+    "Reliability engineering and decision analytics: failure distributions, maintainability, availability, risk-based maintenance, and data-driven decisions",
+    "Work measurement and method improvement: process charts, time study, performance rating, allowances, standard time, and ethical productivity evaluation"
   ],
   "Introduction to Civil Engineering": [
     "Civil engineering profession and public responsibility: disciplines, licensure context, ethics, and project roles",
@@ -356,7 +369,8 @@ export const subjectTopicCatalog = {
     "Construction materials and methods: concrete, steel, masonry, earthworks, equipment, and quality control",
     "Public safety, resilience, and sustainability: codes, hazards, climate adaptation, asset life cycle, and community impacts",
     "Structural and infrastructure behavior: load paths, serviceability, durability, geotechnical interaction, and preliminary design checks",
-    "Civil infrastructure inspection and asset management: condition assessment, deterioration mechanisms, maintenance prioritization, lifecycle cost, and rehabilitation planning"
+    "Civil infrastructure inspection and asset management: condition assessment, deterioration mechanisms, maintenance prioritization, lifecycle cost, and rehabilitation planning",
+    "Civil engineering materials and construction testing: concrete constituents, aggregate properties, fresh and hardened concrete tests, sampling, and quality documentation"
   ],
   "Purposive Communication": [
     "Principles of effective technical communication",
@@ -371,7 +385,8 @@ export const subjectTopicCatalog = {
     "Field measurement methods: distance, angles, bearings, azimuths, EDM, and instrument setup",
     "Vertical control: leveling instruments, benchmarks, differential leveling, profiles, and closure adjustment",
     "Horizontal control and computations: traverses, coordinate calculations, area, and elementary error adjustment",
-    "Topographic mapping and construction layout: detail surveys, contours, setting-out, checks, and field records"
+    "Topographic mapping and construction layout: detail surveys, contours, setting-out, checks, and field records",
+    "Plane-table, compass, and stadia surveying methods: field setup, orientation, traverse observations, tacheometric principles, and method selection"
   ],
   "Introduction to Agricultural and Biosystems Engineering": [
     "Agricultural and biosystems engineering scope: farm systems, biological resources, and engineering responsibilities",
@@ -380,7 +395,8 @@ export const subjectTopicCatalog = {
     "Postharvest and biosystems facilities: drying, storage, processing, ventilation, and facility planning",
     "Environmental and precision agriculture: sensors, automation, resource efficiency, safety, and sustainable design",
     "Engineering analysis of agricultural systems: hydraulic power, pump selection, machinery sizing, energy audits, and field-performance calculations",
-    "Agricultural water management and irrigation system design: crop water requirements, conveyance efficiency, scheduling, drainage design, and water-use assessment"
+    "Agricultural water management and irrigation system design: crop water requirements, conveyance efficiency, scheduling, drainage design, and water-use assessment",
+    "Agricultural machinery performance and field capacity: power requirements, traction, implement matching, field efficiency, and operational planning"
   ],
   "Introduction to Aerospace Engineering": [
     "Aerospace engineering foundations: aeronautical and astronautical systems, missions, constraints, and safety",
@@ -389,7 +405,8 @@ export const subjectTopicCatalog = {
     "Structures and materials: airframe loads, fatigue, lightweight materials, and structural integrity",
     "Space systems and operations: orbital concepts, spacecraft subsystems, mission design, and systems integration",
     "Aircraft performance and stability analysis: atmosphere models, lift-to-drag ratio, weight balance, trim, control response, and flight-envelope limits",
-    "Aerospace systems testing and certification principles: ground and flight testing, instrumentation, verification evidence, airworthiness, and configuration control"
+    "Aerospace systems testing and certification principles: ground and flight testing, instrumentation, verification evidence, airworthiness, and configuration control",
+    "Aerodynamic forces and aircraft performance fundamentals: lift, drag, weight, thrust, airfoil behavior, performance limits, and dimensional consistency"
   ],
   "Introduction to Biomedical Engineering": [
     "Biomedical engineering foundations: healthcare needs, engineering design, ethics, and interdisciplinary practice",
@@ -398,7 +415,8 @@ export const subjectTopicCatalog = {
     "Biomaterials and medical devices: material compatibility, implants, device design, and risk management",
     "Medical imaging and rehabilitation technologies: imaging principles, assistive systems, validation, and safety",
     "Clinical engineering and device lifecycle: needs assessment, design controls, verification, validation, maintenance, usability, and patient safety",
-    "Biomedical signal processing and clinical data interpretation: filtering, sampling, artifact removal, feature extraction, and limits of diagnostic measurements"
+    "Biomedical signal processing and clinical data interpretation: filtering, sampling, artifact removal, feature extraction, and limits of diagnostic measurements",
+    "Biocompatibility and biomedical materials: tissue response, material selection, sterilization compatibility, implant failure modes, and lifecycle considerations"
   ],
   "Introduction to Environmental Engineering": [
     "Environmental engineering foundations: ecosystems, environmental media, sustainability, and public health",
@@ -407,7 +425,8 @@ export const subjectTopicCatalog = {
     "Air pollution and solid waste: emission sources, control technologies, waste minimization, and disposal",
     "Environmental assessment and regulation: monitoring, impact assessment, risk, compliance, and resilient design",
     "Environmental systems design and quantitative analysis: mass balances, contaminant fate and transport, treatment selection, monitoring data, and performance evaluation",
-    "Environmental monitoring and pollution control design: sampling plans, sensor selection, emissions measurement, treatment efficiency, and regulatory reporting"
+    "Environmental monitoring and pollution control design: sampling plans, sensor selection, emissions measurement, treatment efficiency, and regulatory reporting",
+    "Water quality engineering measurements: sampling plans, physical and chemical indicators, mass concentration units, QA/QC, and interpretation of results"
   ],
   "Introduction to Geological Engineering": [
     "Geological engineering foundations: earth materials, geologic processes, and engineering decision-making",
@@ -416,7 +435,8 @@ export const subjectTopicCatalog = {
     "Site investigation and geohazards: field mapping, subsurface exploration, landslides, earthquakes, and slope stability",
     "Engineering applications: foundations, tunnels, dams, excavations, and geological risk mitigation",
     "Rock mechanics and geotechnical characterization: discontinuity surveys, rock mass classification, laboratory testing, groundwater interaction, and design parameters",
-    "Geological hazard assessment and mitigation design: landslide mechanisms, seismic site effects, risk mapping, monitoring systems, and mitigation alternatives"
+    "Geological hazard assessment and mitigation design: landslide mechanisms, seismic site effects, risk mapping, monitoring systems, and mitigation alternatives",
+    "Geotechnical site characterization from geological evidence: weathering grades, discontinuity orientation, rock-mass classification, groundwater, and investigation planning"
   ],
   "Introduction to Marine Engineering": [
     "Marine engineering profession: vessel systems, operational environments, responsibilities, and regulatory context",
@@ -425,7 +445,8 @@ export const subjectTopicCatalog = {
     "Marine structures and fluid systems: hull fundamentals, hydrostatics, stability concepts, and resistance",
     "Marine safety and environmental protection: fire response, pollution prevention, maintenance, and emergency systems",
     "Marine machinery operation and condition monitoring: engine performance, vibration, thermal trends, lubrication analysis, and planned maintenance",
-    "Ship stability, resistance, and propulsion performance: hydrostatic curves, loading conditions, propeller characteristics, fuel efficiency, and sea-trial interpretation"
+    "Ship stability, resistance, and propulsion performance: hydrostatic curves, loading conditions, propeller characteristics, fuel efficiency, and sea-trial interpretation",
+    "Marine propulsion and engine-room energy systems: diesel engine cycles, shaft power, propeller matching, fuel efficiency, and operational safety"
   ],
   "Introduction to Mining Engineering": [
     "Mining engineering foundations: mineral resources, mining life cycle, professional roles, and responsible extraction",
