@@ -2513,7 +2513,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
 
   async function toggleComplete() {
     const wasCompleted = completed.includes(topicKey)
-    if (!wasCompleted && !meetsLessonWordMinimum) return
+    if (!wasCompleted && !lessonQualityPassed) return
     const next = wasCompleted
       ? completed.filter(item => item !== topicKey)
       : [...completed, topicKey]
