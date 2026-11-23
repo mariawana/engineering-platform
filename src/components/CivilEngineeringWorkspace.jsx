@@ -91,6 +91,27 @@ const projectWorkflow = [
   ['Review and issue','Complete qualified technical review, resolve comments, record approvals and issue controlled documents. Never use an educational estimate as an approved construction design.']
 ]
 
+function runCalculatorChecks(){
+  const defaults=tools.map(tool=>{
+    try{
+      const input=Object.fromEntries(tool.fields.map(([key,,value])=>[key,value]));
+      const output=tool.solve(input);
+      const invalid=output.rows.filter(row=>typeof row[1]==='number'&&!Number.isFinite(row[1]));
+      return {name:tool.name,passed:invalid.length===0,error:invalid.length?'Non-finite numeric output':''};
+    }catch(error){return {name:tool.name,passed:false,error:error.message||'Default-input check failed'};}
+  });
+  const find=name=>tools.find(tool=>tool.name===name);
+  const approx=(actual,expected,tol=1e-6)=>Math.abs(actual-expected)<=tol;
+  const benchmarks=[
+    {name:'Beam bending stress benchmark',passed:approx(find('Beam bending stress').solve({M:25,y:150,I:125000000}).rows[0][1],30),expected:'30 MPa for 25 kN·m, 150 mm and 125,000,000 mm⁴'},
+    {name:'Plasticity index benchmark',passed:approx(find('Soil plasticity index').solve({LL:48,PL:22}).rows[0][1],26),expected:'26% for LL 48% and PL 22%'},
+    {name:'Relative compaction benchmark',passed:approx(find('Relative compaction').solve({field:18.2,max:19.1}).rows[0][1],18.2/19.1*100),expected:'Field dry unit weight / maximum dry unit weight × 100'},
+    {name:'Manning rectangular channel benchmark',passed:approx(find('Manning open-channel discharge').solve({b:2,y:1,z:0,n:.015,S:.001}).rows[3][1],2/.015*Math.pow(2/4,2/3)*Math.sqrt(.001)),expected:'Rectangular channel geometry and Manning equation'},
+    {name:'Rational Method benchmark',passed:approx(find('Rational Method runoff').solve({C:.65,i:100,A:5}).rows[0][1],.9025),expected:'0.9025 m³/s for C=0.65, i=100 mm/h, A=5 ha'}
+  ];
+  return {defaults,benchmarks};
+}
+
 export default function CivilEngineeringWorkspace() {
   const [section,setSection]=useState('Overview')
   const [query,setQuery]=useState('')
@@ -112,7 +133,7 @@ export default function CivilEngineeringWorkspace() {
       <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">A connected workspace for structural, geotechnical, transportation, water, construction, materials and sanitary engineering. Calculations are educational tools with visible assumptions—not signed design approvals.</p>
       <div className="mt-4 flex flex-wrap gap-2">{['Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary'].map(x=><button key={x} onClick={()=>{setSection(x);setResult(null)}} className="rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-xs text-slate-200 hover:border-cyan-300/50">{x}</button>)}</div>
     </header>
-    <nav className="flex gap-2 overflow-x-auto pb-1">{['Overview','All tools','Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary','Codes & Standards','Study Areas','Laboratory Guides','Drawing & BIM','Case Studies','Design Workflow','Design Log'].map(x=><button key={x} onClick={()=>setSection(x)} className={'shrink-0 rounded-xl px-3 py-2 text-xs font-semibold '+(section===x?'bg-cyan-300 text-slate-950':'border border-white/10 bg-white/5 text-slate-300')}>{x}</button>)}</nav>
+    <nav className="flex gap-2 overflow-x-auto pb-1">{['Overview','All tools','Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary','Codes & Standards','Study Areas','Laboratory Guides','Drawing & BIM','Case Studies','Design Workflow','Calculation Checks','Design Log'].map(x=><button key={x} onClick={()=>setSection(x)} className={'shrink-0 rounded-xl px-3 py-2 text-xs font-semibold '+(section===x?'bg-cyan-300 text-slate-950':'border border-white/10 bg-white/5 text-slate-300')}>{x}</button>)}</nav>
     {(section==='Overview'||section==='All tools'||['Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary'].includes(section))&&<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <section className="space-y-3 rounded-2xl border border-white/10 bg-[#101827] p-4">
         <div className="flex items-center gap-2"><Search size={16} className="text-cyan-300"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search civil engineering tools..." className="field-input w-full"/></div>
@@ -133,6 +154,12 @@ export default function CivilEngineeringWorkspace() {
     {section==='Drawing & BIM'&&<section className="grid gap-3 md:grid-cols-2">{drawingBimTopics.map(([name,desc])=><article key={name} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-center gap-2 text-cyan-300"><Layers3 size={17}/><h3 className="font-semibold text-white">{name}</h3></div><p className="mt-2 text-sm leading-6 text-slate-300">{desc}</p></article>)}</section>}
     {section==='Case Studies'&&<section className="grid gap-3 md:grid-cols-2">{caseStudies.map(([name,desc])=><article key={name} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-center gap-2 text-cyan-300"><HardHat size={17}/><h3 className="font-semibold text-white">{name}</h3></div><p className="mt-2 text-sm leading-6 text-slate-300">{desc}</p></article>)}</section>}
     {section==='Design Workflow'&&<section className="space-y-3">{projectWorkflow.map(([name,desc],i)=><article key={name} className="flex gap-3 rounded-xl border border-white/10 bg-[#101827] p-4"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan-300/10 text-sm font-bold text-cyan-200">{i+1}</span><div><h3 className="font-semibold text-white">{name}</h3><p className="mt-1 text-sm leading-6 text-slate-300">{desc}</p></div></article>)}</section>}
+    {section==='Calculation Checks'&&<section className="space-y-4">
+      <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4"><h2 className="font-semibold text-white">Built-in calculator verification</h2><p className="mt-1 text-sm leading-6 text-slate-300">These checks run each calculator with its sample inputs and compare selected equations against independent benchmark calculations. Passing a software check does not validate a project design, code compliance or the suitability of user-entered parameters.</p></div>
+      <div className="grid gap-3 sm:grid-cols-2"><article className="rounded-xl border border-white/10 bg-[#101827] p-4"><h3 className="mb-3 font-semibold text-white">Default-input checks</h3><p className="mb-3 text-xs text-slate-400">{qualityChecks.defaults.filter(x=>x.passed).length} of {qualityChecks.defaults.length} calculators returned finite results.</p><div className="max-h-[460px] space-y-2 overflow-y-auto">{qualityChecks.defaults.map(x=><div key={x.name} className="flex items-start justify-between gap-2 text-xs"><span className="text-slate-300">{x.name}{x.error&&<span className="block text-red-300">{x.error}</span>}</span><span className={x.passed?'text-emerald-300':'text-red-300'}>{x.passed?'PASS':'CHECK'}</span></div>)}</div></article>
+      <article className="rounded-xl border border-white/10 bg-[#101827] p-4"><h3 className="mb-3 font-semibold text-white">Equation benchmarks</h3><div className="space-y-3">{qualityChecks.benchmarks.map(x=><div key={x.name} className="border-b border-white/5 pb-3"><div className="flex items-center justify-between gap-2"><p className="text-sm font-medium text-white">{x.name}</p><span className={x.passed?'text-emerald-300':'text-red-300'}>{x.passed?'PASS':'CHECK'}</span></div><p className="mt-1 text-xs text-slate-400">{x.expected}</p></div>)}</div></article></div>
+      <p className="rounded-xl border border-amber-400/20 bg-amber-400/5 p-4 text-xs leading-5 text-amber-200">Engineering code provisions change by edition and jurisdiction. These tools intentionally expose assumptions instead of claiming universal code compliance. Verify every design against the adopted NSCP, DPWH and other applicable standards, geotechnical investigation, project specifications and independent professional review.</p>
+    </section>}
     <footer className="rounded-xl border border-white/10 bg-white/[.03] p-4 text-xs leading-5 text-slate-400"><Layers3 size={15} className="mr-2 inline text-cyan-300"/>Design workflow: define project criteria → verify inputs and units → select an applicable method → calculate → check governing code provisions → document assumptions and independent review. Outputs must be checked by a qualified engineer before real-world use.</footer>
   </div>
 }
