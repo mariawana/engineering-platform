@@ -9,6 +9,7 @@ import CELESourceLibrary from './components/CELESourceLibrary'
 import EngineeringFieldPracticeBank from './components/EngineeringFieldPracticeBank'
 import MathLab from './components/MathLab'
 import ComputationCenter from './components/ComputationCenter'
+import CivilEngineeringWorkspace from './components/CivilEngineeringWorkspace'
 import NumericalMethodsSuite from './components/NumericalMethodsSuite'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
 import { subjectTopicCatalog, detailedLessonCatalog } from './data/detailedLessons'
@@ -174,6 +175,7 @@ const navigation = [
   { name: 'Engineering Fields', icon: Layers, group: 'Workspace' },
   { name: 'Calculators', icon: Calculator, group: 'Tools' },
   { name: 'Computation Center', icon: Sigma, group: 'Tools' },
+  { name: 'Civil Engineering Workspace', icon: Building2, group: 'Tools' },
   { name: 'Engineering Problem Solver', icon: ClipboardList, group: 'Tools' },
   { name: 'StudyHub', icon: BookOpen, group: 'Learning' },
   { name: 'Math Lab', icon: PencilLine, group: 'Learning' },
@@ -4869,6 +4871,7 @@ function App({ accountEmail, onSignOut }) {
           {active === 'Field Workspace' && <FieldWorkspace field={currentField} onBack={() => navigate('Engineering Fields')} onOpenModule={navigate} />}
           {active === 'Calculators' && <CalculatorWorkspace />}
           {active === 'Computation Center' && <ComputationCenter />}
+          {active === 'Civil Engineering Workspace' && <CivilEngineeringWorkspace />}
           {active === 'Engineering Problem Solver' && <EngineeringProblemSolver />}
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
           {active === 'Math Lab' && <MathLab supabase={supabase} userId={userId} />}
