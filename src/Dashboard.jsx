@@ -4687,7 +4687,7 @@ function App({ accountEmail, onSignOut }) {
         <button aria-label="Close menu overlay" onClick={() => setMobileMenuOpen(false)} className="fixed inset-0 z-30 bg-black/60 md:hidden" />
       )}
 
-<aside className={`${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} fixed inset-y-0 left-0 z-40 flex h-[100dvh] w-72 flex-col overflow-y-auto overscroll-contain touch-pan-y border-r border-white/10 bg-[#0b1220] p-4 transition-transform md:static md:z-auto md:h-screen md:translate-x-0 ${sidebarOpen ? 'md:w-64' : 'md:w-20'}`}>        <div className="mb-8 flex items-center justify-between gap-2 px-2 py-4">
+<aside className={`${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'} fixed inset-y-0 left-0 z-40 flex h-[100dvh] w-72 flex-col overflow-hidden border-r border-white/10 bg-[#0b1220] p-4 transition-[width,transform] duration-200 md:sticky md:top-0 md:z-30 md:h-screen md:translate-x-0 ${sidebarOpen ? 'md:w-64' : 'md:w-20'}`}>        <div className="mb-8 flex items-center justify-between gap-2 px-2 py-4">
           <div className="flex min-w-0 items-center gap-3">
 <div className="rounded-xl bg-cyan-400/15 p-2 text-cyan-300">
   <HardHat size={26} />
@@ -4701,30 +4701,32 @@ function App({ accountEmail, onSignOut }) {
           <button onClick={() => setMobileMenuOpen(false)} className="text-slate-500 md:hidden"><X size={19} /></button>
         </div>
 
-        {['Workspace', 'Tools', 'Learning'].map(group => (
-          <div key={group} className="mb-5">
-            {(sidebarOpen || mobileMenuOpen) && <p className="mb-2 px-3 text-[10px] uppercase tracking-widest text-slate-500">{group}</p>}
-            <nav className="space-y-1">
-              {navigation.filter(item => item.group === group).map(item => {
-                const Icon = item.icon
-                return (
-                  <button key={item.name} onClick={() => navigate(item.name)} title={item.name}
-                    className={`flex w-full items-center gap-3 rounded-xl p-3 text-left text-sm transition ${active === item.name ? 'border border-cyan-400/20 bg-cyan-400/10 text-cyan-300' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
-                    <Icon size={19} />
-                    <span className={sidebarOpen || mobileMenuOpen ? 'block' : 'hidden md:hidden'}>{item.name}</span>
-                  </button>
-                )
-              })}
-            </nav>
-          </div>
-        ))}
+        <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain pr-1 [scrollbar-width:thin] [scrollbar-color:rgba(148,163,184,.35)_transparent]">
+          {['Workspace', 'Tools', 'Learning'].map(group => (
+            <section key={group} className="space-y-1">
+              {(sidebarOpen || mobileMenuOpen) && <p className="sticky top-0 z-10 mb-2 bg-[#0b1220] px-3 py-2 text-[10px] font-semibold uppercase tracking-[.18em] text-slate-500">{group}</p>}
+              <nav aria-label={group} className="space-y-1">
+                {navigation.filter(item => item.group === group).map(item => {
+                  const Icon = item.icon
+                  return (
+                    <button key={item.name} onClick={() => { navigate(item.name); setMobileMenuOpen(false) }} title={item.name} aria-current={active === item.name ? 'page' : undefined}
+                      className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${active === item.name ? 'border border-cyan-400/20 bg-cyan-400/10 text-cyan-300' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
+                      <Icon size={19} className="shrink-0" />
+                      <span className={sidebarOpen || mobileMenuOpen ? 'min-w-0 flex-1 truncate' : 'hidden'}>{item.name}</span>
+                    </button>
+                  )
+                })}
+              </nav>
+            </section>
+          ))}
+        </div>
 
         <button
           type="button"
           onClick={() => navigate('Settings')}
           title="Settings"
           aria-label="Open settings"
-          className={`mt-auto w-full rounded-xl border border-white/10 p-3 text-left transition hover:border-cyan-400/30 hover:bg-cyan-400/5 ${active === 'Settings' ? 'border-cyan-400/30 bg-cyan-400/5' : ''}`}
+          className={`mt-3 w-full shrink-0 rounded-xl border border-white/10 p-3 text-left transition hover:border-cyan-400/30 hover:bg-cyan-400/5 ${active === 'Settings' ? 'border-cyan-400/30 bg-cyan-400/5' : ''}`}
         >
           <Settings size={22} className={active === 'Settings' ? 'text-cyan-300' : 'text-slate-400'} />
           {(sidebarOpen || mobileMenuOpen) && <p className="mt-2 text-xs text-slate-500">Engineering workspace</p>}
