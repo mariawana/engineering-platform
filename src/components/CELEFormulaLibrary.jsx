@@ -1,29 +1,10 @@
 import { useMemo, useState } from 'react'
 import { BookOpen, ChevronDown, ChevronUp } from 'lucide-react'
+import EngineeringMath from './EngineeringMath'
 
 const groups = ['All formula groups','Principles of Structural Analysis and Design','Applied Mathematics, Surveying, Transportation and Construction','Hydraulics and Principles of Geotechnical Engineering']
 function renderFormulaLine(value) {
-  const pieces = value.split(/(;| = | \+ )/);
-  return pieces.map((piece, index) => {
-    if (piece === ';' || piece === ' = ' || piece === ' + ') {
-      return <span key={index} className="formula-operator">{piece}</span>;
-    }
-
-    const slashCount = (piece.match(/\//g) || []).length;
-    if (slashCount !== 1) {
-      return <span key={index}>{piece}</span>;
-    }
-
-    const [numerator, denominator] = piece.split('/');
-    return (
-      <math key={index} className="formula-fraction" aria-label={numerator.trim() + ' divided by ' + denominator.trim()}>
-        <mfrac>
-          <mrow><mtext>{numerator.trim()}</mtext></mrow>
-          <mrow><mtext>{denominator.trim()}</mtext></mrow>
-        </mfrac>
-      </math>
-    );
-  });
+  return <EngineeringMath value={value} />
 }
 
 const formulas = [
