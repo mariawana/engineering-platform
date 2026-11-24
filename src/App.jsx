@@ -80,13 +80,15 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
       }
 
       if (mode === "forgot") {
-        const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+          redirectTo: window.location.origin + "/"
         });
 
         if (error) throw error;
 
-        setMessage("Password reset instructions have been sent to your email.");
+        setMessage(
+          "If an account exists for this email, a password reset link has been requested. Check your inbox and spam folder. If no email arrives, the site email delivery settings may need attention."
+        );
       }
 
       if (mode === "update") {
@@ -239,24 +241,27 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
               )}
 
               <form onSubmit={handleSubmit} className="space-y-5">
-                <div>
-                  <label className="mb-2 block text-sm text-slate-300">
-                    Email address
-                  </label>
+                {mode !== "update" && (
+                  <div>
+                    <label className="mb-2 block text-sm text-slate-300">
+                      Email address
+                    </label>
 
-                  <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#080d18] px-4 focus-within:border-cyan-400">
-                    <Mail size={18} className="text-slate-500" />
+                    <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#080d18] px-4 focus-within:border-cyan-400">
+                      <Mail size={18} className="text-slate-500" />
 
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={e => setEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      className="w-full bg-transparent py-3.5 text-sm text-white outline-none placeholder:text-slate-600"
-                    />
+                      <input
+                        type="email"
+                        required
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        autoComplete="email"
+                        className="w-full bg-transparent py-3.5 text-sm text-white outline-none placeholder:text-slate-600"
+                      />
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {mode !== "forgot" && (
                   <div>
