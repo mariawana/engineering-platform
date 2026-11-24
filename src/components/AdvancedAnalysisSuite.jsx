@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Boxes, FileDown, FlaskConical, GitBranch, Sigma } from 'lucide-react'
+import EngineeringMath from './EngineeringMath'
 
 function solveLinear(A, b, threshold=1e-12) {
   const n=A.length, M=A.map((r,i)=>[...r,b[i]])
@@ -103,15 +104,7 @@ function LoadCombinations(){
 }
 
 function FormulaDisplay({ value, className = '' }) {
-  const tokens = String(value ?? '').split(/(\s+)/)
-  return <span className={`inline-flex flex-wrap items-center gap-x-1 gap-y-1 align-middle ${className}`}>
-    {tokens.map((token, index) => {
-      if (!token || /^\s+$/.test(token)) return <span key={index}>{token}</span>
-      const parts = token.split('/')
-      if (parts.length === 2 && parts[0] && parts[1]) return <math key={index} className="eh-analysis-fraction"><mfrac><mrow><mi mathvariant="normal">{parts[0]}</mi></mrow><mrow><mi mathvariant="normal">{parts[1]}</mi></mrow></mfrac></math>
-      return <span key={index}>{token}</span>
-    })}
-  </span>
+  return <EngineeringMath value={value} className={className} />
 }
 
 export default function AdvancedAnalysisSuite(){
