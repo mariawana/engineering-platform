@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, Calculator, ClipboardList, FileDown, HardHat, Layers3, Search, ShieldCheck, Save, Trash2 } from 'lucide-react'
 
 function CivilFormula({ value, className = '' }) {
@@ -247,7 +247,7 @@ function runCalculatorChecks(){
   return {defaults,benchmarks};
 }
 
-export default function CivilEngineeringWorkspace() {
+export default function CivilEngineeringWorkspace({ supabase, userId }) {
   const [section,setSection]=useState('Overview')
   const [query,setQuery]=useState('')
   const [globalSearch,setGlobalSearch]=useState('')
@@ -274,12 +274,43 @@ export default function CivilEngineeringWorkspace() {
   const [documentStatus,setDocumentStatus]=useState('Draft');
   const [documentLocation,setDocumentLocation]=useState('');
   const [revisionNote,setRevisionNote]=useState('');
+  const [projectTaskTitle,setProjectTaskTitle]=useState('');
+  const [projectTaskType,setProjectTaskType]=useState('Deliverable');
+  const [projectTaskDue,setProjectTaskDue]=useState('');
+  const [projectTaskOwner,setProjectTaskOwner]=useState('');
+  const [projectTaskStatus,setProjectTaskStatus]=useState('Not started');
+  const [documentFile,setDocumentFile]=useState(null);
+  const [documentBusy,setDocumentBusy]=useState(false);
+  const [recordsSync,setRecordsSync]=useState('local');
   const projectRecords=activeProject?.records||{checklist:{},documents:[],revisions:[]};
+  useEffect(()=>{
+    if(!supabase||!userId||!resolvedActiveProjectId)return;
+    let cancelled=false;
+    (async()=>{
+      setRecordsSync('loading');
+      const {data,error:loadError}=await supabase.from('engineering_civil_projects').select('records').eq('user_id',userId).eq('project_key',resolvedActiveProjectId).maybeSingle();
+      if(cancelled)return;
+      if(loadError){setRecordsSync('local');return}
+      if(data?.records){
+        const merged=projects.map(project=>project.id===resolvedActiveProjectId?{...project,records:{...(project.records||{}),...data.records}}:project);
+        setProjects(merged);try{localStorage.setItem(CIVIL_PROJECTS_KEY,JSON.stringify(merged))}catch{}
+      }
+      setRecordsSync('synced');
+    })();
+    return()=>{cancelled=true};
+  },[supabase,userId,resolvedActiveProjectId]);
+  async function persistProjectRecordsToCloud(projectKey,records){
+    if(!supabase||!userId)return;
+    const {error:saveError}=await supabase.from('engineering_civil_projects').upsert({user_id:userId,project_key:projectKey,records,updated_at:new Date().toISOString()},{onConflict:'user_id,project_key'});
+    if(saveError){setRecordsSync('local');setError('Saved on this device, but cloud sync failed: '+saveError.message)}else setRecordsSync('synced');
+  }
+
   function updateProjectRecords(updater){
     const current=activeProject?.records||{checklist:{},documents:[],revisions:[]};
     const nextRecords=typeof updater==='function'?updater(current):updater;
     const next=projects.map(project=>project.id===resolvedActiveProjectId?{...project,records:nextRecords,updatedAt:new Date().toISOString()}:project);
     persistProjects(next,resolvedActiveProjectId);
+    persistProjectRecordsToCloud(resolvedActiveProjectId,nextRecords);
   }
   function toggleProjectCheck(group,item,checked){
     updateProjectRecords(current=>({...current,checklist:{...(current.checklist||{}),[group+':'+item]:checked}}));
@@ -288,7 +319,41 @@ export default function CivilEngineeringWorkspace() {
     if(!documentTitle.trim()){setError('Enter a document title or drawing number.');return}
     const doc={id:'doc-'+Date.now(),title:documentTitle.trim(),type:documentType,revision:documentRevision.trim()||'—',status:documentStatus,location:documentLocation.trim(),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
     updateProjectRecords(current=>({...current,documents:[doc,...(current.documents||[])]}));
-    setDocumentTitle('');setDocumentLocation('');setError('');
+    setDocumentTitle('');setDocumentLocation('');setDocumentFile(null);setError('');
+  }
+  async function uploadProjectDocument(){
+    if(!documentFile){setError('Choose a document or drawing file first.');return}
+    if(!userId||!supabase){setError('Sign in is required for secure project file storage.');return}
+    if(documentFile.size>25*1024*1024){setError('Maximum project file size is 25 MB.');return}
+    const safeName=documentFile.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    const storagePath=userId+'/'+resolvedActiveProjectId+'/'+Date.now()+'-'+safeName;
+    setDocumentBusy(true);setError('');
+    try{
+      const {error:uploadError}=await supabase.storage.from('civil-project-files').upload(storagePath,documentFile,{contentType:documentFile.type||'application/octet-stream',upsert:false});
+      if(uploadError)throw uploadError;
+      const doc={id:'doc-'+Date.now(),title:documentTitle.trim()||documentFile.name.replace(/\\.[^.]+$/,''),type:documentType,revision:documentRevision.trim()||'—',status:documentStatus,location:documentLocation.trim(),fileName:documentFile.name,storagePath,sizeBytes:documentFile.size,mimeType:documentFile.type,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+      updateProjectRecords(current=>({...current,documents:[doc,...(current.documents||[])]}));
+      setDocumentTitle('');setDocumentLocation('');setDocumentFile(null);
+    }catch(e){setError('Upload failed: '+(e.message||'Check project storage setup.'))}
+    finally{setDocumentBusy(false)}
+  }
+  async function openProjectDocument(doc){
+    if(!doc.storagePath){setError('This register entry has no uploaded file.');return}
+    const {data,error:linkError}=await supabase.storage.from('civil-project-files').createSignedUrl(doc.storagePath,60);
+    if(linkError){setError(linkError.message);return}
+    window.open(data.signedUrl,'_blank','noopener,noreferrer');
+  }
+  function addProjectTask(){
+    if(!projectTaskTitle.trim()){setError('Enter a task or deliverable title.');return}
+    const entry={id:'task-'+Date.now(),title:projectTaskTitle.trim(),type:projectTaskType,dueDate:projectTaskDue,owner:projectTaskOwner.trim(),status:projectTaskStatus,createdAt:new Date().toISOString()};
+    updateProjectRecords(current=>({...current,tasks:[entry,...(current.tasks||[])]}));
+    setProjectTaskTitle('');setProjectTaskDue('');setProjectTaskOwner('');
+  }
+  function updateProjectTask(id,patch){
+    updateProjectRecords(current=>({...current,tasks:(current.tasks||[]).map(task=>task.id===id?{...task,...patch}:task)}));
+  }
+  function removeProjectTask(id){
+    updateProjectRecords(current=>({...current,tasks:(current.tasks||[]).filter(task=>task.id!==id)}));
   }
   function updateProjectDocument(id,patch){
     updateProjectRecords(current=>({...current,documents:(current.documents||[]).map(doc=>doc.id===id?{...doc,...patch,updatedAt:new Date().toISOString()}:doc)}));
@@ -358,7 +423,7 @@ export default function CivilEngineeringWorkspace() {
 
     {section==='Project Controls'&&<section className="space-y-4">
       <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4">
-        <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold text-white">Project quality, documents & revision control</h2><p className="mt-1 text-xs leading-5 text-slate-300">Records are stored separately inside the currently selected civil project on this browser. Include document metadata here; the register does not upload or store the actual drawing/PDF file.</p></div><span className="rounded-lg bg-black/20 px-3 py-2 text-xs text-cyan-200">{activeProject?.name||'Current project'}</span></div>
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold text-white">Project quality, documents & revision control</h2><p className="mt-1 text-xs leading-5 text-slate-300">Project checklists, document metadata, deliverables and revision history are isolated by project. Cloud synchronization requires the civil-project database migration; uploaded files use private project storage.</p><p className="mt-1 text-[11px] text-cyan-200">Record sync: {recordsSync}</p></div><span className="rounded-lg bg-black/20 px-3 py-2 text-xs text-cyan-200">{activeProject?.name||'Current project'}</span></div>
       </div>
       <article className="rounded-xl border border-white/10 bg-[#101827] p-4">
         <h3 className="font-semibold text-white">Project design and quality checklist</h3>
@@ -373,9 +438,23 @@ export default function CivilEngineeringWorkspace() {
           <input value={documentRevision} onChange={e=>setDocumentRevision(e.target.value)} placeholder="Revision" className="field-input"/>
           <select value={documentStatus} onChange={e=>setDocumentStatus(e.target.value)} className="field-input">{['Draft','For review','Approved for issue','Issued','Superseded','On hold'].map(status=><option key={status}>{status}</option>)}</select>
           <input value={documentLocation} onChange={e=>setDocumentLocation(e.target.value)} placeholder="File reference / storage location" className="field-input sm:col-span-2 lg:col-span-4"/>
+          <input type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.dwg,.dxf,.png,.jpg,.jpeg,.csv,.txt" onChange={e=>setDocumentFile(e.target.files?.[0]||null)} className="field-input sm:col-span-2 lg:col-span-4"/>
+          <button onClick={uploadProjectDocument} disabled={documentBusy||!documentFile} className="rounded-lg border border-cyan-300/30 px-3 py-2 text-xs font-semibold text-cyan-200 disabled:opacity-40">{documentBusy?'Uploading…':'Upload file to project'}</button>
           <button onClick={addProjectDocument} className="rounded-lg bg-cyan-300 px-3 py-2 text-xs font-bold text-slate-950">Add register entry</button>
         </div>
-        <div className="mt-4 space-y-2">{(projectRecords.documents||[]).length?(projectRecords.documents||[]).map(doc=><div key={doc.id} className="grid gap-2 rounded-lg border border-white/10 p-3 sm:grid-cols-[minmax(0,1fr)_110px_130px_auto] sm:items-center"><div><p className="text-sm font-medium text-white">{doc.title}</p><p className="text-[11px] text-slate-400">{doc.type} · Rev {doc.revision} · {doc.location||'No file reference recorded'}</p></div><select value={doc.revision} onChange={e=>updateProjectDocument(doc.id,{revision:e.target.value})} className="field-input text-xs">{['A','B','C','0','1','2','3','4','5',doc.revision].filter((v,i,a)=>a.indexOf(v)===i).map(v=><option key={v}>{v}</option>)}</select><select value={doc.status} onChange={e=>updateProjectDocument(doc.id,{status:e.target.value})} className="field-input text-xs">{['Draft','For review','Approved for issue','Issued','Superseded','On hold'].map(v=><option key={v}>{v}</option>)}</select><button onClick={()=>removeProjectDocument(doc.id)} className="text-xs text-red-300">Remove</button></div>):<p className="py-5 text-center text-xs text-slate-500">No documents registered for this project yet.</p>}</div>
+        <div className="mt-4 space-y-2">{(projectRecords.documents||[]).length?(projectRecords.documents||[]).map(doc=><div key={doc.id} className="grid gap-2 rounded-lg border border-white/10 p-3 sm:grid-cols-[minmax(0,1fr)_110px_130px_auto] sm:items-center"><div><p className="text-sm font-medium text-white">{doc.title}</p><p className="text-[11px] text-slate-400">{doc.type} · Rev {doc.revision} · {doc.fileName||doc.location||'No file attached'}</p></div><select value={doc.revision} onChange={e=>updateProjectDocument(doc.id,{revision:e.target.value})} className="field-input text-xs">{['A','B','C','0','1','2','3','4','5',doc.revision].filter((v,i,a)=>a.indexOf(v)===i).map(v=><option key={v}>{v}</option>)}</select><select value={doc.status} onChange={e=>updateProjectDocument(doc.id,{status:e.target.value})} className="field-input text-xs">{['Draft','For review','Approved for issue','Issued','Superseded','On hold'].map(v=><option key={v}>{v}</option>)}</select><div className="flex items-center gap-2">{doc.storagePath&&<button onClick={()=>openProjectDocument(doc)} className="text-xs text-cyan-200">Open file</button>}<button onClick={()=>removeProjectDocument(doc.id)} className="text-xs text-red-300">Remove</button></div></div>):<p className="py-5 text-center text-xs text-slate-500">No documents registered for this project yet.</p>}</div>
+      </article>
+
+      <article className="rounded-xl border border-white/10 bg-[#101827] p-4">
+        <h3 className="font-semibold text-white">Project tasks and deliverables</h3>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          <input value={projectTaskTitle} onChange={e=>setProjectTaskTitle(e.target.value)} placeholder="Task / submission title" className="field-input lg:col-span-2"/>
+          <select value={projectTaskType} onChange={e=>setProjectTaskType(e.target.value)} className="field-input"><option>Deliverable</option><option>Task</option><option>Review action</option><option>Approval</option></select>
+          <input type="date" value={projectTaskDue} onChange={e=>setProjectTaskDue(e.target.value)} className="field-input"/>
+          <input value={projectTaskOwner} onChange={e=>setProjectTaskOwner(e.target.value)} placeholder="Responsible person" className="field-input"/>
+          <button onClick={addProjectTask} className="rounded-lg bg-cyan-300 px-3 py-2 text-xs font-bold text-slate-950">Add task / deliverable</button>
+        </div>
+        <div className="mt-3 space-y-2">{(projectRecords.tasks||[]).length?(projectRecords.tasks||[]).map(task=><div key={task.id} className="grid gap-2 rounded-lg border border-white/10 p-3 sm:grid-cols-[minmax(0,1fr)_140px_130px_auto] sm:items-center"><div><p className="text-sm font-medium text-white">{task.title}</p><p className="text-[11px] text-slate-400">{task.type} · {task.owner||'No assignee'} · Due {task.dueDate||'Not scheduled'}</p></div><select value={task.status} onChange={e=>updateProjectTask(task.id,{status:e.target.value})} className="field-input text-xs">{['Not started','In progress','For review','Completed','On hold'].map(status=><option key={status}>{status}</option>)}</select><span className="text-xs text-slate-400">{task.dueDate&&new Date(task.dueDate+'T00:00:00').toLocaleDateString()}</span><button onClick={()=>removeProjectTask(task.id)} className="text-xs text-red-300">Remove</button></div>):<p className="py-4 text-center text-xs text-slate-500">No project tasks or deliverables yet.</p>}</div>
       </article>
       <article className="rounded-xl border border-white/10 bg-[#101827] p-4">
         <h3 className="font-semibold text-white">Revision and change history</h3>
