@@ -358,7 +358,12 @@ export default function CivilEngineeringWorkspace({ supabase, userId }) {
   function updateProjectDocument(id,patch){
     updateProjectRecords(current=>({...current,documents:(current.documents||[]).map(doc=>doc.id===id?{...doc,...patch,updatedAt:new Date().toISOString()}:doc)}));
   }
-  function removeProjectDocument(id){
+  async function removeProjectDocument(id){
+    const target=(projectRecords.documents||[]).find(doc=>doc.id===id);
+    if(target?.storagePath&&supabase){
+      const {error:removeError}=await supabase.storage.from('civil-project-files').remove([target.storagePath]);
+      if(removeError){setError('Could not remove stored file: '+removeError.message);return}
+    }
     updateProjectRecords(current=>({...current,documents:(current.documents||[]).filter(doc=>doc.id!==id)}));
   }
   function addProjectRevision(){
