@@ -3,7 +3,7 @@ import { BookOpen, Calculator, ClipboardList, FileDown, HardHat, Layers3, Search
 
 function CivilFormula({ value, className = '' }) {
   const source = String(value ?? '');
-  const pattern = /([A-Za-z0-9πσθΔ().²^]+)\\s*\\/\\s*([A-Za-z0-9πσθΔ().²^]+)/g;
+  const pattern = /([A-Za-z0-9πσθΔ().²^]+)\s*\/\s*([A-Za-z0-9πσθΔ().²^]+)/g;
   const output = [];
   let last = 0;
   let match;
