@@ -95,3 +95,25 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .app-shell, .app-shell * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Consistent readable mathematics across learning content */
+.eh-formula-copy {
+  overflow-wrap: anywhere;
+  font-variant-numeric: lining-nums;
+}
+.eh-inline-fraction {
+  display: inline-block;
+  vertical-align: -0.42em;
+  margin: 0 0.12em;
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+  font-size: 1.12em;
+  line-height: 1;
+}
+.eh-inline-fraction mfrac {
+  padding: 0 0.12em;
+}
+.eh-inline-fraction mtext {
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+  padding: 0 0.1em;
+}
