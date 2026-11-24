@@ -1,23 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, PencilLine, Calculator, CheckCircle2, RotateCcw, Sigma } from 'lucide-react'
+import EngineeringMath from './EngineeringMath'
 
 function FormulaText({ value, className = '' }) {
-  const parts = String(value).split(/([ ]+)/);
-  return (
-    <span className={className}>
-      {parts.map((part, index) => {
-        const pair = part.split('/');
-        if (pair.length !== 2 || !pair[0] || !pair[1]) {
-          return <span key={index}>{part}</span>;
-        }
-        return (
-          <math key={index} className="eh-inline-fraction" aria-label={pair[0] + ' divided by ' + pair[1]}>
-            <mfrac><mrow><mtext>{pair[0]}</mtext></mrow><mrow><mtext>{pair[1]}</mtext></mrow></mfrac>
-          </math>
-        );
-      })}
-    </span>
-  );
+  return <EngineeringMath value={value} className={className} />
 }
 
 const lessons = [
