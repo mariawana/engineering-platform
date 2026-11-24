@@ -92,7 +92,16 @@ const toolGuidance={
 'Rectangular gravity retaining wall stability':{purpose:'Screen external stability of an idealized rectangular gravity wall under Rankine active earth pressure and uniform surcharge.',method:'Compute soil/surcharge resultants, wall self-weight, sliding/overturning ratios and linear base pressure.',assumptions:'One-metre wall strip, rectangular concrete section, level drained cohesionless backfill, smooth vertical wall, no passive resistance or water pressure.',checks:'Add groundwater, seismic, construction surcharge, wall friction, base/heel/toe geometry, soil over heel, bearing resistance, settlement, global stability, structural design and code load factors.'}
 }
 
-const projectBasisFields=[['projectName','Project / contract title'],['projectNumber','Project number / reference'],['projectLocation','Project location / site'],['owner','Client / owner'],['preparedBy','Prepared by'],['checkedBy','Checked by'],['revision','Revision'],['designCode','Adopted design code and edition'],['specifications','Project specifications / standards'],['units','Project unit system'],['designLife','Design life criteria'],['hazardBasis','Seismic, wind, flood and other hazard basis']]
+const projectBasisFields=[['projectName','Project / contract title'],['projectNumber','Project number / reference'],['projectLocation','Project location / site'],['owner','Client / owner'],['preparedBy','Prepared by'],['checkedBy','Checked by'],['revision','Revision'],['designCode','Adopted design code and edition'],['specifications','Project specifications / standards'],['units','Project unit system'],['designLife','Design life criteria'],['hazardBasis','Seismic, wind, flood and other hazard basis']];
+
+const projectChecklist = [
+  {group:'Project initiation',items:['Scope, purpose and project boundaries confirmed','Site location and survey control information recorded','Client requirements and acceptance criteria documented','Applicable authorities and approval pathway identified','Design responsibility and independent checking roles assigned']},
+  {group:'Design basis',items:['Governing code and exact edition confirmed','Project specifications and precedence of documents recorded','Design life, importance and risk category established','Units, coordinate system and datum confirmed','Site-specific seismic, wind, flood and climate hazards reviewed','Geotechnical investigation and limitations reviewed']},
+  {group:'Technical design',items:['Load paths and governing actions documented','Material properties and sources verified','Analysis assumptions and boundary conditions reviewed','Strength, serviceability and stability checks completed','Constructability, durability and maintenance considered','Interfaces with other disciplines coordinated']},
+  {group:'Quality and issue',items:['Independent calculation check completed','Drawings coordinated with calculations and specifications','Revisions and responses to comments recorded','Safety-in-design risks reviewed','Deliverables checked before issue','Outstanding assumptions and exclusions clearly listed']}
+];
+const documentTypes=['Design calculation','Drawing','Specification','Geotechnical report','Survey report','Inspection / test report','RFI / technical query','Meeting minutes','Permit / approval','Other'];
+
 const CIVIL_PROJECTS_KEY='eh_civil_projects_v2';
 const CIVIL_ACTIVE_PROJECT_KEY='eh_civil_active_project_v2';
 function loadCivilProjects(){
@@ -249,7 +258,7 @@ export default function CivilEngineeringWorkspace() {
   const projectBasis=activeProject?.basis||{};
   function persistProjects(next,selectedId=resolvedActiveProjectId){setProjects(next);localStorage.setItem(CIVIL_PROJECTS_KEY,JSON.stringify(next));if(selectedId){localStorage.setItem(CIVIL_ACTIVE_PROJECT_KEY,selectedId);setActiveProjectId(selectedId)}}
   function setProjectBasis(update){const current=activeProject?.basis||{};const nextBasis=typeof update==='function'?update(current):update;const next=projects.map(project=>project.id===resolvedActiveProjectId?{...project,name:nextBasis.projectName||project.name,basis:nextBasis,updatedAt:new Date().toISOString()}:project);persistProjects(next,resolvedActiveProjectId);localStorage.setItem('eh_civil_project_basis',JSON.stringify(nextBasis))}
-  function createProject(){const id='civil-project-'+Date.now();const project={id,name:'New civil project',basis:{units:'SI (metric)'},createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};persistProjects([...projects,project],id);setSection('Project Setup')}
+  function createProject(){const id='civil-project-'+Date.now();const project={id,name:'New civil project',basis:{units:'SI (metric)'},records:{checklist:{},documents:[],revisions:[]},createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};persistProjects([...projects,project],id);setSection('Project Setup')}
   function deleteProject(){if(projects.length<=1){setError('Keep at least one project in the workspace.');return}const next=projects.filter(project=>project.id!==resolvedActiveProjectId);persistProjects(next,next[0].id);setError('')}
   function exportProjectsBackup(){const backup={format:'engineering-hub-civil-projects',version:1,exportedAt:new Date().toISOString(),activeProjectId:resolvedActiveProjectId,projects};const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='engineering-hub-civil-projects-backup-'+new Date().toISOString().slice(0,10)+'.json';link.click();URL.revokeObjectURL(url)}
   function importProjectsBackup(event){const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const backup=JSON.parse(String(reader.result||''));if(backup.format!=='engineering-hub-civil-projects'||!Array.isArray(backup.projects)||!backup.projects.length)throw new Error('This is not a valid Civil Engineering project backup.');const existingIds=new Set(projects.map(project=>project.id));const imported=backup.projects.filter(project=>project&&typeof project.id==='string'&&project.basis&&typeof project.basis==='object'&&!Array.isArray(project.basis)).map((project,index)=>({...project,id:existingIds.has(project.id)?project.id+'-restored-'+Date.now()+'-'+index:project.id,name:project.name||project.basis.projectName||'Imported project'}));if(!imported.length)throw new Error('No valid project records were found in this backup.');const next=[...projects,...imported];const selected=imported.find(project=>project.id===backup.activeProjectId)||imported[0];persistProjects(next,selected.id);setSection('Project Setup');setError('Imported '+imported.length+' project(s). Existing projects were kept.')}catch(error){setError(error.message||'Unable to import this backup.')}finally{event.target.value=''}};reader.onerror=()=>{setError('Unable to read the selected backup file.');event.target.value=''};reader.readAsText(file)}
@@ -259,6 +268,41 @@ export default function CivilEngineeringWorkspace() {
   const [error,setError]=useState('')
   const [saved,setSaved]=useState(()=>{try{return JSON.parse(localStorage.getItem('eh_civil_design_log')||'[]')}catch{return []}})
   const [logSearch,setLogSearch]=useState('')
+  const [documentTitle,setDocumentTitle]=useState('');
+  const [documentType,setDocumentType]=useState(documentTypes[0]);
+  const [documentRevision,setDocumentRevision]=useState('A');
+  const [documentStatus,setDocumentStatus]=useState('Draft');
+  const [documentLocation,setDocumentLocation]=useState('');
+  const [revisionNote,setRevisionNote]=useState('');
+  const projectRecords=activeProject?.records||{checklist:{},documents:[],revisions:[]};
+  function updateProjectRecords(updater){
+    const current=activeProject?.records||{checklist:{},documents:[],revisions:[]};
+    const nextRecords=typeof updater==='function'?updater(current):updater;
+    const next=projects.map(project=>project.id===resolvedActiveProjectId?{...project,records:nextRecords,updatedAt:new Date().toISOString()}:project);
+    persistProjects(next,resolvedActiveProjectId);
+  }
+  function toggleProjectCheck(group,item,checked){
+    updateProjectRecords(current=>({...current,checklist:{...(current.checklist||{}),[group+':'+item]:checked}}));
+  }
+  function addProjectDocument(){
+    if(!documentTitle.trim()){setError('Enter a document title or drawing number.');return}
+    const doc={id:'doc-'+Date.now(),title:documentTitle.trim(),type:documentType,revision:documentRevision.trim()||'—',status:documentStatus,location:documentLocation.trim(),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+    updateProjectRecords(current=>({...current,documents:[doc,...(current.documents||[])]}));
+    setDocumentTitle('');setDocumentLocation('');setError('');
+  }
+  function updateProjectDocument(id,patch){
+    updateProjectRecords(current=>({...current,documents:(current.documents||[]).map(doc=>doc.id===id?{...doc,...patch,updatedAt:new Date().toISOString()}:doc)}));
+  }
+  function removeProjectDocument(id){
+    updateProjectRecords(current=>({...current,documents:(current.documents||[]).filter(doc=>doc.id!==id)}));
+  }
+  function addProjectRevision(){
+    if(!revisionNote.trim()){setError('Enter a revision description before recording the change.');return}
+    const entry={id:'rev-'+Date.now(),revision:projectBasis.revision||'Unassigned',note:revisionNote.trim(),author:projectBasis.preparedBy||'Not assigned',at:new Date().toISOString()};
+    updateProjectRecords(current=>({...current,revisions:[entry,...(current.revisions||[])]}));
+    setRevisionNote('');setError('');
+  }
+
   const activeProjectSaved=saved.filter(item=>item.projectId===resolvedActiveProjectId)
   const filteredSaved=activeProjectSaved.filter(item=>(item.tool+' '+item.projectName+' '+(item.rows||[]).map(row=>row.join(' ')).join(' ')).toLowerCase().includes(logSearch.toLowerCase()))
   const activeTool=tools.find(t=>t.name===selected)||tools[0]
@@ -285,7 +329,7 @@ export default function CivilEngineeringWorkspace() {
         return matches.length?matches.map((x,i)=><button key={x.group+x.title+i} onClick={()=>{setSection(x.section);if(x.tool){setSelected(x.tool);setResult(null);setError('')}setGlobalSearch('')}} className="rounded-lg border border-white/10 bg-white/[.03] p-3 text-left hover:border-cyan-300/40"><span className="block text-sm font-semibold text-white">{x.title}</span><span className="mt-1 block text-[11px] font-semibold uppercase tracking-wide text-cyan-300">{x.group}</span><span className="mt-1 block text-xs leading-5 text-slate-400">{x.detail}</span></button>):<p className="col-span-full p-3 text-sm text-slate-400">No matching workspace content found.</p>
       })()}</div>}
     </section>
-    <nav className="flex gap-2 overflow-x-auto pb-1">{['Overview','All tools','Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary','Codes & Standards','Study Areas','Laboratory Guides','Drawing & BIM','Case Studies','Design Workflow','Calculation Checks','Project Setup','Discipline Workflows','Design Log'].map(x=><button key={x} onClick={()=>setSection(x)} className={'shrink-0 rounded-xl px-3 py-2 text-xs font-semibold '+(section===x?'bg-cyan-300 text-slate-950':'border border-white/10 bg-white/5 text-slate-300')}>{x}</button>)}</nav>
+    <nav className="flex gap-2 overflow-x-auto pb-1">{['Overview','All tools','Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary','Codes & Standards','Study Areas','Laboratory Guides','Drawing & BIM','Case Studies','Design Workflow','Calculation Checks','Project Setup','Project Controls','Discipline Workflows','Design Log'].map(x=><button key={x} onClick={()=>setSection(x)} className={'shrink-0 rounded-xl px-3 py-2 text-xs font-semibold '+(section===x?'bg-cyan-300 text-slate-950':'border border-white/10 bg-white/5 text-slate-300')}>{x}</button>)}</nav>
     {(section==='Overview'||section==='All tools'||['Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary'].includes(section))&&<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <section className="space-y-3 rounded-2xl border border-white/10 bg-[#101827] p-4">
         <div className="flex items-center gap-2"><Search size={16} className="text-cyan-300"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search civil engineering tools..." className="field-input w-full"/></div>
@@ -311,6 +355,35 @@ export default function CivilEngineeringWorkspace() {
       <div className="grid gap-3 md:grid-cols-2">{projectBasisFields.map(([key,label])=><label key={key} className="text-xs text-slate-400">{label}{key==='designCode'?<><input value={projectBasis[key]||''} onChange={e=>setProjectBasis(old=>({...old,[key]:e.target.value}))} placeholder="e.g. NSCP — edition and volume confirmed for this project" className="field-input mt-1 w-full"/><span className="mt-1 block text-[11px] text-slate-500">Enter the exact adopted code, edition, volume, amendments and applicable clauses for this project only.</span></>:<input value={projectBasis[key]||''} onChange={e=>setProjectBasis(old=>({...old,[key]:e.target.value}))} placeholder={'Enter '+label.toLowerCase()} className="field-input mt-1 w-full"/>}</label>)}</div>
       <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 p-4 text-xs leading-5 text-amber-200">No default code edition is assumed. Enter the edition formally adopted by the authority having jurisdiction and project contract. Use authorized copies of licensed standards. Each calculation must identify its own governing clauses, load combinations, factors and assumptions.</div>
     </section>}
+
+    {section==='Project Controls'&&<section className="space-y-4">
+      <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold text-white">Project quality, documents & revision control</h2><p className="mt-1 text-xs leading-5 text-slate-300">Records are stored separately inside the currently selected civil project on this browser. Include document metadata here; the register does not upload or store the actual drawing/PDF file.</p></div><span className="rounded-lg bg-black/20 px-3 py-2 text-xs text-cyan-200">{activeProject?.name||'Current project'}</span></div>
+      </div>
+      <article className="rounded-xl border border-white/10 bg-[#101827] p-4">
+        <h3 className="font-semibold text-white">Project design and quality checklist</h3>
+        <p className="mt-1 text-xs text-slate-400">Check items only when evidence is available. Completion is a tracking indicator, not an engineering approval.</p>
+        <div className="mt-3 grid gap-3 lg:grid-cols-2">{projectChecklist.map(group=><div key={group.group} className="rounded-lg border border-white/10 p-3"><div className="mb-2 flex items-center justify-between"><h4 className="text-sm font-semibold text-cyan-200">{group.group}</h4><span className="text-[11px] text-slate-400">{group.items.filter(item=>projectRecords.checklist?.[group.group+':'+item]).length}/{group.items.length}</span></div><div className="space-y-2">{group.items.map(item=><label key={item} className="flex items-start gap-2 text-xs leading-5 text-slate-300"><input type="checkbox" checked={Boolean(projectRecords.checklist?.[group.group+':'+item])} onChange={e=>toggleProjectCheck(group.group,item,e.target.checked)} className="mt-1 accent-cyan-300"/><span>{item}</span></label>)}</div></div>)}</div>
+      </article>
+      <article className="rounded-xl border border-white/10 bg-[#101827] p-4">
+        <h3 className="font-semibold text-white">Document and drawing register</h3>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+          <input value={documentTitle} onChange={e=>setDocumentTitle(e.target.value)} placeholder="Document title / drawing no." className="field-input lg:col-span-2"/>
+          <select value={documentType} onChange={e=>setDocumentType(e.target.value)} className="field-input">{documentTypes.map(type=><option key={type}>{type}</option>)}</select>
+          <input value={documentRevision} onChange={e=>setDocumentRevision(e.target.value)} placeholder="Revision" className="field-input"/>
+          <select value={documentStatus} onChange={e=>setDocumentStatus(e.target.value)} className="field-input">{['Draft','For review','Approved for issue','Issued','Superseded','On hold'].map(status=><option key={status}>{status}</option>)}</select>
+          <input value={documentLocation} onChange={e=>setDocumentLocation(e.target.value)} placeholder="File reference / storage location" className="field-input sm:col-span-2 lg:col-span-4"/>
+          <button onClick={addProjectDocument} className="rounded-lg bg-cyan-300 px-3 py-2 text-xs font-bold text-slate-950">Add register entry</button>
+        </div>
+        <div className="mt-4 space-y-2">{(projectRecords.documents||[]).length?(projectRecords.documents||[]).map(doc=><div key={doc.id} className="grid gap-2 rounded-lg border border-white/10 p-3 sm:grid-cols-[minmax(0,1fr)_110px_130px_auto] sm:items-center"><div><p className="text-sm font-medium text-white">{doc.title}</p><p className="text-[11px] text-slate-400">{doc.type} · Rev {doc.revision} · {doc.location||'No file reference recorded'}</p></div><select value={doc.revision} onChange={e=>updateProjectDocument(doc.id,{revision:e.target.value})} className="field-input text-xs">{['A','B','C','0','1','2','3','4','5',doc.revision].filter((v,i,a)=>a.indexOf(v)===i).map(v=><option key={v}>{v}</option>)}</select><select value={doc.status} onChange={e=>updateProjectDocument(doc.id,{status:e.target.value})} className="field-input text-xs">{['Draft','For review','Approved for issue','Issued','Superseded','On hold'].map(v=><option key={v}>{v}</option>)}</select><button onClick={()=>removeProjectDocument(doc.id)} className="text-xs text-red-300">Remove</button></div>):<p className="py-5 text-center text-xs text-slate-500">No documents registered for this project yet.</p>}</div>
+      </article>
+      <article className="rounded-xl border border-white/10 bg-[#101827] p-4">
+        <h3 className="font-semibold text-white">Revision and change history</h3>
+        <div className="mt-3 flex flex-col gap-2 sm:flex-row"><input value={revisionNote} onChange={e=>setRevisionNote(e.target.value)} placeholder="Describe the change, reason, or review response..." className="field-input flex-1"/><button onClick={addProjectRevision} className="rounded-lg border border-cyan-300/30 px-3 py-2 text-xs font-semibold text-cyan-200">Record revision note</button></div>
+        <div className="mt-3 space-y-2">{(projectRecords.revisions||[]).length?(projectRecords.revisions||[]).map(entry=><div key={entry.id} className="rounded-lg border border-white/10 p-3"><div className="flex flex-wrap justify-between gap-2 text-[11px] text-cyan-200"><span>Revision {entry.revision} · {entry.author}</span><time>{new Date(entry.at).toLocaleString()}</time></div><p className="mt-1 text-sm text-slate-300">{entry.note}</p></div>):<p className="text-xs text-slate-500">No revision notes recorded.</p>}</div>
+      </article>
+    </section>}
+
     {section==='Design Log'&&<section className="space-y-3"><div className="rounded-xl border border-white/10 bg-[#101827] p-3"><div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="font-semibold text-white">{activeProject?.basis?.projectName||activeProject?.name||'Active project'} · Design Log</h2><p className="text-xs text-slate-400">Showing records saved to this project only.</p></div><span className="text-xs text-cyan-300">{filteredSaved.length} record(s)</span></div><input value={logSearch} onChange={e=>setLogSearch(e.target.value)} placeholder="Search this project's calculations and results..." className="field-input mt-3 w-full"/></div>{filteredSaved.length?filteredSaved.map(x=><article key={x.id} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold text-white">{x.tool}</h3><p className="text-xs text-slate-500">{x.projectName||'Legacy / unassigned project'} · {new Date(x.at).toLocaleString()}</p><div className="mt-2 flex flex-wrap gap-2">{x.rows.map(([label,value,unit])=><span key={label} className="rounded-lg bg-white/5 px-2 py-1 text-xs text-slate-300">{label}: {typeof value==='number'?value.toFixed(4):value} {unit}</span>)}</div></div><button onClick={()=>removeSaved(x.id)} className="rounded-lg border border-white/10 p-2 text-slate-400 hover:text-red-300" aria-label="Delete saved calculation"><Trash2 size={15}/></button></div></article>):<div className="rounded-xl border border-dashed border-white/10 p-8 text-center text-sm text-slate-400"><ClipboardList className="mx-auto mb-2" size={22}/>No saved calculations for this project yet. Run a tool in this project and save its report.</div>}</section>}
     {section==='Laboratory Guides'&&<section className="grid gap-3 md:grid-cols-2">{laboratoryGuides.map(([name,desc])=><article key={name} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-center gap-2 text-cyan-300"><ClipboardList size={17}/><h3 className="font-semibold text-white">{name}</h3></div><p className="mt-2 text-sm leading-6 text-slate-300">{desc}</p></article>)}</section>}
     {section==='Drawing & BIM'&&<section className="grid gap-3 md:grid-cols-2">{drawingBimTopics.map(([name,desc])=><article key={name} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-center gap-2 text-cyan-300"><Layers3 size={17}/><h3 className="font-semibold text-white">{name}</h3></div><p className="mt-2 text-sm leading-6 text-slate-300">{desc}</p></article>)}</section>}
