@@ -7,10 +7,10 @@ const fmt = (v,d=5) => Number(v).toLocaleString(undefined,{maximumFractionDigits
 
 
 function FormulaDisplay({ value, className = '' }) {
-  const tokens = String(value ?? '').split(/(\\s+)/)
+  const tokens = String(value ?? '').split(/(\s+)/)
   return <span className={`inline-flex flex-wrap items-center gap-x-1 gap-y-1 align-middle ${className}`}>
     {tokens.map((token, index) => {
-      if (!token || /^\\s+$/.test(token)) return <span key={index}>{token}</span>
+      if (!token || /^\s+$/.test(token)) return <span key={index}>{token}</span>
       const parts = token.split('/')
       if (parts.length === 2 && parts[0] && parts[1]) return <math key={index} className="eh-analysis-fraction"><mfrac><mrow><mi mathvariant="normal">{parts[0]}</mi></mrow><mrow><mi mathvariant="normal">{parts[1]}</mi></mrow></mfrac></math>
       return <span key={index}>{token}</span>
