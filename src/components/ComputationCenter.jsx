@@ -8,6 +8,7 @@ import HydraulicAnalysis from './HydraulicAnalysis'
 import GeodeticCoordinates from './GeodeticCoordinates'
 import ElectricalAnalysis from './ElectricalAnalysis'
 import GNSSBaseline from './GNSSBaseline'
+import EngineeringMath from './EngineeringMath'
 
 const groups = [
   { name: 'Civil & Structural', tools: [
@@ -136,15 +137,7 @@ function solveRoot(method, fn, a, b, tolerance, limit) {
 
 
 function FormulaDisplay({ value, className = '' }) {
-  const tokens = String(value ?? '').split(/(\s+)/)
-  return <span className={`inline-flex flex-wrap items-center gap-x-1 gap-y-1 align-middle ${className}`}>
-    {tokens.map((token, index) => {
-      if (!token || /^\s+$/.test(token)) return <span key={index}>{token}</span>
-      const parts = token.split('/')
-      if (parts.length === 2 && parts[0] && parts[1]) return <math key={index} className="eh-computation-fraction"><mfrac><mrow><mi mathvariant="normal">{parts[0]}</mi></mrow><mrow><mi mathvariant="normal">{parts[1]}</mi></mrow></mfrac></math>
-      return <span key={index}>{token}</span>
-    })}
-  </span>
+  return <EngineeringMath value={value} className={className} />
 }
 
 export default function ComputationCenter() {
