@@ -1,3 +1,4 @@
+import EngineeringMath from './EngineeringMath'
 import { useMemo, useState } from 'react'
 import { Activity, Calculator, Info, Download } from 'lucide-react'
 
@@ -38,18 +39,6 @@ function Diagram({ points, field, label, unit }) {
   </div>
 }
 
-
-function FormulaDisplay({ value, className = '' }) {
-  const tokens = String(value ?? '').split(/(\s+)/)
-  return <span className={`inline-flex flex-wrap items-center gap-x-1 gap-y-1 align-middle ${className}`}>
-    {tokens.map((token, index) => {
-      if (!token || /^\s+$/.test(token)) return <span key={index}>{token}</span>
-      const parts = token.split('/')
-      if (parts.length === 2 && parts[0] && parts[1]) return <math key={index} className="eh-analysis-fraction"><mfrac><mrow><mi mathvariant="normal">{parts[0]}</mi></mrow><mrow><mi mathvariant="normal">{parts[1]}</mi></mrow></mfrac></math>
-      return <span key={index}>{token}</span>
-    })}
-  </span>
-}
 
 export default function BeamAnalysis() {
   const [kind, setKind] = useState('Point load')
@@ -107,13 +96,13 @@ export default function BeamAnalysis() {
       <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Governing relationships · selected load case</p>
       <div className="mt-2 grid gap-3 sm:grid-cols-2">
         {kind==='Point load' ? <>
-          <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Support reactions</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><FormulaDisplay value="RA = P(L − a)/L · RB = Pa/L"/></div></div>
-          <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Maximum bending moment</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><FormulaDisplay value="Mmax = Pab/L · b = L − a"/></div></div>
-          <div className="rounded-lg bg-black/20 p-3 sm:col-span-2"><p className="text-xs text-slate-400">Deflection at load point</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><FormulaDisplay value="δa = Pa²b²/(3EIL)"/></div></div>
+          <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Support reactions</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><EngineeringMath value="RA = P(L − a)/L · RB = Pa/L"/></div></div>
+          <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Maximum bending moment</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><EngineeringMath value="Mmax = Pab/L · b = L − a"/></div></div>
+          <div className="rounded-lg bg-black/20 p-3 sm:col-span-2"><p className="text-xs text-slate-400">Deflection at load point</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><EngineeringMath value="δa = Pa²b²/(3EIL)"/></div></div>
         </> : kind==='Full-span uniformly distributed load' ? <>
-          <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Support reactions</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><FormulaDisplay value="RA = RB = wL/2"/></div></div>
-          <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Maximum bending moment</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><FormulaDisplay value="Mmax = wL²/8"/></div></div>
-          <div className="rounded-lg bg-black/20 p-3 sm:col-span-2"><p className="text-xs text-slate-400">Maximum deflection</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><FormulaDisplay value="δmax = 5wL⁴/(384EI)"/></div></div>
+          <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Support reactions</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><EngineeringMath value="RA = RB = wL/2"/></div></div>
+          <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Maximum bending moment</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><EngineeringMath value="Mmax = wL²/8"/></div></div>
+          <div className="rounded-lg bg-black/20 p-3 sm:col-span-2"><p className="text-xs text-slate-400">Maximum deflection</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><EngineeringMath value="δmax = 5wL⁴/(384EI)"/></div></div>
         </> : <div className="rounded-lg bg-black/20 p-3 sm:col-span-2 text-sm leading-6 text-slate-300">Multiple point-load reactions, shear and bending moments are calculated by superposition. The combined-load deflection is not provided by this model.</div>}
       </div>
       <p className="mt-3 text-xs leading-5 text-slate-500">P is a point load, w is a uniformly distributed load, L is span, a and b are distances from the load to the left and right supports, E is elastic modulus, and I is the second moment of area. Equations assume a simply supported, prismatic, linearly elastic Euler–Bernoulli beam.</p>
