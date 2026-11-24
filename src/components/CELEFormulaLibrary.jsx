@@ -2,6 +2,30 @@ import { useMemo, useState } from 'react'
 import { BookOpen, ChevronDown, ChevronUp } from 'lucide-react'
 
 const groups = ['All formula groups','Principles of Structural Analysis and Design','Applied Mathematics, Surveying, Transportation and Construction','Hydraulics and Principles of Geotechnical Engineering']
+function renderFormulaLine(value) {
+  const pieces = value.split(/(;| = | \\+ )/);
+  return pieces.map((piece, index) => {
+    if (piece === ';' || piece === ' = ' || piece === ' + ') {
+      return <span key={index} className="formula-operator">{piece}</span>;
+    }
+
+    const slashCount = (piece.match(/\\//g) || []).length;
+    if (slashCount !== 1) {
+      return <span key={index}>{piece}</span>;
+    }
+
+    const [numerator, denominator] = piece.split('/');
+    return (
+      <math key={index} className="formula-fraction" aria-label={numerator.trim() + ' divided by ' + denominator.trim()}>
+        <mfrac>
+          <mrow><mtext>{numerator.trim()}</mtext></mrow>
+          <mrow><mtext>{denominator.trim()}</mtext></mrow>
+        </mfrac>
+      </math>
+    );
+  });
+}
+
 const formulas = [
 {id:'S1',group:groups[1],topic:'Statics · equilibrium',name:'Force equilibrium',formula:'ΣFx = 0   ;   ΣFy = 0   ;   ΣM = 0',vars:'ΣFx, ΣFy = sum of force components (N or kN); ΣM = sum of moments about a point (N·m or kN·m).',rearrange:'Resolve each force into components before summing. For a 2D rigid body, use three independent equilibrium equations.',note:'Equilibrium is necessary but does not by itself prove stability or geometric adequacy.'},
 {id:'S2',group:groups[1],topic:'Strength of materials · axial stress',name:'Average normal stress',formula:'σ = P / A',vars:'σ = normal stress (Pa, MPa); P = axial force (N); A = cross-sectional area (m² or mm²).',rearrange:'P = σA   ;   A = P/σ',note:'Use consistent units. This is an average stress; local stress concentrations may be higher.'},
@@ -40,12 +64,48 @@ export default function CELEFormulaLibrary(){
  const [query,setQuery]=useState('')
  const [expanded,setExpanded]=useState('S1')
  const filtered=useMemo(()=>formulas.filter(f=>(group===groups[0]||f.group===group)&&[f.name,f.topic,f.formula,f.vars].join(' ').toLowerCase().includes(query.toLowerCase())),[group,query])
- return <section className="space-y-4 rounded-2xl border border-violet-300/20 bg-[#101827] p-5">
+ return <>
+  
+<style>{`
+.formula-library .formula-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  min-height: 2.75rem;
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.formula-library .formula-fraction {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 1.12em;
+  line-height: 1.1;
+}
+.formula-library .formula-fraction mfrac {
+  padding: 0 0.16em;
+}
+.formula-library .formula-fraction mtext {
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+  padding: 0 0.12em;
+}
+.formula-library .formula-operator {
+  white-space: pre-wrap;
+}
+.formula-library .formula-support {
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+  font-size: 1rem;
+}
+`}</style>
+<section className="formula-library space-y-4 rounded-2xl border border-violet-300/20 bg-[#101827] p-5">
   <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300">CELE reference · formula handbook</p><h2 className="mt-1 text-xl font-bold text-white">Civil Engineering Formula Library</h2><p className="mt-2 text-sm leading-6 text-slate-400">A categorized quick-reference collection with symbol meanings, units, rearranged forms, and conditions of use. Formulas are study references, not substitutes for the governing design code.</p></div>
   <div className="grid gap-3 sm:grid-cols-[1fr_1.2fr]"><label className="text-xs text-slate-400">Formula category<select value={group} onChange={e=>setGroup(e.target.value)} className="field-input mt-1 w-full">{groups.map(g=><option key={g}>{g}</option>)}</select></label><label className="text-xs text-slate-400">Search formulas<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search topic, formula, or symbol..." className="field-input mt-1 w-full"/></label></div>
   <div className="flex items-center justify-between text-xs text-slate-400"><span>{filtered.length} formulas shown</span><span>{formulas.length} total entries</span></div>
-  <div className="space-y-2">{filtered.map(f=><article key={f.id} className="overflow-hidden rounded-xl border border-white/10 bg-black/15"><button type="button" aria-expanded={expanded===f.id} aria-controls={`formula-details-${f.id}`} onClick={()=>setExpanded(expanded===f.id?'':f.id)} className="flex w-full items-start justify-between gap-3 p-3 text-left transition-colors hover:bg-white/[0.03]"><span className="min-w-0"><span className="block text-[10px] font-semibold uppercase tracking-wider text-violet-200">{f.topic}</span><span className="mt-1 block text-sm font-semibold text-white">{f.name}</span><span className="mt-2 block font-mono text-sm text-cyan-100">{f.formula}</span></span><span className="mt-1 inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-violet-300/20 bg-violet-300/10 px-2.5 py-1.5 text-[11px] font-semibold text-violet-100">{expanded===f.id?'Hide details':'View details'}{expanded===f.id?<ChevronUp size={14}/>:<ChevronDown size={14}/>}</span></button>{expanded===f.id&&<div id={`formula-details-${f.id}`} className="space-y-3 border-t border-white/10 p-3"><div><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Symbols and units</p><p className="mt-1 text-xs leading-5 text-slate-300">{f.vars}</p></div><div><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Rearranged forms / use</p><p className="mt-1 text-xs leading-5 text-slate-300">{f.rearrange}</p></div><p className="rounded-lg bg-amber-300/5 p-3 text-xs leading-5 text-amber-100/80">{f.note}</p></div>}</article>)}</div>
+  <div className="space-y-2">{filtered.map(f=><article key={f.id} className="overflow-hidden rounded-xl border border-white/10 bg-black/15"><button type="button" aria-expanded={expanded===f.id} aria-controls={`formula-details-${f.id}`} onClick={()=>setExpanded(expanded===f.id?'':f.id)} className="flex w-full items-start justify-between gap-3 p-3 text-left transition-colors hover:bg-white/[0.03]"><span className="min-w-0"><span className="block text-[10px] font-semibold uppercase tracking-wider text-violet-200">{f.topic}</span><span className="mt-1 block text-sm font-semibold text-white">{f.name}</span><span className="formula-display mt-3 block text-cyan-100">{renderFormulaLine(f.formula)}</span></span><span className="mt-1 inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-violet-300/20 bg-violet-300/10 px-2.5 py-1.5 text-[11px] font-semibold text-violet-100">{expanded===f.id?'Hide details':'View details'}{expanded===f.id?<ChevronUp size={14}/>:<ChevronDown size={14}/>}</span></button>{expanded===f.id&&<div id={`formula-details-${f.id}`} className="space-y-3 border-t border-white/10 p-3"><div><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Symbols and units</p><p className="mt-1 text-xs leading-5 text-slate-300">{f.vars}</p></div><div><p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Rearranged forms / use</p><p className="formula-support mt-2 text-sm leading-7 text-slate-300">{renderFormulaLine(f.rearrange)}</p></div><p className="rounded-lg bg-amber-300/5 p-3 text-xs leading-5 text-amber-100/80">{f.note}</p></div>}</article>)}</div>
   {filtered.length===0&&<p className="rounded-xl border border-white/10 p-4 text-sm text-slate-400">No matching formula. Try another keyword or subject group.</p>}
   <div className="flex items-start gap-2 rounded-xl border border-white/10 p-3 text-xs leading-5 text-slate-400"><BookOpen size={15} className="mt-0.5 shrink-0 text-violet-300"/>Coverage follows the three CELE subject groups in the PRC examination programme. Check the latest PRC TOS, applicable DPWH/NSCP/ACI provisions, and the code edition required by your course or project.</div>
  </section>
+ </>
 }
