@@ -4871,7 +4871,7 @@ function App({ accountEmail, onSignOut }) {
           {active === 'Field Workspace' && <FieldWorkspace field={currentField} onBack={() => navigate('Engineering Fields')} onOpenModule={navigate} />}
           {active === 'Calculators' && <CalculatorWorkspace />}
           {active === 'Computation Center' && <ComputationCenter />}
-          {active === 'Civil Engineering Workspace' && <CivilEngineeringWorkspace />}
+          {active === 'Civil Engineering Workspace' && <CivilEngineeringWorkspace supabase={supabase} userId={userId} />}
           {active === 'Engineering Problem Solver' && <EngineeringProblemSolver />}
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
           {active === 'Math Lab' && <MathLab supabase={supabase} userId={userId} />}
