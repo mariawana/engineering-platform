@@ -4,6 +4,19 @@ import { Zap, Calculator, Info } from 'lucide-react'
 const fmt=(v,d=5)=>Number(v).toLocaleString(undefined,{maximumFractionDigits:d})
 const finite=(v,label)=>{const n=Number(v);if(!Number.isFinite(n))throw new Error(label+' must be a finite number.');return n}
 const positive=(v,label)=>{const n=finite(v,label);if(n<=0)throw new Error(label+' must be greater than zero.');return n}
+
+function FormulaDisplay({ value, className = '' }) {
+  const tokens = String(value ?? '').split(/(\\s+)/)
+  return <span className={`inline-flex flex-wrap items-center gap-x-1 gap-y-1 align-middle ${className}`}>
+    {tokens.map((token, index) => {
+      if (!token || /^\\s+$/.test(token)) return <span key={index}>{token}</span>
+      const parts = token.split('/')
+      if (parts.length === 2 && parts[0] && parts[1]) return <math key={index} className="eh-analysis-fraction"><mfrac><mrow><mi mathvariant="normal">{parts[0]}</mi></mrow><mrow><mi mathvariant="normal">{parts[1]}</mi></mrow></mfrac></math>
+      return <span key={index}>{token}</span>
+    })}
+  </span>
+}
+
 export default function ElectricalAnalysis(){
  const [mode,setMode]=useState('DC series-parallel equivalent')
  const [v,setV]=useState({V:'24',R1:'100',R2:'220',R3:'330',R:'100',Rload:'1000',Vs:'230',f:'60',L:'0.1',C:'0.0001',P:'10',pf:'0.85',Vll:'400',eta:'90'})
