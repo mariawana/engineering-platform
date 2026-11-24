@@ -92,7 +92,7 @@ export default function BeamAnalysis() {
     const maxShear = Math.max(reactions,rightReaction)
     const maxMoment = kind === 'Point load' ? P*a*(L-a)/L : P*L*L/8
     const EI = E * I * 10
-    const deflectionM = kind === 'Point load' ? (P*1000)*a*a*Math.pow(L-a,2)/(3*EI*L) : (P*1000)*Math.pow(L,4)/(384*EI)
+    const deflectionM = kind === 'Point load' ? (P*1000)*a*a*Math.pow(L-a,2)/(3*EI*L) : 5*(P*1000)*Math.pow(L,4)/(384*EI)
     setSolved({kind,load:P,span:L,position:a,reactions,rightReaction,maxShear,maxMoment,deflectionMm:deflectionM*1000})
   }
   function exportCsv() {
@@ -103,6 +103,21 @@ export default function BeamAnalysis() {
   }
   return <section className="space-y-4">
     <header><div className="flex items-center gap-2"><Activity className="text-cyan-300"/><h2 className="text-lg font-semibold text-white">Beam analysis and diagrams</h2></div><p className="mt-1 text-sm text-slate-400">Elastic, prismatic, simply supported beam models with point loads, multiple point loads and full-span uniformly distributed loads.</p></header>
+    <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
+      <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Governing relationships · selected load case</p>
+      <div className="mt-2 grid gap-3 sm:grid-cols-2">
+        {kind==='Point load' ? <>
+          <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Support reactions</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><FormulaDisplay value="RA = P(L − a)/L · RB = Pa/L"/></div></div>
+          <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Maximum bending moment</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><FormulaDisplay value="Mmax = Pab/L · b = L − a"/></div></div>
+          <div className="rounded-lg bg-black/20 p-3 sm:col-span-2"><p className="text-xs text-slate-400">Deflection at load point</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><FormulaDisplay value="δa = Pa²b²/(3EIL)"/></div></div>
+        </> : kind==='Full-span uniformly distributed load' ? <>
+          <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Support reactions</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><FormulaDisplay value="RA = RB = wL/2"/></div></div>
+          <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Maximum bending moment</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><FormulaDisplay value="Mmax = wL²/8"/></div></div>
+          <div className="rounded-lg bg-black/20 p-3 sm:col-span-2"><p className="text-xs text-slate-400">Maximum deflection</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><FormulaDisplay value="δmax = 5wL⁴/(384EI)"/></div></div>
+        </> : <div className="rounded-lg bg-black/20 p-3 sm:col-span-2 text-sm leading-6 text-slate-300">Multiple point-load reactions, shear and bending moments are calculated by superposition. The combined-load deflection is not provided by this model.</div>}
+      </div>
+      <p className="mt-3 text-xs leading-5 text-slate-500">P is a point load, w is a uniformly distributed load, L is span, a and b are distances from the load to the left and right supports, E is elastic modulus, and I is the second moment of area. Equations assume a simply supported, prismatic, linearly elastic Euler–Bernoulli beam.</p>
+    </div>
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <article className="space-y-3 rounded-2xl border border-white/10 bg-[#101827] p-5">
         <label className="block text-xs text-slate-400">Load case<select value={kind} onChange={e=>{setKind(e.target.value);setSolved(null)}} className="field-input mt-1 w-full"><option>Point load</option><option>Multiple point loads</option><option>Full-span uniformly distributed load</option></select></label>
