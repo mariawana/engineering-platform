@@ -4,16 +4,10 @@ const GREEK = {
   sigma: 'σ', tau: 'τ', phi: 'φ', omega: 'ω',
   Delta: 'Δ', Sigma: 'Σ', Omega: 'Ω', Phi: 'Φ'
 }
+const slash = String.fromCharCode(92)
 
 function symbols(source) {
-  return source.replaceAll('\\\\alpha', 'α').replaceAll('\\\\beta', 'β')
-    .replaceAll('\\\\gamma', 'γ').replaceAll('\\\\delta', 'δ')
-    .replaceAll('\\\\theta', 'θ').replaceAll('\\\\lambda', 'λ')
-    .replaceAll('\\\\mu', 'μ').replaceAll('\\\\pi', 'π')
-    .replaceAll('\\\\rho', 'ρ').replaceAll('\\\\sigma', 'σ')
-    .replaceAll('\\\\phi', 'φ').replaceAll('\\\\omega', 'ω')
-    .replaceAll('\\\\Delta', 'Δ').replaceAll('\\\\Sigma', 'Σ')
-    .replaceAll('\\\\Omega', 'Ω').replaceAll('\\\\Phi', 'Φ')
+  return source.replace(new RegExp(slash + '(alpha|beta|gamma|delta|epsilon|theta|lambda|mu|pi|rho|sigma|tau|phi|omega|Delta|Sigma|Omega|Phi)\\\\b', 'g'), (_, name) => GREEK[name])
 }
 
 function atom(source, key) {
@@ -21,11 +15,25 @@ function atom(source, key) {
 }
 
 function renderToken(token, key) {
-  const slash = token.indexOf('/')
-  if (slash > 0 && slash < token.length - 1) {
-    const numerator = token.slice(0, slash)
-    const denominator = token.slice(slash + 1)
-    return <math key={key} className="eh-shared-math" aria-label={token.replace('/', ' divided by ')}>
+  const latexFraction = token.match(/^\\\\frac\\{([^{}]+)\\}\\{([^{}]+)\\}$/)
+  if (latexFraction) {
+    return <math key={key} className="eh-shared-math" aria-label={latexFraction[1] + ' divided by ' + latexFraction[2]}>
+      <mfrac>{atom(latexFraction[1], 'numerator')}{atom(latexFraction[2], 'denominator')}</mfrac>
+    </math>
+  }
+
+  const root = token.match(/^(?:sqrt|√)\\((.+)\\)$/)
+  if (root) {
+    return <math key={key} className="eh-shared-math" aria-label={'square root of ' + root[1]}>
+      <msqrt>{atom(root[1], 'radicand')}</msqrt>
+    </math>
+  }
+
+  const slashAt = token.indexOf('/')
+  if (slashAt > 0 && slashAt < token.length - 1) {
+    const numerator = token.slice(0, slashAt)
+    const denominator = token.slice(slashAt + 1)
+    return <math key={key} className="eh-shared-math" aria-label={numerator + ' divided by ' + denominator}>
       <mfrac>{atom(numerator, 'numerator')}{atom(denominator, 'denominator')}</mfrac>
     </math>
   }
@@ -51,11 +59,15 @@ function renderToken(token, key) {
   return <span key={key}>{symbols(token)}</span>
 }
 
-/** Lightweight safe MathML renderer for common engineering notation; not a full LaTeX parser. */
+/**
+ * Safe, lightweight MathML renderer for common engineering notation.
+ * Supports simple and LaTeX fractions, roots, powers, subscripts and Greek letters.
+ * It is not a full LaTeX typesetter; complex nested expressions should be supplied as structured MathML.
+ */
 export default function EngineeringMath({ value, className = '', display = false }) {
-  const tokens = String(value ?? '').split(/(\\s+)/)
+  const tokens = String(value ?? '').split(/(\\\\s+)/)
   const content = tokens.map((token, index) => (
-    !token || /^\\s+$/.test(token)
+    !token || /^\\\\s+$/.test(token)
       ? <span key={index}>{token}</span>
       : renderToken(token, index)
   ))
