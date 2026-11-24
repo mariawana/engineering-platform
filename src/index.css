@@ -138,3 +138,26 @@ button {
   padding: 0 0.1em;
   font-family: "Cambria Math", Cambria, Georgia, serif;
 }
+
+
+/* Larger, responsive math fractions in computation and analysis workspaces */
+.eh-computation-fraction,
+.eh-analysis-fraction {
+  display: inline-block;
+  vertical-align: -0.42em;
+  margin: 0 0.14em;
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+  font-size: 1.18em;
+  line-height: 1;
+}
+.eh-computation-fraction mfrac,
+.eh-analysis-fraction mfrac { padding: 0 0.12em; }
+.eh-computation-fraction mi,
+.eh-analysis-fraction mi {
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+  font-size: 0.96em;
+}
+@media (max-width: 640px) {
+  .eh-computation-fraction,
+  .eh-analysis-fraction { font-size: 1.08em; }
+}
