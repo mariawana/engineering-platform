@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, PencilLine, Calculator, CheckCircle2, RotateCcw, Sigma } from 'lucide-react'
 
 function FormulaText({ value, className = '' }) {
-  const parts = String(value).split(/(\\b[\\w().]+\\s*\\/\\s*[\\w().]+\\b)/g);
+  const parts = String(value).split(/(\b[\w().]+\s*\\/\s*[\w().]+\b)/g);
   return (
     <span className={className}>
       {parts.map((part, index) => {
-        const match = part.match(/^([\\w().]+)\\s*\\/\\s*([\\w().]+)$/);
+        const match = part.match(/^([\w().]+)\s*\\/\s*([\w().]+)$/);
         if (!match) return <span key={index}>{part}</span>;
         return (
           <math key={index} className="eh-inline-fraction" aria-label={match[1] + ' divided by ' + match[2]}>
@@ -277,7 +277,7 @@ export default function MathLab({ supabase, userId }) {
   const current = lessons[selected] || lessons[0]
   const [questionIndex, setQuestionIndex] = useState(0)
   const question = practice[questionIndex]
-  const normalized = value => value.toLowerCase().replace(/\\s/g, '').replace(/\\*/g, '').replace(/,/g, '')
+  const normalized = value => value.toLowerCase().replace(/\s/g, '').replace(/\\*/g, '').replace(/,/g, '')
   const correct = normalized(answer) === normalized(question.answer)
 
   return (
