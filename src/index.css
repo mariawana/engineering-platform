@@ -117,3 +117,24 @@ button {
   font-family: "Cambria Math", Cambria, Georgia, serif;
   padding: 0 0.1em;
 }
+
+
+.eh-civil-formula {
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+  font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.eh-civil-fraction {
+  display: inline-block;
+  vertical-align: -0.42em;
+  margin: 0 0.14em;
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+  font-size: 1.12em;
+  line-height: 1;
+}
+.eh-civil-fraction mfrac { padding: 0 0.14em; }
+.eh-civil-fraction mtext {
+  padding: 0 0.1em;
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+}
