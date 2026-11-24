@@ -2,6 +2,69 @@ import { useMemo, useState } from 'react'
 import { Activity, Calculator, FlaskConical, Gauge, Layers, Ruler, Zap, Cog, Leaf, Plane, HeartPulse, Mountain, Ship, Pickaxe, Atom } from 'lucide-react'
 
 const toolCatalog = {
+  'Civil Engineering': {
+    description: 'Preliminary quantities, structural mechanics and construction-material calculations.',
+    icon: Layers,
+    tools: [
+      { name:'Earthwork · average end-area volume', formula:'V = L(A₁ + A₂) / 2', fields:[['length','Section spacing L (m)',20],['area1','End area A₁ (m²)',12],['area2','End area A₂ (m²)',18]], calc:v=>v.length*(v.area1+v.area2)/2, unit:'m³', explain:'Average end-area estimate between two cross-sections. For curved or rapidly varying terrain, use additional sections or a prismoidal method.', validate:v=>v.length>0&&v.area1>=0&&v.area2>=0 },
+      { name:'Reinforcing bar · estimated mass', formula:'m = 0.006165 d² L', fields:[['diameter','Nominal bar diameter d (mm)',16],['length','Total bar length L (m)',120]], calc:v=>0.006165*v.diameter**2*v.length, unit:'kg', explain:'Theoretical mass estimate using steel density near 7,850 kg/m³. Does not include hooks, laps, wastage, couplers or supplier tolerances.', validate:v=>v.diameter>0&&v.length>0 },
+      { name:'Simply supported beam · full-span UDL', formula:'Mmax = wL² / 8; R = wL / 2', fields:[['load','Uniform load w (kN/m)',12],['length','Span L (m)',6]], calc:v=>v.load*v.length**2/8, unit:'kN·m maximum moment', explain:'Elastic beam statics for a simply supported span under a full-span uniform load. Output is maximum positive bending moment; does not check deflection, shear capacity or design code requirements.', validate:v=>v.load>=0&&v.length>0 }
+    ]
+  },
+  'Mechanical Engineering': {
+    description: 'Machine elements, rotating equipment and introductory thermofluid calculations.',
+    icon: Cog,
+    tools: [
+      { name:'Rotating shaft · mechanical power', formula:'P = 2πNT / 60', fields:[['rpm','Rotational speed N (rpm)',1200],['torque','Shaft torque T (N·m)',80]], calc:v=>2*Math.PI*v.rpm*v.torque/60, unit:'W', explain:'Power transmitted by a rotating shaft. Assumes torque and speed are measured at the same shaft.', validate:v=>v.rpm>=0&&v.torque>=0 },
+      { name:'Mechanical efficiency', formula:'η = Pout / Pin × 100%', fields:[['output','Useful output power (kW)',8],['input','Input power (kW)',10]], calc:v=>v.output/v.input*100, unit:'%', explain:'Energy-conversion efficiency based on measured input and useful output power.', validate:v=>v.input>0&&v.output>=0&&v.output<=v.input },
+      { name:'Thermal expansion · free bar', formula:'ΔL = αL₀ΔT', fields:[['alpha','Linear expansion coefficient α (1/K)',0.000012],['length','Original length L₀ (m)',5],['delta','Temperature change ΔT (K)',60]], calc:v=>v.alpha*v.length*v.delta, unit:'m change in length', explain:'Free, uniform linear thermal expansion using a constant coefficient. Restraint stresses and temperature gradients are excluded.', validate:v=>v.alpha>=0&&v.length>0&&Number.isFinite(v.delta) }
+    ]
+  },
+  'Electrical Engineering': {
+    description: 'Circuit fundamentals, AC power and balanced three-phase electrical calculations.',
+    icon: Zap,
+    tools: [
+      { name:'Ohm’s law · current', formula:'I = V / R', fields:[['voltage','Voltage V (V)',24],['resistance','Resistance R (Ω)',12]], calc:v=>v.voltage/v.resistance, unit:'A', explain:'Steady-state current through an ideal ohmic resistance.', validate:v=>v.voltage>=0&&v.resistance>0 },
+      { name:'Single-phase AC · real power', formula:'P = VI cos φ', fields:[['voltage','RMS voltage V (V)',230],['current','RMS current I (A)',8],['pf','Power factor cos φ',0.9]], calc:v=>v.voltage*v.current*v.pf, unit:'W', explain:'Single-phase real power using RMS voltage and current. Confirm power factor sign and load convention.', validate:v=>v.voltage>0&&v.current>=0&&v.pf>=0&&v.pf<=1 },
+      { name:'Balanced three-phase · real power', formula:'P = √3 Vᴸ Iᴸ PF', fields:[['voltage','Line-to-line RMS voltage (V)',400],['current','Line current (A)',12],['pf','Power factor (0–1)',0.88]], calc:v=>Math.sqrt(3)*v.voltage*v.current*v.pf, unit:'W', explain:'Balanced three-phase system using line-to-line voltage and line current RMS values.', validate:v=>v.voltage>0&&v.current>=0&&v.pf>=0&&v.pf<=1 }
+    ]
+  },
+  'Electronics Engineering': {
+    description: 'Analog circuit gain, passive components and basic signal timing.',
+    icon: Activity,
+    tools: [
+      { name:'Non-inverting op-amp · ideal voltage gain', formula:'Av = 1 + Rf / Rg', fields:[['rf','Feedback resistance Rf (kΩ)',90],['rg','Ground resistance Rg (kΩ)',10]], calc:v=>1+v.rf/v.rg, unit:'V/V gain', explain:'Ideal non-inverting amplifier closed-loop gain. Assumes negative feedback, operation within supply rails and adequate bandwidth.', validate:v=>v.rf>=0&&v.rg>0 },
+      { name:'RC circuit · time constant', formula:'τ = RC', fields:[['resistance','Resistance R (kΩ)',10],['capacitance','Capacitance C (µF)',47]], calc:v=>v.resistance*v.capacitance/1000, unit:'ms', explain:'First-order ideal RC time constant. At one time constant, a charging capacitor reaches about 63.2% of its final step value.', validate:v=>v.resistance>=0&&v.capacitance>=0 },
+      { name:'LED · series resistor estimate', formula:'R = (Vs − Vf) / I', fields:[['supply','Supply voltage Vs (V)',5],['forward','LED forward voltage Vf (V)',2],['current','Target current I (mA)',15]], calc:v=>(v.supply-v.forward)/(v.current/1000), unit:'Ω calculated resistance', explain:'Choose a suitable standard resistor at or above the calculated value, then verify LED current and resistor power ratings.', validate:v=>v.supply>v.forward&&v.current>0 }
+    ]
+  },
+  'Computer Engineering': {
+    description: 'Digital systems, data transfer and computer-performance calculations.',
+    icon: Calculator,
+    tools: [
+      { name:'Data transfer · ideal transmission time', formula:'t = 8D / B', fields:[['data','Data size (MB)',750],['bandwidth','Link rate (Mbit/s)',100]], calc:v=>8*v.data/v.bandwidth, unit:'s ideal transfer time', explain:'Decimal megabytes and megabits per second. Excludes protocol overhead, congestion, retransmissions and storage bottlenecks.', validate:v=>v.data>=0&&v.bandwidth>0 },
+      { name:'CPU utilization', formula:'U = busy time / elapsed time × 100%', fields:[['busy','CPU busy time (s)',72],['elapsed','Elapsed observation time (s)',100]], calc:v=>v.busy/v.elapsed*100, unit:'%', explain:'Utilization over the same observation interval. Busy time must not exceed elapsed time.', validate:v=>v.busy>=0&&v.elapsed>0&&v.busy<=v.elapsed },
+      { name:'Ideal ADC quantization step', formula:'q = Vref / 2ⁿ', fields:[['reference','ADC reference voltage (V)',3.3],['bits','ADC resolution (bits)',12]], calc:v=>v.reference/Math.pow(2,v.bits), unit:'V/LSB', explain:'Ideal unipolar ADC step size. Actual accuracy also depends on offset, gain, noise, linearity and reference quality.', validate:v=>v.reference>0&&Number.isInteger(v.bits)&&v.bits>=1&&v.bits<=32 }
+    ]
+  },
+  'Chemical Engineering': {
+    description: 'Material balance, solution preparation and ideal-gas process calculations.',
+    icon: FlaskConical,
+    tools: [
+      { name:'Solution · molarity', formula:'M = n / V', fields:[['moles','Solute amount n (mol)',0.5],['volume','Final solution volume V (L)',2]], calc:v=>v.moles/v.volume, unit:'mol/L', explain:'Molar concentration based on final solution volume, not solvent volume.', validate:v=>v.moles>=0&&v.volume>0 },
+      { name:'Dilution · final volume', formula:'V₂ = C₁V₁ / C₂', fields:[['initial','Initial concentration C₁',1000],['initialVolume','Initial volume V₁ (mL)',100],['target','Target concentration C₂',100]], calc:v=>v.initial*v.initialVolume/v.target, unit:'mL final solution', explain:'Ideal dilution with conserved solute and compatible concentration units.', validate:v=>v.initial>0&&v.initialVolume>=0&&v.target>0 },
+      { name:'Ideal gas · amount of substance', formula:'n = PV / RT', fields:[['pressure','Absolute pressure P (kPa)',101.325],['volume','Gas volume V (L)',24.465],['temperature','Absolute temperature T (K)',298.15]], calc:v=>v.pressure*v.volume/(8.314462618*v.temperature), unit:'mol', explain:'Ideal-gas estimate. kPa·L is numerically equal to J; real-gas effects may be significant at high pressure or near condensation.', validate:v=>v.pressure>0&&v.volume>0&&v.temperature>0 }
+    ]
+  },
+  'Industrial Engineering': {
+    description: 'Production planning, inventory control and operations-management calculations.',
+    icon: Gauge,
+    tools: [
+      { name:'Production · takt time', formula:'Takt = available production time / customer demand', fields:[['time','Available production time (min)',420],['demand','Required units per shift',140]], calc:v=>v.time/v.demand, unit:'min/unit', explain:'Required production pace to meet demand. Excludes unplanned downtime unless already removed from available time.', validate:v=>v.time>0&&v.demand>0 },
+      { name:'Inventory · economic order quantity', formula:'EOQ = √(2DS / H)', fields:[['demand','Annual demand D (units/year)',12000],['ordering','Ordering cost S (currency/order)',250],['holding','Annual holding cost H (currency/unit/year)',20]], calc:v=>Math.sqrt(2*v.demand*v.ordering/v.holding), unit:'units/order', explain:'Classical EOQ assuming stable demand, fixed ordering and holding costs, instantaneous replenishment and no quantity discounts.', validate:v=>v.demand>0&&v.ordering>0&&v.holding>0 },
+      { name:'Break-even · unit volume', formula:'Q = Fixed cost / (Price − Variable cost)', fields:[['fixed','Fixed cost (currency)',50000],['price','Selling price per unit',250],['variable','Variable cost per unit',150]], calc:v=>v.fixed/(v.price-v.variable), unit:'units', explain:'Contribution-margin break-even quantity. Round up to the next whole unit for an operational target.', validate:v=>v.fixed>=0&&v.price>v.variable }
+    ]
+  },
   'Geodetic Engineering': {
     description: 'Coordinate geometry, surveying computations and geospatial measurement utilities.',
     icon: Ruler,
@@ -129,7 +192,8 @@ export default function DisciplineToolsWorkspace({ discipline }) {
     return Object.fromEntries(config.tools.map(tool => {
       const input = Object.fromEntries(tool.fields.map(([key,,initial]) => [key, Number(values[discipline+'|'+tool.name+'|'+key] ?? initial)]))
       const invalid = Object.values(input).some(value => !Number.isFinite(value)) ||
-        tool.fields.some(([key]) => ['time','volume','area','length','run','flow','eff','half','ore','feed','c2','vref','bits','freq','depth','diameter','mass'].includes(key) && input[key] <= 0)
+        (tool.validate ? !tool.validate(input) :
+          tool.fields.some(([key]) => ['time','volume','area','length','run','flow','eff','half','ore','feed','c2','vref','bits','freq','depth','diameter','mass'].includes(key) && input[key] <= 0))
       let result = invalid ? NaN : tool.calc(input)
       return [tool.name, Number.isFinite(result) ? result : NaN]
     }))
