@@ -168,3 +168,55 @@ button {
 .eh-shared-math mfrac { padding:0 .14em; }
 .eh-shared-math mtext { font-family:'Cambria Math',Cambria,Georgia,serif; }
 @media(max-width:640px){.eh-shared-math{font-size:1.08em;}}
+
+
+/* Shared mathematical notation */
+.eh-engineering-math,
+.eh-engineering-math-block {
+  color: inherit;
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+  font-variant-numeric: lining-nums;
+}
+.eh-engineering-math {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .18em;
+  line-height: 1.8;
+}
+.eh-engineering-math-block {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35em;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: .55rem .7rem;
+  border: 1px solid rgba(148, 163, 184, .2);
+  border-radius: .7rem;
+  background: rgba(15, 23, 42, .45);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 2;
+}
+.eh-shared-math {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 1.12em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.eh-shared-math mfrac {
+  padding: .08em .12em;
+}
+.eh-shared-math mtext {
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+}
+@media (max-width: 640px) {
+  .eh-engineering-math-block {
+    font-size: 1.05rem;
+    padding: .45rem;
+  }
+  .eh-shared-math {
+    font-size: 1.08em;
+  }
+}
