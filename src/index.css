@@ -220,3 +220,14 @@ button {
     font-size: 1.08em;
   }
 }
+
+.eh-engineering-math,
+.eh-engineering-math-block {
+  white-space: pre-wrap;
+}
+.eh-engineering-math-block {
+  align-items: baseline;
+}
+.eh-shared-math msqrt {
+  padding: 0 .08em;
+}
