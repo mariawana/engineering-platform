@@ -341,6 +341,19 @@ export default function StudyHubAI({
     return () => clearTimeout(timer)
   }, [tab, current?.id, current?.type, result, timerSeconds, studyItems.length])
 
+  useEffect(() => {
+    if (!supabase || !userId) {
+      setSets([])
+      setAttempts([])
+      return
+    }
+    let active = true
+    Promise.all([loadSets(), loadProgress()]).catch(error => {
+      if (active) setError(error.message || 'Unable to synchronize StudyHub data.')
+    })
+    return () => { active = false }
+  }, [supabase, userId])
+
   async function loadSets() {
     if (!supabase || !userId) return
     const { data, error } = await supabase
@@ -348,6 +361,7 @@ export default function StudyHubAI({
       .select('*')
       .eq('user_id', userId)
       .order('created_at', { ascending: false })
+      .limit(500)
 
     if (error) throw error
     setSets(data || [])
@@ -359,6 +373,8 @@ export default function StudyHubAI({
       .from('engineering_study_attempts')
       .select('*')
       .eq('user_id', userId)
+      .order('created_at', { ascending: false })
+      .limit(1000)
 
     if (error) throw error
     setAttempts(data || [])
