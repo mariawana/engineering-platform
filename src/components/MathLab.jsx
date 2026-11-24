@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, PencilLine, Calculator, CheckCircle2, RotateCcw, Sigma } from 'lucide-react'
 
 function FormulaText({ value, className = '' }) {
-  const parts = String(value).split(/(\\s+)/);
+  const parts = String(value).split(/([ ]+)/);
   return (
     <span className={className}>
       {parts.map((part, index) => {
