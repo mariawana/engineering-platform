@@ -6,7 +6,14 @@ const GREEK = {
 }
 
 function symbols(source) {
-  return source.replace(/\\(alpha|beta|gamma|delta|epsilon|theta|lambda|mu|pi|rho|sigma|tau|phi|omega|Delta|Sigma|Omega|Phi)\\b/g, (_, name) => GREEK[name])
+  return source.replaceAll('\\\\alpha', 'α').replaceAll('\\\\beta', 'β')
+    .replaceAll('\\\\gamma', 'γ').replaceAll('\\\\delta', 'δ')
+    .replaceAll('\\\\theta', 'θ').replaceAll('\\\\lambda', 'λ')
+    .replaceAll('\\\\mu', 'μ').replaceAll('\\\\pi', 'π')
+    .replaceAll('\\\\rho', 'ρ').replaceAll('\\\\sigma', 'σ')
+    .replaceAll('\\\\phi', 'φ').replaceAll('\\\\omega', 'ω')
+    .replaceAll('\\\\Delta', 'Δ').replaceAll('\\\\Sigma', 'Σ')
+    .replaceAll('\\\\Omega', 'Ω').replaceAll('\\\\Phi', 'Φ')
 }
 
 function atom(source, key) {
@@ -14,26 +21,33 @@ function atom(source, key) {
 }
 
 function renderToken(token, key) {
-  const fraction = token.match(/^(.+?)\\/(.+)$/)
-  if (fraction) {
+  const slash = token.indexOf('/')
+  if (slash > 0 && slash < token.length - 1) {
+    const numerator = token.slice(0, slash)
+    const denominator = token.slice(slash + 1)
     return <math key={key} className="eh-shared-math" aria-label={token.replace('/', ' divided by ')}>
-      <mfrac>{atom(fraction[1], 'numerator')}{atom(fraction[2], 'denominator')}</mfrac>
+      <mfrac>{atom(numerator, 'numerator')}{atom(denominator, 'denominator')}</mfrac>
     </math>
   }
 
-  const match = token.match(/^([^_^]+)(?:_([^_^]+))?(?:\\^(.+))?$/)
-  if (match && (match[2] || match[3])) {
-    const base = atom(match[1], 'base')
-    const sub = match[2] ? atom(match[2], 'sub') : null
-    const sup = match[3] ? atom(match[3], 'sup') : null
+  const caret = token.indexOf('^')
+  const underscore = token.indexOf('_')
+  const marker = Math.min(caret < 0 ? Infinity : caret, underscore < 0 ? Infinity : underscore)
+  if (marker > 0 && Number.isFinite(marker)) {
+    const base = token.slice(0, marker)
+    const rest = token.slice(marker)
+    const subAt = rest.indexOf('_')
+    const supAt = rest.indexOf('^')
+    const sub = subAt >= 0 ? rest.slice(subAt + 1, supAt > subAt ? supAt : undefined) : ''
+    const sup = supAt >= 0 ? rest.slice(supAt + 1, subAt > supAt ? subAt : undefined) : ''
+    const baseNode = atom(base, 'base')
     const node = sub && sup
-      ? <msubsup>{base}{sub}{sup}</msubsup>
+      ? <msubsup>{baseNode}{atom(sub, 'sub')}{atom(sup, 'sup')}</msubsup>
       : sub
-        ? <msub>{base}{sub}</msub>
-        : <msup>{base}{sup}</msup>
+        ? <msub>{baseNode}{atom(sub, 'sub')}</msub>
+        : <msup>{baseNode}{atom(sup, 'sup')}</msup>
     return <math key={key} className="eh-shared-math">{node}</math>
   }
-
   return <span key={key}>{symbols(token)}</span>
 }
 
@@ -45,7 +59,6 @@ export default function EngineeringMath({ value, className = '', display = false
       ? <span key={index}>{token}</span>
       : renderToken(token, index)
   ))
-
   return display
     ? <div className={`eh-engineering-math-block ${className}`}>{content}</div>
     : <span className={`eh-engineering-math ${className}`}>{content}</span>
