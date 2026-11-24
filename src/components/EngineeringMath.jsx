@@ -7,7 +7,7 @@ const GREEK = {
 const slash = String.fromCharCode(92)
 
 function symbols(source) {
-  return source.replace(new RegExp(slash + '(alpha|beta|gamma|delta|epsilon|theta|lambda|mu|pi|rho|sigma|tau|phi|omega|Delta|Sigma|Omega|Phi)\\\\b', 'g'), (_, name) => GREEK[name])
+  return source.replace(new RegExp(slash + '(alpha|beta|gamma|delta|epsilon|theta|lambda|mu|pi|rho|sigma|tau|phi|omega|Delta|Sigma|Omega|Phi)\\b', 'g'), (_, name) => GREEK[name])
 }
 
 function atom(source, key) {
@@ -15,7 +15,7 @@ function atom(source, key) {
 }
 
 function renderToken(token, key) {
-  const latexFraction = token.match(/^\\\\frac\\{([^{}]+)\\}\\{([^{}]+)\\}$/)
+  const latexFraction = token.match(/^\\frac\\{([^{}]+)\\}\\{([^{}]+)\\}$/)
   if (latexFraction) {
     return <math key={key} className="eh-shared-math" aria-label={latexFraction[1] + ' divided by ' + latexFraction[2]}>
       <mfrac>{atom(latexFraction[1], 'numerator')}{atom(latexFraction[2], 'denominator')}</mfrac>
@@ -65,9 +65,9 @@ function renderToken(token, key) {
  * It is not a full LaTeX typesetter; complex nested expressions should be supplied as structured MathML.
  */
 export default function EngineeringMath({ value, className = '', display = false }) {
-  const tokens = String(value ?? '').split(/(\\\\s+)/)
+  const tokens = String(value ?? '').split(/(\\s+)/)
   const content = tokens.map((token, index) => (
-    !token || /^\\\\s+$/.test(token)
+    !token || /^\\s+$/.test(token)
       ? <span key={index}>{token}</span>
       : renderToken(token, index)
   ))
