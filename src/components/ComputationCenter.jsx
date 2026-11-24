@@ -181,20 +181,51 @@ export default function ComputationCenter() {
     try{
       const v=Object.fromEntries(tool.fields.map(([key])=>[key,Number(values[group+'|'+tool.name+'|'+key]??tool.fields.find(f=>f[0]===key)[2])]))
       if(Object.values(v).some(n=>!Number.isFinite(n)))throw new Error('Enter valid finite numbers in every field.')
-      const positiveFields=['L','B','H','A','R','m','v','N','T','c','T1','T2','I','V','P','n','D','S','H','demand','time','rho','f','Mp','Mf','Gp','Gf','T','N0']
-      for(const key of positiveFields) if(key in v && v[key]<=0)throw new Error('Values for lengths, areas, rates, temperatures, masses and denominators must be positive.')
-      const denominatorKeys={ 'Soil bearing pressure':['B','L'], 'Leveling reduced level':[], 'Circular curve · tangent length':['R'], 'Molarity':['V'], 'Dilution':['C2'], 'Ideal gas amount':['T'], 'Percent yield':['theoretical'], 'Break-even quantity':['price'], 'Economic order quantity':['H'], 'Pollutant removal efficiency':['Cin'], 'Metal recovery':['Mf','Gf'], 'RC time constant':[] }[tool.name]||[]
-      for(const key of denominatorKeys)if(v[key]===0)throw new Error(key+' must not be zero.')
-      if(tool.name==='Dilution'&&(v.C1<=0||v.C2<=0||v.V1<0))throw new Error('Concentrations must be positive and initial volume cannot be negative.')
-      if(tool.name==='Percent yield'&&(v.actual<0||v.theoretical<=0))throw new Error('Actual yield must be nonnegative and theoretical yield must be positive.')
-      if(tool.name==='Break-even quantity'&&v.price<=v.variable)throw new Error('Selling price must exceed variable cost per unit.')
-      if(tool.name==='Metal recovery'&&(v.Gp<=0||v.Gp>100||v.Gf<=0||v.Gf>100))throw new Error('Feed and product grades must be greater than 0% and no greater than 100%.')
-      if(tool.name==='Circular curve · tangent length'&&(v.D<=0||v.D>=180))throw new Error('Use a simple-curve central angle greater than 0° and less than 180°.')
-      if(tool.name==='Azimuth from coordinates'&&v.E1===v.E2&&v.N1===v.N2)throw new Error('Azimuth is undefined when both coordinates are identical.')
-      if(tool.name==='RC rectangular section · nominal flexural strength'&&['As','fy','fc','b','d'].some(key=>v[key]<=0))throw new Error('Reinforcement area, material strengths, section width and effective depth must be positive.')
-      if(tool.name==='LED series resistor'&&v.Vs<=v.Vf)throw new Error('Supply voltage must exceed LED forward voltage.')
-      if(tool.name==='Pollutant removal efficiency'&&v.Cout>v.Cin)throw new Error('Effluent concentration cannot exceed influent concentration for a positive removal result.')
-      if(tool.name==='Three-phase real power'&&(v.PF<=0||v.PF>1))throw new Error('Power factor must be greater than 0 and no greater than 1.')
+      const requirePositive=(keys)=>keys.forEach(key=>{if(v[key]<=0)throw new Error(key+' must be greater than zero.')})
+      const requireNonnegative=(keys)=>keys.forEach(key=>{if(v[key]<0)throw new Error(key+' cannot be negative.')})
+      const rules={
+        'Concrete volume':()=>{requirePositive(['L','B','H']);requireNonnegative(['w'])},
+        'Normal stress':()=>requirePositive(['A']),
+        'Simply supported beam · central point load':()=>requirePositive(['P','L']),
+        'Simply supported beam · full-span UDL':()=>requireNonnegative(['w']),
+        'Soil bearing pressure':()=>{requireNonnegative(['P']);requirePositive(['B','L'])},
+        'Slope geometry':()=>requirePositive(['run']),
+        '2D truss joint · two-member equilibrium':()=>{if(Math.abs(Math.sin((v.angle2-v.angle1)*Math.PI/180))<1e-8)throw new Error('Member angles must not be parallel; the joint equilibrium equations would be singular.')},
+        'Axial strain':()=>requirePositive(['L']),
+        'Elastic modulus from test data':()=>requirePositive(['A','L']),
+        'RC rectangular section · nominal flexural strength':()=>requirePositive(['As','fy','fc','b','d']),
+        'RC rectangular section · shear strength estimate':()=>requirePositive(['fc','bw','d','fy','s']),
+        'Coordinate distance':()=>{},
+        'Azimuth from coordinates':()=>{if(v.E1===v.E2&&v.N1===v.N2)throw new Error('Azimuth is undefined when both coordinates are identical.')},
+        'Leveling reduced level':()=>requireNonnegative(['BS','FS']),
+        'Circular curve · tangent length':()=>{requirePositive(['R']);if(v.D<=0||v.D>=180)throw new Error('Use a central angle greater than 0° and less than 180°.')},
+        'Shaft power':()=>requirePositive(['N','T']),
+        'Kinetic energy':()=>requireNonnegative(['m','v']),
+        'Sensible heat':()=>requirePositive(['m','c']),
+        'Ideal gas state':()=>requirePositive(['P1','T1','T2']),
+        'Ohm’s law · solve voltage':()=>requireNonnegative(['R']),
+        'Three-phase real power':()=>{requirePositive(['V','I']);if(v.PF<=0||v.PF>1)throw new Error('Power factor must be greater than 0 and no greater than 1.')},
+        'RC time constant':()=>requireNonnegative(['R','C']),
+        'LED series resistor':()=>{requireNonnegative(['I']);if(v.Vs<=v.Vf||v.I===0)throw new Error('Supply voltage must exceed LED forward voltage and target current must be positive.')},
+        'Molarity':()=>{requireNonnegative(['n']);requirePositive(['V'])},
+        'Dilution':()=>{requirePositive(['C1','C2']);requireNonnegative(['V1'])},
+        'Ideal gas amount':()=>requirePositive(['P','V','T']),
+        'Percent yield':()=>{requireNonnegative(['actual']);requirePositive(['theoretical'])},
+        'Takt time':()=>requirePositive(['time','demand']),
+        'Break-even quantity':()=>{requireNonnegative(['fixed']);if(v.price<=v.variable)throw new Error('Selling price must exceed variable cost per unit.')},
+        'Economic order quantity':()=>requirePositive(['D','S','H']),
+        'Volumetric flow':()=>requireNonnegative(['A','v']),
+        'Tank detention time':()=>{requireNonnegative(['V']);requirePositive(['Q'])},
+        'Pollutant removal efficiency':()=>{requirePositive(['Cin']);requireNonnegative(['Cout']);if(v.Cout>v.Cin)throw new Error('Effluent concentration cannot exceed influent concentration for a positive removal result.')},
+        'Aerodynamic lift':()=>requirePositive(['rho','V','S']),
+        'Nyquist minimum sampling rate':()=>requirePositive(['f']),
+        'Mine ventilation airflow':()=>requireNonnegative(['A','v']),
+        'Metal recovery':()=>{requirePositive(['Mp','Mf','Gp','Gf']);if(v.Gp>100||v.Gf>100)throw new Error('Feed and product grades must not exceed 100%.')},
+        'Hydrostatic pressure':()=>{requirePositive(['rho','g']);requireNonnegative(['h'])},
+        'Thermal expansion':()=>requirePositive(['L']),
+        'Radioactive half-life':()=>{requireNonnegative(['N0','t']);requirePositive(['T'])}
+      }
+      rules[tool.name]?.()
       const out=tool.calculate(v)
       if(!Number.isFinite(out.value))throw new Error('Calculation did not produce a finite result. Check the inputs.')
       setResult(out)
