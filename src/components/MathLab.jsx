@@ -2,15 +2,17 @@ import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, PencilLine, Calculator, CheckCircle2, RotateCcw, Sigma } from 'lucide-react'
 
 function FormulaText({ value, className = '' }) {
-  const parts = String(value).split(/(\b[\w().]+\s*\\/\s*[\w().]+\b)/g);
+  const parts = String(value).split(/(\\s+)/);
   return (
     <span className={className}>
       {parts.map((part, index) => {
-        const match = part.match(/^([\w().]+)\s*\\/\s*([\w().]+)$/);
-        if (!match) return <span key={index}>{part}</span>;
+        const pair = part.split('/');
+        if (pair.length !== 2 || !pair[0] || !pair[1]) {
+          return <span key={index}>{part}</span>;
+        }
         return (
-          <math key={index} className="eh-inline-fraction" aria-label={match[1] + ' divided by ' + match[2]}>
-            <mfrac><mrow><mtext>{match[1]}</mtext></mrow><mrow><mtext>{match[2]}</mtext></mrow></mfrac>
+          <math key={index} className="eh-inline-fraction" aria-label={pair[0] + ' divided by ' + pair[1]}>
+            <mfrac><mrow><mtext>{pair[0]}</mtext></mrow><mrow><mtext>{pair[1]}</mtext></mrow></mfrac>
           </math>
         );
       })}
