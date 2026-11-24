@@ -3,13 +3,13 @@ import { BookOpen, ChevronDown, ChevronUp } from 'lucide-react'
 
 const groups = ['All formula groups','Principles of Structural Analysis and Design','Applied Mathematics, Surveying, Transportation and Construction','Hydraulics and Principles of Geotechnical Engineering']
 function renderFormulaLine(value) {
-  const pieces = value.split(/(;| = | \\+ )/);
+  const pieces = value.split(/(;| = | \+ )/);
   return pieces.map((piece, index) => {
     if (piece === ';' || piece === ' = ' || piece === ' + ') {
       return <span key={index} className="formula-operator">{piece}</span>;
     }
 
-    const slashCount = (piece.match(/\\//g) || []).length;
+    const slashCount = (piece.match(/\//g) || []).length;
     if (slashCount !== 1) {
       return <span key={index}>{piece}</span>;
     }
