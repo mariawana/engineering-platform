@@ -44,7 +44,8 @@ values (
     'image/png',
     'image/jpeg',
     'text/csv',
-    'text/plain'
+    'text/plain',
+    'application/octet-stream'
   ]
 )
 on conflict (id) do update
