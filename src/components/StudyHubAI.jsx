@@ -236,6 +236,8 @@ export default function StudyHubAI({
   const [busy, setBusy] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
   const [expandedAttemptId, setExpandedAttemptId] = useState(null)
+  const [attemptSearch, setAttemptSearch] = useState('')
+  const [attemptTypeFilter, setAttemptTypeFilter] = useState('all')
   const submittingRef = useRef(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -764,6 +766,37 @@ export default function StudyHubAI({
     setCards(old => old.map((item, i) => i === index ? { ...item, ...changes } : item))
   }
 
+  function exportAttemptHistory() {
+    const rows = [...quizAttempts]
+      .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
+      .map(attempt => {
+        const studySet = sets.find(set => set.id === attempt.study_set_id)
+        const total = Number(attempt.total_items) || 0
+        return [
+          studySet?.title || 'Study set',
+          studySet?.type || 'Assessment',
+          attempt.score,
+          total,
+          total ? Math.round(Number(attempt.score) / total * 100) : 0,
+          attempt.created_at || ''
+        ]
+      })
+    const quote = value => '"' + String(value ?? '').replace(/"/g, '""') + '"'
+    const csv = [
+      ['Study set', 'Type', 'Score', 'Total questions', 'Percentage', 'Attempt date'],
+      ...rows
+    ].map(row => row.map(quote).join(',')).join('\\r\\n')
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'studyhub-assessment-history.csv'
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(url)
+  }
+
   function openProgress() {
     setTab('Progress')
     setError('')
@@ -1193,8 +1226,35 @@ export default function StudyHubAI({
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-slate-900/60 p-4 sm:p-5">
-            <div className="mb-3 flex items-center gap-2"><Trophy size={18} className="text-cyan-400" /><h4 className="font-semibold text-white">Quiz and exam history</h4></div>
-            {quizAttempts.length ? [...quizAttempts].sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)).map((attempt, index) => {
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2"><Trophy size={18} className="text-cyan-400" /><h4 className="font-semibold text-white">Quiz and exam history</h4></div>
+              <button type="button" onClick={exportAttemptHistory} disabled={!quizAttempts.length}
+                className="rounded-lg border border-white/10 px-3 py-2 text-xs font-semibold text-cyan-300 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-40">Export CSV</button>
+            </div>
+            <div className="mb-3 grid gap-2 sm:grid-cols-[1fr_180px]">
+              <input value={attemptSearch} onChange={event => setAttemptSearch(event.target.value)} placeholder="Search assessment history..."
+                className="w-full rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2.5 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-400/50" />
+              <select value={attemptTypeFilter} onChange={event => setAttemptTypeFilter(event.target.value)}
+                className="rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2.5 text-sm text-white outline-none focus:border-cyan-400/50">
+                <option value="all">All assessment types</option>
+                <option value="quiz">Quizzes</option>
+                <option value="exam">Exams</option>
+                <option value="unknown">Other / unavailable</option>
+              </select>
+            </div>
+            {quizAttempts.filter(attempt => {
+              const studySet = sets.find(set => set.id === attempt.study_set_id)
+              const type = studySet?.type || 'unknown'
+              const search = attemptSearch.trim().toLowerCase()
+              return (attemptTypeFilter === 'all' || type === attemptTypeFilter) &&
+                (!search || (studySet?.title || 'Study set').toLowerCase().includes(search))
+            }).length ? quizAttempts.filter(attempt => {
+              const studySet = sets.find(set => set.id === attempt.study_set_id)
+              const type = studySet?.type || 'unknown'
+              const search = attemptSearch.trim().toLowerCase()
+              return (attemptTypeFilter === 'all' || type === attemptTypeFilter) &&
+                (!search || (studySet?.title || 'Study set').toLowerCase().includes(search))
+            }).sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0)).map((attempt, index) => {
               const studySet = sets.find(set => set.id === attempt.study_set_id)
               const total = Number(attempt.total_items) || 0
               const percentage = total ? Math.round(Number(attempt.score) / total * 100) : 0
@@ -1222,7 +1282,7 @@ export default function StudyHubAI({
                   </div>
                 )}
               </div>
-            }) : <p className="text-sm text-slate-500">No quiz or exam attempts yet.</p>}
+            }) : <p className="text-sm text-slate-500">{quizAttempts.length ? 'No attempts match your search or filter.' : 'No quiz or exam attempts yet.'}</p>}
           </div>
 
           <button type="button" onClick={() => Promise.all([loadSets(), loadProgress()]).catch(e => setError(e.message))} className="rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-cyan-300 hover:bg-white/5">Refresh progress</button>
