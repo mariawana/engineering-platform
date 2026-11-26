@@ -5,7 +5,7 @@ import {
   UploadCloud, FolderOpen, FileText, BookOpen, Plus, CheckCircle2,
   X, Trash2, Trophy, BarChart3, ClipboardCheck, Search, RotateCcw,
   Eye, EyeOff, Clock, Layers, GraduationCap, BookMarked, ChevronRight,
-  Sparkles, Target, Filter, ArrowUpDown
+  Sparkles, Target, Filter, ArrowUpDown, RefreshCw
 } from 'lucide-react'
 
 const ENGINEERING_FIELDS = [
