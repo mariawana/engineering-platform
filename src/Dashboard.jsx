@@ -281,21 +281,22 @@ function NotificationsWorkspace() {
   async function loadNotifications() {
     setLoading(true)
     setError('')
-    const { data: { user }, error: userError } = await supabase.auth.getUser()
-    if (userError || !user) {
-      setError(userError?.message || 'Please sign in again to view notifications.')
+    try {
+      const { data: { user }, error: userError } = await supabase.auth.getUser()
+      if (userError || !user) throw userError || new Error('Please sign in again to view notifications.')
+      const { data, error: loadError } = await supabase
+        .from('engineering_notifications')
+        .select('id, title, message, read_at, created_at')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(100)
+      if (loadError) throw loadError
+      setItems(data || [])
+    } catch (loadError) {
+      setError(loadError.message || 'Unable to load notifications. Check your connection and try again.')
+    } finally {
       setLoading(false)
-      return
     }
-    const { data, error: loadError } = await supabase
-      .from('engineering_notifications')
-      .select('id, title, message, read_at, created_at')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false })
-      .limit(100)
-    if (loadError) setError(loadError.message)
-    else setItems(data || [])
-    setLoading(false)
   }
 
   useEffect(() => { loadNotifications() }, [])
@@ -304,30 +305,45 @@ function NotificationsWorkspace() {
     const unreadIds = items.filter(item => !item.read_at).map(item => item.id)
     if (!unreadIds.length) return
     setBusy(true)
-    const { data: { user } } = await supabase.auth.getUser()
-    const { error: updateError } = await supabase
-      .from('engineering_notifications')
-      .update({ read_at: new Date().toISOString() })
-      .in('id', unreadIds)
-      .eq('user_id', user.id)
-    if (updateError) setError(updateError.message)
-    else setItems(previous => previous.map(item => unreadIds.includes(item.id) ? { ...item, read_at: new Date().toISOString() } : item))
-    setBusy(false)
-    window.dispatchEvent(new Event('engineering-notifications-updated'))
+    setError('')
+    try {
+      const { data: { user }, error: authError } = await supabase.auth.getUser()
+      if (authError || !user) throw authError || new Error('Please sign in again.')
+      const readAt = new Date().toISOString()
+      const { error: updateError } = await supabase
+        .from('engineering_notifications')
+        .update({ read_at: readAt })
+        .in('id', unreadIds)
+        .eq('user_id', user.id)
+      if (updateError) throw updateError
+      setItems(previous => previous.map(item => unreadIds.includes(item.id) ? { ...item, read_at: readAt } : item))
+      window.dispatchEvent(new Event('engineering-notifications-updated'))
+    } catch (actionError) {
+      setError(actionError.message || 'Unable to update notifications.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   async function deleteNotification(id) {
     setBusy(true)
-    const { data: { user } } = await supabase.auth.getUser()
-    const { error: deleteError } = await supabase
-      .from('engineering_notifications')
-      .delete()
-      .eq('id', id)
-      .eq('user_id', user.id)
-    if (deleteError) setError(deleteError.message)
-    else setItems(previous => previous.filter(item => item.id !== id))
-    setBusy(false)
-    window.dispatchEvent(new Event('engineering-notifications-updated'))
+    setError('')
+    try {
+      const { data: { user }, error: authError } = await supabase.auth.getUser()
+      if (authError || !user) throw authError || new Error('Please sign in again.')
+      const { error: deleteError } = await supabase
+        .from('engineering_notifications')
+        .delete()
+        .eq('id', id)
+        .eq('user_id', user.id)
+      if (deleteError) throw deleteError
+      setItems(previous => previous.filter(item => item.id !== id))
+      window.dispatchEvent(new Event('engineering-notifications-updated'))
+    } catch (actionError) {
+      setError(actionError.message || 'Unable to delete this notification.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -362,21 +378,22 @@ function ActivityHistoryWorkspace() {
   useEffect(() => {
     let active = true
     async function loadActivity() {
-      const { data: { user }, error: userError } = await supabase.auth.getUser()
-      if (userError || !user) {
-        if (active) { setError(userError?.message || 'Please sign in again to view activity.'); setLoading(false) }
-        return
+      try {
+        const { data: { user }, error: userError } = await supabase.auth.getUser()
+        if (userError || !user) throw userError || new Error('Please sign in again to view activity.')
+        const { data, error: loadError } = await supabase
+          .from('engineering_activity_logs')
+          .select('id, action, details, entity_type, created_at')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false })
+          .limit(200)
+        if (loadError) throw loadError
+        if (active) setItems(data || [])
+      } catch (loadError) {
+        if (active) setError(loadError.message || 'Unable to load activity. Check your connection and try again.')
+      } finally {
+        if (active) setLoading(false)
       }
-      const { data, error: loadError } = await supabase
-        .from('engineering_activity_logs')
-        .select('id, action, details, entity_type, created_at')
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: false })
-        .limit(200)
-      if (!active) return
-      if (loadError) setError(loadError.message)
-      else setItems(data || [])
-      setLoading(false)
     }
     loadActivity()
     return () => { active = false }
