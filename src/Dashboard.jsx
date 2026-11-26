@@ -3047,15 +3047,13 @@ function ProjectsWorkspace() {
       priority: priorityInputs[projectId] || 'Medium',
       notes: (taskNoteInputs[projectId] || '').trim()
     }]
-    const { error: updateError } = await supabase
-      .from('projects')
-      .update({ tasks: updatedTasks })
-      .eq('id', projectId)
-      .eq('user_id', userId)
-
-    if (updateError) {
-      setError(updateError.message)
-    } else {
+    try {
+      const { error: updateError } = await supabase
+        .from('projects')
+        .update({ tasks: updatedTasks })
+        .eq('id', projectId)
+        .eq('user_id', userId)
+      if (updateError) throw updateError
       setProjects(previous => previous.map(item => item.id === projectId ? { ...item, tasks: updatedTasks } : item))
       setTaskInputs(previous => ({ ...previous, [projectId]: '' }))
       setTaskNoteInputs(previous => ({ ...previous, [projectId]: '' }))
@@ -3064,8 +3062,11 @@ function ProjectsWorkspace() {
       setPriorityInputs(previous => ({ ...previous, [projectId]: 'Medium' }))
       await recordEngineeringEvent(userId, 'Task added', `A task was added to ${project.name}: ${taskName}.`, 'Added project task', 'project', projectId)
       setNotice('Task added and saved.')
+    } catch (actionError) {
+      setError(actionError.message || 'Unable to add this task.')
+    } finally {
+      setAddingTaskId(null)
     }
-    setAddingTaskId(null)
   }
 
   async function saveTaskChanges(projectId, taskId, changes) {
@@ -3081,23 +3082,23 @@ function ProjectsWorkspace() {
     setUpdatingTaskId(taskId)
     setError('')
     setNotice('')
-    const { error: updateError } = await supabase
-      .from('projects')
-      .update({ tasks: updatedTasks })
-      .eq('id', projectId)
-      .eq('user_id', userId)
-
-    if (updateError) {
-      setError(updateError.message)
-      setUpdatingTaskId(null)
+    try {
+      const { error: updateError } = await supabase
+        .from('projects')
+        .update({ tasks: updatedTasks })
+        .eq('id', projectId)
+        .eq('user_id', userId)
+      if (updateError) throw updateError
+      setProjects(previous => previous.map(item =>
+        item.id === projectId ? { ...item, tasks: updatedTasks } : item
+      ))
+      return true
+    } catch (actionError) {
+      setError(actionError.message || 'Unable to save task changes.')
       return false
+    } finally {
+      setUpdatingTaskId(null)
     }
-
-    setProjects(previous => previous.map(item =>
-      item.id === projectId ? { ...item, tasks: updatedTasks } : item
-    ))
-    setUpdatingTaskId(null)
-    return true
   }
 
   async function toggleTask(projectId, taskId) {
@@ -3214,23 +3215,24 @@ function ProjectsWorkspace() {
     setNotice('')
     setUpdatingTaskId(taskId)
 
-    const { error: updateError } = await supabase
-      .from('projects')
-      .update({ tasks: updatedTasks })
-      .eq('id', projectId)
-      .eq('user_id', userId)
-
-    if (updateError) {
-      setError(updateError.message)
-    } else {
+    try {
+      const { error: updateError } = await supabase
+        .from('projects')
+        .update({ tasks: updatedTasks })
+        .eq('id', projectId)
+        .eq('user_id', userId)
+      if (updateError) throw updateError
       setProjects(previous => previous.map(item =>
         item.id === projectId ? { ...item, tasks: updatedTasks } : item
       ))
       if (editingTaskId === taskId) setEditingTaskId(null)
       await recordEngineeringEvent(userId, 'Task deleted', `A task was deleted from ${project.name}.`, 'Deleted project task', 'project', projectId)
       setNotice('Task deleted.')
+    } catch (actionError) {
+      setError(actionError.message || 'Unable to delete this task.')
+    } finally {
+      setUpdatingTaskId(null)
     }
-    setUpdatingTaskId(null)
   }
 
   function exportProjectTasks(project) {
@@ -3265,22 +3267,21 @@ function ProjectsWorkspace() {
   async function updateProject(projectId, changes, successMessage) {
     setError('')
     setNotice('')
-    const { error: updateError } = await supabase
-      .from('projects')
-      .update(changes)
-      .eq('id', projectId)
-      .eq('user_id', userId)
-
-    if (updateError) {
-      setError(updateError.message)
-      return
+    try {
+      const { error: updateError } = await supabase
+        .from('projects')
+        .update(changes)
+        .eq('id', projectId)
+        .eq('user_id', userId)
+      if (updateError) throw updateError
+      setProjects(previous => previous.map(project =>
+        project.id === projectId ? { ...project, ...changes, ...(Object.prototype.hasOwnProperty.call(changes, 'deadline') ? { deadline: changes.deadline || '' } : {}) } : project
+      ))
+      await recordEngineeringEvent(userId, changes.archived === undefined ? 'Project updated' : (changes.archived ? 'Project archived' : 'Project restored'), successMessage, changes.archived === undefined ? 'Updated project' : (changes.archived ? 'Archived project' : 'Restored project'), 'project', projectId)
+      setNotice(successMessage)
+    } catch (actionError) {
+      setError(actionError.message || 'Unable to update this project.')
     }
-
-    setProjects(previous => previous.map(project =>
-      project.id === projectId ? { ...project, ...changes, ...(Object.prototype.hasOwnProperty.call(changes, 'deadline') ? { deadline: changes.deadline || '' } : {}) } : project
-    ))
-    await recordEngineeringEvent(userId, changes.archived === undefined ? 'Project updated' : (changes.archived ? 'Project archived' : 'Project restored'), successMessage, changes.archived === undefined ? 'Updated project' : (changes.archived ? 'Archived project' : 'Restored project'), 'project', projectId)
-    setNotice(successMessage)
   }
 
   async function toggleProjectArchive(project) {
@@ -3296,18 +3297,18 @@ function ProjectsWorkspace() {
     if (!window.confirm('Delete this project and its tasks?')) return
     setError('')
     setNotice('')
-    const { error: deleteError } = await supabase
-      .from('projects')
-      .delete()
-      .eq('id', projectId)
-      .eq('user_id', userId)
-
-    if (deleteError) {
-      setError(deleteError.message)
-    } else {
+    try {
+      const { error: deleteError } = await supabase
+        .from('projects')
+        .delete()
+        .eq('id', projectId)
+        .eq('user_id', userId)
+      if (deleteError) throw deleteError
       setProjects(previous => previous.filter(project => project.id !== projectId))
       await recordEngineeringEvent(userId, 'Project deleted', 'A project and its tasks were permanently deleted.', 'Deleted project', 'project', projectId)
       setNotice('Project deleted.')
+    } catch (actionError) {
+      setError(actionError.message || 'Unable to delete this project.')
     }
   }
 
