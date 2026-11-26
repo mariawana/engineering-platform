@@ -246,30 +246,34 @@ function PageHeading({ eyebrow, title, description }) {
   )
 }
 
-async function recordEngineeringEvent(userId, title, message, action, entityType = 'workspace', entityId = null) {
-  if (!userId) return
+function recordEngineeringEvent(userId, title, message, action, entityType = 'workspace', entityId = null) {
+  if (!userId) return Promise.resolve()
   const createdAt = new Date().toISOString()
-  try {
-    await Promise.all([
-      supabase.from('engineering_notifications').insert({
-        user_id: userId,
-        title,
-        message,
-        created_at: createdAt
-      }),
-      supabase.from('engineering_activity_logs').insert({
-        user_id: userId,
-        action,
-        details: message,
-        entity_type: entityType,
-        entity_id: entityId,
-        created_at: createdAt
-      })
-    ])
-    window.dispatchEvent(new Event('engineering-notifications-updated'))
-  } catch (error) {
+  // Activity history is secondary: never keep a successful project/material action
+  // in a loading state while notification logging is slow or unavailable.
+  Promise.all([
+    supabase.from('engineering_notifications').insert({
+      user_id: userId,
+      title,
+      message,
+      created_at: createdAt
+    }),
+    supabase.from('engineering_activity_logs').insert({
+      user_id: userId,
+      action,
+      details: message,
+      entity_type: entityType,
+      entity_id: entityId,
+      created_at: createdAt
+    })
+  ]).then(results => {
+    const failed = results.find(result => result.error)
+    if (failed) console.error('Unable to record workspace activity:', failed.error)
+    else window.dispatchEvent(new Event('engineering-notifications-updated'))
+  }).catch(error => {
     console.error('Unable to record workspace activity:', error)
-  }
+  })
+  return Promise.resolve()
 }
 
 function NotificationsWorkspace() {
