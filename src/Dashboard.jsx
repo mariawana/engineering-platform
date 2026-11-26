@@ -2697,7 +2697,12 @@ function MaterialsWorkspace() {
       setUserId(user.id)
       await loadMaterials(user.id, () => active)
     }
-    initialize()
+    initialize().catch(loadError => {
+      if (active) {
+        setError(loadError.message || 'Unable to initialize your materials workspace.')
+        setLoading(false)
+      }
+    })
     return () => { active = false }
   }, [])
 
