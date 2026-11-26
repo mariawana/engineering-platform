@@ -400,6 +400,35 @@ export default function CivilEngineeringWorkspace({ supabase, userId }) {
     try{localStorage.setItem('eh_civil_design_log',JSON.stringify(next))}catch{}
     updateProjectRecords(current=>({...current,calculations:(current.calculations||[]).filter(item=>String(item.id)!==String(id))}));
   }
+  function exportProjectDesignLog(){
+    if(!filteredSaved.length)return;
+    const csvCell=value=>'"'+String(value??'').replaceAll('"','""')+'"';
+    const rows=[
+      ['CIVIL ENGINEERING PROJECT DESIGN LOG'],
+      ['Project',activeProject?.basis?.projectName||activeProject?.name||'Active project'],
+      ['Exported',new Date().toISOString()],
+      [],
+      ['Calculation','Project','Date','Input parameters','Result item','Value','Unit','Method / steps','Limitations']
+    ];
+    filteredSaved.forEach(entry=>{
+      const inputs=JSON.stringify(entry.inputs||{});
+      const steps=(entry.steps||[]).join(' | ');
+      const results=entry.rows||[];
+      if(!results.length)rows.push([entry.tool,entry.projectName,entry.at,inputs,'','','',steps,entry.note||'']);
+      else results.forEach((item,index)=>rows.push([
+        entry.tool,entry.projectName,entry.at,inputs,item[0],item[1],item[2]||'',steps,entry.note||''
+      ]));
+    });
+    const csv=rows.map(row=>row.map(csvCell).join(',')).join('\\n');
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='civil-project-design-log.csv';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
   function exportResult(){if(!result)return;const lines=[['CIVIL ENGINEERING CALCULATION REPORT'],['PROJECT DESIGN BASIS'],...projectBasisFields.map(([key,label])=>[label,projectBasis[key]||'Not recorded']),[],['CALCULATION'],['Project',projectBasis.projectName||activeProject?.name||'Untitled project'],['Tool',result.tool],['Discipline',activeTool.group],['Date',result.at],['Inputs',JSON.stringify(result.inputs)],[],['Result','Value','Unit'],...result.rows,[],['Calculation method'],...result.steps.map((x,i)=>[i+1,x]),[],['Limitations and required verification',[result.note,'This report is a calculation record, not a signed/sealed design approval. Verify governing code clauses, project load criteria, independent calculations and professional review.'].join(' ')]];const csv=lines.map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='civil-engineering-calculation-report.csv';a.click();URL.revokeObjectURL(url)}
   return <div className="space-y-5 text-slate-100">
     <header className="rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/10 to-transparent p-5 sm:p-7">
@@ -487,7 +516,7 @@ export default function CivilEngineeringWorkspace({ supabase, userId }) {
       </article>
     </section>}
 
-    {section==='Design Log'&&<section className="space-y-3"><div className="rounded-xl border border-white/10 bg-[#101827] p-3"><div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="font-semibold text-white">{activeProject?.basis?.projectName||activeProject?.name||'Active project'} · Design Log</h2><p className="text-xs text-slate-400">Showing records saved to this project only.</p></div><span className="text-xs text-cyan-300">{filteredSaved.length} record(s)</span></div><input value={logSearch} onChange={e=>setLogSearch(e.target.value)} placeholder="Search this project's calculations and results..." className="field-input mt-3 w-full"/></div>{filteredSaved.length?filteredSaved.map(x=><article key={x.id} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold text-white">{x.tool}</h3><p className="text-xs text-slate-500">{x.projectName||'Legacy / unassigned project'} · {new Date(x.at).toLocaleString()}</p><div className="mt-2 flex flex-wrap gap-2">{x.rows.map(([label,value,unit])=><span key={label} className="rounded-lg bg-white/5 px-2 py-1 text-xs text-slate-300">{label}: {typeof value==='number'?value.toFixed(4):value} {unit}</span>)}</div></div><button onClick={()=>removeSaved(x.id)} className="rounded-lg border border-white/10 p-2 text-slate-400 hover:text-red-300" aria-label="Delete saved calculation"><Trash2 size={15}/></button></div></article>):<div className="rounded-xl border border-dashed border-white/10 p-8 text-center text-sm text-slate-400"><ClipboardList className="mx-auto mb-2" size={22}/>No saved calculations for this project yet. Run a tool in this project and save its report.</div>}</section>}
+    {section==='Design Log'&&<section className="space-y-3"><div className="rounded-xl border border-white/10 bg-[#101827] p-3"><div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="font-semibold text-white">{activeProject?.basis?.projectName||activeProject?.name||'Active project'} · Design Log</h2><p className="text-xs text-slate-400">Showing records saved to this project only.</p></div><div className="flex items-center gap-2"><span className="text-xs text-cyan-300">{filteredSaved.length} record(s)</span><button type="button" onClick={exportProjectDesignLog} disabled={!filteredSaved.length} className="inline-flex items-center gap-1 rounded-lg border border-cyan-300/30 px-3 py-2 text-xs font-semibold text-cyan-200 disabled:cursor-not-allowed disabled:opacity-40"><FileDown size={14}/> Export CSV</button></div></div><input value={logSearch} onChange={e=>setLogSearch(e.target.value)} placeholder="Search this project's calculations and results..." className="field-input mt-3 w-full"/></div>{filteredSaved.length?filteredSaved.map(x=><article key={x.id} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold text-white">{x.tool}</h3><p className="text-xs text-slate-500">{x.projectName||'Legacy / unassigned project'} · {new Date(x.at).toLocaleString()}</p><div className="mt-2 flex flex-wrap gap-2">{x.rows.map(([label,value,unit])=><span key={label} className="rounded-lg bg-white/5 px-2 py-1 text-xs text-slate-300">{label}: {typeof value==='number'?value.toFixed(4):value} {unit}</span>)}</div></div><button onClick={()=>removeSaved(x.id)} className="rounded-lg border border-white/10 p-2 text-slate-400 hover:text-red-300" aria-label="Delete saved calculation"><Trash2 size={15}/></button></div></article>):<div className="rounded-xl border border-dashed border-white/10 p-8 text-center text-sm text-slate-400"><ClipboardList className="mx-auto mb-2" size={22}/>No saved calculations for this project yet. Run a tool in this project and save its report.</div>}</section>}
     {section==='Laboratory Guides'&&<section className="grid gap-3 md:grid-cols-2">{laboratoryGuides.map(([name,desc])=><article key={name} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-center gap-2 text-cyan-300"><ClipboardList size={17}/><h3 className="font-semibold text-white">{name}</h3></div><p className="mt-2 text-sm leading-6 text-slate-300">{desc}</p></article>)}</section>}
     {section==='Drawing & BIM'&&<section className="grid gap-3 md:grid-cols-2">{drawingBimTopics.map(([name,desc])=><article key={name} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-center gap-2 text-cyan-300"><Layers3 size={17}/><h3 className="font-semibold text-white">{name}</h3></div><p className="mt-2 text-sm leading-6 text-slate-300">{desc}</p></article>)}</section>}
     {section==='Case Studies'&&<section className="grid gap-3 md:grid-cols-2">{caseStudies.map(([name,desc])=><article key={name} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-center gap-2 text-cyan-300"><HardHat size={17}/><h3 className="font-semibold text-white">{name}</h3></div><p className="mt-2 text-sm leading-6 text-slate-300">{desc}</p></article>)}</section>}
