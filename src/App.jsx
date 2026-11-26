@@ -439,16 +439,30 @@ function App() {
       }
     });
 
-    supabase.auth.getSession().then(({ data, error }) => {
-      if (!mounted) return;
-
-      if (error) {
+    let sessionTimeout;
+    Promise.race([
+      supabase.auth.getSession(),
+      new Promise((_, reject) => {
+        sessionTimeout = window.setTimeout(
+          () => reject(new Error("Session check timed out. Check your internet connection and reload.")),
+          15000
+        );
+      })
+    ])
+      .then(({ data, error }) => {
+        if (!mounted) return;
+        if (error) console.error("Session check failed:", error.message);
+        setSession(data?.session ?? null);
+      })
+      .catch(error => {
+        if (!mounted) return;
         console.error("Session check failed:", error.message);
-      }
-
-      setSession(data?.session ?? null);
-      setCheckingSession(false);
-    });
+        setSession(null);
+      })
+      .finally(() => {
+        window.clearTimeout(sessionTimeout);
+        if (mounted) setCheckingSession(false);
+      });
 
     return () => {
       mounted = false;
