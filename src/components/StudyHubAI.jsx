@@ -235,6 +235,7 @@ export default function StudyHubAI({
 
   const [busy, setBusy] = useState(false)
   const [refreshing, setRefreshing] = useState(false)
+  const [expandedAttemptId, setExpandedAttemptId] = useState(null)
   const submittingRef = useRef(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -712,7 +713,16 @@ export default function StudyHubAI({
             study_set_id: current.id,
             score,
             total_items: studyItems.length,
-            answers
+            answers: {
+              ...answers,
+              __studyhub_items: studyItems.map(item => ({
+                question: item.question,
+                options: item.options,
+                answer: item.answer,
+                explanation: item.explanation || ''
+              })),
+              __studyhub_timed_out: timedOut
+            }
           })
 
         if (error) {
@@ -1188,9 +1198,29 @@ export default function StudyHubAI({
               const studySet = sets.find(set => set.id === attempt.study_set_id)
               const total = Number(attempt.total_items) || 0
               const percentage = total ? Math.round(Number(attempt.score) / total * 100) : 0
-              return <div key={attempt.id || index} className="flex flex-wrap items-center justify-between gap-3 border-b border-white/5 py-3 last:border-0">
-                <div className="min-w-0"><p className="truncate text-sm font-medium text-white">{studySet?.title || 'Study set'}</p><p className="text-xs text-slate-500">{studySet?.type || 'Assessment'} · {attempt.created_at ? new Date(attempt.created_at).toLocaleDateString() : 'Date unavailable'}</p></div>
-                <div className="shrink-0 text-right"><p className="font-semibold text-cyan-300">{attempt.score}/{attempt.total_items}</p><p className="text-xs text-slate-400">{percentage}%</p></div>
+              const attemptItems = Array.isArray(attempt.answers?.__studyhub_items) ? attempt.answers.__studyhub_items : []
+              const expanded = expandedAttemptId === attempt.id
+              return <div key={attempt.id || index} className="border-b border-white/5 py-3 last:border-0">
+                <button type="button" onClick={() => setExpandedAttemptId(expanded ? null : attempt.id)}
+                  className="flex w-full flex-wrap items-center justify-between gap-3 text-left">
+                  <div className="min-w-0"><p className="truncate text-sm font-medium text-white">{studySet?.title || 'Study set'}</p><p className="text-xs text-slate-500">{studySet?.type || 'Assessment'} · {attempt.created_at ? new Date(attempt.created_at).toLocaleString() : 'Date unavailable'}</p></div>
+                  <div className="flex shrink-0 items-center gap-3"><div className="text-right"><p className="font-semibold text-cyan-300">{attempt.score}/{attempt.total_items}</p><p className="text-xs text-slate-400">{percentage}%</p></div><ChevronRight size={16} className={`text-slate-500 transition-transform ${expanded ? 'rotate-90' : ''}`} /></div>
+                </button>
+                {expanded && (
+                  <div className="mt-3 space-y-3 rounded-xl border border-white/10 bg-slate-950/60 p-3">
+                    {attemptItems.length ? attemptItems.map((item, itemIndex) => {
+                      const selected = attempt.answers?.[itemIndex]
+                      const correct = normalizeAnswer(selected) === normalizeAnswer(item.answer)
+                      return <div key={itemIndex} className="rounded-lg border border-white/5 p-3">
+                        <p className="text-sm font-medium text-white">{itemIndex + 1}. {item.question}</p>
+                        <p className={`mt-2 text-xs ${correct ? 'text-emerald-300' : 'text-rose-300'}`}>Your answer: {selected ?? 'No answer'} {correct ? '· Correct' : '· Incorrect'}</p>
+                        <p className="mt-1 text-xs text-cyan-200">Correct answer: {item.answer}</p>
+                        {item.explanation && <p className="mt-2 text-xs leading-5 text-slate-400">{item.explanation}</p>}
+                      </div>
+                    }) : <p className="text-xs text-slate-400">Detailed answer review is available for attempts saved after this update. Older attempts still show their score and date.</p>}
+                    {attempt.answers?.__studyhub_timed_out && <p className="text-xs text-amber-300">This exam attempt ended when the timer ran out.</p>}
+                  </div>
+                )}
               </div>
             }) : <p className="text-sm text-slate-500">No quiz or exam attempts yet.</p>}
           </div>
