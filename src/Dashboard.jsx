@@ -2719,6 +2719,7 @@ function MaterialsWorkspace() {
     let uploadedCount = 0
     const uploadErrors = []
 
+    try {
     for (const file of valid) {
       const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_')
       const storagePath = `${userId}/${Date.now()}-${Math.random().toString(36).slice(2, 9)}-${safeName}`
@@ -2754,7 +2755,11 @@ function MaterialsWorkspace() {
       }
     }
 
-    setUploading(false)
+    } catch (uploadError) {
+      uploadErrors.push(uploadError.message || 'An unexpected upload error occurred.')
+    } finally {
+      setUploading(false)
+    }
     if (uploadedCount) setNotice(`${uploadedCount} file(s) uploaded and saved to your account${rejected ? ` · ${rejected} unsupported or oversized file(s) skipped` : ''}.`)
     if (uploadErrors.length) setError(uploadErrors.join(' | '))
     else if (!uploadedCount && rejected) setError('Files must be PDF, PPT, PPTX, DOC, DOCX, XLS, XLSX, TXT or CSV, and under 20 MB each.')
@@ -2970,7 +2975,7 @@ function ProjectsWorkspace() {
     setSaving(true)
     setError('')
     setNotice('')
-
+    try {
     const { data, error: insertError } = await supabase
       .from('projects')
       .insert({
@@ -3005,7 +3010,11 @@ function ProjectsWorkspace() {
       await recordEngineeringEvent(userId, 'Project created', `You created the project ${name.trim()}.`, 'Created project', 'project', data.id)
       setNotice('Project saved successfully.')
     }
-    setSaving(false)
+    } catch (saveError) {
+      setError(saveError.message || 'Unable to save this project.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   async function addTask(event, projectId) {
@@ -3152,7 +3161,7 @@ function ProjectsWorkspace() {
     setError('')
     setNotice('')
     setSaving(true)
-
+    try {
     const { data, error: duplicateError } = await supabase
       .from('projects')
       .insert({
@@ -3189,7 +3198,11 @@ function ProjectsWorkspace() {
       await recordEngineeringEvent(userId, 'Project duplicated', `${project.name} was duplicated.`, 'Duplicated project', 'project', data.id)
       setNotice('Project duplicated successfully.')
     }
-    setSaving(false)
+    } catch (duplicateError) {
+      setError(duplicateError.message || 'Unable to duplicate this project.')
+    } finally {
+      setSaving(false)
+    }
   }
 
   async function removeTask(projectId, taskId) {
