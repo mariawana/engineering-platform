@@ -1176,14 +1176,20 @@ function StudyHubWorkspace() {
       const { data, error } = await supabase.from('study_materials').select('id, file_name, storage_path, category, size_bytes, mime_type, created_at').eq('user_id', user.id).order('created_at', { ascending: false })
       if (active) { setSourceFiles(data || []); setSourceError(error?.message || ''); setSourceLoading(false) }
     }
-    loadSourceFiles()
+    loadSourceFiles().catch(loadError => { if (active) { setSourceError(loadError.message || 'Unable to load your study files.'); setSourceLoading(false) } })
     return () => { active = false }
   }, [tab])
 
   async function openStudySource(file) {
-    const { data, error } = await supabase.storage.from('study-materials').createSignedUrl(file.storage_path, 60)
-    if (error) setSourceError(error.message)
-    else window.open(data.signedUrl, '_blank', 'noopener,noreferrer')
+    setSourceError('')
+    try {
+      const { data, error } = await supabase.storage.from('study-materials').createSignedUrl(file.storage_path, 60)
+      if (error) throw error
+      const opened = window.open(data.signedUrl, '_blank', 'noopener,noreferrer')
+      if (!opened) setSourceError('Your browser blocked the file window. Allow pop-ups and try again.')
+    } catch (openError) {
+      setSourceError(openError.message || 'Unable to open this study file.')
+    }
   }
 
   useEffect(() => {
@@ -2511,7 +2517,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
       setProgressLoading(false)
     }
 
-    loadLessonProgress()
+    loadLessonProgress().catch(loadError => { if (active) { setProgressError(loadError.message || 'Unable to load lesson progress. Your local progress remains available.'); setProgressLoading(false) } })
     return () => { active = false }
   }, [])
 
@@ -2954,7 +2960,7 @@ function ProjectsWorkspace() {
       setLoading(false)
     }
 
-    loadProjects()
+    loadProjects().catch(loadError => { if (mounted) { setError(loadError.message || 'Unable to load projects. Check your connection and try again.'); setLoading(false) } })
     return () => { mounted = false }
   }, [])
 
@@ -4349,12 +4355,17 @@ function SettingsWorkspace({ theme, setTheme, reduceMotion, setReduceMotion, onO
     setResetLoading(true)
     setResetMessage('')
     setResetError('')
-    const { error } = await supabase.auth.resetPasswordForEmail(accountEmail, {
-      redirectTo: window.location.origin
-    })
-    if (error) setResetError(error.message)
-    else setResetMessage('Password reset instructions have been sent to your account email.')
-    setResetLoading(false)
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(accountEmail, {
+        redirectTo: window.location.origin
+      })
+      if (error) throw error
+      setResetMessage('Password reset instructions have been sent to your account email.')
+    } catch (resetError) {
+      setResetError(resetError.message || 'Unable to request a password reset. Please try again.')
+    } finally {
+      setResetLoading(false)
+    }
   }
 
   return (
@@ -4664,7 +4675,7 @@ function App({ accountEmail, onSignOut }) {
       setProfileLoading(false)
     }
 
-    loadProfile()
+    loadProfile().catch(loadError => { if (mounted) { setProfileError(loadError.message || 'Unable to load your profile.'); setProfileLoading(false) } })
     return () => { mounted = false }
   }, [])
 
@@ -4674,17 +4685,20 @@ function App({ accountEmail, onSignOut }) {
     setProfileSaving(true)
     setProfileMessage('')
     setProfileError('')
-
-    const { error } = await supabase.from('profiles').upsert({
-      id: userId,
-      full_name: profile.full_name.trim(),
-      email: profile.email.trim(),
-      discipline: profile.discipline || null
-    }, { onConflict: 'id' })
-
-    if (error) setProfileError(error.message)
-    else setProfileMessage('Your profile has been saved successfully.')
-    setProfileSaving(false)
+    try {
+      const { error } = await supabase.from('profiles').upsert({
+        id: userId,
+        full_name: profile.full_name.trim(),
+        email: profile.email.trim(),
+        discipline: profile.discipline || null
+      }, { onConflict: 'id' })
+      if (error) throw error
+      setProfileMessage('Your profile has been saved successfully.')
+    } catch (saveError) {
+      setProfileError(saveError.message || 'Unable to save your profile. Check your connection and try again.')
+    } finally {
+      setProfileSaving(false)
+    }
   }
 
   useEffect(() => {
