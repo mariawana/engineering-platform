@@ -4723,14 +4723,18 @@ function App({ accountEmail, onSignOut }) {
   useEffect(() => {
     let active = true
     async function loadUnreadCount() {
-      const { data: { user } } = await supabase.auth.getUser()
-      if (!user) return
-      const { count, error } = await supabase
-        .from('engineering_notifications')
-        .select('id', { count: 'exact', head: true })
-        .eq('user_id', user.id)
-        .is('read_at', null)
-      if (active && !error) setUnreadNotifications(count || 0)
+      try {
+        const { data: { user }, error: authError } = await supabase.auth.getUser()
+        if (authError || !user) return
+        const { count, error } = await supabase
+          .from('engineering_notifications')
+          .select('id', { count: 'exact', head: true })
+          .eq('user_id', user.id)
+          .is('read_at', null)
+        if (active && !error) setUnreadNotifications(count || 0)
+      } catch (loadError) {
+        console.error('Unable to refresh notification count:', loadError)
+      }
     }
     loadUnreadCount()
     const refresh = () => loadUnreadCount()
