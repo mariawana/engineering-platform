@@ -234,6 +234,7 @@ export default function StudyHubAI({
   const [showAnswerReview, setShowAnswerReview] = useState(false)
 
   const [busy, setBusy] = useState(false)
+  const [refreshing, setRefreshing] = useState(false)
   const submittingRef = useRef(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
@@ -382,6 +383,21 @@ export default function StudyHubAI({
 
     if (error) throw error
     if (isActive()) setAttempts(data || [])
+  }
+
+  async function refreshStudyData() {
+    if (!supabase || !userId || refreshing) return
+    setRefreshing(true)
+    setError('')
+    setNotice('')
+    try {
+      await Promise.all([loadSets(), loadProgress()])
+      setNotice('StudyHub data is up to date.')
+    } catch (refreshError) {
+      setError(refreshError.message || 'Unable to refresh your StudyHub data.')
+    } finally {
+      setRefreshing(false)
+    }
   }
 
   async function prepareFile(selected) {
@@ -812,7 +828,8 @@ export default function StudyHubAI({
         })}
       </div>
 
-      <div className="flex gap-2 overflow-x-auto pb-1 print:hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <div className="flex min-w-0 gap-2 overflow-x-auto pb-1">
         {[
           { label: 'Create study set', icon: Plus },
           { label: 'My study sets', icon: FolderOpen },
@@ -830,6 +847,12 @@ export default function StudyHubAI({
             </button>
           )
         })}
+        </div>
+        <button type="button" onClick={refreshStudyData} disabled={!userId || refreshing}
+          className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-slate-900/60 px-3 py-2.5 text-xs font-semibold text-slate-300 transition hover:border-cyan-400/30 hover:text-cyan-300 disabled:cursor-not-allowed disabled:opacity-50">
+          <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
+          {refreshing ? 'Syncing...' : 'Refresh data'}
+        </button>
       </div>
 
       {error && (
