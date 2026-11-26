@@ -2554,11 +2554,9 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
     setCompleted(next)
     localStorage.setItem('engineering-hub-study-completed', JSON.stringify(next))
 
-    const success = await saveTopicProgress(topicKey, !wasCompleted)
-    if (!success) {
-      setCompleted(completed)
-      localStorage.setItem('engineering-hub-study-completed', JSON.stringify(completed))
-    }
+    // Keep the local completion state even when cloud sync fails.
+    // The next successful sync can upload this browser copy without losing the student's work.
+    await saveTopicProgress(topicKey, !wasCompleted)
   }
   function toggleSaved() {
     const next = saved.includes(topicKey) ? saved.filter(item => item !== topicKey) : [...saved, topicKey]
