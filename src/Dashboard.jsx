@@ -2634,15 +2634,20 @@ function MaterialsWorkspace() {
   async function loadMaterials(id, isActive = () => true) {
     setLoading(true)
     setError('')
-    const { data, error: loadError } = await supabase
-      .from('study_materials')
-      .select('id, file_name, storage_path, category, size_bytes, mime_type, created_at')
-      .eq('user_id', id)
-      .order('created_at', { ascending: false })
-    if (!isActive()) return
-    if (loadError) setError(loadError.message)
-    else setFiles(data || [])
-    setLoading(false)
+    try {
+      const { data, error: loadError } = await supabase
+        .from('study_materials')
+        .select('id, file_name, storage_path, category, size_bytes, mime_type, created_at')
+        .eq('user_id', id)
+        .order('created_at', { ascending: false })
+      if (!isActive()) return
+      if (loadError) setError(loadError.message)
+      else setFiles(data || [])
+    } catch (loadException) {
+      if (isActive()) setError(loadException.message || 'Unable to load your study materials.')
+    } finally {
+      if (isActive()) setLoading(false)
+    }
   }
 
   useEffect(() => {
@@ -2724,11 +2729,17 @@ function MaterialsWorkspace() {
   async function openFile(file, download = false) {
     setOpeningId(file.id)
     setError('')
-    const options = download ? { download: file.file_name } : { download: false }
-    const { data, error: urlError } = await supabase.storage.from(bucket).createSignedUrl(file.storage_path, 60, options)
-    if (urlError) setError(urlError.message)
-    else window.open(data.signedUrl, '_blank', 'noopener,noreferrer')
-    setOpeningId(null)
+    try {
+      const options = download ? { download: file.file_name } : { download: false }
+      const { data, error: urlError } = await supabase.storage.from(bucket).createSignedUrl(file.storage_path, 60, options)
+      if (urlError) throw urlError
+      const opened = window.open(data.signedUrl, '_blank', 'noopener,noreferrer')
+      if (!opened) setError('Your browser blocked the file window. Allow pop-ups and try again.')
+    } catch (openError) {
+      setError(openError.message || 'Unable to open this file.')
+    } finally {
+      setOpeningId(null)
+    }
   }
 
   async function deleteFile(file) {
@@ -2736,20 +2747,28 @@ function MaterialsWorkspace() {
     setDeletingId(file.id)
     setError('')
     setNotice('')
-    const { error: storageError } = await supabase.storage.from(bucket).remove([file.storage_path])
-    if (storageError) {
-      setError(storageError.message)
-      setDeletingId(null)
-      return
-    }
-    const { error: recordError } = await supabase.from('study_materials').delete().eq('id', file.id).eq('user_id', userId)
-    if (recordError) setError(recordError.message)
-    else {
+    try {
+      // Remove the database record first. If this fails, keep the storage object intact.
+      const { error: recordError } = await supabase.from('study_materials')
+        .delete()
+        .eq('id', file.id)
+        .eq('user_id', userId)
+      if (recordError) throw recordError
+
       setFiles(previous => previous.filter(item => item.id !== file.id))
+      const { error: storageError } = await supabase.storage.from(bucket).remove([file.storage_path])
+      if (storageError) {
+        setNotice('The material record was deleted, but its private storage file could not be cleaned up. Contact support if this persists.')
+        setError(storageError.message)
+      } else {
+        setNotice('Material deleted from your account.')
+      }
       await recordEngineeringEvent(userId, 'Study material deleted', `${file.file_name} was deleted from your materials.`, 'Deleted study material', 'study_material', file.id)
-      setNotice('Material deleted from your account.')
+    } catch (deleteError) {
+      setError(deleteError.message || 'Unable to delete this material.')
+    } finally {
+      setDeletingId(null)
     }
-    setDeletingId(null)
   }
 
   const filtered = files.filter(file => `${file.file_name} ${file.category}`.toLowerCase().includes(search.toLowerCase()))
