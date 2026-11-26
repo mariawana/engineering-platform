@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, Calculator, ClipboardList, FileDown, HardHat, Layers3, Search, ShieldCheck, Save, Trash2 } from 'lucide-react'
+import ConstructionCostManagement from './ConstructionCostManagement'
 
 function CivilFormula({ value, className = '' }) {
   const source = String(value ?? '');
@@ -479,7 +480,7 @@ export default function CivilEngineeringWorkspace({ supabase, userId }) {
         return matches.length?matches.map((x,i)=><button key={x.group+x.title+i} onClick={()=>{setSection(x.section);if(x.tool){setSelected(x.tool);setResult(null);setError('')}setGlobalSearch('')}} className="rounded-lg border border-white/10 bg-white/[.03] p-3 text-left hover:border-cyan-300/40"><span className="block text-sm font-semibold text-white">{x.title}</span><span className="mt-1 block text-[11px] font-semibold uppercase tracking-wide text-cyan-300">{x.group}</span><span className="mt-1 block text-xs leading-5 text-slate-400">{x.detail}</span></button>):<p className="col-span-full p-3 text-sm text-slate-400">No matching workspace content found.</p>
       })()}</div>}
     </section>
-    <nav className="flex gap-2 overflow-x-auto pb-1">{['Overview','All tools','Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary','Codes & Standards','Study Areas','Laboratory Guides','Drawing & BIM','Case Studies','Design Workflow','Calculation Checks','Project Setup','Project Controls','BOM','BOQ','Discipline Workflows','Design Log'].map(x=><button key={x} onClick={()=>setSection(x)} className={'shrink-0 rounded-xl px-3 py-2 text-xs font-semibold '+(section===x?'bg-cyan-300 text-slate-950':'border border-white/10 bg-white/5 text-slate-300')}>{x}</button>)}</nav>
+    <nav className="flex gap-2 overflow-x-auto pb-1">{['Overview','All tools','Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary','Codes & Standards','Study Areas','Laboratory Guides','Drawing & BIM','Case Studies','Design Workflow','Calculation Checks','Project Setup','Project Controls','Construction Cost Management','BOM','BOQ','Discipline Workflows','Design Log'].map(x=><button key={x} onClick={()=>setSection(x)} className={'shrink-0 rounded-xl px-3 py-2 text-xs font-semibold '+(section===x?'bg-cyan-300 text-slate-950':'border border-white/10 bg-white/5 text-slate-300')}>{x}</button>)}</nav>
     {(section==='Overview'||section==='All tools'||['Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary'].includes(section))&&<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <section className="space-y-3 rounded-2xl border border-white/10 bg-[#101827] p-4">
         <div className="flex items-center gap-2"><Search size={16} className="text-cyan-300"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search civil engineering tools..." className="field-input w-full"/></div>
@@ -548,6 +549,7 @@ export default function CivilEngineeringWorkspace({ supabase, userId }) {
       </article>
     </section>}
 
+    {section==='Construction Cost Management'&&<ConstructionCostManagement projectRecords={projectRecords} updateProjectRecords={updateProjectRecords} projectName={activeProject?.basis?.projectName||activeProject?.name||'Untitled project'}/>}
     {section==='BOM'&&<section className="space-y-4">
       <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-semibold text-white">Bill of Materials (BOM)</h2><p className="mt-1 text-sm leading-6 text-slate-300">Project-specific material and component schedule for procurement, inventory planning and specification tracking. Add the required material, specification, unit, quantity, optional unit cost and supplier.</p></div><button type="button" onClick={()=>exportProjectCostSchedule('bom')} disabled={!(projectRecords.bomItems||[]).length} className="inline-flex items-center gap-2 rounded-lg border border-cyan-300/30 px-3 py-2 text-xs font-semibold text-cyan-200 disabled:opacity-40"><FileDown size={14}/> Export BOM CSV</button></div>
