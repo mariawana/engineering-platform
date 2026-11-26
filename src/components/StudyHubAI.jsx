@@ -348,13 +348,16 @@ export default function StudyHubAI({
       return
     }
     let active = true
-    Promise.all([loadSets(), loadProgress()]).catch(error => {
+    setSets([])
+    setAttempts([])
+    setError('')
+    Promise.all([loadSets(() => active), loadProgress(() => active)]).catch(error => {
       if (active) setError(error.message || 'Unable to synchronize StudyHub data.')
     })
     return () => { active = false }
   }, [supabase, userId])
 
-  async function loadSets() {
+  async function loadSets(isActive = () => true) {
     if (!supabase || !userId) return
     const { data, error } = await supabase
       .from('engineering_study_sets')
@@ -364,10 +367,10 @@ export default function StudyHubAI({
       .limit(500)
 
     if (error) throw error
-    setSets(data || [])
+    if (isActive()) setSets(data || [])
   }
 
-  async function loadProgress() {
+  async function loadProgress(isActive = () => true) {
     if (!supabase || !userId) return
     const { data, error } = await supabase
       .from('engineering_study_attempts')
@@ -377,7 +380,7 @@ export default function StudyHubAI({
       .limit(1000)
 
     if (error) throw error
-    setAttempts(data || [])
+    if (isActive()) setAttempts(data || [])
   }
 
   async function prepareFile(selected) {
