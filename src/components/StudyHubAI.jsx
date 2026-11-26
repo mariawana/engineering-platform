@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { extractStudyText } from '../lib/studyFileExtractor'
 import {
   UploadCloud, FolderOpen, FileText, BookOpen, Plus, CheckCircle2,
@@ -234,6 +234,7 @@ export default function StudyHubAI({
   const [showAnswerReview, setShowAnswerReview] = useState(false)
 
   const [busy, setBusy] = useState(false)
+  const submittingRef = useRef(false)
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
 
@@ -398,7 +399,7 @@ export default function StudyHubAI({
 
       const bucket = 'study-materials'
       const safeName = selected.name.replace(/[^a-zA-Z0-9._-]/g, '_')
-      const storagePath = `${userId}/${Date.now()}-${safeName}`
+      const storagePath = `${userId}/${Date.now()}-${Math.random().toString(36).slice(2, 9)}-${safeName}`
 
       const { error: storageError } = await supabase.storage
         .from(bucket)
@@ -421,7 +422,8 @@ export default function StudyHubAI({
         })
 
       if (recordError) {
-        await supabase.storage.from(bucket).remove([storagePath])
+        const { error: cleanupError } = await supabase.storage.from(bucket).remove([storagePath])
+        if (cleanupError) throw new Error(`${recordError.message} The uploaded file could not be rolled back: ${cleanupError.message}`)
         throw recordError
       }
 
@@ -574,6 +576,7 @@ export default function StudyHubAI({
   }
 
   function openSet(set) {
+    submittingRef.current = false
     setCurrent(set)
     const savedItems = set.content?.items || []
     setStudyItems(
@@ -661,13 +664,14 @@ export default function StudyHubAI({
   }
 
   async function submitAnswers(timedOut = false) {
-    if (result) return
+    if (result || submittingRef.current) return
 
     if (!timedOut && studyItems.some((_, i) => answers[i] === undefined)) {
       setError('Please answer all questions first.')
       return
     }
 
+    submittingRef.current = true
     const score = studyItems.reduce((total, item, index) =>
       total + (normalizeAnswer(answers[index]) === normalizeAnswer(item.answer) ? 1 : 0), 0)
 
@@ -704,6 +708,7 @@ export default function StudyHubAI({
   }
 
   function retakeAssessment() {
+    submittingRef.current = false
     if (!current || !['quiz', 'exam'].includes(current.type)) return
     const savedItems = current.content?.items || []
     setStudyItems(shuffleItems(savedItems))
