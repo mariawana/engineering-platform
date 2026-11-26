@@ -767,7 +767,14 @@ export default function StudyHubAI({
   }
 
   function exportAttemptHistory() {
-    const rows = [...quizAttempts]
+    const search = attemptSearch.trim().toLowerCase()
+    const filteredAttempts = quizAttempts.filter(attempt => {
+      const studySet = sets.find(set => set.id === attempt.study_set_id)
+      const type = studySet?.type || 'unknown'
+      return (attemptTypeFilter === 'all' || type === attemptTypeFilter) &&
+        (!search || (studySet?.title || 'Study set').toLowerCase().includes(search))
+    })
+    const rows = [...filteredAttempts]
       .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
       .map(attempt => {
         const studySet = sets.find(set => set.id === attempt.study_set_id)
@@ -778,15 +785,16 @@ export default function StudyHubAI({
           attempt.score,
           total,
           total ? Math.round(Number(attempt.score) / total * 100) : 0,
+          attempt.answers?.__studyhub_timed_out ? 'Yes' : 'No',
           attempt.created_at || ''
         ]
       })
     const quote = value => '"' + String(value ?? '').replace(/"/g, '""') + '"'
     const csv = [
-      ['Study set', 'Type', 'Score', 'Total questions', 'Percentage', 'Attempt date'],
+      ['Study set', 'Type', 'Score', 'Total questions', 'Percentage', 'Timed out', 'Attempt date'],
       ...rows
     ].map(row => row.map(quote).join(',')).join('\\r\\n')
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
+    const blob = new Blob(['\\uFEFF', csv], { type: 'text/csv;charset=utf-8;' })
     const url = URL.createObjectURL(blob)
     const link = document.createElement('a')
     link.href = url
