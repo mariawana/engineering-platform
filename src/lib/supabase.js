@@ -44,7 +44,27 @@ const authStorage = {
   }
 };
 
+// Prevent stalled mobile/network requests from leaving the interface waiting forever.
+// Supabase requests receive a 20-second ceiling while still respecting caller cancellation.
+const fetchWithTimeout = (input, init = {}) => {
+  const controller = new AbortController();
+  const externalSignal = init.signal;
+  const timeoutId = window.setTimeout(() => {
+    controller.abort(new Error('The request timed out. Check your connection and try again.'));
+  }, 20000);
+  const abortFromCaller = () => controller.abort(externalSignal?.reason);
+
+  if (externalSignal?.aborted) abortFromCaller();
+  else externalSignal?.addEventListener('abort', abortFromCaller, { once: true });
+
+  return fetch(input, { ...init, signal: controller.signal }).finally(() => {
+    window.clearTimeout(timeoutId);
+    externalSignal?.removeEventListener('abort', abortFromCaller);
+  });
+};
+
 export const supabase = createClient(supabaseUrl, supabaseKey, {
+  global: { fetch: fetchWithTimeout },
   auth: {
     storage: authStorage,
     persistSession: true,
