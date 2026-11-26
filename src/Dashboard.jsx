@@ -2619,6 +2619,8 @@ function MaterialsWorkspace() {
   const [files, setFiles] = useState([])
   const [category, setCategory] = useState('General Engineering')
   const [search, setSearch] = useState('')
+  const [categoryFilter, setCategoryFilter] = useState('All categories')
+  const [sortOrder, setSortOrder] = useState('newest')
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
   const [userId, setUserId] = useState(null)
@@ -2771,7 +2773,15 @@ function MaterialsWorkspace() {
     }
   }
 
-  const filtered = files.filter(file => `${file.file_name} ${file.category}`.toLowerCase().includes(search.toLowerCase()))
+  const filtered = files
+    .filter(file => `${file.file_name} ${file.category}`.toLowerCase().includes(search.toLowerCase()))
+    .filter(file => categoryFilter === 'All categories' || file.category === categoryFilter)
+    .sort((a, b) => {
+      if (sortOrder === 'oldest') return new Date(a.created_at) - new Date(b.created_at)
+      if (sortOrder === 'name') return a.file_name.localeCompare(b.file_name)
+      if (sortOrder === 'largest') return Number(b.size_bytes || 0) - Number(a.size_bytes || 0)
+      return new Date(b.created_at) - new Date(a.created_at)
+    })
   const formatSize = bytes => bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / (1024 * 1024)).toFixed(2)} MB`
 
   return (
@@ -2799,7 +2809,19 @@ function MaterialsWorkspace() {
       <Panel className="space-y-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div><h2 className="font-semibold text-white">Your uploaded materials</h2><p className="text-xs text-slate-400">{files.length} cloud file(s)</p></div>
-          <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search materials..." className="rounded-xl border border-white/10 bg-[#0b1220] px-3 py-2 text-sm text-white outline-none focus:border-cyan-400" />
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+            <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search materials..." className="min-w-0 rounded-xl border border-white/10 bg-[#0b1220] px-3 py-2 text-sm text-white outline-none focus:border-cyan-400 sm:w-48" />
+            <select aria-label="Filter by category" value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)} className="rounded-xl border border-white/10 bg-[#0b1220] px-3 py-2 text-sm text-white outline-none focus:border-cyan-400">
+              <option>All categories</option>
+              {categories.map(item => <option key={item}>{item}</option>)}
+            </select>
+            <select aria-label="Sort materials" value={sortOrder} onChange={e => setSortOrder(e.target.value)} className="rounded-xl border border-white/10 bg-[#0b1220] px-3 py-2 text-sm text-white outline-none focus:border-cyan-400">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="name">Name A–Z</option>
+              <option value="largest">Largest file</option>
+            </select>
+          </div>
         </div>
         {loading ? <p className="py-10 text-center text-sm text-slate-400">Loading your materials...</p> : filtered.length === 0 ? (
           <div className="py-10 text-center">
