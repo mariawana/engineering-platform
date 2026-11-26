@@ -2433,7 +2433,17 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
       if (!active) return
 
       if (error) {
-        setProgressError(`Unable to load saved lesson progress: ${error.message}`)
+        // Keep browser progress visible if the cloud table is unavailable or not migrated yet.
+        const localFallback = (() => {
+          try {
+            const value = JSON.parse(localStorage.getItem('engineering-hub-study-completed') || '[]')
+            return Array.isArray(value) ? value : []
+          } catch {
+            return []
+          }
+        })()
+        setCompleted(localFallback)
+        setProgressError(`Cloud progress is unavailable: ${error.message}. Showing progress saved on this device until the database migration is applied.`)
         setProgressLoading(false)
         return
       }
@@ -2502,26 +2512,27 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
       return true
     }
 
-    const { error } = await supabase
-      .from('engineering_lesson_progress')
-      .upsert({
-        user_id: progressUserId,
-        field_name,
-        subject,
-        topic,
-        completed: isCompleted,
-        last_opened_at: now,
-        completed_at: isCompleted ? now : null,
-        updated_at: now
-      }, { onConflict: 'user_id,field_name,subject,topic' })
+    try {
+      const { error } = await supabase
+        .from('engineering_lesson_progress')
+        .upsert({
+          user_id: progressUserId,
+          field_name,
+          subject,
+          topic,
+          completed: isCompleted,
+          last_opened_at: now,
+          completed_at: isCompleted ? now : null,
+          updated_at: now
+        }, { onConflict: 'user_id,field_name,subject,topic' })
 
-    if (error) {
-      setProgressError(`Could not save lesson progress: ${error.message}`)
+      if (error) throw error
+      setProgressError('')
+      return true
+    } catch (saveError) {
+      setProgressError(`Could not sync lesson progress. Your browser copy is kept: ${saveError.message || 'Connection error'}`)
       return false
     }
-
-    setProgressError('')
-    return true
   }
 
   function openTopic(index) {
