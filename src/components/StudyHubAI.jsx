@@ -687,23 +687,29 @@ export default function StudyHubAI({
     setError('')
     setNotice(timedOut ? 'Time is up! Your exam was automatically submitted.' : '')
 
-    if (current?.id && supabase && userId) {
-      const { error } = await supabase
-        .from('engineering_study_attempts')
-        .insert({
-          user_id: userId,
-          study_set_id: current.id,
-          score,
-          total_items: studyItems.length,
-          answers
-        })
+    try {
+      if (current?.id && supabase && userId) {
+        const { error } = await supabase
+          .from('engineering_study_attempts')
+          .insert({
+            user_id: userId,
+            study_set_id: current.id,
+            score,
+            total_items: studyItems.length,
+            answers
+          })
 
-      if (error) {
-        setError(`Score calculated, but saving failed: ${error.message}`)
-      } else {
-        await loadProgress()
-        if (!timedOut) setNotice('Your attempt and score were saved.')
+        if (error) {
+          setError(`Score calculated, but saving failed: ${error.message}`)
+        } else {
+          await loadProgress()
+          if (!timedOut) setNotice('Your attempt and score were saved.')
+        }
       }
+    } catch (saveError) {
+      setError(`Score calculated, but saving failed: ${saveError.message || 'Please refresh your progress and try again.'}`)
+    } finally {
+      submittingRef.current = false
     }
   }
 
