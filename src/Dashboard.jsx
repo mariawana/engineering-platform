@@ -2631,7 +2631,7 @@ function MaterialsWorkspace() {
   const allowed = /\.(pdf|ppt|pptx|doc|docx|xls|xlsx|txt|md|csv)$/i
   const maxFileSize = 20 * 1024 * 1024
 
-  async function loadMaterials(id) {
+  async function loadMaterials(id, isActive = () => true) {
     setLoading(true)
     setError('')
     const { data, error: loadError } = await supabase
@@ -2639,6 +2639,7 @@ function MaterialsWorkspace() {
       .select('id, file_name, storage_path, category, size_bytes, mime_type, created_at')
       .eq('user_id', id)
       .order('created_at', { ascending: false })
+    if (!isActive()) return
     if (loadError) setError(loadError.message)
     else setFiles(data || [])
     setLoading(false)
@@ -2655,7 +2656,7 @@ function MaterialsWorkspace() {
         return
       }
       setUserId(user.id)
-      await loadMaterials(user.id)
+      await loadMaterials(user.id, () => active)
     }
     initialize()
     return () => { active = false }
