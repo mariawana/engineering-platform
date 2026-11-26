@@ -4820,7 +4820,15 @@ function App({ accountEmail, onSignOut }) {
                 {navigation.filter(item => item.group === group).map(item => {
                   const Icon = item.icon
                   return (
-                    <button key={item.name} onClick={() => { navigate(item.name); setMobileMenuOpen(false) }} title={item.name} aria-current={active === item.name ? 'page' : undefined}
+                    <button
+                      type="button"
+                      key={item.name}
+                      onClick={() => navigate(item.name)}
+                      onContextMenu={event => event.preventDefault()}
+                      title={item.name}
+                      aria-label={item.name}
+                      aria-current={active === item.name ? 'page' : undefined}
+                      style={{ touchAction: 'manipulation', WebkitUserSelect: 'none', userSelect: 'none' }}
                       className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${active === item.name ? 'border border-cyan-400/20 bg-cyan-400/10 text-cyan-300' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>
                       <Icon size={19} className="shrink-0" />
                       <span className={sidebarOpen || mobileMenuOpen ? 'min-w-0 flex-1 truncate' : 'hidden'}>{item.name}</span>
