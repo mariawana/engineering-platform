@@ -282,6 +282,8 @@ export default function CivilEngineeringWorkspace({ supabase, userId }) {
   const [documentFile,setDocumentFile]=useState(null);
   const [documentBusy,setDocumentBusy]=useState(false);
   const [recordsSync,setRecordsSync]=useState('local');
+  const [bomDraft,setBomDraft]=useState({item:'',specification:'',unit:'pcs',quantity:'',unitCost:'',supplier:''});
+  const [boqDraft,setBoqDraft]=useState({description:'',unit:'m³',quantity:'',unitRate:'',measurementBasis:''});
   const projectRecords=activeProject?.records||{checklist:{},documents:[],revisions:[]};
   useEffect(()=>{
     if(!supabase||!userId||!resolvedActiveProjectId)return;
@@ -318,6 +320,36 @@ export default function CivilEngineeringWorkspace({ supabase, userId }) {
     const next=projects.map(project=>project.id===resolvedActiveProjectId?{...project,records:nextRecords,updatedAt:new Date().toISOString()}:project);
     persistProjects(next,resolvedActiveProjectId);
     persistProjectRecordsToCloud(resolvedActiveProjectId,nextRecords);
+  }
+  function addBomItem(){
+    const quantity=Number(bomDraft.quantity),unitCost=Number(bomDraft.unitCost||0);
+    if(!bomDraft.item.trim()||!bomDraft.unit.trim()||!Number.isFinite(quantity)||quantity<=0||!Number.isFinite(unitCost)||unitCost<0){setError('Enter a material/component name, unit, positive quantity and a valid non-negative unit cost.');return}
+    const item={id:'bom-'+Date.now(),...bomDraft,quantity,unitCost,createdAt:new Date().toISOString()};
+    updateProjectRecords(current=>({...current,bomItems:[item,...(current.bomItems||[])]}));
+    setBomDraft({item:'',specification:'',unit:'pcs',quantity:'',unitCost:'',supplier:''});setError('');
+  }
+  function addBoqItem(){
+    const quantity=Number(boqDraft.quantity),unitRate=Number(boqDraft.unitRate);
+    if(!boqDraft.description.trim()||!boqDraft.unit.trim()||!Number.isFinite(quantity)||quantity<=0||!Number.isFinite(unitRate)||unitRate<0){setError('Enter a work-item description, unit, positive quantity and valid non-negative unit rate.');return}
+    const item={id:'boq-'+Date.now(),...boqDraft,quantity,unitRate,createdAt:new Date().toISOString()};
+    updateProjectRecords(current=>({...current,boqItems:[item,...(current.boqItems||[])]}));
+    setBoqDraft({description:'',unit:'m³',quantity:'',unitRate:'',measurementBasis:''});setError('');
+  }
+  function removeProjectCostItem(kind,id){
+    const key=kind==='bom'?'bomItems':'boqItems';
+    updateProjectRecords(current=>({...current,[key]:(current[key]||[]).filter(item=>item.id!==id)}));
+  }
+  function exportProjectCostSchedule(kind){
+    const isBom=kind==='bom';
+    const items=isBom?(projectRecords.bomItems||[]):(projectRecords.boqItems||[]);
+    const headers=isBom?['Material / component','Specification','Unit','Quantity','Unit cost','Estimated amount','Supplier']:['Work item','Unit','Quantity','Unit rate','Amount','Measurement basis'];
+    const rows=items.map(item=>isBom?[item.item,item.specification,item.unit,item.quantity,item.unitCost,Number(item.quantity)*Number(item.unitCost),item.supplier]:[item.description,item.unit,item.quantity,item.unitRate,Number(item.quantity)*Number(item.unitRate),item.measurementBasis]);
+    const quote=value=>'"'+String(value??'').replace(/"/g,'""')+'"';
+    const csv=[headers,...rows].map(row=>row.map(quote).join(',')).join('\\r\\n');
+    const blob=new Blob(['\\uFEFF',csv],{type:'text/csv;charset=utf-8;'});
+    const url=URL.createObjectURL(blob);const link=document.createElement('a');
+    link.href=url;link.download=(isBom?'BOM':'BOQ')+'-'+(activeProject?.basis?.projectName||activeProject?.name||'project').replace(/[^a-z0-9-_]+/gi,'-')+'.csv';
+    document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url);
   }
   function toggleProjectCheck(group,item,checked){
     updateProjectRecords(current=>({...current,checklist:{...(current.checklist||{}),[group+':'+item]:checked}}));
@@ -447,7 +479,7 @@ export default function CivilEngineeringWorkspace({ supabase, userId }) {
         return matches.length?matches.map((x,i)=><button key={x.group+x.title+i} onClick={()=>{setSection(x.section);if(x.tool){setSelected(x.tool);setResult(null);setError('')}setGlobalSearch('')}} className="rounded-lg border border-white/10 bg-white/[.03] p-3 text-left hover:border-cyan-300/40"><span className="block text-sm font-semibold text-white">{x.title}</span><span className="mt-1 block text-[11px] font-semibold uppercase tracking-wide text-cyan-300">{x.group}</span><span className="mt-1 block text-xs leading-5 text-slate-400">{x.detail}</span></button>):<p className="col-span-full p-3 text-sm text-slate-400">No matching workspace content found.</p>
       })()}</div>}
     </section>
-    <nav className="flex gap-2 overflow-x-auto pb-1">{['Overview','All tools','Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary','Codes & Standards','Study Areas','Laboratory Guides','Drawing & BIM','Case Studies','Design Workflow','Calculation Checks','Project Setup','Project Controls','Discipline Workflows','Design Log'].map(x=><button key={x} onClick={()=>setSection(x)} className={'shrink-0 rounded-xl px-3 py-2 text-xs font-semibold '+(section===x?'bg-cyan-300 text-slate-950':'border border-white/10 bg-white/5 text-slate-300')}>{x}</button>)}</nav>
+    <nav className="flex gap-2 overflow-x-auto pb-1">{['Overview','All tools','Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary','Codes & Standards','Study Areas','Laboratory Guides','Drawing & BIM','Case Studies','Design Workflow','Calculation Checks','Project Setup','Project Controls','BOM','BOQ','Discipline Workflows','Design Log'].map(x=><button key={x} onClick={()=>setSection(x)} className={'shrink-0 rounded-xl px-3 py-2 text-xs font-semibold '+(section===x?'bg-cyan-300 text-slate-950':'border border-white/10 bg-white/5 text-slate-300')}>{x}</button>)}</nav>
     {(section==='Overview'||section==='All tools'||['Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary'].includes(section))&&<div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
       <section className="space-y-3 rounded-2xl border border-white/10 bg-[#101827] p-4">
         <div className="flex items-center gap-2"><Search size={16} className="text-cyan-300"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search civil engineering tools..." className="field-input w-full"/></div>
@@ -516,6 +548,47 @@ export default function CivilEngineeringWorkspace({ supabase, userId }) {
       </article>
     </section>}
 
+    {section==='BOM'&&<section className="space-y-4">
+      <div className="rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-semibold text-white">Bill of Materials (BOM)</h2><p className="mt-1 text-sm leading-6 text-slate-300">Project-specific material and component schedule for procurement, inventory planning and specification tracking. Add the required material, specification, unit, quantity, optional unit cost and supplier.</p></div><button type="button" onClick={()=>exportProjectCostSchedule('bom')} disabled={!(projectRecords.bomItems||[]).length} className="inline-flex items-center gap-2 rounded-lg border border-cyan-300/30 px-3 py-2 text-xs font-semibold text-cyan-200 disabled:opacity-40"><FileDown size={14}/> Export BOM CSV</button></div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="text-xs text-slate-400">Material / component<input value={bomDraft.item} onChange={e=>setBomDraft(v=>({...v,item:e.target.value}))} placeholder="e.g. Deformed reinforcing bar" className="field-input mt-1 w-full"/></label>
+          <label className="text-xs text-slate-400">Specification / grade<input value={bomDraft.specification} onChange={e=>setBomDraft(v=>({...v,specification:e.target.value}))} placeholder="e.g. 16 mm, Grade  Grade 60" className="field-input mt-1 w-full"/></label>
+          <label className="text-xs text-slate-400">Unit<input value={bomDraft.unit} onChange={e=>setBomDraft(v=>({...v,unit:e.target.value}))} placeholder="kg, pcs, bags, m" className="field-input mt-1 w-full"/></label>
+          <label className="text-xs text-slate-400">Required quantity<input type="number" min="0" step="any" value={bomDraft.quantity} onChange={e=>setBomDraft(v=>({...v,quantity:e.target.value}))} placeholder="0" className="field-input mt-1 w-full"/></label>
+          <label className="text-xs text-slate-400">Unit cost (₱, optional)<input type="number" min="0" step="any" value={bomDraft.unitCost} onChange={e=>setBomDraft(v=>({...v,unitCost:e.target.value}))} placeholder="0.00" className="field-input mt-1 w-full"/></label>
+          <label className="text-xs text-slate-400">Supplier / source<input value={bomDraft.supplier} onChange={e=>setBomDraft(v=>({...v,supplier:e.target.value}))} placeholder="Supplier or source" className="field-input mt-1 w-full"/></label>
+        </div>
+        <button type="button" onClick={addBomItem} className="mt-3 rounded-lg bg-cyan-300 px-4 py-2.5 text-sm font-semibold text-slate-950">＋ Add material</button>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <article className="rounded-xl border border-white/10 bg-[#101827] p-4"><p className="text-xs text-slate-400">Material lines</p><p className="mt-1 text-2xl font-bold text-white">{(projectRecords.bomItems||[]).length}</p></article>
+        <article className="rounded-xl border border-white/10 bg-[#101827] p-4"><p className="text-xs text-slate-400">Total listed quantity</p><p className="mt-1 text-2xl font-bold text-white">{(projectRecords.bomItems||[]).reduce((sum,item)=>sum+Number(item.quantity||0),0).toLocaleString()}</p></article>
+        <article className="rounded-xl border border-white/10 bg-[#101827] p-4"><p className="text-xs text-slate-400">Estimated material amount</p><p className="mt-1 text-2xl font-bold text-cyan-200">₱{(projectRecords.bomItems||[]).reduce((sum,item)=>sum+Number(item.quantity||0)*Number(item.unitCost||0),0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}</p></article>
+      </div>
+      <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#101827]"><table className="w-full min-w-[850px] text-left text-sm"><thead className="bg-white/5 text-xs text-slate-400"><tr>{['Material / component','Specification','Unit','Quantity','Unit cost','Estimated amount','Supplier',''].map((x,i)=><th key={i} className="px-3 py-3 font-semibold">{x}</th>)}</tr></thead><tbody>{(projectRecords.bomItems||[]).map(item=><tr key={item.id} className="border-t border-white/5 text-slate-300"><td className="px-3 py-3 font-medium text-white">{item.item}</td><td className="px-3 py-3">{item.specification||'—'}</td><td className="px-3 py-3">{item.unit}</td><td className="px-3 py-3">{Number(item.quantity).toLocaleString()}</td><td className="px-3 py-3">₱{Number(item.unitCost||0).toLocaleString('en-PH',{minimumFractionDigits:2})}</td><td className="px-3 py-3">₱{(Number(item.quantity)*Number(item.unitCost||0)).toLocaleString('en-PH',{minimumFractionDigits:2})}</td><td className="px-3 py-3">{item.supplier||'—'}</td><td className="px-3 py-3"><button type="button" onClick={()=>removeProjectCostItem('bom',item.id)} className="rounded-lg border border-red-400/20 p-2 text-red-300" aria-label="Remove material"><Trash2 size={14}/></button></td></tr>)}</tbody></table>{!(projectRecords.bomItems||[]).length&&<p className="p-8 text-center text-sm text-slate-400">No BOM items yet. Add materials and components above.</p>}</div>
+      <p className="text-xs leading-5 text-slate-500">BOM quantities and costs are user-entered planning data. Verify take-offs, waste allowances, specifications, supplier quotations and procurement requirements before purchasing.</p>
+    </section>}
+    {section==='BOQ'&&<section className="space-y-4">
+      <div className="rounded-xl border border-violet-400/20 bg-violet-400/5 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-lg font-semibold text-white">Bill of Quantities (BOQ)</h2><p className="mt-1 text-sm leading-6 text-slate-300">Measured schedule of construction work items with quantities, unit rates and extensions. Use the measurement basis field to document how each quantity was taken off.</p></div><button type="button" onClick={()=>exportProjectCostSchedule('boq')} disabled={!(projectRecords.boqItems||[]).length} className="inline-flex items-center gap-2 rounded-lg border border-violet-300/30 px-3 py-2 text-xs font-semibold text-violet-200 disabled:opacity-40"><FileDown size={14}/> Export BOQ CSV</button></div>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="text-xs text-slate-400">Work item description<input value={boqDraft.description} onChange={e=>setBoqDraft(v=>({...v,description:e.target.value}))} placeholder="e.g. Concrete works, Class 25 MPa" className="field-input mt-1 w-full"/></label>
+          <label className="text-xs text-slate-400">Unit<input value={boqDraft.unit} onChange={e=>setBoqDraft(v=>({...v,unit:e.target.value}))} placeholder="m³, m², m, kg, lot" className="field-input mt-1 w-full"/></label>
+          <label className="text-xs text-slate-400">Measured quantity<input type="number" min="0" step="any" value={boqDraft.quantity} onChange={e=>setBoqDraft(v=>({...v,quantity:e.target.value}))} placeholder="0" className="field-input mt-1 w-full"/></label>
+          <label className="text-xs text-slate-400">Unit rate (₱)<input type="number" min="0" step="any" value={boqDraft.unitRate} onChange={e=>setBoqDraft(v=>({...v,unitRate:e.target.value}))} placeholder="0.00" className="field-input mt-1 w-full"/></label>
+          <label className="text-xs text-slate-400 sm:col-span-2">Measurement basis / take-off reference<input value={boqDraft.measurementBasis} onChange={e=>setBoqDraft(v=>({...v,measurementBasis:e.target.value}))} placeholder="Drawing reference, dimensions, calculation or specification clause" className="field-input mt-1 w-full"/></label>
+        </div>
+        <button type="button" onClick={addBoqItem} className="mt-3 rounded-lg bg-violet-300 px-4 py-2.5 text-sm font-semibold text-slate-950">＋ Add BOQ work item</button>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <article className="rounded-xl border border-white/10 bg-[#101827] p-4"><p className="text-xs text-slate-400">BOQ work items</p><p className="mt-1 text-2xl font-bold text-white">{(projectRecords.boqItems||[]).length}</p></article>
+        <article className="rounded-xl border border-white/10 bg-[#101827] p-4"><p className="text-xs text-slate-400">Total estimated amount</p><p className="mt-1 text-2xl font-bold text-violet-200">₱{(projectRecords.boqItems||[]).reduce((sum,item)=>sum+Number(item.quantity||0)*Number(item.unitRate||0),0).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2})}</p></article>
+        <article className="rounded-xl border border-white/10 bg-[#101827] p-4"><p className="text-xs text-slate-400">Average unit rate</p><p className="mt-1 text-2xl font-bold text-white">₱{(projectRecords.boqItems||[]).length?((projectRecords.boqItems||[]).reduce((sum,item)=>sum+Number(item.unitRate||0),0)/(projectRecords.boqItems||[]).length).toLocaleString('en-PH',{minimumFractionDigits:2,maximumFractionDigits:2}):'0.00'}</p></article>
+      </div>
+      <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#101827]"><table className="w-full min-w-[760px] text-left text-sm"><thead className="bg-white/5 text-xs text-slate-400"><tr>{['Work item','Unit','Quantity','Unit rate','Amount','Measurement basis',''].map((x,i)=><th key={i} className="px-3 py-3 font-semibold">{x}</th>)}</tr></thead><tbody>{(projectRecords.boqItems||[]).map(item=><tr key={item.id} className="border-t border-white/5 text-slate-300"><td className="px-3 py-3 font-medium text-white">{item.description}</td><td className="px-3 py-3">{item.unit}</td><td className="px-3 py-3">{Number(item.quantity).toLocaleString()}</td><td className="px-3 py-3">₱{Number(item.unitRate).toLocaleString('en-PH',{minimumFractionDigits:2})}</td><td className="px-3 py-3 font-semibold text-violet-200">₱{(Number(item.quantity)*Number(item.unitRate)).toLocaleString('en-PH',{minimumFractionDigits:2})}</td><td className="px-3 py-3">{item.measurementBasis||'—'}</td><td className="px-3 py-3"><button type="button" onClick={()=>removeProjectCostItem('boq',item.id)} className="rounded-lg border border-red-400/20 p-2 text-red-300" aria-label="Remove BOQ item"><Trash2 size={14}/></button></td></tr>)}</tbody></table>{!(projectRecords.boqItems||[]).length&&<p className="p-8 text-center text-sm text-slate-400">No BOQ items yet. Add measured work items above.</p>}</div>
+      <p className="text-xs leading-5 text-slate-500">BOQ extensions are quantity × entered unit rate. Confirm measurement rules, inclusions, exclusions, taxes, overhead, profit, escalation and contract requirements before using this as a tender or contract document.</p>
+    </section>}
     {section==='Design Log'&&<section className="space-y-3"><div className="rounded-xl border border-white/10 bg-[#101827] p-3"><div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="font-semibold text-white">{activeProject?.basis?.projectName||activeProject?.name||'Active project'} · Design Log</h2><p className="text-xs text-slate-400">Showing records saved to this project only.</p></div><div className="flex items-center gap-2"><span className="text-xs text-cyan-300">{filteredSaved.length} record(s)</span><button type="button" onClick={exportProjectDesignLog} disabled={!filteredSaved.length} className="inline-flex items-center gap-1 rounded-lg border border-cyan-300/30 px-3 py-2 text-xs font-semibold text-cyan-200 disabled:cursor-not-allowed disabled:opacity-40"><FileDown size={14}/> Export CSV</button></div></div><input value={logSearch} onChange={e=>setLogSearch(e.target.value)} placeholder="Search this project's calculations and results..." className="field-input mt-3 w-full"/></div>{filteredSaved.length?filteredSaved.map(x=><article key={x.id} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold text-white">{x.tool}</h3><p className="text-xs text-slate-500">{x.projectName||'Legacy / unassigned project'} · {new Date(x.at).toLocaleString()}</p><div className="mt-2 flex flex-wrap gap-2">{x.rows.map(([label,value,unit])=><span key={label} className="rounded-lg bg-white/5 px-2 py-1 text-xs text-slate-300">{label}: {typeof value==='number'?value.toFixed(4):value} {unit}</span>)}</div></div><button onClick={()=>removeSaved(x.id)} className="rounded-lg border border-white/10 p-2 text-slate-400 hover:text-red-300" aria-label="Delete saved calculation"><Trash2 size={15}/></button></div></article>):<div className="rounded-xl border border-dashed border-white/10 p-8 text-center text-sm text-slate-400"><ClipboardList className="mx-auto mb-2" size={22}/>No saved calculations for this project yet. Run a tool in this project and save its report.</div>}</section>}
     {section==='Laboratory Guides'&&<section className="grid gap-3 md:grid-cols-2">{laboratoryGuides.map(([name,desc])=><article key={name} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-center gap-2 text-cyan-300"><ClipboardList size={17}/><h3 className="font-semibold text-white">{name}</h3></div><p className="mt-2 text-sm leading-6 text-slate-300">{desc}</p></article>)}</section>}
     {section==='Drawing & BIM'&&<section className="grid gap-3 md:grid-cols-2">{drawingBimTopics.map(([name,desc])=><article key={name} className="rounded-xl border border-white/10 bg-[#101827] p-4"><div className="flex items-center gap-2 text-cyan-300"><Layers3 size={17}/><h3 className="font-semibold text-white">{name}</h3></div><p className="mt-2 text-sm leading-6 text-slate-300">{desc}</p></article>)}</section>}
