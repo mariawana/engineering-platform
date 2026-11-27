@@ -303,3 +303,25 @@ button {
 @media (min-width: 768px) {
   .eh-computation-center { gap: 1.5rem; }
 }
+
+/* Dashboard layout refinement */
+.eh-dashboard { display:flex; flex-direction:column; gap:2rem; min-width:0; }
+.eh-dashboard-hero { isolation:isolate; }
+.eh-dashboard-hero::after {
+  content:""; position:absolute; z-index:0; width:19rem; height:19rem;
+  right:-5rem; top:-7rem; border-radius:9999px;
+  background:radial-gradient(circle,rgba(34,211,238,.13),transparent 68%);
+  pointer-events:none;
+}
+.eh-dashboard-card {
+  display:flex; flex-direction:column; align-items:flex-start;
+  min-width:0; box-shadow:0 8px 24px rgba(0,0,0,.10);
+}
+.eh-dashboard-card svg { flex:0 0 auto; transition:transform .18s ease; }
+.eh-dashboard-card:hover svg { transform:translateY(-2px); }
+.eh-section-heading { display:flex; flex-direction:column; gap:.25rem; }
+@media (max-width:639px) {
+  .eh-dashboard { gap:1.5rem; }
+  .eh-dashboard-hero { padding:1.25rem; }
+  .eh-dashboard-card { min-height:9rem; padding:1rem; }
+}
