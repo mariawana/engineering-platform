@@ -466,9 +466,8 @@ export default function CivilEngineeringWorkspace({ supabase, userId }) {
   return <div className="eh-civil-workspace space-y-5 text-slate-100">
     <header className="rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/10 to-transparent p-5 sm:p-7">
       <div className="flex items-center gap-2 text-cyan-300"><HardHat size={19}/><span className="text-xs font-bold uppercase tracking-[.18em]">Civil Engineering Workspace</span></div>
-      <h1 className="mt-2 text-2xl font-bold text-white sm:text-3xl">Civil Engineering Design & Learning Center</h1>
-      <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300">A connected workspace for structural, geotechnical, transportation, water, construction, materials and sanitary engineering. Calculations are educational tools with visible assumptions—not signed design approvals.</p>
-      <div className="mt-4 flex flex-wrap gap-2">{['Structural','Geotechnical','Transportation','Water Resources','Construction','Materials','Sanitary'].map(x=><button key={x} onClick={()=>{setSection(x);setResult(null)}} className="rounded-full border border-white/10 bg-black/20 px-3 py-1.5 text-xs text-slate-200 hover:border-cyan-300/50">{x}</button>)}</div>
+      <h1 className="mt-2 text-2xl font-bold text-white sm:text-3xl">Civil Engineering Workspace</h1>
+      <p className="mt-2 text-sm text-slate-300">Calculators, project tools, and engineering references.</p>
     </header>
 
     <section className="rounded-xl border border-white/10 bg-[#101827] p-3">
