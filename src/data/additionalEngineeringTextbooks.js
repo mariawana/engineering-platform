@@ -12,7 +12,20 @@ const section = (heading, body, detail, workedExamples, applications, practiceEx
   applications: asList(applications),
   practiceExercises: asList(practiceExercises),
   answerKey: asList(answerKey),
-  sources: asList(sources)
+  sources: asList(sources),
+  imageGallery: heading.toLowerCase().includes('types of construction') ? [
+    { src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=85', alt: 'Active building construction site', caption: 'Construction work and site operations' },
+    { src: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=85', alt: 'Architectural and engineering building plans', caption: 'Planning and design documentation' },
+    { src: 'https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?w=1200&q=85', alt: 'Modern building structure', caption: 'Completed building and structural form' }
+  ] : heading.toLowerCase().includes('twenty basic construction materials') ? [
+    { src: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=1200&q=85', alt: 'Construction materials and building work', caption: 'Materials used in building construction' },
+    { src: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=1200&q=85', alt: 'Concrete and steel building structure', caption: 'Concrete and structural steel in a building' },
+    { src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=85', alt: 'Construction worker at a project site', caption: 'Material handling and installation on site' }
+  ] : heading.toLowerCase().includes('testing') || heading.toLowerCase().includes('apparatus') ? [
+    { src: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1200&q=85', alt: 'Engineering laboratory equipment', caption: 'Laboratory equipment and material evaluation' },
+    { src: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1200&q=85', alt: 'Technical testing and engineering work', caption: 'Testing, measurement, and technical inspection' },
+    { src: 'https://images.unsplash.com/photo-1581093458791-9d42e3c3d5b9?w=1200&q=85', alt: 'Industrial engineering equipment', caption: 'Equipment used in technical work' }
+  ] : []
 });
 const chapter = (title, part, sections) => ({ title, part, sections });
 
