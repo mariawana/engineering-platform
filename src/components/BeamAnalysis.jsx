@@ -94,7 +94,7 @@ export default function BeamAnalysis() {
     const blob = new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'})
     const url = URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download='beam-analysis-results.csv';a.click();URL.revokeObjectURL(url)
   }
-  return <section className="space-y-4">
+  return <section className="eh-beam-analysis space-y-4">
     <header><div className="flex items-center gap-2"><Activity className="text-cyan-300"/><h2 className="text-lg font-semibold text-white">Beam analysis and diagrams</h2></div><p className="mt-1 text-sm text-slate-400">Elastic, prismatic, simply supported beam models with point loads, multiple point loads and full-span uniformly distributed loads.</p></header>
     <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
       <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Governing relationships · selected load case</p>
