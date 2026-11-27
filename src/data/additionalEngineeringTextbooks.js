@@ -287,7 +287,7 @@ const books = {
               ],
               ["Neville, Properties of Concrete, 5th ed., Pearson, 2011.", "Mamlouk and Zaniewski, Materials for Civil and Construction Engineers, 4th ed., Pearson, 2017.", "Applicable ASTM, AASHTO, and Philippine testing standards and equipment manufacturers' operating manuals."]
             )
-          ])
+          ]),
           chapter("Quantity takeoff and estimating", "Part I", [
             section(
               "2.1 — Reading drawings, specifications, and measurement rules",
