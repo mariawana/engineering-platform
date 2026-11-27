@@ -4927,7 +4927,15 @@ function App({ accountEmail, onSignOut }) {
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {modules.map(module => {
                   const Icon = module.icon
-                  return <button key={module.name} onClick={() => navigate(module.name)} className="rounded-2xl border border-white/10 bg-[#101827] p-5 text-left transition hover:border-cyan-400/40"><Icon size={25} className="mb-5 text-cyan-300" /><h3 className="font-bold text-white">{module.name}</h3><p className="mt-2 text-sm text-slate-500">{module.desc}</p></button>
+                  return <button
+                    type="button"
+                    key={module.name}
+                    onClick={() => navigate(module.name)}
+                    onContextMenu={event => event.preventDefault()}
+                    aria-label={`Open ${module.name}`}
+                    style={{ touchAction: 'manipulation', WebkitUserSelect: 'none', userSelect: 'none' }}
+                    className="min-h-32 rounded-2xl border border-white/10 bg-[#101827] p-5 text-left transition hover:border-cyan-400/40"
+                  ><Icon size={25} className="mb-5 text-cyan-300" /><h3 className="font-bold text-white">{module.name}</h3><p className="mt-2 text-sm text-slate-500">{module.desc}</p></button>
                 })}
               </div>
             </>
