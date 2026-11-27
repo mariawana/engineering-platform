@@ -464,3 +464,46 @@ button {
   .eh-analysis-suite > div:first-child { flex-wrap:nowrap; overflow-x:auto; }
   .eh-analysis-suite > div:first-child button { flex:0 0 auto; }
 }
+
+
+/* Math Lab mobile overflow and spacing correction */
+.eh-mathlab,
+.eh-mathlab > *,
+.eh-mathlab article,
+.eh-mathlab aside,
+.eh-mathlab article > *,
+.eh-mathlab .rounded-xl {
+  min-width: 0;
+}
+.eh-mathlab .eh-engineering-math {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.9;
+}
+.eh-mathlab .eh-shared-math {
+  max-width: 100%;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.eh-mathlab .field-input {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+}
+.eh-mathlab button,
+.eh-mathlab [role="status"] {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 639px) {
+  .eh-mathlab { gap: 1rem; }
+  .eh-mathlab article,
+  .eh-mathlab aside { padding: 1rem; }
+  .eh-mathlab .eh-engineering-math { font-size: 1rem; line-height: 1.85; }
+  .eh-mathlab .eh-shared-math { font-size: 1.02em; }
+  .eh-mathlab .flex.min-w-0.gap-3 > .min-w-0 { flex: 1 1 0%; }
+}
