@@ -1105,8 +1105,18 @@ function CalculatorWorkspace() {
         const exportCsv = () => {
           const header = ['Bar Mark','Member','Shape','Diameter (mm)','Quantity','Cut Length Each (m)','Total Length (m)','Unit Mass (kg/m)','Total Mass (kg)','Notes'];
           const csvRows = rows.filter(row => row.valid).map(row => [row.mark,row.member,row.shape,row.diameter,row.quantity,row.cutLength,row.totalLength.toFixed(3),row.unitMass.toFixed(4),row.mass.toFixed(3),row.notes]);
-          const csv = [header, ...csvRows].map(line => line.map(value => `"${String(value ?? '').replace(/"/g, '""')}"`).join(',')).join('\\r\\n');
-          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const summaryRows = [
+            [],
+            ['SUMMARY'],
+            ['Total scheduled length (m)', totalLength.toFixed(3)],
+            ['Net theoretical mass (kg)', netMass.toFixed(3)],
+            ['Waste allowance (%)', wastePct],
+            ['Estimated procurement mass (kg)', validSettings ? procurementMass.toFixed(3) : 'Invalid settings'],
+            ['Standard reference', 'NSCP project requirements / ACI 318M-19 Chapter 25 reference equations'],
+            ['Note', 'Cut lengths are user-entered unless calculated from approved shape dimensions. Verify project-specific detailing and code adoption.']
+          ];
+          const csv = [header, ...csvRows, ...summaryRows].map(line => line.map(value => `"${String(value ?? '').replace(/"/g, '""')}"`).join(',')).join('\\r\\n');
+          const blob = new Blob(['\\uFEFF', csv], { type: 'text/csv;charset=utf-8;' });
           const url = URL.createObjectURL(blob);
           const link = document.createElement('a');
           link.href = url; link.download = 'rebar-bbs.csv'; link.click();
@@ -1174,9 +1184,12 @@ function CalculatorWorkspace() {
               <div className="rounded-xl bg-white/5 p-3"><p className="text-sm font-semibold text-white">Mass from nominal diameter (approx.)</p><p className="mt-2 text-cyan-300">m′ ≈ d²/162.2 kg/m</p><p className="mt-1 text-xs text-slate-400">d in mm; approximation for steel density near 7,850 kg/m³. The calculator uses the density-based circular-section equation instead.</p></div>
               <div className="rounded-xl bg-white/5 p-3"><p className="text-sm font-semibold text-white">Total mass by bar mark</p><p className="mt-2 text-cyan-300">Wᵢ = nᵢ × ℓᵢ × m′ᵢ</p><p className="mt-1 text-xs text-slate-400">Sum W = ΣWᵢ across all bar marks. Keep different diameters as separate rows.</p></div>
               <div className="rounded-xl bg-white/5 p-3"><p className="text-sm font-semibold text-white">Cut length and shape geometry</p><p className="mt-2 text-cyan-300">ℓcut = Σ straight segments + Σ bend allowances − Σ bend deductions</p><p className="mt-1 text-xs text-slate-400">The terms depend on whether dimensions are outside, inside, or centreline dimensions, bend radii, hook rules and the adopted BBS convention. Do not apply one generic deduction to every bar shape.</p></div>
+              <div className="rounded-xl bg-white/5 p-3 sm:col-span-2"><p className="text-sm font-semibold text-white">ACI 318M-19 · Straight tension development (25.4.2.4)</p><p className="mt-2 text-cyan-300">ℓd = max {[(fy / (1.1 λ √f′c)) × (ψt ψe ψs ψg / ((cb + Ktr)/db))] db, 300 mm}</p><p className="mt-1 text-xs text-slate-400">fy and f′c in MPa; db, cb, Ktr and ℓd in mm. Limit (cb + Ktr)/db to 2.5. Ktr = 40Atr/(s n). Use applicable ACI modification factors and minimum requirements; this is not a substitute for the full code checks.</p></div>
+              <div className="rounded-xl bg-white/5 p-3 sm:col-span-2"><p className="text-sm font-semibold text-white">ACI 318M-19 · Standard hooked-bar tension development (25.4.3.1)</p><p className="mt-2 text-cyan-300">ℓdh = max [(fy ψe ψr ψo ψc / (23 λ √f′c)) db^1.5, 8db, 150 mm]</p><p className="mt-1 text-xs text-slate-400">Metric form. Factors depend on epoxy coating, confinement, bar location/cover and concrete strength. Hooked-bar development is not the same as hook tail extension or BBS cut length.</p></div>
+              <div className="rounded-xl bg-white/5 p-3 sm:col-span-2"><p className="text-sm font-semibold text-white">ACI 318M-19 · Tension lap splice classes (25.5.2)</p><p className="mt-2 text-cyan-300">Class A: ℓst = 1.0ℓd · Class B: ℓst = 1.3ℓd</p><p className="mt-1 text-xs text-slate-400">Class A applies only when all code conditions are satisfied (including provided steel at least twice required and no more than half the bars spliced within the required lap length); otherwise Class B. Apply the code minimum and all member/seismic provisions.</p></div>
             </div>
             <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-relaxed text-amber-100">
-              <strong>Calculation boundary:</strong> The quantity and mass equations above are general geometry/weight relationships. This version totals the cut lengths entered for each bar mark; shape selection is a schedule label, not an automatic bend calculator. Hook extensions, bend allowances/deductions, lap splice length, anchorage and development length must be calculated from the actual bar geometry and adopted code provisions. They depend on bar size, grade, concrete strength, coating, cover, confinement, bar position and seismic/detailing requirements. No single universal value is correct for every project. Use approved drawings and engineer-reviewed BBS data.
+              <strong>Code and calculation boundary:</strong> NSCP governs the project where adopted by the authority having jurisdiction; ACI 318M-19 Chapter 25 is shown here as the selected reference basis for reinforcement detailing formulas, not a claim that every NSCP edition adopts it unchanged. Confirm the governing NSCP edition, amendments, project specifications and engineer direction. The calculator currently totals entered cut lengths; shape names do not automatically generate bend deductions, hook extensions or code-compliant cut lengths. Development and lap formulas shown are reference equations and require all applicable factors, limits, seismic provisions and detailing checks. Use approved structural drawings and engineer-reviewed BBS data.
             </div>
           </Panel>
         </div>;
