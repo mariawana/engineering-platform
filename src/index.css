@@ -321,7 +321,7 @@ button {
 .eh-dashboard-card:hover svg { transform:translateY(-2px); }
 .eh-section-heading { display:flex; flex-direction:column; gap:.25rem; }
 @media (max-width:639px) {
-  .eh-dashboard { gap:1.5rem; }
+  .eh-dashboard { gap:1rem; }
   .eh-dashboard-hero { padding:1.25rem; }
   .eh-dashboard-card { min-height:9rem; padding:1rem; }
 }
