@@ -468,7 +468,7 @@ export default function CivilEngineeringWorkspace({ supabase, userId }) {
     URL.revokeObjectURL(url);
   }
   function exportResult(){if(!result)return;const lines=[['CIVIL ENGINEERING CALCULATION REPORT'],['PROJECT DESIGN BASIS'],...projectBasisFields.map(([key,label])=>[label,projectBasis[key]||'Not recorded']),[],['CALCULATION'],['Project',projectBasis.projectName||activeProject?.name||'Untitled project'],['Tool',result.tool],['Discipline',activeTool.group],['Date',result.at],['Inputs',JSON.stringify(result.inputs)],[],['Result','Value','Unit'],...result.rows,[],['Calculation method'],...result.steps.map((x,i)=>[i+1,x]),[],['Limitations and required verification',[result.note,'This report is a calculation record, not a signed/sealed design approval. Verify governing code clauses, project load criteria, independent calculations and professional review.'].join(' ')]];const csv=lines.map(row=>row.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='civil-engineering-calculation-report.csv';a.click();URL.revokeObjectURL(url)}
-  return <div className="eh-civil-workspace space-y-5 text-slate-100">
+  return <div className="eh-civil-workspace text-slate-100">
     <header className="rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/10 to-transparent p-5 sm:p-7">
       <div className="flex items-center gap-2 text-cyan-300"><HardHat size={19}/><span className="text-xs font-bold uppercase tracking-[.18em]">Civil Engineering Workspace</span></div>
       <h1 className="mt-2 text-2xl font-bold text-white sm:text-3xl">Civil Engineering Workspace</h1>
