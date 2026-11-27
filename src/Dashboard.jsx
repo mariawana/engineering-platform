@@ -770,6 +770,10 @@ function CalculatorWorkspace() {
   const [barDiameter, setBarDiameter] = useState('16');
   const [barLength, setBarLength] = useState('12');
   const [barCount, setBarCount] = useState('10');
+  const [steelDensity, setSteelDensity] = useState('7850');
+  const [rebarWaste, setRebarWaste] = useState('5');
+  const [bbsRows, setBbsRows] = useState([{ id: 1, mark: 'B1', member: 'Beam', shape: 'Straight', diameter: '16', quantity: '10', cutLength: '6.0', notes: '' }]);
+  const [nextBbsId, setNextBbsId] = useState(2);
   const [soilLoad, setSoilLoad] = useState('500');
   const [footingLength, setFootingLength] = useState('2');
   const [footingWidth, setFootingWidth] = useState('2');
@@ -1075,14 +1079,103 @@ function CalculatorWorkspace() {
         const valid = trussAngle.trim()!=='' && trussLoad.trim()!=='' && Number.isFinite(angle) && angle>0 && angle<Math.PI/2 && loadN>=0;
         const member = valid ? loadN/(2*Math.sin(angle)) : NaN;
         const horizontal = valid ? member*Math.cos(angle) : NaN;
-        return <Panel className="space-y-4 p-5"><h2 className="font-semibold text-white">Symmetric two-member triangular truss — apex load</h2><p className="text-sm text-slate-400">Ideal pin-jointed geometry, equal member angles, centered vertical load, and no other loads. Member axial forces are equal.</p><div className="grid gap-3 sm:grid-cols-2"><label className="text-sm text-slate-400">Member angle above horizontal (degrees)<input type="number" min="0.1" max="89.9" value={trussAngle} onChange={e=>setTrussAngle(e.target.value)} className="field-input mt-2"/></label><label className="text-sm text-slate-400">Apex load (kN)<input type="number" min="0" value={trussLoad} onChange={e=>setTrussLoad(e.target.value)} className="field-input mt-2"/></label></div><div className="grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-white/5 p-4"><p className="text-xs text-slate-400">Axial force per member</p><p className="text-2xl font-bold text-cyan-300">{valid?`${fmt(member/1000)} kN`:'—'}</p><p className="text-xs text-slate-500">Tension for this idealized geometry</p></div><div className="rounded-xl bg-white/5 p-4"><p className="text-xs text-slate-400">Horizontal component per member</p><p className="text-2xl font-bold text-cyan-300">{valid?`${fmt(horizontal/1000)} kN`:'—'}</p></div></div><p className="text-xs text-slate-400">Vertical equilibrium: 2F sin θ = P. This is a single-joint idealization, not a general truss solver.</p></Panel>
-      })()}
-
-      {tab === 'Rebar Estimate' && (() => {
-        const d=Number(barDiameter), len=Number(barLength), count=Number(barCount);
-        const valid=[barDiameter,barLength,barCount].every(x=>x.trim()!=='')&&d>0&&len>0&&count>0&&Number.isFinite(d*len*count);
-        const unit=valid?d*d/162:NaN, total=valid?unit*len*count:NaN;
-        return <Panel className="space-y-4 p-5"><h2 className="font-semibold text-white">Reinforcing bar mass estimate</h2><p className="text-sm text-slate-400">Uses the common nominal approximation mass per metre = d²/162 kg/m, with d in millimetres.</p><div className="grid gap-3 sm:grid-cols-3"><label className="text-sm text-slate-400">Bar diameter (mm)<input type="number" min="1" value={barDiameter} onChange={e=>setBarDiameter(e.target.value)} className="field-input mt-2"/></label><label className="text-sm text-slate-400">Length per bar (m)<input type="number" min="0" step="any" value={barLength} onChange={e=>setBarLength(e.target.value)} className="field-input mt-2"/></label><label className="text-sm text-slate-400">Number of bars<input type="number" min="1" step="1" value={barCount} onChange={e=>setBarCount(e.target.value)} className="field-input mt-2"/></label></div><div className="rounded-xl bg-white/5 p-4"><p className="text-xs text-slate-400">Estimated total mass</p><p className="text-3xl font-bold text-cyan-300">{valid?`${fmt(total)} kg`:'Enter valid positive values'}</p><p className="mt-2 text-sm text-slate-400">Approx. unit mass: {valid?`${fmt(unit)} kg/m`:'—'} · Total length: {valid?`${fmt(len*count)} m`:'—'}</p></div><p className="text-xs text-amber-200">Estimate excludes laps, hooks, bends, wastage, coatings, and actual mill tolerances. Confirm bar schedules and applicable standards.</p></Panel>
+        return <Panel className="space-y-4 p-5"><h2 className="font-semibold text-white">Symmetric two-member triangular truss — apex load</h2><p className="text-sm text-slate-400">Ideal pin-jointed geometry, equal member angles, centered vertical load, and no other loads. Member axial forces are equal.</p><div className="grid gap-3 sm:grid-cols-2"><label className="text-sm text-slate-400">Member angle above horizontal (degrees)<input type="number" min="0.1" max="89.9" value={trussAngle} onChange={e=>setTrussAngle(e.target.value)} className="field-input mt-2"/></label><label className="text-sm text-slate-400">Apex load (kN)<input type="number" min="0" value={trussLoad} onChange={e=>setTrussLoad(e.target.value)} className="field-input mt-2"/></label></div><div className="grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-white/5 p-4"><p className="text-xs text-slate-400">Axial force per member</p><p className="text-2xl font-bold text-cyan-300">{valid?`${fmt(member/1000)} kN`:'—'}</p><p className="text-xs text-slate-500">Tension for this idealized geometry</p></div><div className="rounded-xl bg-white/5 p-4"><p className="te      {tab === 'Rebar Estimate' && (() => {
+        const density = Number(steelDensity);
+        const wastePct = Number(rebarWaste);
+        const rows = bbsRows.map(row => {
+          const d = Number(row.diameter), qty = Number(row.quantity), cut = Number(row.cutLength);
+          const valid = row.diameter.trim() !== '' && row.quantity.trim() !== '' && row.cutLength.trim() !== '' &&
+            Number.isFinite(d) && Number.isFinite(qty) && Number.isFinite(cut) &&
+            d > 0 && qty > 0 && Number.isInteger(qty) && cut > 0 && density > 0;
+          const unitMass = valid ? density * Math.PI / 4 * (d / 1000) ** 2 : NaN;
+          const totalLength = valid ? qty * cut : NaN;
+          return { ...row, valid, unitMass, totalLength, mass: valid ? unitMass * totalLength : NaN };
+        });
+        const validRows = rows.filter(row => row.valid);
+        const totalLength = validRows.reduce((sum, row) => sum + row.totalLength, 0);
+        const netMass = validRows.reduce((sum, row) => sum + row.mass, 0);
+        const validSettings = steelDensity.trim() !== '' && rebarWaste.trim() !== '' &&
+          Number.isFinite(density) && density > 0 && Number.isFinite(wastePct) && wastePct >= 0;
+        const procurementMass = validSettings ? netMass * (1 + wastePct / 100) : NaN;
+        const updateRow = (id, key, value) => setBbsRows(current => current.map(row => row.id === id ? { ...row, [key]: value } : row));
+        const addRow = () => {
+          setBbsRows(current => [...current, { id: nextBbsId, mark: `B${nextBbsId}`, member: 'Beam', shape: 'Straight', diameter: '16', quantity: '1', cutLength: '6.0', notes: '' }]);
+          setNextBbsId(value => value + 1);
+        };
+        const exportCsv = () => {
+          const header = ['Bar Mark','Member','Shape','Diameter (mm)','Quantity','Cut Length Each (m)','Total Length (m)','Unit Mass (kg/m)','Total Mass (kg)','Notes'];
+          const csvRows = rows.filter(row => row.valid).map(row => [row.mark,row.member,row.shape,row.diameter,row.quantity,row.cutLength,row.totalLength.toFixed(3),row.unitMass.toFixed(4),row.mass.toFixed(3),row.notes]);
+          const csv = [header, ...csvRows].map(line => line.map(value => `"${String(value ?? '').replace(/"/g, '""')}"`).join(',')).join('\\r\\n');
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url; link.download = 'rebar-bbs.csv'; link.click();
+          URL.revokeObjectURL(url);
+        };
+        const field = 'field-input mt-1';
+        return <div className="space-y-4">
+          <Panel className="space-y-3 p-4 sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div><h2 className="text-lg font-semibold text-white">Rebar Quantity Calculator & BBS Generator</h2>
+              <p className="mt-1 text-sm text-slate-400">Prepare a bar schedule from approved drawing dimensions and cut lengths.</p></div>
+              <span className="rounded-lg border border-cyan-400/20 px-2 py-1 text-xs text-cyan-300">Metric · kg · m</span>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="text-sm text-slate-400">Steel density (kg/m³)<input type="number" min="1" step="any" value={steelDensity} onChange={e=>setSteelDensity(e.target.value)} className={field}/></label>
+              <label className="text-sm text-slate-400">Procurement waste allowance (%)<input type="number" min="0" step="any" value={rebarWaste} onChange={e=>setRebarWaste(e.target.value)} className={field}/></label>
+            </div>
+            <div className="grid gap-2 sm:grid-cols-3">
+              <div className="rounded-xl bg-white/5 p-3"><p className="text-xs text-slate-400">Total scheduled length</p><p className="text-xl font-semibold text-white">{fmt(totalLength)} m</p></div>
+              <div className="rounded-xl bg-white/5 p-3"><p className="text-xs text-slate-400">Net theoretical mass</p><p className="text-xl font-semibold text-white">{fmt(netMass)} kg</p></div>
+              <div className="rounded-xl bg-cyan-400/10 p-3"><p className="text-xs text-cyan-200">Estimated procurement mass</p><p className="text-xl font-semibold text-cyan-300">{validSettings ? fmt(procurementMass) : '—'} kg</p></div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={addRow} className="rounded-lg bg-cyan-400 px-3 py-2 text-sm font-semibold text-slate-950">+ Add bar row</button>
+              <button type="button" onClick={exportCsv} disabled={!validRows.length} className="rounded-lg border border-white/15 px-3 py-2 text-sm text-white disabled:opacity-40">Export BBS CSV</button>
+            </div>
+          </Panel>
+          <Panel className="space-y-3 p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2"><h3 className="font-semibold text-white">Bar Bending Schedule</h3><span className="text-xs text-slate-500">{bbsRows.length} rows</span></div>
+            {rows.map((row, index) => <div key={row.id} className="rounded-xl border border-white/10 bg-white/[0.025] p-3">
+              <div className="mb-3 flex items-center justify-between"><p className="text-sm font-semibold text-cyan-300">Bar row {index + 1}</p><button type="button" onClick={()=>setBbsRows(current=>current.filter(item=>item.id!==row.id))} disabled={bbsRows.length===1} className="text-xs text-rose-300 disabled:opacity-30">Remove</button></div>
+              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                <label className="text-xs text-slate-400">Bar mark<input value={row.mark} onChange={e=>updateRow(row.id,'mark',e.target.value)} className={field}/></label>
+                <label className="text-xs text-slate-400">Structural member<input value={row.member} onChange={e=>updateRow(row.id,'member',e.target.value)} placeholder="Beam, column, slab..." className={field}/></label>
+                <label className="text-xs text-slate-400">Shape<select value={row.shape} onChange={e=>updateRow(row.id,'shape',e.target.value)} className={field}><option>Straight</option><option>L-bar</option><option>U-bar</option><option>Stirrup / Tie</option><option>Cranked</option><option>Other / Custom</option></select></label>
+                <label className="text-xs text-slate-400">Bar diameter (mm)<input type="number" min="1" step="any" value={row.diameter} onChange={e=>updateRow(row.id,'diameter',e.target.value)} className={field}/></label>
+                <label className="text-xs text-slate-400">Quantity (pcs)<input type="number" min="1" step="1" value={row.quantity} onChange={e=>updateRow(row.id,'quantity',e.target.value)} className={field}/></label>
+                <label className="text-xs text-slate-400">Cut length each (m)<input type="number" min="0" step="any" value={row.cutLength} onChange={e=>updateRow(row.id,'cutLength',e.target.value)} className={field}/></label>
+                <label className="text-xs text-slate-400 sm:col-span-2">Notes / dimensions<input value={row.notes} onChange={e=>updateRow(row.id,'notes',e.target.value)} placeholder="Enter approved shape dimensions, hooks, bends, lap details..." className={field}/></label>
+              </div>
+              <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
+                <div className="rounded-lg bg-white/5 p-2"><span className="text-slate-500">Total length</span><p className="mt-1 font-semibold text-white">{row.valid ? fmt(row.totalLength)+' m' : 'Check inputs'}</p></div>
+                <div className="rounded-lg bg-white/5 p-2"><span className="text-slate-500">Unit mass</span><p className="mt-1 font-semibold text-white">{row.valid ? fmt(row.unitMass)+' kg/m' : '—'}</p></div>
+                <div className="rounded-lg bg-white/5 p-2"><span className="text-slate-500">Row mass</span><p className="mt-1 font-semibold text-white">{row.valid ? fmt(row.mass)+' kg' : '—'}</p></div>
+              </div>
+            </div>)}
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[720px] text-left text-xs">
+                <thead className="text-slate-400"><tr>{['Mark','Member','Shape','Ø mm','Qty','Cut m','Total m','Mass kg'].map(label=><th key={label} className="border-b border-white/10 px-2 py-2">{label}</th>)}</tr></thead>
+                <tbody>{rows.map(row=><tr key={row.id} className="text-slate-200"><td className="border-b border-white/5 px-2 py-2">{row.mark}</td><td className="border-b border-white/5 px-2 py-2">{row.member}</td><td className="border-b border-white/5 px-2 py-2">{row.shape}</td><td className="border-b border-white/5 px-2 py-2">{row.diameter}</td><td className="border-b border-white/5 px-2 py-2">{row.quantity}</td><td className="border-b border-white/5 px-2 py-2">{row.cutLength}</td><td className="border-b border-white/5 px-2 py-2">{row.valid?fmt(row.totalLength):'—'}</td><td className="border-b border-white/5 px-2 py-2">{row.valid?fmt(row.mass):'—'}</td></tr>)}</tbody>
+              </table>
+            </div>
+          </Panel>
+          <Panel className="space-y-3 p-4 sm:p-5">
+            <h3 className="font-semibold text-white">Formula reference</h3>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl bg-white/5 p-3"><p className="text-sm font-semibold text-white">Bar cross-sectional area</p><p className="mt-2 text-cyan-300">A = πd² / 4</p><p className="mt-1 text-xs text-slate-400">Use d in mm for area in mm². Convert to m² by dividing by 1,000,000.</p></div>
+              <div className="rounded-xl bg-white/5 p-3"><p className="text-sm font-semibold text-white">Theoretical unit mass</p><p className="mt-2 text-cyan-300">m′ = ρ × (π/4) × (d/1000)²</p><p className="mt-1 text-xs text-slate-400">ρ in kg/m³; d in mm; result in kg/m. Default density: 7,850 kg/m³.</p></div>
+              <div className="rounded-xl bg-white/5 p-3"><p className="text-sm font-semibold text-white">Total scheduled length</p><p className="mt-2 text-cyan-300">L = n × ℓ</p><p className="mt-1 text-xs text-slate-400">n = number of pieces; ℓ = cut length of one piece, in metres.</p></div>
+              <div className="rounded-xl bg-white/5 p-3"><p className="text-sm font-semibold text-white">Net steel mass</p><p className="mt-2 text-cyan-300">W = L × m′</p><p className="mt-1 text-xs text-slate-400">Calculate each diameter separately, then sum all bar marks.</p></div>
+              <div className="rounded-xl bg-white/5 p-3"><p className="text-sm font-semibold text-white">Procurement allowance</p><p className="mt-2 text-cyan-300">Wₚ = W × (1 + r/100)</p><p className="mt-1 text-xs text-slate-400">r = selected waste allowance. Keep this separate from net design quantity.</p></div>
+              <div className="rounded-xl bg-white/5 p-3"><p className="text-sm font-semibold text-white">Bar spacing quantity</p><p className="mt-2 text-cyan-300">N = ⌊(B − 2c)/s⌋ + 1</p><p className="mt-1 text-xs text-slate-400">For a straight run with equal end cover c, clear distribution width B, and spacing s. Confirm edge-bar arrangement on drawings.</p></div>
+            </div>
+            <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-relaxed text-amber-100">
+              <strong>Important detailing rule:</strong> Cut length must be taken from the approved bar shape dimensions and the applicable BBS convention. This version records and totals your entered cut lengths; it does not invent hook extensions, bend deductions, lap lengths, anchorage, or development lengths. Those depend on bar geometry, concrete and steel properties, confinement, and the governing design/detailing code. Do not use this estimate as a substitute for approved structural drawings or engineer review.
+            </div>
+          </Panel>
+        </div>;
+      })()}t-sm text-slate-400">Approx. unit mass: {valid?`${fmt(unit)} kg/m`:'—'} · Total length: {valid?`${fmt(len*count)} m`:'—'}</p></div><p className="text-xs text-amber-200">Estimate excludes laps, hooks, bends, wastage, coatings, and actual mill tolerances. Confirm bar schedules and applicable standards.</p></Panel>
       })()}
 
       {tab === 'Soil Bearing' && (() => {
