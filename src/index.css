@@ -418,3 +418,49 @@ button {
   .eh-discipline-result { padding:.85rem; }
   .eh-discipline-result .text-2xl { font-size:1.35rem; line-height:1.45; }
 }
+
+
+/* Analysis and verification workspaces */
+.eh-analysis-suite,.eh-beam-analysis,.eh-electrical-analysis,
+.eh-gnss-analysis,.eh-geodetic-analysis,.eh-hydraulic-analysis,
+.eh-surveying-analysis { display:flex; flex-direction:column; gap:1rem; min-width:0; }
+.eh-analysis-suite > div:first-child { display:flex; flex-wrap:wrap; gap:.5rem; }
+.eh-analysis-suite > div:first-child button,
+.eh-analysis-suite button { min-height:2.55rem; }
+.eh-analysis-suite article,.eh-beam-analysis article,
+.eh-electrical-analysis article,.eh-gnss-analysis article,
+.eh-geodetic-analysis article,.eh-hydraulic-analysis article,
+.eh-surveying-analysis article {
+  min-width:0; border-radius:1rem; overflow-wrap:anywhere;
+}
+.eh-analysis-suite input,.eh-analysis-suite select,.eh-analysis-suite textarea,
+.eh-beam-analysis input,.eh-electrical-analysis input,
+.eh-gnss-analysis input,.eh-geodetic-analysis input,
+.eh-hydraulic-analysis input,.eh-surveying-analysis input,
+.eh-beam-analysis select,.eh-electrical-analysis select,
+.eh-gnss-analysis select,.eh-geodetic-analysis select,
+.eh-hydraulic-analysis select,.eh-surveying-analysis select {
+  min-width:0; max-width:100%; width:100%;
+}
+.eh-analysis-suite table,.eh-beam-analysis table,
+.eh-electrical-analysis table,.eh-gnss-analysis table,
+.eh-geodetic-analysis table,.eh-hydraulic-analysis table,
+.eh-surveying-analysis table { min-width:600px; }
+.eh-analysis-suite .overflow-x-auto,.eh-beam-analysis .overflow-x-auto,
+.eh-electrical-analysis .overflow-x-auto,.eh-gnss-analysis .overflow-x-auto,
+.eh-geodetic-analysis .overflow-x-auto,.eh-hydraulic-analysis .overflow-x-auto,
+.eh-surveying-analysis .overflow-x-auto {
+  max-width:100%; overflow-x:auto; overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+}
+@media(max-width:639px) {
+  .eh-analysis-suite,.eh-beam-analysis,.eh-electrical-analysis,
+  .eh-gnss-analysis,.eh-geodetic-analysis,.eh-hydraulic-analysis,
+  .eh-surveying-analysis { gap:.8rem; }
+  .eh-analysis-suite article,.eh-beam-analysis article,
+  .eh-electrical-analysis article,.eh-gnss-analysis article,
+  .eh-geodetic-analysis article,.eh-hydraulic-analysis article,
+  .eh-surveying-analysis article { padding:1rem; }
+  .eh-analysis-suite > div:first-child { flex-wrap:nowrap; overflow-x:auto; }
+  .eh-analysis-suite > div:first-child button { flex:0 0 auto; }
+}
