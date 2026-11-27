@@ -4904,7 +4904,7 @@ function App({ accountEmail, onSignOut }) {
 
         <div className="mx-auto min-h-[calc(100vh-140px)] max-w-7xl p-4 sm:p-6 md:p-8">
           {active === 'Dashboard' && (
-            <section className="eh-dashboard space-y-9">
+            <section className="eh-dashboard">
               <div className="eh-dashboard-hero relative overflow-hidden rounded-2xl border border-cyan-400/15 bg-gradient-to-br from-[#102338] via-[#101827] to-[#17152b] p-6 shadow-xl sm:p-9">
                 <div className="relative z-10 max-w-2xl">
                   <p className="mb-3 text-xs font-medium tracking-wide text-cyan-300">One platform. Every engineering field.</p>
