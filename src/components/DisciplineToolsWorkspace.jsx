@@ -191,12 +191,28 @@ export default function DisciplineToolsWorkspace({ discipline }) {
   const results = useMemo(() => {
     if (!config) return {}
     return Object.fromEntries(config.tools.map(tool => {
-      const input = Object.fromEntries(tool.fields.map(([key,,initial]) => [key, Number(values[discipline+'|'+tool.name+'|'+key] ?? initial)]))
-      const invalid = Object.values(input).some(value => !Number.isFinite(value)) ||
-        (tool.validate ? !tool.validate(input) :
-          tool.fields.some(([key]) => ['time','volume','area','length','run','flow','eff','half','ore','feed','c2','vref','bits','freq','depth','diameter','mass'].includes(key) && input[key] <= 0))
-      let result = invalid ? NaN : tool.calc(input)
-      return [tool.name, Number.isFinite(result) ? result : NaN]
+      const raw = Object.fromEntries(tool.fields.map(([key,,initial]) => [key, values[discipline+'|'+tool.name+'|'+key] ?? String(initial)]))
+      const input = Object.fromEntries(Object.entries(raw).map(([key,value]) => [key, Number(value)]))
+      let error = ''
+      if (Object.values(raw).some(value => String(value).trim() === '') || Object.values(input).some(value => !Number.isFinite(value))) {
+        error = 'Enter a valid number in every field.'
+      } else if (tool.validate && !tool.validate(input)) {
+        error = 'Check the input values and required limits.'
+      } else {
+        const signedFields = new Set(['delta','rise','force','e1','n1','e2','n2','rl','bs','fs','voltage','pressure'])
+        const negative = tool.fields.find(([key]) => !signedFields.has(key) && input[key] < 0)
+        if (negative) error = negative[1] + ' cannot be negative.'
+        const positiveFields = new Set(['length','volume','flow','run','eff','half','ore','feed','target','vref','reference','bits','freq','depth','diameter','mass','area','resistance','rg','input','temperature','bandwidth','elapsed','demand','holding','time','initial','pressure','density','width','speed','head','current','torque','capacitance','ordering','price'])
+        const zero = tool.fields.find(([key]) => positiveFields.has(key) && input[key] <= 0)
+        if (!error && zero) error = zero[1] + ' must be greater than zero.'
+        if (!error && ['ADC voltage resolution','Ideal ADC quantization step'].includes(tool.name) && (!Number.isInteger(input.bits) || input.bits < 1 || input.bits > 32)) error = 'ADC resolution must be a whole number from 1 to 32 bits.'
+        if (!error && tool.name === 'ADC voltage resolution' && (!Number.isInteger(input.bits) || input.bits < 1 || input.bits > 32)) error = 'ADC resolution must be a whole number from 1 to 32 bits.'
+        if (!error && ['Hydraulic pump power'].includes(tool.name) && (input.eff <= 0 || input.eff > 100)) error = 'Pump efficiency must be greater than 0% and no more than 100%.'
+        if (!error && ['Metal recovery'].includes(tool.name) && (input.pgrade > 100 || input.fgrade > 100 || input.fgrade <= 0)) error = 'Grades must be valid percentages; feed grade must be greater than zero.'
+        if (!error && ['Radioactive remaining quantity'].includes(tool.name) && input.time < 0) error = 'Elapsed time cannot be negative.'
+      }
+      const value = error ? NaN : tool.calc(input)
+      return [tool.name, {value:Number.isFinite(value) ? value : NaN,error:error || (!Number.isFinite(value) ? 'The calculation is outside the valid numeric range.' : '')}]
     }))
   }, [config, discipline, values])
 
@@ -233,7 +249,7 @@ export default function DisciplineToolsWorkspace({ discipline }) {
                 return <label key={key} className="text-xs text-slate-400">{label}<input type="number" step="any" value={values[id] ?? String(initial)} onChange={event => setValues(previous => ({...previous,[id]:event.target.value}))} className="field-input mt-1 w-full" /></label>
               })}
             </div>
-            <div className="eh-discipline-result mt-3 rounded-xl border border-cyan-400/15 bg-cyan-400/5 p-3"><p className="text-xs text-cyan-300">Calculated result</p><p className="mt-1 break-words text-2xl font-bold text-white">{Number.isFinite(results[tool.name]) ? results[tool.name].toLocaleString(undefined,{maximumFractionDigits:6})+' '+tool.unit : 'Check your inputs'}</p><p className="mt-2 text-xs leading-5 text-slate-400">{tool.explain}</p></div>
+            <div className="eh-discipline-result mt-3 rounded-xl border border-cyan-400/15 bg-cyan-400/5 p-3"><p className="text-xs text-cyan-300">Calculated result</p><p className="mt-1 break-words text-2xl font-bold text-white">{Number.isFinite(results[tool.name]?.value) ? results[tool.name].value.toLocaleString(undefined,{maximumFractionDigits:6})+' '+tool.unit : 'Check your inputs'}</p><p className="mt-2 text-xs leading-5 text-slate-400">{results[tool.name]?.error || tool.explain}</p></div>
           </article>
         ))}
         {visibleTools.length === 0 && <p className="rounded-xl border border-white/10 p-5 text-sm text-slate-400">No calculators match “{search}”. Try another keyword.</p>}
