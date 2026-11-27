@@ -18,6 +18,7 @@ export default function ConstructionCostManagement({ projectRecords = {}, update
   const [actualDraft, setActualDraft] = useState({ activityId:'', actualCost:'', note:'' })
   const [variationDraft, setVariationDraft] = useState({ description:'', reason:'', activityId:'', type:'Addition', amount:'', status:'Proposed', requestedDate:new Date().toISOString().slice(0,10), approvalRef:'' })
   const [billingDraft, setBillingDraft] = useState({ description:'', dueDate:'', amount:'' })
+  const [paymentDraft, setPaymentDraft] = useState({ billingId:'', amount:'', paymentDate:new Date().toISOString().slice(0,10), reference:'', method:'Bank transfer' })
   const [procurementDraft, setProcurementDraft] = useState({ item:'', specification:'', quantity:'', unit:'', supplier:'', requiredDate:'', status:'For quotation' })
   const [inventoryDraft, setInventoryDraft] = useState({ item:'', unit:'', onHand:'', reserved:'0', reorderLevel:'0', unitCost:'' })
   const [quoteDraft, setQuoteDraft] = useState({ item:'', specification:'', supplier:'', unit:'', unitRate:'', quotedDate:new Date().toISOString().slice(0,10), validityDate:'' })
@@ -206,9 +207,21 @@ export default function ConstructionCostManagement({ projectRecords = {}, update
   }
   function addBilling() {
     const amount=Number(billingDraft.amount)
-    if(!billingDraft.description.trim()||!Number.isFinite(amount)||amount<=0){setError('Enter a billing milestone and positive amount.');return}
-    patch(current=>({...current,billings:[{...billingDraft,id:'billing-'+Date.now(),amount},...(current.billings||[])]}))
+    if(!billingDraft.description.trim()||billingDraft.amount===''||!Number.isFinite(amount)||amount<=0){setError('Enter a billing milestone and positive amount.');return}
+    patch(current=>({...current,billings:[{...billingDraft,id:'billing-'+Date.now(),amount,payments:[],createdAt:new Date().toISOString()},...(current.billings||[])]}))
     setBillingDraft({description:'',dueDate:'',amount:''});setError('')
+  }
+  function addBillingPayment() {
+    const amount=Number(paymentDraft.amount)
+    const bill=billings.find(item=>item.id===paymentDraft.billingId)
+    const paid=(bill?.payments||[]).reduce((sum,p)=>sum+Number(p.amount||0),0)
+    if(!bill||paymentDraft.amount===''||!Number.isFinite(amount)||amount<=0){setError('Select a billing milestone and enter a valid payment amount.');return}
+    if(amount>Math.max(0,Number(bill.amount)-paid)+0.005){setError('Payment cannot exceed the unpaid balance of the selected billing milestone.');return}
+    patch(current=>({...current,billings:(current.billings||[]).map(item=>item.id===bill.id?{...item,payments:[{id:'payment-'+Date.now(),amount,paymentDate:paymentDraft.paymentDate,reference:paymentDraft.reference,method:paymentDraft.method,recordedAt:new Date().toISOString()},...(item.payments||[])]}:item)}))
+    setPaymentDraft({billingId:'',amount:'',paymentDate:new Date().toISOString().slice(0,10),reference:'',method:'Bank transfer'});setError('')
+  }
+  function removeBillingPayment(billingId,paymentId) {
+    patch(current=>({...current,billings:(current.billings||[]).map(item=>item.id===billingId?{...item,payments:(item.payments||[]).filter(payment=>payment.id!==paymentId)}:item)}))
   }
   function addProcurement() {
     const quantity=Number(procurementDraft.quantity)
@@ -480,7 +493,59 @@ export default function ConstructionCostManagement({ projectRecords = {}, update
         <p className="mt-3 text-xs leading-5 text-slate-500">Approved additions increase and approved deductions decrease the estimate. Changing a record to Approved or Rejected records the decision date. This register does not replace signed variation orders, contract notices, measurement verification or authorized approval documents.</p>
       </div>
     </div>}
-    {activeTab==='Cash flow & billing'&&<div className="rounded-xl border border-white/10 bg-[#101827] p-4"><h3 className="font-semibold text-white">Progress billing milestones</h3><div className="mt-3 grid gap-3 sm:grid-cols-3"><label className="text-xs text-slate-400">Milestone<input className="field-input mt-1 w-full" value={billingDraft.description} onChange={e=>setBillingDraft(v=>({...v,description:e.target.value}))}/></label><label className="text-xs text-slate-400">Due date<input type="date" className="field-input mt-1 w-full" value={billingDraft.dueDate} onChange={e=>setBillingDraft(v=>({...v,dueDate:e.target.value}))}/></label><label className="text-xs text-slate-400">Amount (₱)<input type="number" min="0" step="any" className="field-input mt-1 w-full" value={billingDraft.amount} onChange={e=>setBillingDraft(v=>({...v,amount:e.target.value}))}/></label></div><button onClick={addBilling} className="mt-3 rounded-lg bg-emerald-300 px-4 py-2 text-sm font-semibold text-slate-950">Add billing milestone</button><div className="mt-4 grid gap-2 sm:grid-cols-3">{[['Contract estimate',pricing.contract],['Planned billing',pricing.billed],['Remaining balance',pricing.balance]].map(([k,v])=><div key={k} className="rounded-lg bg-white/5 p-3"><p className="text-xs text-slate-400">{k}</p><b className="text-white">{money(v)}</b></div>)}</div>{billings.map(b=><div key={b.id} className="mt-2 flex justify-between rounded-lg border border-white/10 p-3 text-xs"><span className="text-slate-300">{b.description} · {b.dueDate||'No due date'}</span><b className="text-white">{money(b.amount)}</b><button onClick={()=>patch(c=>({...c,billings:c.billings.filter(x=>x.id!==b.id)}))} className="text-red-300"><Trash2 size={14}/></button></div>)}</div>}
+    {activeTab==='Cash flow & billing'&&<div className="space-y-3">
+      <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
+        <h3 className="font-semibold text-white">Progress billing milestones</h3>
+        <p className="mt-1 text-xs text-slate-400">Create planned billings, then record payments received against each milestone.</p>
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[
+            ['Contract estimate',pricing.contract],
+            ['Planned billings',pricing.billed],
+            ['Payments received',billings.reduce((n,b)=>n+(b.payments||[]).reduce((a,p)=>a+Number(p.amount||0),0),0)],
+            ['Unbilled contract balance',pricing.contract-pricing.billed]
+          ].map(([label,value])=><div key={label} className="rounded-lg bg-white/5 p-3"><p className="text-[11px] text-slate-400">{label}</p><b className="mt-1 block break-words text-sm text-white">{money(value)}</b></div>)}
+        </div>
+        <div className="mt-4 rounded-lg border border-white/10 p-3">
+          <h4 className="text-sm font-semibold text-white">Add billing milestone</h4>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            <label className="text-xs text-slate-400">Milestone / billing description<input className="field-input mt-1 w-full" value={billingDraft.description} onChange={e=>setBillingDraft(v=>({...v,description:e.target.value}))} placeholder="e.g. Foundation works progress billing"/></label>
+            <label className="text-xs text-slate-400">Due date<input type="date" className="field-input mt-1 w-full" value={billingDraft.dueDate} onChange={e=>setBillingDraft(v=>({...v,dueDate:e.target.value}))}/></label>
+            <label className="text-xs text-slate-400">Billing amount (₱)<input type="number" min="0" step="any" className="field-input mt-1 w-full" value={billingDraft.amount} onChange={e=>setBillingDraft(v=>({...v,amount:e.target.value}))}/></label>
+          </div>
+          <button onClick={addBilling} className="mt-3 rounded-lg bg-emerald-300 px-4 py-2 text-sm font-semibold text-slate-950">Add billing milestone</button>
+        </div>
+      </div>
+      <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
+        <h3 className="font-semibold text-white">Record payment received</h3>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <label className="text-xs text-slate-400">Billing milestone<select className="field-input mt-1 w-full" value={paymentDraft.billingId} onChange={e=>setPaymentDraft(v=>({...v,billingId:e.target.value}))}><option value="">Select a billing milestone</option>{billings.map(b=><option key={b.id} value={b.id}>{b.description} · {money(Math.max(0,Number(b.amount)-(b.payments||[]).reduce((n,p)=>n+Number(p.amount||0),0))) } unpaid</option>)}</select></label>
+          <label className="text-xs text-slate-400">Payment amount (₱)<input type="number" min="0" step="any" className="field-input mt-1 w-full" value={paymentDraft.amount} onChange={e=>setPaymentDraft(v=>({...v,amount:e.target.value}))}/></label>
+          <label className="text-xs text-slate-400">Payment date<input type="date" className="field-input mt-1 w-full" value={paymentDraft.paymentDate} onChange={e=>setPaymentDraft(v=>({...v,paymentDate:e.target.value}))}/></label>
+          <label className="text-xs text-slate-400">Payment method<select className="field-input mt-1 w-full" value={paymentDraft.method} onChange={e=>setPaymentDraft(v=>({...v,method:e.target.value}))}><option>Bank transfer</option><option>Cheque</option><option>Cash</option><option>Online payment</option><option>Other</option></select></label>
+          <label className="text-xs text-slate-400 sm:col-span-2">Receipt / transaction reference (optional)<input className="field-input mt-1 w-full" value={paymentDraft.reference} onChange={e=>setPaymentDraft(v=>({...v,reference:e.target.value}))} placeholder="OR number, cheque number or transaction ID"/></label>
+        </div>
+        <button onClick={addBillingPayment} className="mt-3 rounded-lg bg-emerald-300 px-4 py-2 text-sm font-semibold text-slate-950">Record payment</button>
+      </div>
+      <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold text-white">Billing and collection register</h3><span className="text-xs text-slate-400">{billings.length} milestone{billings.length===1?'':'s'}</span></div>
+        <div className="mt-3 space-y-3">{billings.map(b=>{
+          const payments=b.payments||[];
+          const paid=payments.reduce((n,p)=>n+Number(p.amount||0),0);
+          const outstanding=Math.max(0,Number(b.amount)-paid);
+          const percent=Number(b.amount)>0?Math.min(100,paid/Number(b.amount)*100):0;
+          const overdue=Boolean(b.dueDate&&b.dueDate<new Date().toISOString().slice(0,10)&&outstanding>0);
+          const status=outstanding<=0.005?'Fully paid':paid>0?'Partially paid':overdue?'Overdue':'Unpaid';
+          return <div key={b.id} className="rounded-lg border border-white/10 p-3">
+            <div className="flex min-w-0 flex-wrap items-start justify-between gap-2"><div className="min-w-0 flex-1"><p className="break-words text-sm font-semibold text-white">{b.description}</p><p className="mt-1 text-xs text-slate-400">Due: {b.dueDate||'Not specified'}</p></div><span className={`rounded-md px-2 py-1 text-[10px] ${overdue?'bg-amber-300/10 text-amber-200':status==='Fully paid'?'bg-emerald-300/10 text-emerald-200':'bg-white/5 text-slate-300'}`}>{status}</span></div>
+            <div className="mt-3 grid grid-cols-3 gap-2 text-xs"><div><p className="text-slate-500">Billed</p><b className="text-white">{money(b.amount)}</b></div><div><p className="text-slate-500">Paid</p><b className="text-emerald-200">{money(paid)}</b></div><div><p className="text-slate-500">Outstanding</p><b className="text-white">{money(outstanding)}</b></div></div>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-emerald-300" style={{width:percent+'%'}}/></div>
+            {payments.map(p=><div key={p.id} className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded bg-white/5 p-2 text-xs"><span className="min-w-0 flex-1 break-words text-slate-300">{p.paymentDate||'Date not stated'} · {p.method||'Method not stated'}{p.reference?' · Ref: '+p.reference:''}</span><b className="text-emerald-200">{money(p.amount)}</b><button aria-label="Remove payment record" onClick={()=>removeBillingPayment(b.id,p.id)} className="rounded p-1 text-red-300 hover:bg-red-300/10"><Trash2 size={13}/></button></div>)}
+            <div className="mt-2 flex justify-end"><button onClick={()=>patch(c=>({...c,billings:(c.billings||[]).filter(x=>x.id!==b.id)}))} className="rounded px-2 py-1 text-xs text-red-300 hover:bg-red-300/10">Delete milestone</button></div>
+          </div>
+        })}{!billings.length&&<p className="rounded-lg bg-white/5 p-3 text-sm text-slate-400">No billing milestones yet. Add a milestone above to start tracking collections.</p>}</div>
+      </div>
+      <p className="text-xs leading-5 text-slate-500">Payments are recorded manually against a billing milestone. The system prevents recorded payments from exceeding that milestone's unpaid amount. Unbilled contract balance = contract estimate − planned billings. Outstanding receivables = billed amount − payments recorded. Verify invoices, retention, advances, withholding taxes and contract-specific deductions separately; they are not automatically calculated here.</p>
+    </div>}
     {activeTab==='Final pricing'&&<div className="space-y-3"><div className="rounded-xl border border-white/10 bg-[#101827] p-4"><h3 className="font-semibold text-white">OCM, contingency, profit and tax settings</h3><p className="mt-1 text-xs text-slate-400">Configure project-approved percentages; confirm the actual tax basis and contract rules separately.</p><div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{[['overheadPct','Overhead (%)'],['contingencyPct','Contingency (%)'],['profitPct','Profit (%)'],['taxPct','Tax rate (%)']].map(([k,l])=><label key={k} className="text-xs text-slate-400">{l}<input type="number" min="0" max="100" step="any" className="field-input mt-1 w-full" value={financialDraft[k]??(k==='taxPct'?'12':'0')} onChange={e=>setFinancialDraft(v=>({...v,[k]:e.target.value}))}/></label>)}</div><div className="mt-3 grid gap-3 sm:grid-cols-2"><label className="text-xs text-slate-400">Contingency calculation base<select className="field-input mt-1 w-full" value={financialDraft.contingencyBasis||'Direct cost'} onChange={e=>setFinancialDraft(v=>({...v,contingencyBasis:e.target.value}))}><option>Direct cost</option><option>Direct plus overhead</option></select></label><label className="text-xs text-slate-400">Profit calculation base<select className="field-input mt-1 w-full" value={financialDraft.profitBasis||'Subtotal including approved variations'} onChange={e=>setFinancialDraft(v=>({...v,profitBasis:e.target.value}))}><option>Direct cost only</option><option>Direct plus overhead</option><option>Subtotal including approved variations</option></select></label><label className="text-xs text-slate-400">Tax calculation base<select className="field-input mt-1 w-full" value={financialDraft.taxBasis||'Subtotal including profit'} onChange={e=>setFinancialDraft(v=>({...v,taxBasis:e.target.value}))}><option>Subtotal before profit</option><option>Subtotal including profit</option></select></label></div><label className="mt-3 flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" checked={Boolean(financialDraft.taxEnabled)} onChange={e=>setFinancialDraft(v=>({...v,taxEnabled:e.target.checked}))}/>Apply entered tax rate</label><button onClick={saveFinancial} className="mt-3 rounded-lg bg-emerald-300 px-4 py-2 text-sm font-semibold text-slate-950">Save pricing settings</button></div><div className="rounded-xl border border-white/10 bg-[#101827] p-4"><h3 className="font-semibold text-white">Estimated contract amount</h3>{[['Direct cost',totals.direct],['Overhead base ('+ 'direct cost)',pricing.overheadBase],['Overhead',pricing.overhead],['Contingency base ('+(financial.contingencyBasis||'Direct cost')+')',pricing.contingencyBase],['Contingency',pricing.contingency],['Approved net variations',pricing.variationNet],['Subtotal before profit',pricing.base],['Profit base ('+(financial.profitBasis||'Subtotal including approved variations')+')',pricing.profitBase],['Contractor profit',pricing.profit],['Tax base ('+(financial.taxBasis||'Subtotal including profit')+')',pricing.taxBase],['Tax',pricing.tax]].map(([k,v])=><div key={k} className="flex justify-between border-b border-white/5 py-2 text-sm"><span className="text-slate-300">{k}</span><b className="text-white">{money(v)}</b></div>)}<div className="mt-4 flex justify-between rounded-lg bg-emerald-300/10 p-4"><b className="text-emerald-100">Estimated contract amount</b><strong className="text-xl text-emerald-200">{money(pricing.contract)}</strong></div><p className="mt-3 text-xs text-slate-500">Planning calculation only. VAT applicability, tax base, OCM treatment and markups depend on the contract and applicable Philippine rules; obtain professional review before tender or billing.</p></div></div>}
     {activeTab==='Cost summary'&&<div className="space-y-3">
       <div className="rounded-xl border border-white/10 bg-[#101827] p-4">
