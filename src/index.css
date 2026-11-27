@@ -507,3 +507,32 @@ button {
   .eh-mathlab .eh-shared-math { font-size: 1.02em; }
   .eh-mathlab .flex.min-w-0.gap-3 > .min-w-0 { flex: 1 1 0%; }
 }
+
+
+/* Math Lab: keep lesson prose and worked examples fully readable */
+.eh-mathlab .eh-formula-copy {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  line-height: 1.75;
+}
+.eh-mathlab .eh-mathlab-topics { min-width: 0; }
+.eh-mathlab-topic-list {
+  max-height: 390px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: .15rem;
+}
+.eh-mathlab-topic-list button { min-width: 0; }
+.eh-mathlab-topics .field-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.8rem;
+}
+@media (max-width: 639px) {
+  .eh-mathlab .eh-formula-copy { font-size: .98rem; line-height: 1.8; }
+  .eh-mathlab-topic-list { max-height: 260px; }
+}
