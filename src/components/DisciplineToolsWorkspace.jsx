@@ -202,24 +202,24 @@ export default function DisciplineToolsWorkspace({ discipline }) {
   if (!config) return <p className="text-sm text-slate-400">No tool workspace is configured for this discipline yet.</p>
   const Icon = config.icon
   return (
-    <section>
-      <div className="mb-6 flex items-start gap-3">
+    <section className="eh-discipline-workspace">
+      <div className="eh-discipline-header mb-6 flex items-start gap-3">
         <div className="rounded-xl bg-cyan-400/10 p-3 text-cyan-300"><Icon size={25} /></div>
         <div><p className="text-xs uppercase tracking-[0.18em] text-cyan-300">Discipline tools</p><h1 className="text-2xl font-bold text-white">{discipline} Tools</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">{config.description}</p></div>
       </div>
-      <div className="mb-5 rounded-xl border border-white/10 bg-[#101827] p-4 text-xs leading-5 text-slate-400">Enter values using the units shown. Results update automatically. These are educational calculators, not certified design, operating or safety determinations.</div>
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="eh-discipline-note mb-5 rounded-xl border border-white/10 bg-[#101827] p-4 text-xs leading-5 text-slate-400">Enter values using the units shown. Results update automatically. These are educational calculators, not certified design, operating or safety determinations.</div>
+      <div className="eh-discipline-grid grid gap-4 xl:grid-cols-2">
         {config.tools.map(tool => (
-          <article key={tool.name} className="rounded-2xl border border-white/10 bg-[#101827] p-5">
+          <article key={tool.name} className="eh-discipline-card rounded-2xl border border-white/10 bg-[#101827] p-5">
             <div className="mb-4 flex items-center gap-2"><Calculator size={18} className="text-cyan-300" /><h2 className="font-semibold text-white">{tool.name}</h2></div>
-            <p className="mb-4 rounded-lg bg-black/20 p-3 font-mono text-sm text-cyan-200">{tool.formula}</p>
+            <p className="eh-discipline-formula mb-4 rounded-lg bg-black/20 p-3 font-mono text-sm text-cyan-200">{tool.formula}</p>
             <div className="grid gap-3 sm:grid-cols-2">
               {tool.fields.map(([key,label,initial]) => {
                 const id = discipline+'|'+tool.name+'|'+key
                 return <label key={key} className="text-xs text-slate-400">{label}<input type="number" step="any" value={values[id] ?? String(initial)} onChange={event => setValues(previous => ({...previous,[id]:event.target.value}))} className="field-input mt-1 w-full" /></label>
               })}
             </div>
-            <div className="mt-4 rounded-xl border border-cyan-400/15 bg-cyan-400/5 p-4"><p className="text-xs text-cyan-300">Calculated result</p><p className="mt-1 break-words text-2xl font-bold text-white">{Number.isFinite(results[tool.name]) ? results[tool.name].toLocaleString(undefined,{maximumFractionDigits:6})+' '+tool.unit : 'Check your inputs'}</p><p className="mt-2 text-xs leading-5 text-slate-400">{tool.explain}</p></div>
+            <div className="eh-discipline-result mt-4 rounded-xl border border-cyan-400/15 bg-cyan-400/5 p-4"><p className="text-xs text-cyan-300">Calculated result</p><p className="mt-1 break-words text-2xl font-bold text-white">{Number.isFinite(results[tool.name]) ? results[tool.name].toLocaleString(undefined,{maximumFractionDigits:6})+' '+tool.unit : 'Check your inputs'}</p><p className="mt-2 text-xs leading-5 text-slate-400">{tool.explain}</p></div>
           </article>
         ))}
       </div>
