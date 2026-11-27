@@ -286,6 +286,11 @@ export default function CivilEngineeringWorkspace({ supabase, userId }) {
   const [bomDraft,setBomDraft]=useState({item:'',specification:'',unit:'pcs',quantity:'',unitCost:'',supplier:''});
   const [boqDraft,setBoqDraft]=useState({description:'',unit:'m³',quantity:'',unitRate:'',measurementBasis:''});
   const projectRecords=activeProject?.records||{checklist:{},documents:[],revisions:[]};
+  const qualityChecks=useMemo(()=>{
+    try{return runCalculatorChecks()}
+    catch(error){return {defaults:tools.map(tool=>({name:tool.name,passed:false,error:'Check could not run: '+(error?.message||'unknown error')})),benchmarks:[{name:'Benchmark execution',passed:false,expected:error?.message||'Unable to execute benchmark checks.'}]}}
+  },[]);
+
   useEffect(()=>{
     if(!supabase||!userId||!resolvedActiveProjectId)return;
     let cancelled=false;
