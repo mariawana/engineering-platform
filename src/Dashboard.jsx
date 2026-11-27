@@ -4904,8 +4904,8 @@ function App({ accountEmail, onSignOut }) {
 
         <div className="mx-auto min-h-[calc(100vh-140px)] max-w-7xl p-4 sm:p-6 md:p-8">
           {active === 'Dashboard' && (
-            <>
-              <div className="relative mb-8 overflow-hidden rounded-xl border border-white/10 bg-[#101827] p-5 sm:p-8">
+            <section className="eh-dashboard space-y-9">
+              <div className="eh-dashboard-hero relative overflow-hidden rounded-2xl border border-cyan-400/15 bg-gradient-to-br from-[#102338] via-[#101827] to-[#17152b] p-6 shadow-xl sm:p-9">
                 <div className="relative z-10 max-w-2xl">
                   <p className="mb-3 text-xs font-medium tracking-wide text-cyan-300">One platform. Every engineering field.</p>
                   <h1 className="mb-3 text-2xl font-semibold text-white sm:text-3xl">Think bigger.<br />Engineer anything.</h1>
@@ -4915,15 +4915,15 @@ function App({ accountEmail, onSignOut }) {
               </div>
 
 
-              <div className="mb-5"><h2 className="text-xl font-bold text-white">Engineering fields</h2><p className="mt-1 text-sm text-slate-500">Choose your area of engineering.</p></div>
-              <div className="mb-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="eh-section-heading"><h2 className="text-xl font-bold text-white">Engineering fields</h2><p className="mt-1 text-sm text-slate-500">Choose your area of engineering.</p></div>
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {fields.map(field => {
                   const Icon = field.icon
-                  return <button key={field.name} onClick={() => openField(field.name)} className="rounded-xl border border-white/10 bg-[#101827] p-5 text-left transition-colors hover:border-cyan-400/30"><Icon size={27} className="mb-5 text-cyan-300" /><h3 className="font-bold text-white">{field.name}</h3><p className="mt-2 text-sm text-slate-500">{field.desc}</p><p className="mt-5 flex items-center gap-2 text-xs text-cyan-300">Open workspace <ArrowUpRight size={14} /></p></button>
+                  return <button type="button" key={field.name} onClick={() => openField(field.name)} className="eh-dashboard-card group min-h-40 rounded-2xl border border-white/10 bg-[#101827] p-5 text-left transition-colors hover:border-cyan-400/30 hover:bg-[#132033]"><Icon size={27} className="mb-5 text-cyan-300" /><h3 className="font-bold text-white">{field.name}</h3><p className="mt-2 text-sm text-slate-500">{field.desc}</p><p className="mt-5 flex items-center gap-2 text-xs text-cyan-300">Open workspace <ArrowUpRight size={14} /></p></button>
                 })}
               </div>
 
-              <div className="mb-5"><h2 className="text-xl font-bold text-white">Shared engineering tools</h2><p className="mt-1 text-sm text-slate-500">Tools designed to support different disciplines.</p></div>
+              <div className="eh-section-heading"><h2 className="text-xl font-bold text-white">Shared engineering tools</h2><p className="mt-1 text-sm text-slate-500">Tools designed to support different disciplines.</p></div>
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {modules.map(module => {
                   const Icon = module.icon
@@ -4934,11 +4934,11 @@ function App({ accountEmail, onSignOut }) {
                     onContextMenu={event => event.preventDefault()}
                     aria-label={`Open ${module.name}`}
                     style={{ touchAction: 'manipulation', WebkitUserSelect: 'none', userSelect: 'none' }}
-                    className="min-h-32 rounded-2xl border border-white/10 bg-[#101827] p-5 text-left transition hover:border-cyan-400/40"
+                    className="eh-dashboard-card group min-h-40 rounded-2xl border border-white/10 bg-[#101827] p-5 text-left transition hover:border-cyan-400/40 hover:bg-[#132033]"
                   ><Icon size={25} className="mb-5 text-cyan-300" /><h3 className="font-bold text-white">{module.name}</h3><p className="mt-2 text-sm text-slate-500">{module.desc}</p></button>
                 })}
               </div>
-            </>
+            </section>
           )}
 
           {active === 'Notifications' && <NotificationsWorkspace />}
