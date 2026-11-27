@@ -4923,7 +4923,7 @@ function App({ accountEmail, onSignOut }) {
                 })}
               </div>
 
-              <div className="eh-section-heading"><h2 className="text-xl font-bold text-white">Shared engineering tools</h2><p className="mt-1 text-sm text-slate-500">Tools designed to support different disciplines.</p></div>
+              <div className="eh-section-heading"><h2 className="text-xl font-bold text-white">Shared engineering tools</h2></div>
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {modules.map(module => {
                   const Icon = module.icon
@@ -4934,7 +4934,7 @@ function App({ accountEmail, onSignOut }) {
                     onContextMenu={event => event.preventDefault()}
                     aria-label={`Open ${module.name}`}
                     style={{ touchAction: 'manipulation', WebkitUserSelect: 'none', userSelect: 'none' }}
-                    className="eh-dashboard-card group min-h-40 rounded-2xl border border-white/10 bg-[#101827] p-5 text-left transition hover:border-cyan-400/40 hover:bg-[#132033]"
+                    className="eh-dashboard-card group min-h-36 rounded-2xl border border-white/10 bg-[#101827] p-4 text-left transition hover:border-cyan-400/40 hover:bg-[#132033]"
                   ><Icon size={25} className="mb-5 text-cyan-300" /><h3 className="font-bold text-white">{module.name}</h3><p className="mt-2 text-sm text-slate-500">{module.desc}</p></button>
                 })}
               </div>
