@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, PencilLine, Calculator, CheckCircle2, RotateCcw, Sigma } from 'lucide-react'
-import EngineeringMath from './EngineeringMath'
-
 function FormulaText({ value, className = '' }) {
-  return <EngineeringMath value={value} className={className} />
+  return <span className={`block w-full max-w-full whitespace-pre-wrap break-words [overflow-wrap:anywhere] ${className}`}>{value}</span>
 }
 
 const lessons = [
@@ -258,10 +256,11 @@ export default function MathLab({ supabase, userId }) {
   }
   const categories = useMemo(() => ['All', ...new Set(lessons.map(item => item.category))], [])
   const [category, setCategory] = useState('All')
+  const [topicSearch, setTopicSearch] = useState('')
   const [selected, setSelected] = useState(0)
   const [answer, setAnswer] = useState('')
   const [checked, setChecked] = useState(false)
-  const visible = lessons.map((lesson, index) => ({ ...lesson, index })).filter(lesson => category === 'All' || lesson.category === category)
+  const visible = lessons.map((lesson, index) => ({ ...lesson, index })).filter(lesson => (category === 'All' || lesson.category === category) && `${lesson.title} ${lesson.category}`.toLowerCase().includes(topicSearch.trim().toLowerCase()))
   const current = lessons[selected] || lessons[0]
   const [questionIndex, setQuestionIndex] = useState(0)
   const question = practice[questionIndex]
@@ -280,13 +279,26 @@ export default function MathLab({ supabase, userId }) {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#101827] px-4 py-3 text-xs"><div className="flex items-center gap-2"><span className="text-slate-300">{syncState === 'saved' ? 'Learning progress synced to your account' : syncState === 'saving' ? 'Saving progress…' : syncState === 'loading' ? 'Restoring saved progress…' : syncState === 'unavailable' ? 'Sign in to sync progress across devices' : 'Progress sync needs attention'}</span></div>{lastSaved && <span className="text-slate-500">Last saved: {lastSaved}</span>}{syncError && <span role="alert" className="w-full text-red-300">{syncError}</span>}</div><div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
-        <aside className="rounded-2xl border border-white/10 bg-[#101827] p-4">
-          <h2 className="mb-3 flex items-center gap-2 font-semibold text-white"><BookOpen size={17} className="text-cyan-300"/> Topics</h2>
-          <div className="mb-3 flex flex-wrap gap-2">
-            {categories.map(item => <button key={item} onClick={() => { setCategory(item); const next = lessons.findIndex(lesson => item === 'All' || lesson.category === item); if (next >= 0) { setSelected(next); persistProgress({ category: item, selected: next }) } else { persistProgress({ category: item }) } }} className={`rounded-full border px-3 py-1.5 text-xs ${category === item ? 'border-cyan-300/40 bg-cyan-300/10 text-cyan-200' : 'border-white/10 text-slate-400 hover:text-white'}`}>{item}</button>)}
+        <aside className="eh-mathlab-topics rounded-2xl border border-white/10 bg-[#101827] p-4">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h2 className="flex items-center gap-2 font-semibold text-white"><BookOpen size={17} className="text-cyan-300"/> Browse topics</h2>
+            <span className="text-xs text-slate-500">{visible.length} shown</span>
           </div>
-          <div className="space-y-1">
-            {visible.map(lesson => <button key={lesson.title} onClick={() => { setSelected(lesson.index); persistProgress({ selected: lesson.index }) }} className={`w-full rounded-lg px-3 py-2.5 text-left text-sm ${selected === lesson.index ? 'bg-cyan-400/10 text-cyan-200' : 'text-slate-400 hover:bg-white/5 hover:text-white'}`}>{lesson.title}</button>)}
+          <label className="mb-3 block text-xs text-slate-400">Subject area
+            <select value={category} onChange={event => { const nextCategory = event.target.value; setCategory(nextCategory); const next = lessons.findIndex(lesson => nextCategory === 'All' || lesson.category === nextCategory); if (next >= 0) { setSelected(next); persistProgress({ category: nextCategory, selected: next }) } else { persistProgress({ category: nextCategory }) } }} className="field-input mt-1 w-full">
+              {categories.map(item => <option key={item} value={item}>{item === 'All' ? 'All subject areas' : item}</option>)}
+            </select>
+          </label>
+          <label className="mb-3 block text-xs text-slate-400">Find a topic
+            <input type="search" value={topicSearch} onChange={event => setTopicSearch(event.target.value)} placeholder="Search lessons..." className="field-input mt-1 w-full"/>
+          </label>
+          <div className="eh-mathlab-topic-list space-y-1">
+            {visible.map((lesson, index) => <button key={lesson.title} onClick={() => { setSelected(lesson.index); persistProgress({ selected: lesson.index }) }} className={`flex w-full min-w-0 items-start gap-3 rounded-lg border px-3 py-3 text-left transition-colors ${selected === lesson.index ? 'border-cyan-300/30 bg-cyan-400/10 text-cyan-100' : 'border-transparent text-slate-400 hover:border-white/10 hover:bg-white/5 hover:text-white'}`}>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-white/5 text-xs tabular-nums">{lesson.index + 1}</span>
+              <span className="min-w-0 flex-1"><span className="block break-words text-sm font-medium leading-5">{lesson.title}</span><span className="mt-1 block text-[11px] text-slate-500">{lesson.category}</span></span>
+              {selected === lesson.index && <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-cyan-300"/>}
+            </button>)}
+            {visible.length === 0 && <p className="rounded-lg bg-white/5 px-3 py-4 text-sm text-slate-400">No topics match that search.</p>}
           </div>
         </aside>
 
