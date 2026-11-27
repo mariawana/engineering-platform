@@ -269,7 +269,7 @@ export default function MathLab({ supabase, userId }) {
   const correct = normalized(answer) === normalized(question.answer)
 
   return (
-    <section className="space-y-6">
+    <section className="eh-mathlab space-y-6">
       <div className="rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-400/10 to-[#101827] p-5 sm:p-7">
         <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300"><PencilLine size={15}/> Traditional learning workspace</p>
         <h1 className="text-2xl font-bold text-white sm:text-3xl">Math Lab</h1>
