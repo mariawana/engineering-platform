@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Activity, Calculator, FlaskConical, Gauge, Layers, Ruler, Zap, Cog, Leaf, Plane, HeartPulse, Mountain, Ship, Pickaxe, Atom } from 'lucide-react'
+import { Activity, Calculator, FlaskConical, Gauge, Layers, Ruler, Zap, Cog, Leaf, Plane, HeartPulse, Mountain, Ship, Pickaxe, Atom, Search, RotateCcw } from 'lucide-react'
 
 const toolCatalog = {
   'Civil Engineering': {
@@ -187,6 +187,7 @@ const toolCatalog = {
 export default function DisciplineToolsWorkspace({ discipline }) {
   const config = toolCatalog[discipline]
   const [values, setValues] = useState({})
+  const [search, setSearch] = useState('')
   const results = useMemo(() => {
     if (!config) return {}
     return Object.fromEntries(config.tools.map(tool => {
@@ -201,29 +202,43 @@ export default function DisciplineToolsWorkspace({ discipline }) {
 
   if (!config) return <p className="text-sm text-slate-400">No tool workspace is configured for this discipline yet.</p>
   const Icon = config.icon
+  const visibleTools = config.tools.filter(tool => (tool.name+' '+tool.formula+' '+tool.explain).toLowerCase().includes(search.toLowerCase().trim()))
+  function resetTool(tool) {
+    setValues(previous => {
+      const next = {...previous}
+      tool.fields.forEach(([key]) => delete next[discipline+'|'+tool.name+'|'+key])
+      return next
+    })
+  }
   return (
     <section className="eh-discipline-workspace">
-      <div className="eh-discipline-header mb-6 flex items-start gap-3">
+      <div className="eh-discipline-header mb-3 flex items-start gap-3">
         <div className="rounded-xl bg-cyan-400/10 p-3 text-cyan-300"><Icon size={25} /></div>
         <div><p className="text-xs uppercase tracking-[0.18em] text-cyan-300">Discipline tools</p><h1 className="text-2xl font-bold text-white">{discipline} Tools</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">{config.description}</p></div>
       </div>
-      <div className="eh-discipline-note mb-5 rounded-xl border border-white/10 bg-[#101827] p-4 text-xs leading-5 text-slate-400">Enter values using the units shown. Results update automatically. These are educational calculators, not certified design, operating or safety determinations.</div>
-      <div className="eh-discipline-grid grid gap-4 xl:grid-cols-2">
-        {config.tools.map(tool => (
-          <article key={tool.name} className="eh-discipline-card rounded-2xl border border-white/10 bg-[#101827] p-5">
-            <div className="mb-4 flex items-center gap-2"><Calculator size={18} className="text-cyan-300" /><h2 className="font-semibold text-white">{tool.name}</h2></div>
-            <p className="eh-discipline-formula mb-4 rounded-lg bg-black/20 p-3 font-mono text-sm text-cyan-200">{tool.formula}</p>
-            <div className="grid gap-3 sm:grid-cols-2">
+      <div className="eh-discipline-note mb-3 rounded-xl border border-white/10 bg-[#101827] p-3 text-xs leading-5 text-slate-400">Enter values using the units shown. Results update automatically. These are educational calculators, not certified design, operating or safety determinations.</div>
+      <label className="eh-discipline-search mb-3 flex items-center gap-2 rounded-xl border border-white/10 bg-[#101827] px-3 py-2.5 text-slate-400">
+        <Search size={17} className="shrink-0 text-cyan-300" />
+        <input value={search} onChange={event => setSearch(event.target.value)} placeholder="Search this discipline's calculators..." className="w-full min-w-0 bg-transparent text-sm text-white outline-none placeholder:text-slate-500" />
+        {search && <button type="button" onClick={() => setSearch('')} className="text-xs text-cyan-300">Clear</button>}
+      </label>
+      <div className="eh-discipline-grid grid gap-3 xl:grid-cols-2">
+        {visibleTools.map(tool => (
+          <article key={tool.name} className="eh-discipline-card rounded-2xl border border-white/10 bg-[#101827] p-4">
+            <div className="mb-3 flex items-start justify-between gap-2"><div className="flex min-w-0 items-center gap-2"><Calculator size={18} className="shrink-0 text-cyan-300" /><h2 className="font-semibold text-white">{tool.name}</h2></div><button type="button" onClick={() => resetTool(tool)} className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 px-2 py-1.5 text-xs text-slate-400 hover:border-cyan-400/40 hover:text-cyan-300"><RotateCcw size={13} /> Reset</button></div>
+            <p className="eh-discipline-formula mb-3 overflow-x-auto rounded-lg bg-black/20 p-2.5 font-mono text-sm text-cyan-200">{tool.formula}</p>
+            <div className="grid min-w-0 gap-2.5 sm:grid-cols-2">
               {tool.fields.map(([key,label,initial]) => {
                 const id = discipline+'|'+tool.name+'|'+key
                 return <label key={key} className="text-xs text-slate-400">{label}<input type="number" step="any" value={values[id] ?? String(initial)} onChange={event => setValues(previous => ({...previous,[id]:event.target.value}))} className="field-input mt-1 w-full" /></label>
               })}
             </div>
-            <div className="eh-discipline-result mt-4 rounded-xl border border-cyan-400/15 bg-cyan-400/5 p-4"><p className="text-xs text-cyan-300">Calculated result</p><p className="mt-1 break-words text-2xl font-bold text-white">{Number.isFinite(results[tool.name]) ? results[tool.name].toLocaleString(undefined,{maximumFractionDigits:6})+' '+tool.unit : 'Check your inputs'}</p><p className="mt-2 text-xs leading-5 text-slate-400">{tool.explain}</p></div>
+            <div className="eh-discipline-result mt-3 rounded-xl border border-cyan-400/15 bg-cyan-400/5 p-3"><p className="text-xs text-cyan-300">Calculated result</p><p className="mt-1 break-words text-2xl font-bold text-white">{Number.isFinite(results[tool.name]) ? results[tool.name].toLocaleString(undefined,{maximumFractionDigits:6})+' '+tool.unit : 'Check your inputs'}</p><p className="mt-2 text-xs leading-5 text-slate-400">{tool.explain}</p></div>
           </article>
         ))}
+        {visibleTools.length === 0 && <p className="rounded-xl border border-white/10 p-5 text-sm text-slate-400">No calculators match “{search}”. Try another keyword.</p>}
       </div>
-      <p className="mt-5 text-xs leading-5 text-amber-200/80">Verify assumptions, dimensional consistency, applicable codes and professional requirements before using any result in real engineering work.</p>
+      <p className="mt-3 text-xs leading-5 text-amber-200/80">Verify assumptions, dimensional consistency, applicable codes and professional requirements before using any result in real engineering work.</p>
     </section>
   )
 }
