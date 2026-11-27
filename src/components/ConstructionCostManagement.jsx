@@ -21,6 +21,7 @@ export default function ConstructionCostManagement({ projectRecords = {}, update
   const [quoteDraft, setQuoteDraft] = useState({ item:'', specification:'', supplier:'', unit:'', unitRate:'', quotedDate:new Date().toISOString().slice(0,10), validityDate:'' })
   const [escalationDraft, setEscalationDraft] = useState({ item:'', baseRate:'', currentRate:'', baseDate:'', currentDate:new Date().toISOString().slice(0,10), basis:'Supplier quotation' })
   const [cashFlowDraft, setCashFlowDraft] = useState({ period:'', plannedAmount:'', note:'' })
+  const [takeoffDraft, setTakeoffDraft] = useState({ description:'', method:'Volume', length:'', width:'', height:'', count:'1', unit:'m³' })
   const [bomDraft, setBomDraft] = useState({ material:'', specification:'', activityId:'', unit:'', quantity:'', wastePct:'5', unitRate:'', supplier:'', source:'Manual takeoff' })
   const [activeTab, setActiveTab] = useState('Project basis')
   const [error, setError] = useState('')
@@ -37,6 +38,7 @@ export default function ConstructionCostManagement({ projectRecords = {}, update
   const escalations = saved.escalations || []
   const cashFlow = saved.cashFlow || []
   const bomItems = saved.bomItems || []
+  const takeoffs = saved.takeoffs || []
   const financial = saved.financial || financialDraft
   const profile = saved.profile || profileDraft
   const patch = updater => updateProjectRecords(current => {
@@ -147,6 +149,26 @@ export default function ConstructionCostManagement({ projectRecords = {}, update
     patch(c=>({...c,escalations:[{...escalationDraft,id:'escalation-'+Date.now(),baseRate,currentRate,change:currentRate-baseRate,percentage:(currentRate-baseRate)/baseRate*100},...(c.escalations||[])]}))
     setEscalationDraft({item:'',baseRate:'',currentRate:'',baseDate:'',currentDate:new Date().toISOString().slice(0,10),basis:'Supplier quotation'});setError('')
   }
+  const takeoffQuantity = useMemo(() => {
+    const n=k=>Number(takeoffDraft[k]||0), count=n('count')||1
+    if(takeoffDraft.method==='Length') return n('length')*count
+    if(takeoffDraft.method==='Area') return n('length')*n('width')*count
+    if(takeoffDraft.method==='Volume') return n('length')*n('width')*n('height')*count
+    return count
+  },[takeoffDraft])
+  function saveTakeoff() {
+    if(!takeoffDraft.description.trim()||!Number.isFinite(takeoffQuantity)||takeoffQuantity<=0||!takeoffDraft.unit.trim()){setError('Enter a description, positive dimensions/count and unit.');return}
+    const item={...takeoffDraft,id:'takeoff-'+Date.now(),quantity:takeoffQuantity,createdAt:new Date().toISOString()}
+    patch(current=>({...current,takeoffs:[item,...(current.takeoffs||[])]}))
+    setActivityDraft(v=>({...v,description:takeoffDraft.description,quantity:String(takeoffQuantity),unit:takeoffDraft.unit}))
+    setError('')
+  }
+  function useTakeoffInBom() {
+    if(!takeoffDraft.description.trim()||!Number.isFinite(takeoffQuantity)||takeoffQuantity<=0){setError('Complete the takeoff dimensions first.');return}
+    setBomDraft(v=>({...v,material:takeoffDraft.description,quantity:String(takeoffQuantity),unit:takeoffDraft.unit,source:'Drawing measurement'}))
+    setActiveTab('Bill of Materials (BOM)')
+    setError('')
+  }
   function addBomItem() {
     const q=Number(bomDraft.quantity),w=Number(bomDraft.wastePct),rate=Number(bomDraft.unitRate)
     if(!bomDraft.material.trim()||!bomDraft.unit.trim()||!Number.isFinite(q)||q<=0||!Number.isFinite(w)||w<0||w>100||!Number.isFinite(rate)||rate<0){setError('Enter a material, unit, positive base quantity, waste allowance from 0–100%, and valid unit rate.');return}
@@ -213,7 +235,21 @@ export default function ConstructionCostManagement({ projectRecords = {}, update
       <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#101827]"><table className="w-full min-w-[1000px] text-left text-xs"><thead className="bg-white/5 text-slate-400"><tr>{['Material','Specification','BOQ activity','Base qty','Waste %','Required qty','Unit','Rate','Amount','Supplier',''].map(x=><th key={x} className="px-3 py-3">{x}</th>)}</tr></thead><tbody>{bomItems.map(x=><tr key={x.id} className="border-t border-white/5 text-slate-300"><td className="px-3 py-3 font-semibold text-white">{x.material}</td><td className="px-3 py-3">{x.specification||'—'}</td><td className="px-3 py-3">{x.activityDescription||'—'}</td><td className="px-3 py-3">{Number(x.quantity).toLocaleString()}</td><td className="px-3 py-3">{x.wastePct}%</td><td className="px-3 py-3 font-semibold">{Number(x.requiredQuantity).toLocaleString(undefined,{maximumFractionDigits:4})}</td><td className="px-3 py-3">{x.unit}</td><td className="px-3 py-3">{money(x.unitRate)}</td><td className="px-3 py-3 font-semibold text-emerald-200">{money(x.requiredQuantity*x.unitRate)}</td><td className="px-3 py-3">{x.supplier||'—'}</td><td className="px-3 py-3"><button onClick={()=>removeBomItem(x.id)} className="text-red-300" aria-label="Remove BOM item"><Trash2 size={14}/></button></td></tr>)}</tbody></table>{!bomItems.length&&<p className="p-6 text-center text-sm text-slate-500">No BOM items yet.</p>}</div>
       <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/5 p-4"><p className="text-xs text-emerald-200">BOM material subtotal (reference only)</p><p className="mt-1 text-xl font-semibold text-white">{money(bomItems.reduce((sum,x)=>sum+Number(x.requiredQuantity||0)*Number(x.unitRate||0),0))}</p><p className="mt-2 text-xs leading-5 text-slate-400">Keep this separate from BOQ totals unless you remove the same material component from the BOQ unit rates. This prevents double counting.</p></div>
     </div>}
-    {activeTab==='Quantity take-off & BOQ'&&<div className="space-y-3"><div className="rounded-xl border border-white/10 bg-[#101827] p-4"><h3 className="font-semibold text-white">Measured construction activities</h3><p className="mt-1 text-xs leading-5 text-slate-400">Enter quantities derived from drawings and measurement worksheets. Each activity's unit rates are separated into material, labor, equipment and other direct components.</p><div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {activeTab==='Quantity take-off & BOQ'&&<div className="space-y-3">    <div className="rounded-xl border border-sky-400/20 bg-sky-400/5 p-4">
+      <h3 className="font-semibold text-white">Dimension-based quantity takeoff worksheet</h3>
+      <p className="mt-1 text-xs leading-5 text-slate-400">Calculate basic length, area, volume or count quantities. Use consistent units and the matching BOQ unit. This does not automatically measure drawings or handle complex shapes, deductions, laps or slopes.</p>
+      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <label className="text-xs text-slate-400">Takeoff item<input className="field-input mt-1 w-full" value={takeoffDraft.description} onChange={e=>setTakeoffDraft(v=>({...v,description:e.target.value}))}/></label>
+      <label className="text-xs text-slate-400">Method<select className="field-input mt-1 w-full" value={takeoffDraft.method} onChange={e=>setTakeoffDraft(v=>({...v,method:e.target.value}))}><option>Volume</option><option>Area</option><option>Length</option><option>Count</option></select></label>
+      <label className="text-xs text-slate-400">Unit<input className="field-input mt-1 w-full" value={takeoffDraft.unit} onChange={e=>setTakeoffDraft(v=>({...v,unit:e.target.value}))}/></label>
+      {takeoffDraft.method!=='Count'&&<label className="text-xs text-slate-400">Length<input type="number" min="0" step="any" className="field-input mt-1 w-full" value={takeoffDraft.length} onChange={e=>setTakeoffDraft(v=>({...v,length:e.target.value}))}/></label>}
+      {['Area','Volume'].includes(takeoffDraft.method)&&<label className="text-xs text-slate-400">Width<input type="number" min="0" step="any" className="field-input mt-1 w-full" value={takeoffDraft.width} onChange={e=>setTakeoffDraft(v=>({...v,width:e.target.value}))}/></label>}
+      {takeoffDraft.method==='Volume'&&<label className="text-xs text-slate-400">Height / thickness<input type="number" min="0" step="any" className="field-input mt-1 w-full" value={takeoffDraft.height} onChange={e=>setTakeoffDraft(v=>({...v,height:e.target.value}))}/></label>}
+      <label className="text-xs text-slate-400">Number of identical items<input type="number" min="1" step="1" className="field-input mt-1 w-full" value={takeoffDraft.count} onChange={e=>setTakeoffDraft(v=>({...v,count:e.target.value}))}/></label></div>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-black/20 p-3"><div><p className="text-xs text-slate-400">Calculated quantity</p><p className="text-xl font-semibold text-white">{Number.isFinite(takeoffQuantity)?takeoffQuantity.toLocaleString(undefined,{maximumFractionDigits:4}):'—'} {takeoffDraft.unit}</p></div><div className="flex flex-wrap gap-2"><button onClick={saveTakeoff} className="rounded-lg bg-sky-300 px-3 py-2 text-xs font-semibold text-slate-950">Save & fill BOQ quantity</button><button onClick={useTakeoffInBom} className="rounded-lg border border-white/20 px-3 py-2 text-xs text-white">Use in BOM</button></div></div>
+      {takeoffs.length>0&&<div className="mt-3 overflow-x-auto"><table className="w-full min-w-[600px] text-left text-xs"><thead className="text-slate-400"><tr>{['Item','Method','Quantity','Unit',''].map(x=><th key={x} className="px-2 py-2">{x}</th>)}</tr></thead><tbody>{takeoffs.map(t=><tr key={t.id} className="border-t border-white/10 text-slate-300"><td className="px-2 py-2">{t.description}</td><td className="px-2 py-2">{t.method}</td><td className="px-2 py-2">{Number(t.quantity).toLocaleString(undefined,{maximumFractionDigits:4})}</td><td className="px-2 py-2">{t.unit}</td><td className="px-2 py-2"><button onClick={()=>patch(v=>({...v,takeoffs:(v.takeoffs||[]).filter(x=>x.id!==t.id)}))} className="text-red-300"><Trash2 size={14}/></button></td></tr>)}</tbody></table></div>}
+    </div>
+<div className="rounded-xl border border-white/10 bg-[#101827] p-4"><h3 className="font-semibold text-white">Measured construction activities</h3><p className="mt-1 text-xs leading-5 text-slate-400">Enter quantities derived from drawings and measurement worksheets. Each activity's unit rates are separated into material, labor, equipment and other direct components.</p><div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <label className="text-xs text-slate-400">Work division<select className="field-input mt-1 w-full" value={activityDraft.division} onChange={e=>setActivityDraft(v=>({...v,division:e.target.value}))}>{divisions.map(v=><option key={v}>{v}</option>)}</select></label>
       <label className="text-xs text-slate-400">Activity / work description<input className="field-input mt-1 w-full" value={activityDraft.description} onChange={e=>setActivityDraft(v=>({...v,description:e.target.value}))} placeholder="e.g. Reinforced concrete footing"/></label>
       <label className="text-xs text-slate-400">Unit<input className="field-input mt-1 w-full" value={activityDraft.unit} onChange={e=>setActivityDraft(v=>({...v,unit:e.target.value}))}/></label>
