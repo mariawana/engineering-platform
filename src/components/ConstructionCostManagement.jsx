@@ -576,13 +576,15 @@ export default function ConstructionCostManagement({ projectRecords = {}, update
         <div className="mt-3 space-y-3">{billings.map(b=>{
           const payments=b.payments||[];
           const paid=payments.reduce((n,p)=>n+Number(p.amount||0),0);
-          const outstanding=Math.max(0,Number(b.amount)-paid);
-          const percent=Number(b.amount)>0?Math.min(100,paid/Number(b.amount)*100):0;
+          const settlement=getBillingSettlement(b);
+          const payable=settlement.net+settlement.released;
+          const outstanding=Math.max(0,payable-paid);
+          const percent=payable>0?Math.min(100,paid/payable*100):0;
           const overdue=Boolean(b.dueDate&&b.dueDate<new Date().toISOString().slice(0,10)&&outstanding>0);
           const status=outstanding<=0.005?'Fully paid':paid>0?'Partially paid':overdue?'Overdue':'Unpaid';
           return <div key={b.id} className="rounded-lg border border-white/10 p-3">
             <div className="flex min-w-0 flex-wrap items-start justify-between gap-2"><div className="min-w-0 flex-1"><p className="break-words text-sm font-semibold text-white">{b.description}</p><p className="mt-1 text-xs text-slate-400">Due: {b.dueDate||'Not specified'}</p></div><span className={`rounded-md px-2 py-1 text-[10px] ${overdue?'bg-amber-300/10 text-amber-200':status==='Fully paid'?'bg-emerald-300/10 text-emerald-200':'bg-white/5 text-slate-300'}`}>{status}</span></div>
-            <div className="mt-3 grid grid-cols-3 gap-2 text-xs"><div><p className="text-slate-500">Billed</p><b className="text-white">{money(b.amount)}</b></div><div><p className="text-slate-500">Paid</p><b className="text-emerald-200">{money(paid)}</b></div><div><p className="text-slate-500">Outstanding</p><b className="text-white">{money(outstanding)}</b></div></div>
+            <div className="mt-3 grid grid-cols-3 gap-2 text-xs"><div><p className="text-slate-500">Gross billed</p><b className="text-white">{money(b.amount)}</b></div><div><p className="text-slate-500">Paid</p><b className="text-emerald-200">{money(paid)}</b></div><div><p className="text-slate-500">Net + released retention due</p><b className="text-white">{money(outstanding)}</b></div></div>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-emerald-300" style={{width:percent+'%'}}/></div>
             {payments.map(p=><div key={p.id} className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded bg-white/5 p-2 text-xs"><span className="min-w-0 flex-1 break-words text-slate-300">{p.type||'Progress billing'} · {p.paymentDate||'Date not stated'} · {p.method||'Method not stated'}{p.reference?' · Ref: '+p.reference:''}</span><b className="text-emerald-200">{money(p.amount)}</b><button aria-label="Remove payment record" onClick={()=>removeBillingPayment(b.id,p.id)} className="rounded p-1 text-red-300 hover:bg-red-300/10"><Trash2 size={13}/></button></div>)}
             <div className="mt-2 flex justify-end"><button onClick={()=>patch(c=>({...c,billings:(c.billings||[]).filter(x=>x.id!==b.id)}))} className="rounded px-2 py-1 text-xs text-red-300 hover:bg-red-300/10">Delete milestone</button></div>
