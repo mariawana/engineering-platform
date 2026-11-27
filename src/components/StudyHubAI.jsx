@@ -828,7 +828,7 @@ export default function StudyHubAI({
   }
 
   return (
-    <section className="min-w-0 space-y-5 text-slate-200">
+    <section className="eh-studyhub min-w-0 space-y-5 text-slate-200">
       <style>{`
         @media print {
           @page { size: A4; margin: 18mm; }
@@ -859,7 +859,7 @@ export default function StudyHubAI({
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 print:hidden">
+      <div className="eh-studyhub-stats grid grid-cols-2 gap-3 sm:grid-cols-4 print:hidden">
         {[
           { label: 'Study sets', value: sets.length, icon: BookMarked },
           { label: 'Completed', value: completedIds.size, icon: CheckCircle2 },
@@ -879,7 +879,7 @@ export default function StudyHubAI({
         })}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+      <div className="eh-studyhub-toolbar flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div className="flex min-w-0 gap-2 overflow-x-auto pb-1">
         {[
           { label: 'Create study set', icon: Plus },
