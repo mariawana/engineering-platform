@@ -7,7 +7,7 @@ const GREEK = {
 const slash = String.fromCharCode(92)
 
 function symbols(source) {
-  return source.replace(new RegExp(slash + '(?:alpha|beta|gamma|delta|epsilon|theta|lambda|mu|pi|rho|sigma|tau|phi|omega|Delta|Sigma|Omega|Phi)\\b', 'g'), (_, name) => GREEK[name])
+  return source.replace(new RegExp(slash + slash + '(alpha|beta|gamma|delta|epsilon|theta|lambda|mu|pi|rho|sigma|tau|phi|omega|Delta|Sigma|Omega|Phi)\\b', 'g'), (_, name) => GREEK[name])
 }
 
 function atom(source, key) {
