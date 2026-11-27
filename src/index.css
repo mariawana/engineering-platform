@@ -353,3 +353,35 @@ button {
   .eh-studyhub-toolbar > button { align-self:flex-start; }
   .eh-studyhub article, .eh-mathlab article { padding:1rem; }
 }
+
+
+/* Civil design and construction estimating workspaces */
+.eh-civil-workspace,.eh-cost-workspace { min-width:0; display:flex; flex-direction:column; gap:1.15rem; }
+.eh-civil-workspace > header,.eh-cost-workspace > div:first-child {
+  border-radius:1.25rem; box-shadow:0 12px 30px rgba(0,0,0,.12);
+}
+.eh-civil-tabs,.eh-cost-tabs {
+  display:flex; gap:.5rem; overflow-x:auto; padding:.35rem .1rem .65rem;
+  scrollbar-width:thin; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;
+}
+.eh-civil-tabs button,.eh-cost-tabs button { flex:0 0 auto; min-height:2.65rem; white-space:nowrap; }
+.eh-civil-workspace article,.eh-civil-workspace section,
+.eh-cost-workspace article,.eh-cost-workspace section { min-width:0; }
+.eh-civil-workspace .field-input,.eh-cost-workspace .field-input {
+  min-width:0; max-width:100%; min-height:2.7rem; border-radius:.7rem;
+}
+.eh-civil-workspace table,.eh-cost-workspace table { min-width:680px; }
+.eh-civil-workspace .overflow-x-auto,.eh-cost-workspace .overflow-x-auto {
+  max-width:100%; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch;
+}
+.eh-civil-workspace article,.eh-cost-workspace article {
+  border-radius:1rem;
+}
+.eh-civil-workspace .eh-civil-formula { overflow-wrap:anywhere; }
+@media(max-width:639px) {
+  .eh-civil-workspace,.eh-cost-workspace { gap:.9rem; }
+  .eh-civil-workspace > header,.eh-cost-workspace > div:first-child { padding:1rem; }
+  .eh-civil-workspace .grid,.eh-cost-workspace .grid { min-width:0; }
+  .eh-civil-workspace [class*="rounded-2xl"][class*="border"],
+  .eh-cost-workspace [class*="rounded-xl"][class*="border"] { border-radius:.9rem; }
+}
