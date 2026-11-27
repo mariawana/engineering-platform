@@ -8,7 +8,7 @@ import CELEPracticeBank from './components/CELEPracticeBank'
 import CELESourceLibrary from './components/CELESourceLibrary'
 import EngineeringFieldPracticeBank from './components/EngineeringFieldPracticeBank'
 import MathLab from './components/MathLab'
-import ComputationCenter from './components/ComputationCenter'
+import ComputationCenterBoundary from './components/ComputationCenterBoundary'
 import CivilEngineeringWorkspace from './components/CivilEngineeringWorkspace'
 import NumericalMethodsSuite from './components/NumericalMethodsSuite'
 import { engineeringCurricula, getEngineeringSubjects } from './data/engineeringCurricula'
@@ -4995,7 +4995,7 @@ function App({ accountEmail, onSignOut }) {
 
           {active === 'Field Workspace' && <FieldWorkspace field={currentField} onBack={() => navigate('Engineering Fields')} onOpenModule={navigate} />}
           {active === 'Calculators' && <CalculatorWorkspace />}
-          {active === 'Computation Center' && <ComputationCenter />}
+          {active === 'Computation Center' && <ComputationCenterBoundary />}
           {active === 'Civil Engineering Workspace' && <CivilEngineeringWorkspace supabase={supabase} userId={userId} />}
           {active === 'Engineering Problem Solver' && <EngineeringProblemSolver />}
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
