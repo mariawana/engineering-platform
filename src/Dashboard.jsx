@@ -4909,17 +4909,17 @@ function App({ accountEmail, onSignOut }) {
                 <div className="relative z-10 max-w-2xl">
                   <p className="mb-3 text-xs font-medium tracking-wide text-cyan-300">One platform. Every engineering field.</p>
                   <h1 className="mb-3 text-2xl font-semibold text-white sm:text-3xl">Think bigger.<br />Engineer anything.</h1>
-                  <p className="text-sm leading-6 text-slate-300">A shared digital workspace for engineering calculations, learning, technical analysis and project management.</p>
+                  <p className="text-sm leading-6 text-slate-300">Calculations, learning, analysis, and project tools for every engineering discipline.</p>
                   <button onClick={() => navigate('Engineering Fields')} className="mt-6 flex items-center gap-2 rounded-lg border border-cyan-400/30 px-4 py-2.5 text-sm font-medium text-cyan-300 hover:bg-cyan-400/10">Explore engineering fields <ArrowUpRight size={17} /></button>
                 </div>
               </div>
 
 
-              <div className="eh-section-heading"><h2 className="text-xl font-bold text-white">Engineering fields</h2><p className="mt-1 text-sm text-slate-500">Choose your area of engineering.</p></div>
+              <div className="eh-section-heading"><h2 className="text-xl font-bold text-white">Engineering fields</h2></div>
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {fields.map(field => {
                   const Icon = field.icon
-                  return <button type="button" key={field.name} onClick={() => openField(field.name)} className="eh-dashboard-card group min-h-40 rounded-2xl border border-white/10 bg-[#101827] p-5 text-left transition-colors hover:border-cyan-400/30 hover:bg-[#132033]"><Icon size={27} className="mb-5 text-cyan-300" /><h3 className="font-bold text-white">{field.name}</h3><p className="mt-2 text-sm text-slate-500">{field.desc}</p><p className="mt-5 flex items-center gap-2 text-xs text-cyan-300">Open workspace <ArrowUpRight size={14} /></p></button>
+                  return <button type="button" key={field.name} onClick={() => openField(field.name)} className="eh-dashboard-card group min-h-36 rounded-2xl border border-white/10 bg-[#101827] p-4 text-left transition-colors hover:border-cyan-400/30 hover:bg-[#132033]"><Icon size={25} className="mb-4 text-cyan-300" /><h3 className="font-bold text-white">{field.name}</h3><p className="mt-1.5 text-sm text-slate-500">{field.desc}</p><p className="mt-3 flex items-center gap-2 text-xs text-cyan-300">Open workspace <ArrowUpRight size={14} /></p></button>
                 })}
               </div>
 
