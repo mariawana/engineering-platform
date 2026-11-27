@@ -25,6 +25,10 @@ const section = (heading, body, detail, workedExamples, applications, practiceEx
     { src: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1200&q=85', alt: 'Engineering laboratory equipment', caption: 'Laboratory equipment and material evaluation' },
     { src: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1200&q=85', alt: 'Technical testing and engineering work', caption: 'Testing, measurement, and technical inspection' },
     { src: 'https://images.unsplash.com/photo-1581093458791-9d42e3c3d5b9?w=1200&q=85', alt: 'Industrial engineering equipment', caption: 'Equipment used in technical work' }
+  ] : heading.toLowerCase().includes('plant, equipment') ? [
+    { src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=85', alt: 'Earthmoving equipment operating at a construction site', caption: 'Earthmoving and site preparation equipment' },
+    { src: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1200&q=85', alt: 'Engineering equipment and technical operations', caption: 'Equipment inspection and operational checks' },
+    { src: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=1200&q=85', alt: 'Concrete and steel building construction', caption: 'Concrete and structural construction operations' }
   ] : []
 });
 const chapter = (title, part, sections) => ({ title, part, sections });
@@ -447,6 +451,112 @@ const books = {
               ["Distinguish QA from QC in your own words.", "List seven documents that should be considered for handover of a completed pumping station.", "Why must nonconforming work be controlled before it is covered or concealed?"],
               ["QA establishes preventive processes; QC checks the delivered work against requirements.", "Examples: as-built drawings, test and commissioning records, O&M manuals, warranties, asset register, permits/approvals, training records, material certificates, and punch-list closure.", "Once concealed, inspection and repair become more difficult and evidence of the original condition may be lost."],
               ["ISO 9001:2015, Quality management systems — Requirements.", "PMI, PMBOK Guide, 7th ed., 2021.", "Project specifications, inspection and test plan, and applicable DPWH/agency requirements."]
+            )
+          ]),
+          chapter("Construction plant, equipment, and site operations", "Part II", [
+            section(
+              "5.1 — Earthmoving, excavation, and hauling equipment",
+              "Earthmoving equipment performs the excavation, loading, transport, spreading, grading, and compaction activities required to prepare a site and construct earth structures. Equipment selection begins with the material and the work condition: soil or rock type, moisture, density, particle size, excavation depth, haul distance, access, ground bearing capacity, working space, production target, and environmental restrictions. A machine that is productive in an open borrow area may be unsuitable beside an occupied building or on a narrow urban site. The estimator and site engineer must therefore match equipment capability to the actual operation rather than selecting by machine size alone. Excavators are commonly used for digging and loading; bulldozers push and spread material over relatively short distances; wheel loaders load stockpiles and trucks; motor graders shape and maintain surfaces; scrapers excavate and haul suitable material over appropriate distances; and rollers compact placed layers. Dump trucks or articulated haulers move material between loading and placement areas. These machines form a production system, so the output of the fleet is limited by its slowest or least coordinated operation.",
+              [
+                "Check the ground conditions, access width, turning radius, overhead restrictions, underground utilities, slope stability, and proximity of workers before mobilizing equipment.",
+                "Select excavator bucket, reach, digging depth, and machine configuration for the excavation geometry and material; verify that the machine can work without undermining adjacent ground.",
+                "Estimate hauling output from payload, travel distance, loading time, dumping time, queue time, road condition, and the actual operating cycle.",
+                "Compact soil in specified lift thicknesses using equipment suited to the material; verify field density and moisture against the project specification rather than assuming that repeated passes guarantee acceptance.",
+                "Provide traffic separation, reversing controls, spotters where required, exclusion zones, equipment inspections, and a safe method for working near edges and slopes."
+              ],
+              [
+                { title: "Estimating a simple hauling cycle", problem: "A truck carries 8 m³ per trip. Loading takes 4 minutes, travel to the disposal point takes 9 minutes, dumping takes 2 minutes, and the return trip takes 7 minutes. Ignore queueing and breaks. Estimate the theoretical trips per hour and hourly volume for one truck.", solution: ["Cycle time = loading + loaded travel + dumping + return travel.", "Cycle time = 4 + 9 + 2 + 7 = 22 minutes per trip.", "Theoretical trips per hour = 60 / 22 = 2.727 trips/hour.", "Theoretical hourly volume = 2.727 × 8 = 21.82 m³/hour.", "This is an idealized estimate. Actual output is lower when delays, variable payload, traffic, road conditions, maneuvering, and operating efficiency are included. Confirm whether the 8 m³ is measured as bank, loose, or another volume state."] },
+                { title: "Choosing compaction equipment", problem: "A project must compact a granular subbase in controlled layers. Explain the factors that should guide roller selection and field verification.", solution: ["Confirm the material gradation, layer thickness, moisture range, required density, and specification test method.", "Select a roller type and operating mode appropriate to granular material, site geometry, and the required compactive effort.", "Establish a trial section where required to verify lift thickness, speed, vibration setting, and number of passes.", "Test field density and moisture at the specified frequency and locations; adjust the method if results do not comply.", "Record equipment, settings, passes, test locations, and corrective actions. Do not substitute a generic pass count for acceptance testing."] }
+              ],
+              [
+                "Earthwork fleet balancing compares excavator or loader output with truck capacity and haul-cycle time to avoid excessive truck queues or idle loading equipment.",
+                "Production estimates should distinguish bank volume, loose truck volume, and compacted fill volume. Conversion factors must come from geotechnical data, trial results, or approved project assumptions.",
+                "Equipment working near excavations requires assessment of surcharge loads, edge setback, ground bearing, and the stability of temporary support.",
+                "Daily plant records should capture machine hours, idle time, fuel, maintenance, breakdowns, production quantities, and the reason for lost time."
+              ],
+              [
+                "A truck carries 10 m³ and completes a 30-minute cycle. Calculate ideal hourly loose volume before efficiency or queue allowances.",
+                "Why must bank, loose, and compacted soil volumes be distinguished?",
+                "Name five site conditions that can make an otherwise productive excavator unsuitable.",
+                "What field evidence should be used to confirm that a compacted layer meets specification?"
+              ],
+              [
+                "60 / 30 = 2 trips/hour; 2 × 10 = 20 m³/hour of the stated truck-volume basis.",
+                "Excavation disturbs soil and changes its volume; compaction changes density and volume again. Conversion factors are material- and moisture-dependent.",
+                "Examples: restricted access, overhead lines, weak ground, nearby utilities, unstable excavation edges, limited swing radius, adjacent structures, or steep slopes.",
+                "Specified field density and moisture tests, recorded at required locations and frequency, plus layer and equipment records."
+              ],
+              ["Peurifoy et al., Construction Planning, Equipment, and Methods, 9th ed., McGraw-Hill, 2018.", "Manufacturer operating manuals and project-specific geotechnical and earthwork specifications."]
+            ),
+            section(
+              "5.2 — Lifting, hoisting, and material-handling equipment",
+              "Lifting equipment moves materials vertically or horizontally and includes mobile cranes, tower cranes, hoists, forklifts, telehandlers, winches, and the rigging accessories used to connect loads. A safe lift is a planned engineered operation. The rated capacity of a crane is not a single unrestricted number: allowable capacity depends on boom length, boom angle, working radius, outrigger configuration, counterweight, reeving, operating quadrant, ground support, wind, and the manufacturer's load chart. The lifted load includes the item and applicable lifting accessories. The center of gravity, attachment points, load stability, travel path, landing area, and communication method must be understood before the lift begins. A lifting plan should identify the equipment, configuration, load data, rigging arrangement, ground conditions, personnel roles, exclusion zone, weather limits, and emergency arrangements. Complex or high-risk lifts require competent engineering review and the approvals specified by the project and applicable rules.",
+              [
+                "Determine the verified load weight, dimensions, center of gravity, lifting points, and any contents that can shift during movement.",
+                "Determine the maximum working radius and crane configuration throughout the lift, not only at the initial pick point.",
+                "Check the correct manufacturer load chart for the exact machine configuration and operating condition; never estimate capacity from crane size or boom appearance.",
+                "Assess ground bearing and outrigger reactions, use suitable mats or engineered support where required, and verify underground services, basements, voids, and nearby excavations.",
+                "Inspect slings, shackles, hooks, safety latches, spreader beams, and lifting points; confirm identification, rated capacity, condition, and compatibility.",
+                "Establish a controlled exclusion zone, one designated signal system, clear communications, and a stop-work response for loss of visibility, unexpected movement, or changing weather."
+              ],
+              [
+                { title: "Basic lifted-load accounting", problem: "A component weighs 2,400 kg. The lifting beam and rigging accessories weigh 180 kg. Determine the total suspended load to be considered before checking the crane load chart.", solution: ["Component mass = 2,400 kg.", "Accessory mass = 180 kg.", "Total suspended mass = 2,400 + 180 = 2,580 kg.", "Convert to force if required: W = m g = 2,580 × 9.81 = 25,309.8 N, approximately 25.31 kN.", "This calculation does not establish that a crane can lift the load. Capacity must be checked against the exact load chart, radius, configuration, ground support, and lift plan."] },
+                { title: "Understanding working radius", problem: "A crane picks a load at a 6 m radius and must place it at a point 11 m from the crane's center of rotation. Which radius should govern the capacity check?", solution: ["Identify the maximum radius reached during the entire lifting path.", "The placement radius is 11 m, greater than the 6 m pick radius.", "Use the 11 m radius for the relevant capacity check, together with the exact crane configuration and load chart.", "If the load path or crane configuration changes, reassess the lift rather than relying on the initial pick condition."] }
+              ],
+              [
+                "A lift plan should include a drawing or clear description of pick and set locations, crane position, radius, load path, landing area, and exclusion zone.",
+                "Forklifts and telehandlers have load-capacity limits affected by load center, boom extension, attachment, ground slope, and operating configuration.",
+                "Tag lines may help control rotation when appropriate, but workers must remain outside crush zones and must not wrap a line around their bodies.",
+                "Never stand or work beneath a suspended load. A load that becomes unstable, snagged, or difficult to control must be stopped and safely reassessed."
+              ],
+              [
+                "A 1,750 kg load uses 95 kg of lifting accessories. Calculate total suspended mass.",
+                "Why is the maximum radius during the lift more important than the radius at the initial pick?",
+                "List six checks that should be completed before a crane lift.",
+                "Why is a crane's nominal tonnage not enough to determine whether a specific lift is safe?"
+              ],
+              [
+                "1,750 + 95 = 1,845 kg.",
+                "The crane's permitted capacity generally decreases as working radius increases; the entire load path must remain within the applicable chart limits.",
+                "Examples: verified load weight, center of gravity, radius, load chart/configuration, rigging inspection, ground/outrigger support, weather, exclusion zone, communication, and competent personnel.",
+                "Capacity depends on radius, boom length and angle, counterweight, outrigger setup, operating quadrant, reeving, wind, and ground conditions."
+              ],
+              ["Manufacturer crane load charts and operating manuals for the exact equipment.", "Applicable Philippine occupational safety and health requirements and the project's approved lifting procedure."]
+            ),
+            section(
+              "5.3 — Concrete production, placement, and finishing equipment",
+              "Concrete work uses a coordinated set of equipment for batching, mixing, transport, placement, consolidation, finishing, curing, and testing. A concrete batching plant proportionally measures cementitious materials, aggregates, water, and admixtures according to an approved mix design. A mixer combines the ingredients to produce a uniform mixture; a transit mixer transports ready-mixed concrete while maintaining agitation under the supplier's delivery requirements. Concrete pumps move fresh concrete through pipelines to locations that may be difficult to reach with direct discharge. Buckets and cranes may be used where pumping is unsuitable. Internal vibrators consolidate concrete by reducing entrapped air and helping the concrete fill around reinforcement and embedded items. Screeds, floats, and finishing tools establish the specified surface profile and texture. Equipment selection must consider access, placement rate, reinforcement congestion, concrete workability, delivery continuity, vertical and horizontal reach, washout controls, and the approved method statement. Equipment cannot compensate for an unsuitable mix, poor formwork, inadequate access, or uncontrolled placement.",
+              [
+                "Confirm the approved mix design, delivery tickets, batch time, specified workability, temperature limits, and permitted adjustment procedure before discharge.",
+                "Plan concrete supply and placement rate to avoid cold joints or overloading formwork; the allowable rate and pour sequence must follow the engineered formwork design and specification.",
+                "Use vibrators with suitable head size and frequency for the member geometry and reinforcement spacing; avoid prolonged vibration that can cause segregation.",
+                "Provide standby arrangements for critical equipment, safe access, lighting, communication, washout containment, and emergency response.",
+                "Finish and cure concrete according to the specified method and environmental conditions; protect fresh concrete from rapid moisture loss, rain, vibration, and premature loading.",
+                "Use calibrated testing equipment and the specified sampling and testing procedure; record concrete source, batch, location, time, specimen identification, and test age."
+              ],
+              [
+                { title: "Concrete placement output", problem: "A pump places concrete at an average rate of 18 m³/hour. A pour requires 54 m³. Estimate the ideal pumping time, excluding setup, interruptions, truck exchange, and finishing.", solution: ["Time = required volume / placement rate.", "Time = 54 m³ / 18 m³/hour.", "Ideal pumping time = 3 hours.", "The site programme must add time for setup, priming, truck arrivals, testing, interruptions, access, finishing, and curing activities. The pump's rated output is not automatically the achievable site production rate."] },
+                { title: "Vibrator coverage planning", problem: "Explain how a site team should decide the insertion spacing and duration when consolidating a reinforced-concrete wall.", solution: ["Use the approved method statement, vibrator manufacturer's guidance, member thickness, reinforcement congestion, and concrete workability.", "Establish a suitable insertion pattern so the zone of influence overlaps and no areas remain unconsolidated.", "Insert and withdraw the vibrator in a controlled manner, avoiding contact that can damage reinforcement, embedded services, or formwork.", "Observe the concrete response and avoid excessive vibration that may cause segregation or leakage through formwork.", "Use trial placement or experienced supervision where needed, and record defects or adjustments for subsequent lifts."] }
+              ],
+              [
+                "A concrete pour plan coordinates delivery intervals, pump location, pipeline support, access routes, backup equipment, sampling points, crew assignments, and finishing sequence.",
+                "A slump test indicates the consistency or workability of fresh concrete under the specified test method; it does not directly measure compressive strength.",
+                "Concrete cylinders or cubes must be sampled, identified, cured, transported, and tested under the governing standard and project specification.",
+                "Concrete wash water and residual concrete must be managed so alkaline washout does not enter drains, waterways, or unprotected soil."
+              ],
+              [
+                "A pour requires 72 m³ and the planned placement rate is 24 m³/hour. Calculate ideal placement time.",
+                "State two reasons why actual pumping output may be lower than the pump's rated capacity.",
+                "What is the purpose of concrete vibration, and what can excessive vibration cause?",
+                "Why does a slump result not replace a compressive-strength test?"
+              ],
+              [
+                "72 / 24 = 3 hours, before setup and other allowances.",
+                "Examples: truck delays, pipeline layout, vertical lift, mix workability, reinforcement congestion, pump interruptions, access, and crew coordination.",
+                "Vibration helps remove entrapped air and consolidate concrete; excessive vibration may cause segregation or formwork leakage.",
+                "Slump assesses fresh-concrete consistency/workability; compressive-strength testing evaluates hardened concrete strength at the specified test age."
+              ],
+              ["Neville, A. M., Properties of Concrete, 5th ed., Pearson, 2011.", "ACI 304R, Guide for Measuring, Mixing, Transporting, and Placing Concrete.", "Project-approved concrete mix design, method statement, and applicable testing standards."]
             )
           ])
         ]
