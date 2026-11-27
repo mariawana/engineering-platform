@@ -231,3 +231,75 @@ button {
 .eh-shared-math msqrt {
   padding: 0 .08em;
 }
+
+
+/* Engineering Hub visual consistency pass */
+.app-shell {
+  --eh-panel: #101827;
+  --eh-panel-soft: rgba(255,255,255,.035);
+  --eh-border: rgba(148,163,184,.16);
+  --eh-muted: #94a3b8;
+}
+.app-shell main .rounded-2xl.border,
+.app-shell main .rounded-xl.border {
+  border-color: var(--eh-border);
+}
+.app-shell main article.rounded-2xl,
+.app-shell main aside.rounded-2xl {
+  box-shadow: 0 10px 28px rgba(0,0,0,.10);
+}
+.app-shell main button:not(:disabled) {
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+.app-shell main button:active:not(:disabled) { transform: translateY(1px); }
+.app-shell main input,
+.app-shell main select,
+.app-shell main textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+.app-shell main label { line-height: 1.55; }
+.app-shell main h1 { letter-spacing: -.025em; }
+.app-shell main h2 { letter-spacing: -.015em; }
+.eh-computation-center { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
+.eh-computation-center > header { padding: .15rem 0 .25rem; }
+.eh-computation-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .35rem;
+  border: 1px solid var(--eh-border);
+  border-radius: 1rem;
+  background: rgba(15,23,42,.42);
+}
+.eh-computation-tabs button { min-height: 2.55rem; white-space: nowrap; }
+.eh-computation-categories { display: flex; flex-wrap: wrap; gap: .5rem; }
+.eh-computation-sidebar { max-height: min(68vh, 720px); overflow-y: auto; overscroll-behavior: contain; }
+.eh-computation-card { min-width: 0; overflow: hidden; }
+.eh-computation-card .field-input { min-height: 2.8rem; border-radius: .75rem; padding: .65rem .8rem; }
+.eh-computation-result { overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .app-shell main .rounded-2xl.border,
+  .app-shell main .rounded-xl.border { border-radius: 1rem; }
+  .eh-computation-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .eh-computation-tabs button { flex: 0 0 auto; padding-inline: .8rem; }
+  .eh-computation-categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: .35rem;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .eh-computation-categories button { flex: 0 0 auto; max-width: 82vw; }
+  .eh-computation-sidebar { max-height: 300px; }
+  .eh-computation-card { padding: 1rem !important; }
+}
+@media (min-width: 768px) {
+  .eh-computation-center { gap: 1.5rem; }
+}
