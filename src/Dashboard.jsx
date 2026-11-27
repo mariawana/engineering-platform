@@ -4935,7 +4935,7 @@ function App({ accountEmail, onSignOut }) {
                     aria-label={`Open ${module.name}`}
                     style={{ touchAction: 'manipulation', WebkitUserSelect: 'none', userSelect: 'none' }}
                     className="eh-dashboard-card group min-h-36 rounded-2xl border border-white/10 bg-[#101827] p-4 text-left transition hover:border-cyan-400/40 hover:bg-[#132033]"
-                  ><Icon size={25} className="mb-5 text-cyan-300" /><h3 className="font-bold text-white">{module.name}</h3><p className="mt-2 text-sm text-slate-500">{module.desc}</p></button>
+                  ><Icon size={25} className="mb-5 text-cyan-300" /><h3 className="font-bold text-white">{module.name}</h3></button>
                 })}
               </div>
             </section>
