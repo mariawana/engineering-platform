@@ -189,7 +189,7 @@ export default function ConstructionCostManagement({ projectRecords = {}, update
   function addActual() {
     const cost=Number(actualDraft.actualCost),activity=activities.find(a=>a.id===actualDraft.activityId)
     if(!activity||!Number.isFinite(cost)||cost<0){setError('Select an activity and enter a valid actual cost.');return}
-    patch(current=>({...current,actuals:[{...actualDraft,id:'actual-'+Date.now(),activity:activity.description,actualCost:cost},...(current.actuals||[])]}))
+    patch(current=>({...current,actuals:[{...actualDraft,id:'actual-'+Date.now(),activityId:activity.id,activity:activity.description,actualCost:cost,recordedAt:new Date().toISOString()},...(current.actuals||[])]}))
     setActualDraft({activityId:'',actualCost:'',note:''});setError('')
   }
   function addVariation() {
