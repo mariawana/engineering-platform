@@ -4981,7 +4981,7 @@ function App({ accountEmail, onSignOut }) {
 
           {active === 'Engineering Fields' && (
             <section>
-              <PageHeading eyebrow="Explore disciplines" title="Engineering Fields" description="Select a discipline to open its workspace, focus areas and formula references." />
+              <PageHeading title="Engineering Fields" />
               <div className="mb-4"><input value={fieldSearch} onChange={e => setFieldSearch(e.target.value)} placeholder="Search engineering disciplines..." className="field-input sm:max-w-md" /></div>
               <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {filteredFields.map(field => {
