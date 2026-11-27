@@ -295,25 +295,25 @@ export default function MathLab({ supabase, userId }) {
           <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">{current.title}</h2>
           <p className="mt-3 text-sm leading-6 text-slate-300">{current.purpose}</p>
           <div className="mt-6 space-y-4">
-            {current.steps.map(([heading, body], index) => <div key={heading} className="flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cyan-400/10 text-xs font-bold text-cyan-200">{index + 1}</span><div><h3 className="text-sm font-semibold text-white">{heading}</h3><FormulaText value={body} className="mt-1 block text-sm leading-7 text-slate-400 eh-formula-copy"/></div></div>)}
+            {current.steps.map(([heading, body], index) => <div key={heading} className="flex min-w-0 gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cyan-400/10 text-xs font-bold text-cyan-200">{index + 1}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-semibold text-white">{heading}</h3><FormulaText value={body} className="mt-1 block text-sm leading-7 text-slate-400 eh-formula-copy"/></div></div>)}
           </div>
-          <div className="mt-6 rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-cyan-200"><Sigma size={16}/> Worked example — show your solution on paper</h3>
+          <div className="mt-6 min-w-0 overflow-hidden rounded-xl border border-cyan-400/20 bg-cyan-400/5 p-4">
+            <h3 className="flex min-w-0 items-center gap-2 text-sm font-semibold text-cyan-200"><Sigma size={16} className="shrink-0"/><span>Worked example</span></h3><p className="mt-1 text-xs text-slate-400">Follow each step and write the solution on paper.</p>
             <FormulaText value={current.example} className="mt-3 block whitespace-pre-line text-base leading-8 text-slate-100 eh-formula-copy"/>
           </div>
           <div className="mt-4 rounded-xl border border-white/10 bg-black/10 p-4"><p className="text-sm font-semibold text-white">Check your work</p><p className="mt-1 text-sm leading-6 text-slate-400">{current.checks}</p></div>
         </article>
       </div>
 
-      <div className="rounded-2xl border border-white/10 bg-[#101827] p-5 sm:p-7">
+      <div className="min-w-0 rounded-2xl border border-white/10 bg-[#101827] p-4 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div><p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">Practice corner</p><h2 className="mt-1 text-xl font-bold text-white">Try it manually</h2><p className="mt-1 text-sm text-slate-400">Solve on paper first, then enter your final answer to check it.</p></div>
-          <span className="rounded-lg bg-white/5 px-3 py-2 text-xs text-slate-400">Problem {questionIndex + 1} of {practice.length} · {question.topic}</span>
+          <span className="max-w-full rounded-lg bg-white/5 px-3 py-2 text-xs leading-5 text-slate-400">Problem {questionIndex + 1} of {practice.length} · {question.topic}</span>
         </div>
-        <div className="mt-5 rounded-xl border border-white/10 bg-black/10 p-4">
+        <div className="mt-5 min-w-0 overflow-hidden rounded-xl border border-white/10 bg-black/10 p-4">
           <FormulaText value={question.prompt} className="block text-lg font-semibold leading-8 text-white eh-formula-copy"/>
           <label className="mt-4 block text-xs text-slate-400" htmlFor="math-lab-answer">Your final answer</label>
-          <input id="math-lab-answer" value={answer} onChange={event => { setAnswer(event.target.value); setChecked(false) }} onKeyDown={event => { if (event.key === 'Enter') setChecked(true) }} placeholder="Write your answer here" className="field-input mt-2 max-w-md"/>
+          <input id="math-lab-answer" value={answer} onChange={event => { setAnswer(event.target.value); setChecked(false) }} onKeyDown={event => { if (event.key === 'Enter') setChecked(true) }} placeholder="Write your answer here" className="field-input mt-2 w-full"/>
           <div className="mt-3 flex flex-wrap gap-2">
             <button onClick={async () => { setChecked(true); if (normalized(answer) === normalized(question.answer)) { const nextSolved = { ...solved, [questionIndex]: { answer, solvedAt: new Date().toISOString() } }; setSolved(nextSolved); await persistProgress({ solved: nextSolved }); } else { await persistProgress(); } }} disabled={!answer.trim()} className="rounded-lg bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-950 disabled:opacity-40">Check answer</button>
             <button onClick={() => { setAnswer(''); setChecked(false) }} className="flex items-center gap-2 rounded-lg border border-white/10 px-4 py-2.5 text-sm text-slate-300"><RotateCcw size={14}/> Clear</button>
