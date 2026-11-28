@@ -1213,7 +1213,6 @@ function CalculatorWorkspace() {
             </div>
           </Panel>
         </div>;
-      })()}t-sm text-slate-400">Approx. unit mass: {valid?`${fmt(unit)} kg/m`:'—'} · Total length: {valid?`${fmt(len*count)} m`:'—'}</p></div><p className="text-xs text-amber-200">Estimate excludes laps, hooks, bends, wastage, coatings, and actual mill tolerances. Confirm bar schedules and applicable standards.</p></Panel>
       })()}
 
       {tab === 'Soil Bearing' && (() => {
