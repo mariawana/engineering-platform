@@ -1115,7 +1115,7 @@ function CalculatorWorkspace() {
             ['Standard reference', 'NSCP project requirements / ACI 318M-19 Chapter 25 reference equations'],
             ['Note', 'Cut lengths are user-entered unless calculated from approved shape dimensions. Verify project-specific detailing and code adoption.']
           ];
-          const csv = [header, ...csvRows, ...summaryRows].map(rowValues => rowValues.map(cellValue => '"' + String(cellValue == null ? '' : cellValue).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+          const csv = [header].concat(csvRows, summaryRows).map(rowValues => rowValues.map(JSON.stringify).join(',')).join('\r\n');
           const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8;' });
           const url = URL.createObjectURL(blob);
           const link = document.createElement('a');
