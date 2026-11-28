@@ -1123,7 +1123,8 @@ function CalculatorWorkspace() {
           URL.revokeObjectURL(url);
         };
         const field = 'field-input mt-1';
-        return <div className="space-y-4">
+        return <div id="rebar-bbs-print" className="space-y-4">
+          <style>{`@media print { body * { visibility: hidden !important; } #rebar-bbs-print, #rebar-bbs-print * { visibility: visible !important; } #rebar-bbs-print { position: absolute !important; inset: 0 auto auto 0 !important; width: 100% !important; padding: 16px !important; background: #fff !important; color: #111 !important; } #rebar-bbs-print .bbs-row-editor, #rebar-bbs-print .bbs-formula-reference, #rebar-bbs-print .bbs-print-actions { display: none !important; } #rebar-bbs-print h2, #rebar-bbs-print h3, #rebar-bbs-print p, #rebar-bbs-print span, #rebar-bbs-print td, #rebar-bbs-print th { color: #111 !important; } #rebar-bbs-print .rounded-xl, #rebar-bbs-print .rounded-lg { background: #fff !important; border-color: #bbb !important; box-shadow: none !important; } #rebar-bbs-print table { width: 100% !important; min-width: 0 !important; border-collapse: collapse !important; } #rebar-bbs-print th, #rebar-bbs-print td { border: 1px solid #999 !important; padding: 6px !important; } @page { size: landscape; margin: 12mm; } }`}</style>
           <Panel className="space-y-3 p-4 sm:p-5">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div><h2 className="text-lg font-semibold text-white">Rebar Quantity Calculator & BBS Generator</h2>
@@ -1139,7 +1140,7 @@ function CalculatorWorkspace() {
               <div className="rounded-xl bg-white/5 p-3"><p className="text-xs text-slate-400">Net theoretical mass</p><p className="text-xl font-semibold text-white">{fmt(netMass)} kg</p></div>
               <div className="rounded-xl bg-cyan-400/10 p-3"><p className="text-xs text-cyan-200">Estimated procurement mass</p><p className="text-xl font-semibold text-cyan-300">{validSettings ? fmt(procurementMass) : '—'} kg</p></div>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="bbs-print-actions flex flex-wrap gap-2">
               <button type="button" onClick={addRow} className="rounded-lg bg-cyan-400 px-3 py-2 text-sm font-semibold text-slate-950">+ Add bar row</button>
               <button type="button" onClick={exportCsv} disabled={!validRows.length} className="rounded-lg border border-white/15 px-3 py-2 text-sm text-white disabled:opacity-40">Export BBS CSV</button>
               <button type="button" onClick={()=>window.print()} className="rounded-lg border border-white/15 px-3 py-2 text-sm text-white">Print BBS</button>
@@ -1147,7 +1148,7 @@ function CalculatorWorkspace() {
           </Panel>
           <Panel className="space-y-3 p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2"><h3 className="font-semibold text-white">Bar Bending Schedule</h3><span className="text-xs text-slate-500">{bbsRows.length} rows</span></div>
-            {rows.map((row, index) => <div key={row.id} className="rounded-xl border border-white/10 bg-white/[0.025] p-3">
+            {rows.map((row, index) => <div key={row.id} className="bbs-row-editor rounded-xl border border-white/10 bg-white/[0.025] p-3">
               <div className="mb-3 flex items-center justify-between"><p className="text-sm font-semibold text-cyan-300">Bar row {index + 1}</p><button type="button" onClick={()=>setBbsRows(current=>current.filter(item=>item.id!==row.id))} disabled={bbsRows.length===1} className="text-xs text-rose-300 disabled:opacity-30">Remove</button></div>
               <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
                 <label className="text-xs text-slate-400">Bar mark<input value={row.mark} onChange={e=>updateRow(row.id,'mark',e.target.value)} className={field}/></label>
@@ -1171,7 +1172,7 @@ function CalculatorWorkspace() {
               </table>
             </div>
           </Panel>
-          <Panel className="space-y-3 p-4 sm:p-5">
+          <Panel className="bbs-formula-reference space-y-3 p-4 sm:p-5">
             <h3 className="font-semibold text-white">Formula reference</h3>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="rounded-xl bg-white/5 p-3"><p className="text-sm font-semibold text-white">Bar cross-sectional area</p><p className="mt-2 text-cyan-300">A = πd² / 4</p><p className="mt-1 text-xs text-slate-400">Use d in mm for area in mm². Convert to m² by dividing by 1,000,000.</p></div>
