@@ -1160,7 +1160,7 @@ function CalculatorWorkspace() {
                 <label className="text-xs text-slate-400">Cut length each (m)<input type="number" min="0" step="any" value={row.cutLength} onChange={e=>updateRow(row.id,'cutLength',e.target.value)} className={field}/></label>
                 <label className="text-xs text-slate-400 sm:col-span-2">Notes / dimensions<input value={row.notes} onChange={e=>updateRow(row.id,'notes',e.target.value)} placeholder="Enter approved shape dimensions, hooks, bends, lap details..." className={field}/></label>
               </div>
-              <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
+              <div className="mt-3 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
                 <div className="rounded-lg bg-white/5 p-2"><span className="text-slate-500">Total length</span><p className="mt-1 font-semibold text-white">{row.valid ? fmt(row.totalLength)+' m' : 'Check inputs'}</p></div>
                 <div className="rounded-lg bg-white/5 p-2"><span className="text-slate-500">Area</span><p className="mt-1 font-semibold text-white">{row.valid ? fmt(row.area)+' mm²' : '—'}</p></div>
                 <div className="rounded-lg bg-white/5 p-2"><span className="text-slate-500">Unit mass</span><p className="mt-1 font-semibold text-white">{row.valid ? fmt(row.unitMass)+' kg/m' : '—'}</p></div>
