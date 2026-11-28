@@ -1087,9 +1087,10 @@ function CalculatorWorkspace() {
           const valid = row.diameter.trim() !== '' && row.quantity.trim() !== '' && row.cutLength.trim() !== '' &&
             Number.isFinite(d) && Number.isFinite(qty) && Number.isFinite(cut) &&
             d > 0 && qty > 0 && Number.isInteger(qty) && cut > 0 && density > 0;
+          const area = valid ? Math.PI * d ** 2 / 4 : NaN;
           const unitMass = valid ? density * Math.PI / 4 * (d / 1000) ** 2 : NaN;
           const totalLength = valid ? qty * cut : NaN;
-          return { ...row, valid, unitMass, totalLength, mass: valid ? unitMass * totalLength : NaN };
+          return { ...row, valid, area, unitMass, totalLength, mass: valid ? unitMass * totalLength : NaN };
         });
         const validRows = rows.filter(row => row.valid);
         const totalLength = validRows.reduce((sum, row) => sum + row.totalLength, 0);
@@ -1103,8 +1104,8 @@ function CalculatorWorkspace() {
           setNextBbsId(value => value + 1);
         };
         const exportCsv = () => {
-          const header = ['Bar Mark','Member','Shape','Diameter (mm)','Quantity','Cut Length Each (m)','Total Length (m)','Unit Mass (kg/m)','Total Mass (kg)','Notes'];
-          const csvRows = rows.filter(row => row.valid).map(row => [row.mark,row.member,row.shape,row.diameter,row.quantity,row.cutLength,row.totalLength.toFixed(3),row.unitMass.toFixed(4),row.mass.toFixed(3),row.notes]);
+          const header = ['Bar Mark','Member','Shape','Diameter (mm)','Area (mm²)','Quantity','Cut Length Each (m)','Total Length (m)','Unit Mass (kg/m)','Total Mass (kg)','Notes'];
+          const csvRows = rows.filter(row => row.valid).map(row => [row.mark,row.member,row.shape,row.diameter,row.area.toFixed(3),row.quantity,row.cutLength,row.totalLength.toFixed(3),row.unitMass.toFixed(4),row.mass.toFixed(3),row.notes]);
           const summaryRows = [
             [],
             ['SUMMARY'],
@@ -1142,7 +1143,7 @@ function CalculatorWorkspace() {
             </div>
             <div className="bbs-print-actions flex flex-wrap gap-2">
               <button type="button" onClick={addRow} className="rounded-lg bg-cyan-400 px-3 py-2 text-sm font-semibold text-slate-950">+ Add bar row</button>
-              <button type="button" onClick={exportCsv} disabled={!validRows.length} className="rounded-lg border border-white/15 px-3 py-2 text-sm text-white disabled:opacity-40">Export BBS CSV</button>
+              <button type="button" onClick={exportCsv} disabled={!validRows.length || !validSettings} className="rounded-lg border border-white/15 px-3 py-2 text-sm text-white disabled:opacity-40">Export BBS CSV</button>
               <button type="button" onClick={()=>window.print()} className="rounded-lg border border-white/15 px-3 py-2 text-sm text-white">Print BBS</button>
             </div>
           </Panel>
@@ -1161,14 +1162,15 @@ function CalculatorWorkspace() {
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
                 <div className="rounded-lg bg-white/5 p-2"><span className="text-slate-500">Total length</span><p className="mt-1 font-semibold text-white">{row.valid ? fmt(row.totalLength)+' m' : 'Check inputs'}</p></div>
+                <div className="rounded-lg bg-white/5 p-2"><span className="text-slate-500">Area</span><p className="mt-1 font-semibold text-white">{row.valid ? fmt(row.area)+' mm²' : '—'}</p></div>
                 <div className="rounded-lg bg-white/5 p-2"><span className="text-slate-500">Unit mass</span><p className="mt-1 font-semibold text-white">{row.valid ? fmt(row.unitMass)+' kg/m' : '—'}</p></div>
                 <div className="rounded-lg bg-white/5 p-2"><span className="text-slate-500">Row mass</span><p className="mt-1 font-semibold text-white">{row.valid ? fmt(row.mass)+' kg' : '—'}</p></div>
               </div>
             </div>)}
             <div className="overflow-x-auto">
               <table className="w-full min-w-[720px] text-left text-xs">
-                <thead className="text-slate-400"><tr>{['Mark','Member','Shape','Ø mm','Qty','Cut m','Total m','Mass kg'].map(label=><th key={label} className="border-b border-white/10 px-2 py-2">{label}</th>)}</tr></thead>
-                <tbody>{rows.map(row=><tr key={row.id} className="text-slate-200"><td className="border-b border-white/5 px-2 py-2">{row.mark}</td><td className="border-b border-white/5 px-2 py-2">{row.member}</td><td className="border-b border-white/5 px-2 py-2">{row.shape}</td><td className="border-b border-white/5 px-2 py-2">{row.diameter}</td><td className="border-b border-white/5 px-2 py-2">{row.quantity}</td><td className="border-b border-white/5 px-2 py-2">{row.cutLength}</td><td className="border-b border-white/5 px-2 py-2">{row.valid?fmt(row.totalLength):'—'}</td><td className="border-b border-white/5 px-2 py-2">{row.valid?fmt(row.mass):'—'}</td></tr>)}</tbody>
+                <thead className="text-slate-400"><tr>{['Mark','Member','Shape','Ø mm','Area mm²','Qty','Cut m','Total m','Mass kg'].map(label=><th key={label} className="border-b border-white/10 px-2 py-2">{label}</th>)}</tr></thead>
+                <tbody>{rows.map(row=><tr key={row.id} className="text-slate-200"><td className="border-b border-white/5 px-2 py-2">{row.mark}</td><td className="border-b border-white/5 px-2 py-2">{row.member}</td><td className="border-b border-white/5 px-2 py-2">{row.shape}</td><td className="border-b border-white/5 px-2 py-2">{row.diameter}</td><td className="border-b border-white/5 px-2 py-2">{row.valid?fmt(row.area):'—'}</td><td className="border-b border-white/5 px-2 py-2">{row.quantity}</td><td className="border-b border-white/5 px-2 py-2">{row.cutLength}</td><td className="border-b border-white/5 px-2 py-2">{row.valid?fmt(row.totalLength):'—'}</td><td className="border-b border-white/5 px-2 py-2">{row.valid?fmt(row.mass):'—'}</td></tr>)}</tbody>
               </table>
             </div>
           </Panel>
