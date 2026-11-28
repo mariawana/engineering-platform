@@ -1079,7 +1079,24 @@ function CalculatorWorkspace() {
         const valid = trussAngle.trim()!=='' && trussLoad.trim()!=='' && Number.isFinite(angle) && angle>0 && angle<Math.PI/2 && loadN>=0;
         const member = valid ? loadN/(2*Math.sin(angle)) : NaN;
         const horizontal = valid ? member*Math.cos(angle) : NaN;
-        return <Panel className="space-y-4 p-5"><h2 className="font-semibold text-white">Symmetric two-member triangular truss — apex load</h2><p className="text-sm text-slate-400">Ideal pin-jointed geometry, equal member angles, centered vertical load, and no other loads. Member axial forces are equal.</p><div className="grid gap-3 sm:grid-cols-2"><label className="text-sm text-slate-400">Member angle above horizontal (degrees)<input type="number" min="0.1" max="89.9" value={trussAngle} onChange={e=>setTrussAngle(e.target.value)} className="field-input mt-2"/></label><label className="text-sm text-slate-400">Apex load (kN)<input type="number" min="0" value={trussLoad} onChange={e=>setTrussLoad(e.target.value)} className="field-input mt-2"/></label></div><div className="grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-white/5 p-4"><p className="text-xs text-slate-400">Axial force per member</p><p className="text-2xl font-bold text-cyan-300">{valid?`${fmt(member/1000)} kN`:'—'}</p><p className="text-xs text-slate-500">Tension for this idealized geometry</p></div><div className="rounded-xl bg-white/5 p-4"><p className="te      {tab === 'Rebar Estimate' && (() => {
+        return (
+          <Panel className="space-y-4 p-5">
+            <h2 className="font-semibold text-white">Symmetric two-member triangular truss — apex load</h2>
+            <p className="text-sm text-slate-400">Ideal pin-jointed geometry, equal member angles, centered vertical load, and no other loads. Member axial forces are equal.</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <label className="text-sm text-slate-400">Member angle above horizontal (degrees)<input type="number" min="0.1" max="89.9" value={trussAngle} onChange={e=>setTrussAngle(e.target.value)} className="field-input mt-2"/></label>
+              <label className="text-sm text-slate-400">Apex load (kN)<input type="number" min="0" value={trussLoad} onChange={e=>setTrussLoad(e.target.value)} className="field-input mt-2"/></label>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl bg-white/5 p-4"><p className="text-xs text-slate-400">Axial force per member</p><p className="text-2xl font-bold text-cyan-300">{valid ? fmt(member/1000) + " kN" : "—"}</p><p className="text-xs text-slate-500">Compression for a downward apex load</p></div>
+              <div className="rounded-xl bg-white/5 p-4"><p className="text-xs text-slate-400">Horizontal support thrust</p><p className="text-2xl font-bold text-cyan-300">{valid ? fmt(horizontal/1000) + " kN" : "—"}</p><p className="text-xs text-slate-500">Equal and opposite horizontal reactions</p></div>
+            </div>
+            <p className="text-xs text-slate-400">Member force = P / (2 sin θ). Horizontal thrust = member force × cos θ. Confirm support conditions and actual truss geometry before design use.</p>
+          </Panel>
+        );
+      })()}
+
+      {tab === 'Rebar Estimate' && (() => {
         const density = Number(steelDensity);
         const wastePct = Number(rebarWaste);
         const rows = bbsRows.map(row => {
