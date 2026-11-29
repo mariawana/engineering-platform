@@ -13,22 +13,28 @@ const section = (heading, body, detail, workedExamples, applications, practiceEx
   practiceExercises: asList(practiceExercises),
   answerKey: asList(answerKey),
   sources: asList(sources),
-  imageGallery: heading.toLowerCase().includes('types of construction') ? [
-    { src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=85', alt: 'Active building construction site', caption: 'Construction work and site operations' },
-    { src: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=85', alt: 'Architectural and engineering building plans', caption: 'Planning and design documentation' },
-    { src: 'https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?w=1200&q=85', alt: 'Modern building structure', caption: 'Completed building and structural form' }
+  imageGallery: heading.toLowerCase().includes('construction industry, project stages') ? [
+    { src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=90', alt: 'Residential and building construction work', caption: 'Residential construction — housing and dwellings' },
+    { src: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=1400&q=90', alt: 'Large modern commercial building', caption: 'Commercial construction — offices and business facilities' },
+    { src: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1400&q=90', alt: 'High-rise institutional and commercial building', caption: 'Institutional construction — public and service buildings' },
+    { src: 'https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=1400&q=90', alt: 'Industrial facility and plant', caption: 'Industrial construction — plants and specialized facilities' },
+    { src: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=1400&q=90', alt: 'Urban road and transportation infrastructure', caption: 'Infrastructure construction — roads and public networks' }
   ] : heading.toLowerCase().includes('twenty basic construction materials') ? [
-    { src: 'https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=1200&q=85', alt: 'Construction materials and building work', caption: 'Materials used in building construction' },
-    { src: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=1200&q=85', alt: 'Concrete and steel building structure', caption: 'Concrete and structural steel in a building' },
-    { src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=85', alt: 'Construction worker at a project site', caption: 'Material handling and installation on site' }
-  ] : heading.toLowerCase().includes('testing') || heading.toLowerCase().includes('apparatus') ? [
-    { src: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1200&q=85', alt: 'Engineering laboratory equipment', caption: 'Laboratory equipment and material evaluation' },
-    { src: 'https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=1200&q=85', alt: 'Technical testing and engineering work', caption: 'Testing, measurement, and technical inspection' },
-    { src: 'https://images.unsplash.com/photo-1581093458791-9d42e3c3d5b9?w=1200&q=85', alt: 'Industrial engineering equipment', caption: 'Equipment used in technical work' }
+    { src: 'https://stock-wonders.com/bm.jpg', alt: 'Building materials including cement, steel, pipes, paint and hardware', caption: 'Construction materials overview — cement, steel, pipes, paint and hardware' },
+    { src: 'https://alarhamsteelandpolymer.com/wp-content/uploads/2022/08/Building-Material-1.png', alt: 'Labeled examples of bricks, cement, reinforcement, glass, plastic and wood', caption: 'Material identification — bricks, cement, reinforcing steel, glass and timber' },
+    { src: 'https://www.sdhercules.com/uploads/What-Is-The-Marble-Adhesive3.jpg', alt: 'Labeled material samples including steel, stainless steel, concrete, wood and stone', caption: 'Material types and surface appearances — metals, concrete, timber and stone' }
+  ] : heading.toLowerCase().includes('why construction materials are tested') ? [
+    { src: 'https://www.atsdhaka.com/project/public/uploads/Labwise/Material%20Testing.PNG', alt: 'Construction materials laboratory testing equipment including universal testing machine and sieve shaker', caption: 'Materials testing laboratory — strength and aggregate testing equipment' },
+    { src: 'https://civillabequipmentmanufacturer.com/wp-content/uploads/2019/01/aggregate-testing-lab-equipments.jpg', alt: 'Concrete and aggregate testing equipment including slump and sieve apparatus', caption: 'Concrete and aggregate testing — slump, gradation and strength equipment' },
+    { src: 'https://www.awadico.com/data/34/824/15123784539541.jpg', alt: 'Concrete compression machine, slump cone set and specimen moulds', caption: 'Concrete quality control — compression testing, slump and specimen moulds' }
+  ] : heading.toLowerCase().includes('twenty apparatus and equipment entries') ? [
+    { src: 'https://www.atsdhaka.com/project/public/uploads/Labwise/Material%20Testing.PNG', alt: 'Universal testing machine, sieve shaker, rebound hammer and laboratory apparatus', caption: 'Laboratory apparatus — universal testing machine, sieve shaker and rebound hammer' },
+    { src: 'https://www.cel-egypt.com/images/equipment_%282%29.jpg', alt: 'Construction materials laboratory apparatus including sieves and specimen moulds', caption: 'Testing accessories — sieves, moulds, sample containers and measuring equipment' },
+    { src: 'https://ri.kfupm.edu.sa/images/ircforconstructionandbuildingmaterialslibraries/default-album/b23.png?sfvrsn=da213c49_1', alt: 'Concrete mixers and vibration equipment in a construction materials laboratory', caption: 'Concrete laboratory equipment — mixers and concrete vibrators' }
   ] : heading.toLowerCase().includes('plant, equipment') ? [
-    { src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=85', alt: 'Earthmoving equipment operating at a construction site', caption: 'Earthmoving and site preparation equipment' },
-    { src: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1200&q=85', alt: 'Engineering equipment and technical operations', caption: 'Equipment inspection and operational checks' },
-    { src: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=1200&q=85', alt: 'Concrete and steel building construction', caption: 'Concrete and structural construction operations' }
+    { src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&q=90', alt: 'Earthmoving equipment operating at a construction site', caption: 'Earthmoving and site preparation equipment' },
+    { src: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=1400&q=90', alt: 'Engineering equipment and technical operations', caption: 'Equipment inspection and operational checks' },
+    { src: 'https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=1400&q=90', alt: 'Concrete and steel building construction', caption: 'Concrete and structural construction operations' }
   ] : []
 });
 const chapter = (title, part, sections) => ({ title, part, sections });
