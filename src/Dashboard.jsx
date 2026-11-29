@@ -2501,26 +2501,19 @@ function buildTopicModule(fieldName, subject, topic, lesson, index) {
   return buildComprehensiveLesson(fieldName, subject[0], topic, index, engineeringBooks[fieldName] || [])
 }
 function TopicPracticeCorner({ fieldName, subjectName, topicName, module }) {
-  const authoredExercises = Array.isArray(module?.practiceExercises) ? module.practiceExercises.filter(Boolean) : []
+  // Practice Corner is a dedicated assessment for this exact topic.
+  // Never recycle worked examples, chapter-review questions, or generic lesson text here.
+  const authoredExercises = Array.isArray(module?.practiceExercises)
+    ? module.practiceExercises.filter(Boolean)
+    : []
   const authoredAnswers = Array.isArray(module?.answerKey) ? module.answerKey : []
-  const workedExamples = Array.isArray(module?.workedExamples) ? module.workedExamples : []
-  const exercises = authoredExercises.length
-    ? authoredExercises.map((prompt, index) => ({
-        prompt: typeof prompt === 'string' ? prompt : prompt.prompt || prompt.question || String(prompt),
-        answer: authoredAnswers[index] || prompt?.answer || ''
-      }))
-    : workedExamples.length
-      ? workedExamples.map((example, index) => ({
-          prompt: `Try this ${topicName} problem without looking at the solution: ${example.problem || example.title || `Worked example ${index + 1}`}`,
-          answer: (example.solution || []).join(' ')
-        }))
-      : [
-          { prompt: `In your own words, explain the central principle behind ${topicName} in ${subjectName}. Include the important terms and what each one means.`, answer: module?.body || '' },
-          { prompt: `Write the governing equation, rule, procedure, or technical relationship used in ${topicName}. Define every symbol and state its unit where applicable.`, answer: (module?.detail || []).join(' ') },
-          { prompt: `Work through a small example involving ${topicName}. State the given information, what is required, your assumptions, and the method before calculating.`, answer: (module?.detail || []).slice(0, 3).join(' ') },
-          { prompt: `Describe one practical ${fieldName.toLowerCase()} situation where ${topicName.toLowerCase()} is used. Explain what information an engineer would need and what the result would help decide.`, answer: (module?.applications || []).join(' ') || module?.body || '' },
-          { prompt: `Identify two assumptions, limitations, or common mistakes to watch for when applying ${topicName}. Explain how you would check your work.`, answer: (module?.detail || []).slice(-3).join(' ') }
-        ]
+  const exercises = authoredExercises.map((prompt, index) => ({
+    prompt: typeof prompt === 'string'
+      ? prompt
+      : prompt.prompt || prompt.question || String(prompt),
+    answer: authoredAnswers[index] || (typeof prompt === 'object' ? prompt.answer || '' : '')
+  })).filter(item => item.prompt)
+
   const [revealed, setRevealed] = useState({})
   const [attempted, setAttempted] = useState({})
   const completedCount = Object.values(attempted).filter(Boolean).length
@@ -2532,34 +2525,42 @@ function TopicPracticeCorner({ fieldName, subjectName, topicName, module }) {
   }, [cornerKey])
 
   return (
-    <section className="mt-5 rounded-xl border border-violet-400/20 bg-violet-400/[0.045] p-5">
+    <section className="mt-5 rounded-xl border border-violet-400/20 bg-violet-400/[0.045] p-5" aria-label={`Practice Corner for ${topicName}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-violet-300">Topic-specific assessment</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-violet-300">Dedicated topic assessment</p>
           <h3 className="mt-1 text-lg font-bold text-white">Practice Corner</h3>
-          <p className="mt-1 text-sm leading-6 text-slate-400">A practice set for {topicName}. Try each task on paper first, then reveal the guide or answer key to review your work.</p>
+          <p className="mt-1 text-sm leading-6 text-slate-400">{subjectName} · {topicName}</p>
+          <p className="mt-1 text-sm leading-6 text-slate-400">This practice set belongs only to this topic. It is kept separate from worked examples and chapter review questions.</p>
         </div>
-        <span className="rounded-full border border-violet-300/20 px-3 py-1.5 text-xs text-violet-200">{completedCount}/{exercises.length} attempted</span>
+        {exercises.length > 0 && <span className="rounded-full border border-violet-300/20 px-3 py-1.5 text-xs text-violet-200">{completedCount}/{exercises.length} attempted</span>}
       </div>
-      <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-violet-400 transition-all" style={{ width: `${exercises.length ? completedCount / exercises.length * 100 : 0}%` }} /></div>
-      <div className="mt-4 space-y-3">
-        {exercises.map((exercise, index) => (
-          <article key={`${cornerKey}::${index}`} className="rounded-xl border border-white/10 bg-[#0b1220] p-4">
-            <div className="flex items-start gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-400/10 text-xs font-bold text-violet-200">{index + 1}</span>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium leading-6 text-slate-200">{exercise.prompt}</p>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <button onClick={() => setAttempted(previous => ({ ...previous, [index]: !previous[index] }))} className={`rounded-lg border px-3 py-2 text-xs font-medium ${attempted[index] ? 'border-green-400/30 bg-green-400/10 text-green-300' : 'border-white/10 text-slate-300 hover:bg-white/5'}`}>{attempted[index] ? '✓ Attempted' : 'Mark attempted'}</button>
-                  {exercise.answer && <button onClick={() => setRevealed(previous => ({ ...previous, [index]: !previous[index] }))} className="rounded-lg border border-violet-300/20 px-3 py-2 text-xs font-medium text-violet-200 hover:bg-violet-400/10">{revealed[index] ? 'Hide answer / guide' : 'Reveal answer / guide'}</button>}
+      {exercises.length > 0 ? <>
+        <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-violet-400 transition-all" style={{ width: `${completedCount / exercises.length * 100}%` }} /></div>
+        <div className="mt-4 space-y-3">
+          {exercises.map((exercise, index) => (
+            <article key={`${cornerKey}::practice::${index}`} className="rounded-xl border border-white/10 bg-[#0b1220] p-4">
+              <div className="flex items-start gap-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-400/10 text-xs font-bold text-violet-200">{index + 1}</span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium leading-6 text-slate-200">{exercise.prompt}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <button onClick={() => setAttempted(previous => ({ ...previous, [index]: !previous[index] }))} className={`rounded-lg border px-3 py-2 text-xs font-medium ${attempted[index] ? 'border-green-400/30 bg-green-400/10 text-green-300' : 'border-white/10 text-slate-300 hover:bg-white/5'}`}>{attempted[index] ? '✓ Attempted' : 'Mark attempted'}</button>
+                    {exercise.answer && <button onClick={() => setRevealed(previous => ({ ...previous, [index]: !previous[index] }))} className="rounded-lg border border-violet-300/20 px-3 py-2 text-xs font-medium text-violet-200 hover:bg-violet-400/10">{revealed[index] ? 'Hide answer / solution' : 'Reveal answer / solution'}</button>}
+                  </div>
+                  {revealed[index] && exercise.answer && <div className="mt-3 rounded-lg border border-violet-300/15 bg-violet-400/[0.06] p-3 text-sm leading-6 text-slate-300"><p className="mb-1 text-xs font-semibold uppercase tracking-wider text-violet-200">Answer / solution</p>{exercise.answer}</div>}
                 </div>
-                {revealed[index] && exercise.answer && <div className="mt-3 rounded-lg border border-violet-300/15 bg-violet-400/[0.06] p-3 text-sm leading-6 text-slate-300"><p className="mb-1 text-xs font-semibold uppercase tracking-wider text-violet-200">Answer / study guide</p>{exercise.answer}</div>}
               </div>
-            </div>
-          </article>
-        ))}
-      </div>
-      <p className="mt-4 text-xs leading-5 text-slate-500">Work through the questions manually. Show the formula or reasoning, substitutions, units, and a final interpretation where relevant. The guide is for checking your method, not a substitute for your own solution.</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-4 text-xs leading-5 text-slate-500">Solve each question independently. Show formulas, reasoning, substitutions, units, and final interpretation where relevant.</p>
+      </> : (
+        <div className="mt-4 rounded-xl border border-dashed border-violet-300/20 bg-[#0b1220]/70 p-4">
+          <p className="text-sm font-medium text-slate-200">A dedicated practice set is not available for this topic yet.</p>
+          <p className="mt-1 text-xs leading-5 text-slate-400">This section will contain its own questions and answer solutions when authored. Worked examples and chapter review questions will remain in their separate lesson sections and will not be copied here.</p>
+        </div>
+      )}
     </section>
   )
 }
