@@ -1472,7 +1472,6 @@ const studyCurriculum = [
     subjects: [
       ['Engineering Mechanics', 'Forces, equilibrium, motion and moments.', ['Force systems and vector resolution', 'Equilibrium of particles', 'Moments and couples', 'Friction', 'Centroids of lines and areas', 'Center of gravity and mass centers', 'Distributed loads and equivalent resultants', 'Frames and machines', 'Internal forces in members', 'Shear-force and bending-moment diagrams', 'Area moments of inertia', 'Principle of virtual work', 'Kinematics of particles', 'Kinetics of particles', 'Work and energy methods', 'Impulse and momentum', 'Rigid-body dynamics']],
       ['Strength of Materials', 'How solid materials respond to loads.', ['Stress and strain', 'Axial deformation', 'Torsion of circular shafts', 'Shear force and bending stress']],
-      ['Mechanics of Deformable Bodies', 'Stress, strain, deformation, and internal force effects in loaded solid members.', ['Simple Stress', 'Shearing Stress', 'Bearing Stress', 'Thin-Walled Cylinders', 'Simple Strain', 'Statically Indeterminate Members', 'Thermal Stresses', 'Shear and Moment in Beams', 'Moving Loads', 'Stresses in Beams']],
       ['Mechanics of Deformable Bodies 1', 'Stress, strain, and axial force effects in deformable members. Includes the assigned Simple Stress problems and worked solutions.', ['Simple Stress', 'Shearing Stress', 'Bearing Stress', 'Thin-Walled Cylinders', 'Simple Strain', 'Statically Indeterminate Members', 'Thermal Stresses', 'Shear and Moment in Beams', 'Moving Loads', 'Stresses in Beams']],
       ['Structural Analysis', 'Methods for determining reactions and internal forces.', ['Support reactions', 'Trusses', 'Frames and machines', 'Shear-force and bending-moment diagrams', 'Deflection methods']],
       ['Geotechnical Engineering', 'Soil behavior and foundation engineering.', ['Soil properties and classification', 'Permeability and seepage', 'Consolidation and settlement', 'Shear strength and bearing capacity']],
@@ -2312,8 +2311,6 @@ function normalizeTopicLearningContent(module) {
 }
 
 function buildTopicModule(fieldName, subject, topic, lesson, index) {
-  const disciplineBookLesson = getDisciplineFoundationLesson(fieldName, subject[0], topic, index) || getAdditionalEngineeringLesson(fieldName, subject[0], topic, index)
-  if (disciplineBookLesson) return disciplineBookLesson
   if (fieldName === 'Civil Engineering' && formatSubjectTitle(subject[0]) === 'Mechanics of Deformable Bodies 1' && topic === 'Simple Stress') {
     return {
       heading: 'Simple Stress — nine class problems with worked solutions',
@@ -2440,6 +2437,8 @@ function buildTopicModule(fieldName, subject, topic, lesson, index) {
       sectionSummary: 'The nine class problems apply direct stress, allowable stress, equilibrium, truss-member force analysis, hollow-section area, composite axial loading, cable tension, and moment equilibrium. The governing result is checked against every applicable member or material limit.'
     }
   }
+  const disciplineBookLesson = getDisciplineFoundationLesson(fieldName, subject[0], topic, index) || getAdditionalEngineeringLesson(fieldName, subject[0], topic, index)
+  if (disciplineBookLesson) return disciplineBookLesson
   if (subject[0] === 'Engineering Mathematics 1') {
     const textbookChapter = getEngineeringMathematics1Chapter(topic, index)
     if (textbookChapter) return textbookChapter
