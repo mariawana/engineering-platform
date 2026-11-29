@@ -178,6 +178,7 @@ const navigation = [
   { name: 'Civil Engineering Workspace', icon: Building2, group: 'Tools' },
   { name: 'Engineering Problem Solver', icon: ClipboardList, group: 'Tools' },
   { name: 'StudyHub', icon: BookOpen, group: 'Learning' },
+  { name: 'Saved Lessons', icon: BookOpen, group: 'Learning' },
   { name: 'Math Lab', icon: PencilLine, group: 'Learning' },
   { name: 'Board Exam Resources', icon: ClipboardList, group: 'Learning' },
   { name: 'Civil Engineering Formula Library', icon: Calculator, group: 'Learning' },
@@ -418,8 +419,8 @@ function ActivityHistoryWorkspace() {
   )
 }
 
-function FieldWorkspace({ field, onBack, onOpenModule }) {
-  const [tab, setTab] = useState('Overview')
+function FieldWorkspace({ field, onBack, onOpenModule, initialSavedLesson = null }) {
+  const [tab, setTab] = useState(initialSavedLesson ? 'Areas of Study' : 'Overview')
   const [query, setQuery] = useState('')
   const visibleTools = field.tools.filter(tool => tool.toLowerCase().includes(query.toLowerCase()))
   const tabs = ['Overview', 'Areas of Study', 'Tools & Topics', 'Formula Sheet']
@@ -476,7 +477,7 @@ function FieldWorkspace({ field, onBack, onOpenModule }) {
         </div>
       )}
 
-      {tab === 'Areas of Study' && <AreasOfStudyWorkspace initialField={field.name} embedded />}
+      {tab === 'Areas of Study' && <AreasOfStudyWorkspace initialField={field.name} embedded initialSavedLesson={initialSavedLesson} />}
 
       {tab === 'Tools & Topics' && (
         <Panel className="p-5">
@@ -2437,7 +2438,69 @@ function TopicPracticeCorner({ fieldName, subjectName, topicName, module }) {
   )
 }
 
-function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = false }) {
+
+function SavedLessonsWorkspace({ onOpen }) {
+  const [saved, setSaved] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('engineering-hub-study-saved') || '[]') } catch { return [] }
+  })
+  const [query, setQuery] = useState('')
+
+  function refreshSaved() {
+    try { setSaved(JSON.parse(localStorage.getItem('engineering-hub-study-saved') || '[]')) } catch { setSaved([]) }
+  }
+
+  useEffect(() => {
+    window.addEventListener('storage', refreshSaved)
+    window.addEventListener('engineering-saved-lessons-updated', refreshSaved)
+    return () => {
+      window.removeEventListener('storage', refreshSaved)
+      window.removeEventListener('engineering-saved-lessons-updated', refreshSaved)
+    }
+  }, [])
+
+  const lessons = saved.map(key => {
+    const [field, subject, ...topicParts] = String(key).split('::')
+    const topic = topicParts.join('::')
+    const fieldData = studyCurriculum.find(item => item.field === field)
+    const subjectData = fieldData?.subjects.find(item => item[0] === subject)
+    return { key, field, subject, topic, valid: Boolean(subjectData?.[2]?.includes(topic)) }
+  }).filter(item => item.valid)
+  const filtered = lessons.filter(item => `${item.field} ${item.subject} ${item.topic}`.toLowerCase().includes(query.toLowerCase()))
+
+  function removeLesson(key) {
+    const next = saved.filter(item => item !== key)
+    setSaved(next)
+    localStorage.setItem('engineering-hub-study-saved', JSON.stringify(next))
+    window.dispatchEvent(new Event('engineering-saved-lessons-updated'))
+  }
+
+  return (
+    <section>
+      <PageHeading eyebrow="Learning · your personal library" title="Saved Lessons" description="Lessons you bookmark from Areas of Study appear here. Open a saved lesson again or remove it from your list." />
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-slate-400">{lessons.length} saved {lessons.length === 1 ? 'lesson' : 'lessons'}</p>
+        <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search saved lessons..." className="field-input sm:max-w-xs" />
+      </div>
+      {filtered.length > 0 ? <div className="grid gap-3 sm:grid-cols-2">
+        {filtered.map(item => <article key={item.key} className="rounded-2xl border border-white/10 bg-[#101827] p-4">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">{item.field}</p>
+          <h2 className="mt-2 font-semibold text-white">{item.topic}</h2>
+          <p className="mt-1 text-sm text-slate-400">{item.subject}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <button type="button" onClick={() => onOpen({ field: item.field, subject: item.subject, topic: item.topic })} className="rounded-lg bg-cyan-400 px-3 py-2 text-xs font-semibold text-slate-950">Open lesson →</button>
+            <button type="button" onClick={() => removeLesson(item.key)} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300 hover:border-red-400/30 hover:text-red-300">Remove</button>
+          </div>
+        </article>)}
+      </div> : <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.02] px-5 py-12 text-center">
+        <BookOpen size={30} className="mx-auto text-slate-500"/>
+        <h2 className="mt-3 font-semibold text-white">{saved.length ? 'No matching saved lessons' : 'No saved lessons yet'}</h2>
+        <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-400">{saved.length ? 'Try a different search.' : 'Open Engineering Fields → choose a subject and topic → tap Save lesson. Your saved lessons will appear here.'}</p>
+      </div>}
+    </section>
+  )
+}
+
+function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = false, initialSavedLesson = null }) {
   const [fieldName, setFieldName] = useState(initialField)
   const [academicYear, setAcademicYear] = useState('Year 1')
   const [semester, setSemester] = useState('First Semester')
@@ -2448,6 +2511,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const [view, setView] = useState('subjects')
   const [completed, setCompleted] = useState(() => { try { return JSON.parse(localStorage.getItem('engineering-hub-study-completed') || '[]') } catch { return [] } })
   const [saved, setSaved] = useState(() => { try { return JSON.parse(localStorage.getItem('engineering-hub-study-saved') || '[]') } catch { return [] } })
+  const [savedToast, setSavedToast] = useState(null)
   const [progressUserId, setProgressUserId] = useState(null)
   const [progressLoading, setProgressLoading] = useState(true)
   const [progressError, setProgressError] = useState('')
@@ -2688,12 +2752,50 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
     await saveTopicProgress(topicKey, !wasCompleted)
   }
   function toggleSaved() {
-    const next = saved.includes(topicKey) ? saved.filter(item => item !== topicKey) : [...saved, topicKey]
-    setSaved(next); localStorage.setItem('engineering-hub-study-saved', JSON.stringify(next))
+    const isSaved = saved.includes(topicKey)
+    const next = isSaved ? saved.filter(item => item !== topicKey) : [...saved, topicKey]
+    setSaved(next)
+    localStorage.setItem('engineering-hub-study-saved', JSON.stringify(next))
+    if (!isSaved) setSavedToast({ id: Date.now(), title: currentTopic, message: 'Saved successfully. Find it under Learning → Saved Lessons.' })
+    else setSavedToast({ id: Date.now(), title: currentTopic, message: 'Removed from Saved Lessons.' })
   }
+
+  useEffect(() => {
+    if (!savedToast) return
+    const timer = window.setTimeout(() => setSavedToast(null), 6500)
+    return () => window.clearTimeout(timer)
+  }, [savedToast])
+
+  useEffect(() => {
+    if (!initialSavedLesson || initialSavedLesson.field !== fieldName) return
+    const years = engineeringCurricula[fieldName]?.years || {}
+    for (const [year, semesters] of Object.entries(years)) {
+      for (const semesterName of Object.keys(semesters || {})) {
+        const subjects = getEngineeringSubjects(fieldName, year, semesterName)
+        if (subjects.some(subject => subject[0] === initialSavedLesson.subject)) {
+          setAcademicYear(year)
+          setSemester(semesterName)
+          return
+        }
+      }
+    }
+  }, [initialSavedLesson, fieldName])
+
+  useEffect(() => {
+    if (!initialSavedLesson || initialSavedLesson.field !== fieldName) return
+    const subjectPosition = activeSubjects.findIndex(subject => subject[0] === initialSavedLesson.subject)
+    if (subjectPosition < 0) return
+    const topicPosition = activeSubjects[subjectPosition][2].indexOf(initialSavedLesson.topic)
+    if (topicPosition < 0) return
+    setSubjectIndex(subjectPosition)
+    setTopicIndex(topicPosition)
+    setSubLessonIndex(0)
+    setView('lesson')
+  }, [initialSavedLesson, fieldName, academicYear, semester])
 
   return (
     <section>
+      {savedToast && <div role="status" aria-live="polite" className="fixed bottom-6 right-4 z-[100] w-[min( calc(100vw - 2rem), 360px)] rounded-2xl border border-cyan-300/30 bg-[#101d2d] p-4 shadow-2xl shadow-black/40 animate-in slide-in-from-bottom-3"><div className="flex items-start gap-3"><span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan-400/15 text-cyan-300"><CheckCircle2 size={18}/></span><div className="min-w-0 flex-1"><p className="text-sm font-semibold text-white">{savedToast.title}</p><p className="mt-1 text-xs leading-5 text-slate-300">{savedToast.message}</p><p className="mt-2 text-xs font-semibold text-cyan-300">Learning → Saved Lessons</p></div><button type="button" onClick={() => setSavedToast(null)} aria-label="Dismiss notification" className="text-slate-400 hover:text-white"><X size={16}/></button></div></div>}
       {!embedded && <PageHeading eyebrow="Curriculum · subjects · lessons" title="Areas of Study" description="Explore structured subjects and topic lessons across all 20 engineering disciplines." />}
       <Panel className="mb-5 p-5">
         <div className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs uppercase tracking-wider text-cyan-300">Curriculum progress</p><p className="mt-1 text-2xl font-bold text-white">{completed.filter(item => allTopics.includes(item)).length} / {allTopics.length} topics completed</p></div><p className="text-3xl font-bold text-cyan-300">{progress}%</p></div>
@@ -4755,6 +4857,7 @@ function App({ accountEmail, onSignOut }) {
   const [showAccountMenu, setShowAccountMenu] = useState(false)
   const [reduceMotion, setReduceMotion] = useState(() => { try { return localStorage.getItem('engineeringHubReduceMotion') === 'true' } catch { return false } })
   const [selectedField, setSelectedField] = useState(fields[0].name)
+  const [savedLessonToOpen, setSavedLessonToOpen] = useState(null)
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [search, setSearch] = useState('')
@@ -5095,12 +5198,13 @@ function App({ accountEmail, onSignOut }) {
             </section>
           )}
 
-          {active === 'Field Workspace' && <FieldWorkspace field={currentField} onBack={() => navigate('Engineering Fields')} onOpenModule={navigate} />}
+          {active === 'Field Workspace' && <FieldWorkspace field={currentField} onBack={() => navigate('Engineering Fields')} onOpenModule={navigate} initialSavedLesson={savedLessonToOpen} />}
           {active === 'Calculators' && <CalculatorWorkspace />}
           {active === 'Computation Center' && <ComputationCenterBoundary />}
           {active === 'Civil Engineering Workspace' && <CivilEngineeringWorkspace supabase={supabase} userId={userId} />}
           {active === 'Engineering Problem Solver' && <EngineeringProblemSolver />}
           {active === 'StudyHub' && <StudyHubAI supabase={supabase} userId={userId} discipline={profile.discipline || 'General Engineering'} />}
+          {active === 'Saved Lessons' && <SavedLessonsWorkspace onOpen={(lesson) => { setSavedLessonToOpen(lesson); setSelectedField(lesson.field); navigate('Field Workspace') }} />}
           {active === 'Math Lab' && <MathLab supabase={supabase} userId={userId} />}
           {active === 'Board Exam Resources' && <EngineeringBoardResourcesWorkspace />}
           {active === 'Civil Engineering Formula Library' && <CELEFormulaLibrary />}
