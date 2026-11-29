@@ -2102,4 +2102,222 @@ export const detailedLessonCatalog = {
     },
   ],
 
+  "Civil Engineering::MATH 122 — Engineering Data Analysis::Probability foundations, counting rules, conditional probability, and Bayes' theorem": [
+    {
+      heading: "1. Probability and engineering uncertainty",
+      body: "Engineering decisions are made with incomplete information. Material strengths vary, rainfall and streamflow fluctuate, traffic demand changes, construction activities experience delays, and components may fail despite proper manufacture and installation. Probability is a mathematical language for describing uncertainty and evaluating how likely defined events are under an explicit model. It does not remove uncertainty, guarantee an outcome, or replace engineering judgment. A probability statement is meaningful only when the event, reference population, conditions, and model assumptions are clear.",
+      detail: [
+        "A probability is a number from 0 to 1. Zero represents an impossible event under the model and one represents a certain event. A probability of 0.08 is an 8% likelihood, not an 8% physical quantity.",
+        "Aleatory variability is inherent variation, such as differences among concrete strengths. Epistemic uncertainty comes from limited knowledge, imperfect models, incomplete records, or uncertain parameters. Additional information may reduce some epistemic uncertainty but cannot eliminate inherent variability.",
+        "A probability model is conditional on its assumptions. A rainfall model fitted to one station and historical period may not represent another watershed or a future climate regime. A failure probability estimated for one equipment population may not apply to another design or maintenance policy.",
+        "Probability is not the same as the frequency in every small sample. If an event has probability 0.2, it need not occur exactly twice in every ten trials. Observed counts fluctuate.",
+        "State the time horizon and unit of exposure. A failure probability may be per load cycle, per operating year, or over a design life. These are different events and cannot be compared without conversion and assumptions.",
+        "Likelihood alone is not a complete risk assessment. A low-probability event may require attention when its consequences are severe. Engineering decisions consider probability, consequence, exposure, uncertainty, and applicable requirements."
+      ],
+      applications: ["Describe variability in concrete strength and construction quality.", "Estimate the chance that rainfall exceeds a drainage threshold.", "Compare component failure likelihoods for a stated mission period."]
+    },
+    {
+      heading: "2. Random experiments, outcomes, sample spaces, and events",
+      body: "A random experiment is a repeatable process whose exact outcome is uncertain before it is observed. An outcome is one possible result. The sample space, written S or Ω, is the set of all outcomes included in the model. An event is a subset of the sample space. Defining these objects carefully prevents ambiguous calculations.",
+      detail: [
+        "For one fair die roll, S={1,2,3,4,5,6}. For a concrete cylinder test, the outcome may be a measured compressive strength, so the sample space is a range of possible real values.",
+        "An event may contain one or many outcomes. For a die, A={2,4,6} is the event of an even result. For a material test, A may be the event that strength is below a specified threshold.",
+        "The sure event is S. The impossible event is the empty set ∅. The complement Aᶜ contains every outcome in S that is not in A.",
+        "Events A and B are mutually exclusive when they cannot occur together, so A∩B=∅. Events are collectively exhaustive when their union covers S.",
+        "A partition is a collection of mutually exclusive events whose union is S. Partitions are useful when dividing production into suppliers, loads into categories, or operating conditions into modes.",
+        "Define one trial precisely. A trial might be one specimen, one batch, one inspection visit, or one operating year. Changing the unit changes the probability statement."
+      ],
+      workedExamples: [
+        { problem: "A six-sided die is rolled once. Let A be a result greater than 4 and B an even result. List A, B, A∩B, and A∪B.", solution: ["S={1,2,3,4,5,6}.", "A={5,6}; B={2,4,6}.", "A∩B={6}, the result common to both events.", "A∪B={2,4,5,6}, the outcomes in at least one event."] }
+      ],
+      applications: ["Define failure, exceedance, and acceptance events before calculation.", "Create complete categories for total-probability models."]
+    },
+    {
+      heading: "3. Set operations and probability rules",
+      body: "Probability uses set operations to describe combinations of events. The intersection A∩B means both events occur. The union A∪B means at least one occurs. The complement Aᶜ means A does not occur. These operations describe systems that fail through several possible modes, inspections that detect overlapping defects, and loads that may exceed multiple thresholds.",
+      detail: [
+        "Complement rule: P(Aᶜ)=1−P(A). It is often easier to calculate the probability of no failures and subtract from one to obtain the probability of at least one failure.",
+        "Addition rule: P(A∪B)=P(A)+P(B)−P(A∩B). Subtract the intersection because it would otherwise be counted twice.",
+        "For disjoint events, P(A∩B)=0 and P(A∪B)=P(A)+P(B). Do not use this simplified rule unless the events truly cannot occur together.",
+        "De Morgan's laws are (A∪B)ᶜ=Aᶜ∩Bᶜ and (A∩B)ᶜ=Aᶜ∪Bᶜ. They help translate 'none' and 'not both' statements.",
+        "For three events, inclusion-exclusion is P(A∪B∪C)=P(A)+P(B)+P(C)−P(A∩B)−P(A∩C)−P(B∩C)+P(A∩B∩C).",
+        "The probability axioms require P(A)≥0, P(S)=1, and additivity for mutually exclusive events. If A⊆B, then P(A)≤P(B)."
+      ],
+      equationNotes: [
+        { equation: "P(A ∪ B) = P(A) + P(B) − P(A ∩ B)", variables: "A and B are events; ∪ is union and ∩ is intersection.", assumptions: "Both probabilities refer to the same sample space and conditions.", limitation: "The simple sum P(A)+P(B) is valid only for disjoint events." },
+        { equation: "P(Aᶜ) = 1 − P(A)", variables: "Aᶜ is the complement of event A.", assumptions: "A and its complement cover the defined sample space.", limitation: "An incomplete sample space makes the complement ambiguous." }
+      ],
+      workedExamples: [
+        { problem: "P(A)=0.18 is the chance of a concrete defect, P(B)=0.12 is the chance of a reinforcement-placement defect, and P(A∩B)=0.04. Find the probability of at least one and neither defect.", solution: ["P(A∪B)=0.18+0.12−0.04=0.26.", "The chance of at least one listed defect is 0.26 or 26%.", "The chance of neither is 1−0.26=0.74 or 74%.", "The result covers only the two defined defect categories and the population represented by the data."] }
+      ],
+      applications: ["Combine overlapping inspection findings without double counting.", "Calculate the chance of no listed failure modes using complements."]
+    },
+    {
+      heading: "4. Equally likely outcomes and classical probability",
+      body: "When a finite sample space contains equally likely outcomes, the probability of an event is the number of favorable outcomes divided by the total number of outcomes. This classical model is useful for fair dice, randomized selections, and carefully designed experiments. It must not be applied to engineering populations merely because outcomes can be listed; equal likelihood must be justified.",
+      detail: [
+        "For equally likely outcomes, P(A)=N(A)/N(S), where N(A) is the number of outcomes in A and N(S) is the total number of outcomes.",
+        "A fair die has six equally likely faces. A manufactured component does not automatically have equally likely strengths; its distribution must be measured or modeled.",
+        "Simple random sampling can give each eligible unit an equal selection probability. This does not mean that the measured values themselves are equally likely.",
+        "A convenience sample of accessible construction sites does not give all sites equal representation. The sampling design determines which population statements are justified.",
+        "When outcomes are not equally likely, assign or estimate individual outcome probabilities and sum the probabilities of outcomes in the event."
+      ],
+      workedExamples: [
+        { problem: "A box contains 5 red, 3 blue, and 2 green tags. One tag is selected uniformly at random. Find the probability of blue or green.", solution: ["There are 5+3+2=10 tags.", "There are 3+2=5 favorable tags.", "P(blue or green)=5/10=0.50.", "This assumes each physical tag has the same chance of selection."] }
+      ],
+      applications: ["Model randomized sample and inspection-lot selection.", "Recognize when unequal selection chances invalidate classical probability."]
+    },
+    {
+      heading: "5. Counting principles, permutations, and combinations",
+      body: "Counting rules determine how many outcomes satisfy a condition without listing every arrangement. The multiplication principle counts sequential choices. Permutations count ordered arrangements, while combinations count selections in which order does not matter. Correctly deciding whether order matters is essential in sample selection, inspection scheduling, and reliability scenario enumeration.",
+      detail: [
+        "If a process has m choices at its first stage and n choices at its second stage, and every first-stage choice can pair with every second-stage choice, there are mn possible pairs.",
+        "Factorial: n!=n(n−1)...(2)(1), with 0!=1. Factorials count arrangements of distinct objects.",
+        "Permutations: nPr=n!/(n−r)!. Order matters, so AB and BA are different arrangements.",
+        "Combinations: nCr=n!/[r!(n−r)!]. Order does not matter, so selecting A and B is the same group as selecting B and A.",
+        "If repetition is allowed or objects are indistinguishable, the formula changes. State the assumptions before calculating.",
+        "Counting does not automatically produce probability. Divide favorable counts by total counts only when the relevant outcomes are equally likely."
+      ],
+      equationNotes: [
+        { equation: "nPr = n! / (n − r)!", variables: "n is the number of distinct objects; r is the number placed in an ordered arrangement.", assumptions: "Objects are distinct, no repetition is allowed, and order matters.", limitation: "Use another model when repetition is allowed." },
+        { equation: "nCr = n! / [r!(n − r)!]", variables: "n is the population size and r is the number selected.", assumptions: "Objects are distinct, selection is without replacement, and order does not matter.", limitation: "The formula counts groups but does not establish equal selection probabilities." }
+      ],
+      workedExamples: [
+        { problem: "A laboratory has 8 specimens and chooses 3 for additional testing. How many different groups are possible?", solution: ["The selection is a group, so order does not matter.", "Use combinations: 8C3=8!/(3!5!).", "Simplify: (8×7×6)/(3×2×1)=56.", "There are 56 possible groups if specimens are distinct and selected once."] },
+        { problem: "Four distinct inspection stations must be visited in sequence. How many orders are possible?", solution: ["All four stations are distinct and order matters.", "Use 4!=4×3×2×1=24.", "There are 24 possible visit sequences."] }
+      ],
+      applications: ["Determine possible inspection samples and test groups.", "Count work sequences when order changes the outcome."]
+    },
+    {
+      heading: "6. Conditional probability and the multiplication rule",
+      body: "Conditional probability describes the chance of an event when another event is already known to have occurred. The condition changes the reference information: once B is known, the relevant outcomes are restricted to B. This is important in diagnostics, where a test result, observed defect, weather condition, or operating state changes the probability of another event.",
+      detail: [
+        "For P(B)>0, P(A|B)=P(A∩B)/P(B). The denominator is the probability of the condition already known to have occurred.",
+        "The multiplication rule is P(A∩B)=P(A|B)P(B)=P(B|A)P(A), when the corresponding conditional probabilities are defined.",
+        "Do not confuse P(A|B) with P(B|A). The probability of a defect given a positive test differs from the probability of a positive test given a defect.",
+        "Conditional probability can be higher or lower than the unconditional probability. Conditioning does not automatically increase likelihood.",
+        "The condition must be measured correctly. If an inspection classification has errors, calculations based on it inherit those limitations.",
+        "Conditional association does not establish causation. It describes probability under specified information."
+      ],
+      equationNotes: [
+        { equation: "P(A|B) = P(A ∩ B) / P(B)", variables: "A and B are events and P(B)>0.", assumptions: "The events and conditioning information belong to the same probability model.", limitation: "Conditional probability alone does not prove a causal relationship." }
+      ],
+      workedExamples: [
+        { problem: "Among 200 inspected elements, 30 have a surface defect, 50 fail a dimensional check, and 18 have both. Find the chance of a surface defect given dimensional-check failure.", solution: ["Let A be surface defect and B be dimensional-check failure.", "P(A|B)=P(A∩B)/P(B). Using counts, this is 18/50=0.36.", "Thus, 36% of elements failing the dimensional check also had a surface defect.", "This is an association in the inspected group, not proof that one defect caused the other."] }
+      ],
+      applications: ["Interpret diagnostic findings given known test outcomes.", "Update the likelihood of defects after related observations."]
+    },
+    {
+      heading: "7. Independence and dependent events",
+      body: "Two events are independent when knowing that one occurred does not change the probability of the other. Formally, P(A∩B)=P(A)P(B). Independence is a modeling assumption that must be justified by the physical process or data. Components exposed to common flooding, temperature, power supply, construction crews, or maintenance practices may have dependent outcomes.",
+      detail: [
+        "For independent events, the probability that both occur is the product P(A)P(B). For dependent events, use P(A∩B)=P(A|B)P(B).",
+        "Mutual exclusivity is not the same as independence. Two disjoint events with positive probabilities cannot be independent because occurrence of one rules out the other.",
+        "Independent repeated trials have a constant event probability and one trial does not change another trial's probability. These assumptions support the binomial model.",
+        "Sampling without replacement from a small finite population generally creates dependence because each selection changes the remaining population.",
+        "Common-cause effects invalidate many independent-component calculations. Two pumps may share a power source that can disable both.",
+        "A small observed correlation does not prove independence. Consider physical mechanisms, clustering, shared exposures, and study design."
+      ],
+      workedExamples: [
+        { problem: "Two backup sensors independently fail with probabilities 0.03 and 0.04 during a defined mission. Find the probability both fail and the probability at least one remains operational.", solution: ["Let F1 and F2 be failure events. Independence is assumed.", "P(F1∩F2)=0.03×0.04=0.0012, or 0.12%.", "At least one remains operational is the complement of both failing: 1−0.0012=0.9988, or 99.88%.", "Shared power, environment, software, or maintenance may create dependence and invalidate this result."] }
+      ],
+      applications: ["Evaluate series and parallel reliability under stated assumptions.", "Identify common-cause mechanisms before multiplying probabilities."]
+    },
+    {
+      heading: "8. Law of total probability",
+      body: "The law of total probability calculates an event's overall probability by dividing the sample space into mutually exclusive and collectively exhaustive cases. It is useful when an event can occur under several production sources, operating conditions, suppliers, or environmental regimes. Each conditional probability is weighted by the probability of its corresponding case.",
+      detail: [
+        "If B1,...,Bn form a partition of S, then P(A)=ΣP(A|Bi)P(Bi).",
+        "The cases must not overlap and must cover every possibility in the defined sample space. An omitted case makes the model incomplete.",
+        "The weights P(Bi) represent the proportions or probabilities of the cases in the target population. Do not replace them with equal weights unless justified.",
+        "The overall probability is a weighted average of group-specific conditional probabilities, not necessarily their simple arithmetic average.",
+        "This method can combine supplier-specific defect rates, equipment operating modes, or weather-dependent event probabilities."
+      ],
+      equationNotes: [
+        { equation: "P(A) = Σᵢ P(A|Bᵢ)P(Bᵢ)", variables: "Bᵢ are mutually exclusive and exhaustive cases; A is the event of interest.", assumptions: "All probabilities refer to the same population, time horizon, and model.", limitation: "Incorrect or incomplete case weights produce an incorrect overall probability." }
+      ],
+      workedExamples: [
+        { problem: "A project obtains 60% of precast units from Supplier A and 40% from Supplier B. Defect probabilities are 0.02 and 0.05 respectively. Find the overall defect probability.", solution: ["Let A and B identify the supplier and D identify a defect.", "P(D)=P(D|A)P(A)+P(D|B)P(B).", "P(D)=0.02(0.60)+0.05(0.40)=0.012+0.020=0.032.", "The estimated overall defect probability is 3.2%, assuming the historical rates apply to current production and the supplier proportions are representative."] }
+      ],
+      applications: ["Combine quality rates across suppliers, plants, or shifts.", "Estimate overall event probabilities across operating conditions."]
+    },
+    {
+      heading: "9. Bayes' theorem and diagnostic evidence",
+      body: "Bayes' theorem reverses conditional probability. It calculates the probability of a possible cause or state after observing evidence. In engineering, evidence may be a positive nondestructive test, an alarm, a sensor reading, or a quality-control result. Bayes' theorem requires prior probabilities and the likelihood of the evidence under each possible state. It prevents the common error of treating the probability of a positive test when a defect exists as the probability that a defect exists after a positive test.",
+      detail: [
+        "For events A and B, P(A|B)=P(B|A)P(A)/P(B), provided P(B)>0.",
+        "For defect D and positive result +, P(D|+) = P(+|D)P(D)/[P(+|D)P(D)+P(+|Dᶜ)P(Dᶜ)].",
+        "Sensitivity is P(+|D). Specificity is P(negative|Dᶜ). The false-positive probability is 1−specificity. These are not the same as the posterior probability P(D|+).",
+        "When defects are rare, false positives can form a large fraction of all positive results even when sensitivity and specificity are high. The base rate must be included.",
+        "A posterior probability depends on the prior population, test performance, and evidence quality. If the tested population differs from the validation population, test characteristics may not transfer.",
+        "A positive result should be interpreted using the project's confirmatory inspection and engineering disposition process, not as an automatic acceptance or rejection rule."
+      ],
+      equationNotes: [
+        { equation: "P(D|+) = [P(+|D)P(D)] / [P(+|D)P(D) + P(+|Dᶜ)P(Dᶜ)]", variables: "D is the defect event; + is a positive test; Dᶜ is no defect.", assumptions: "The prior defect rate and test likelihoods apply to the population assessed.", limitation: "Test performance may change with defect severity, operator, material, or field conditions." }
+      ],
+      workedExamples: [
+        { problem: "A defect affects 2% of installed anchors. An inspection method has 90% sensitivity and 95% specificity. Find the probability that an anchor has the defect given a positive result.", solution: ["P(D)=0.02; P(Dᶜ)=0.98; P(+|D)=0.90; P(+|Dᶜ)=0.05.", "P(+)=0.90(0.02)+0.05(0.98)=0.018+0.049=0.067.", "P(D|+)=0.018/0.067≈0.2687.", "The probability of a defect after a positive result is approximately 26.9%, not 90%. The 90% value is sensitivity.", "This result is conditional on the assumed prior rate and test characteristics."] }
+      ],
+      applications: ["Interpret nondestructive testing and sensor alarms using base rates.", "Update defect assessments when new inspection evidence becomes available."]
+    },
+    {
+      heading: "10. Reliability events and system arrangements",
+      body: "Reliability analysis uses probability to describe whether a component or system performs its required function for a stated period under stated conditions. A series system succeeds only if every required component succeeds. A parallel system succeeds if at least one redundant path succeeds. Elementary formulas depend on independence; common-cause events and shared dependencies require more careful models.",
+      detail: [
+        "For independent components in series, system reliability is Rs=ΠRi because every component must operate. Failure of any required component causes system failure.",
+        "For independent parallel components, system reliability is Rp=1−Π(1−Ri), because the system fails only when every parallel component fails.",
+        "Failure probability is Q=1−R for a defined mission period. Reliability and failure probability must use the same time horizon and operating conditions.",
+        "A standby component may have switching, dormant-failure, and maintenance risks that differ from an active component.",
+        "Common-cause exposures include shared foundations, electrical supply, control logic, flooding, fire, corrosion environment, and installation errors.",
+        "A reliability block diagram is a functional model. Physically separate components may still be dependent if they share a critical subsystem."
+      ],
+      workedExamples: [
+        { problem: "Three independent sensors are required in series. Each has mission reliability 0.98. Find system reliability and failure probability.", solution: ["All three must function, so Rs=0.98³=0.941192.", "System failure probability is Qs=1−0.941192=0.058808.", "Reliability is approximately 94.12% and failure probability is 5.88% for the stated mission.", "The result assumes independence and a common mission definition."] },
+        { problem: "Two independent pumps each have reliability 0.90, and either pump can meet required flow. Find parallel reliability.", solution: ["The system fails only if both pumps fail.", "Each failure probability is 1−0.90=0.10.", "P(both fail)=0.10×0.10=0.01.", "Rp=1−0.01=0.99, or 99%.", "Check shared suction, discharge, power, controls, and flood exposure before using this in a real design."] }
+      ],
+      applications: ["Compare series and redundant arrangements in pumping and monitoring systems.", "Identify common-cause risks that undermine apparent redundancy."]
+    },
+    {
+      heading: "11. Probability trees, model checking, and engineering interpretation",
+      body: "A probability tree lays out sequential stages and conditional probabilities. Each path represents a sequence of events; probabilities along a path are multiplied, and mutually exclusive paths leading to the event of interest are added. Trees make conditional structure visible and help check whether the correct branch probabilities and denominators have been used.",
+      detail: [
+        "At each branch point, conditional branch probabilities should sum to one when branches form an exhaustive set of outcomes under that condition.",
+        "Multiply probabilities along one path using the chain rule. Add probabilities for mutually exclusive paths that produce the target event.",
+        "A tree can expose missing cases. If branches do not cover all outcomes, the model is incomplete even when arithmetic is correct.",
+        "A probability model should state its population, time horizon, event definitions, data source, parameter estimates, assumptions, and limitations.",
+        "Avoid false precision. Reporting many decimal places from approximate historical rates suggests more certainty than the inputs justify.",
+        "A 1% annual probability does not mean an event occurs exactly once every 100 years, and it does not prevent events in consecutive years.",
+        "Use sensitivity analysis when decisions depend strongly on uncertain inputs. Recalculate results under plausible alternative priors, test characteristics, reliabilities, or operating conditions.",
+        "Connect probability results to action thresholds only through applicable engineering standards, project specifications, safety cases, and decision frameworks."
+      ],
+      workedExamples: [
+        { problem: "A load event occurs with probability 0.10. Given that it occurs, a protective device fails with probability 0.03. Find the probability both occur.", solution: ["Let L be the load event and F be device failure.", "P(L)=0.10 and P(F|L)=0.03.", "P(L∩F)=P(F|L)P(L)=0.03×0.10=0.003.", "The joint probability is 0.3% for the stated period and conditions. No independence assumption is needed because the conditional probability is supplied."] }
+      ],
+      practiceExercises: [
+        "A fair die is rolled. Define the event of obtaining a prime number and list its outcomes.",
+        "For events A and B, P(A)=0.40, P(B)=0.35, and P(A∩B)=0.10. Calculate P(A∪B).",
+        "A lot contains 12 specimens and 4 are selected without replacement. Explain why order does not matter when selecting a group.",
+        "Among 150 inspected members, 24 have corrosion and 15 have both corrosion and cracking. If 30 have cracking, calculate P(corrosion|cracking).",
+        "Two independent components fail with probabilities 0.02 and 0.05. Calculate the probability both fail.",
+        "Supplier X provides 70% of units with a 1% defect rate; Supplier Y provides 30% with a 4% defect rate. Calculate the overall defect probability.",
+        "A diagnostic method has 95% sensitivity and 90% specificity. Explain why these values do not directly give P(defect|positive).",
+        "A component has reliability 0.97 over one year. Calculate its one-year failure probability.",
+        "Explain why two pumps sharing one electrical supply may not be independent.",
+        "A positive inspection is observed. Identify the prior probability, likelihood, and posterior probability in a Bayes calculation."
+      ],
+      answerKey: [
+        "Prime outcomes are {2,3,5}; the event has three outcomes out of six for a fair die, so its probability is 3/6=0.50.",
+        "P(A∪B)=0.40+0.35−0.10=0.65.",
+        "A group is unchanged by the order of selection; use combinations rather than permutations.",
+        "P(corrosion|cracking)=15/30=0.50.",
+        "Independence gives 0.02×0.05=0.001, or 0.1%.",
+        "0.70(0.01)+0.30(0.04)=0.007+0.012=0.019, or 1.9%.",
+        "Sensitivity is P(positive|defect), while the requested posterior is P(defect|positive); Bayes' theorem and the prior defect rate are required.",
+        "Q=1−R=1−0.97=0.03, or 3% over one year.",
+        "A shared supply is a common-cause failure mechanism that can affect both pumps simultaneously.",
+        "The prior is the defect rate before the test; the likelihood is the chance of a positive result under each state; the posterior is the updated defect probability after observing the positive result."
+      ]
+    }
+  ],
+
 };
