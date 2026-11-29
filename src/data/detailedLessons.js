@@ -928,6 +928,316 @@ export const detailedLessonCatalog = {
       ]
     }
   ],
+
+  "Civil Engineering::MATH 122 — Engineering Data Analysis::Tabular and graphical presentation: frequency distributions, histograms, ogives, box plots, and engineering plots": [
+    {
+      heading: "1. Why tables and graphs are part of engineering analysis",
+      body: "Tabular and graphical presentation converts a collection of measurements into evidence that can be inspected, compared, checked, and communicated. A table is effective when readers need exact values, traceability, or a structured comparison. A graph is effective when readers need to see patterns such as trends, clusters, skewness, spread, seasonal variation, or unusual observations. Neither format repairs poor data. A misleading scale, missing unit, inappropriate grouping, or omitted observation can make a mathematically correct dataset appear to support the wrong engineering conclusion.",
+      detail: [
+        "Begin with the engineering question. A table of every concrete test result is appropriate for traceability, while a histogram may help assess the distribution of strengths. A time-series plot is suitable for daily rainfall or settlement readings because the order in time is meaningful.",
+        "Every table and figure should identify the variable, unit, population or sample, location, time period, and source where these details affect interpretation. A title such as 'Results' is not enough; a useful title states what was measured and where or when.",
+        "Use a table when exact values matter, when several variables must be read together, or when a reviewer needs to trace a result to a specimen or station. Use a graph when the pattern matters more than the exact value of every record.",
+        "Do not choose a chart because it looks attractive. Choose it because its geometry matches the variable type and question. A bar chart compares categories; a histogram displays a quantitative distribution; a line graph displays ordered observations such as time; a scatter plot examines paired quantitative variables.",
+        "Keep raw observations available. A frequency table or graph is a summary, not a replacement for the original record. Preserve the source data and document any grouping, filtering, transformation, or exclusion used to create the display.",
+        "Graphical summaries can conceal important features. A histogram depends on bin width and bin origin. A box plot does not show every observation. A mean line can conceal skewness or subgroups. Inspect both the display and the underlying values before drawing a conclusion.",
+        "Use consistent units and precision. If one table column reports millimetres and another reports metres, label both explicitly or convert to a common unit. Avoid displaying more decimal places than the measurement method supports.",
+        "A figure should be independently understandable. Label axes, units, legend entries, sample size where relevant, and the source. Explain abbreviations and identify whether error bars represent standard deviation, standard error, confidence intervals, or another quantity."
+      ],
+      applications: ["Present laboratory results so an engineer can trace individual specimens and assess variability.", "Compare traffic counts across road sections and time periods without confusing category comparisons with time trends.", "Communicate settlement, rainfall, strength, and survey observations with appropriate displays."]
+    },
+    {
+      heading: "2. Frequency distributions and class intervals",
+      body: "A frequency distribution organizes quantitative observations into values or class intervals and counts how many observations fall in each group. It provides a compact view of the distribution and is often the starting point for a histogram, frequency polygon, or cumulative frequency curve. Grouping is useful for large datasets, but it sacrifices some detail. Class limits must therefore be defined consistently so that every observation is counted exactly once.",
+      detail: [
+        "For a small discrete dataset, a frequency table can list each observed value and its frequency. For a continuous variable such as compressive strength or particle size, class intervals are often more practical.",
+        "The frequency fᵢ is the number of observations in class i. The total sample size is n = Σfᵢ. Always check that the sum of class frequencies equals the number of valid observations included in the table.",
+        "Relative frequency is pᵢ = fᵢ/n. It expresses the fraction of observations in a class. Percentage frequency is 100pᵢ. The relative frequencies should sum to 1, apart from rounding.",
+        "Cumulative frequency adds the frequencies up to and including a class. For ordered classes, cumulative relative frequency is the cumulative count divided by n. It can answer questions such as how many test results are at or below a specified class boundary.",
+        "Class width is the difference between class boundaries. If intervals are 20–25, 25–30, and 30–35 MPa under a continuous boundary convention, each class has width 5 MPa. Avoid ambiguous intervals where a value could belong to two classes.",
+        "Use half-open intervals such as [20,25), [25,30), and [30,35) for a continuous measurement: the lower boundary is included and the upper boundary is excluded. The final class may be closed at the upper end if stated.",
+        "The number of classes is a design choice, not a physical law. Too few classes hide structure; too many create a noisy display. Consider sample size, measurement resolution, engineering tolerance, and the purpose of the analysis.",
+        "One common starting rule is Sturges' approximation k = 1 + 3.322 log₁₀(n), where k is a suggested number of classes. It is a guideline, not a mandatory choice, and can produce too few classes for large or strongly non-normal datasets.",
+        "A practical class width can be estimated as h ≈ (maximum − minimum)/k, then rounded to a convenient value consistent with units and measurement resolution. The chosen boundaries should cover the full data range without accidental gaps.",
+        "If data are heavily clustered, multimodal, or contain meaningful engineering thresholds, a single automatic binning rule may be unsuitable. Consider separate subgroup displays or classes aligned with justified specification limits, while making clear that specification categories and statistical bins serve different purposes."
+      ],
+      equationNotes: [
+        { equation: "Relative frequency: pᵢ = fᵢ / n", variables: "fᵢ is the frequency in class i; n = Σfᵢ is the number of included observations.", assumptions: "Each observation is assigned to exactly one class.", limitation: "Relative frequencies depend on the selected class boundaries and can change when the grouping changes." },
+        { equation: "Sturges guideline: k = 1 + 3.322 log₁₀(n)", variables: "k is the suggested number of classes; n is the sample size.", assumptions: "Used only as a rough starting guideline for a frequency distribution.", limitation: "It is not universally optimal and may under-resolve large, skewed, or multimodal datasets." },
+        { equation: "Approximate class width: h = (x_max − x_min) / k", variables: "x_max and x_min are the largest and smallest observations; k is the selected class count.", assumptions: "Classes are approximately equal width.", limitation: "Round the width sensibly and verify that the resulting boundaries cover all observations." }
+      ],
+      workedExamples: [
+        { problem: "The seven measured slump values in millimetres are 65, 70, 72, 75, 78, 82, and 88. Form three equal-width classes beginning at 60 mm and calculate frequency and relative frequency.", solution: ["Choose the half-open classes [60,70), [70,80), and [80,90].", "The first class contains 65: f₁ = 1.", "The second class contains 70, 72, 75, and 78: f₂ = 4.", "The third class contains 82 and 88: f₃ = 2.", "The total is n = 1 + 4 + 2 = 7, matching the seven observations.", "Relative frequencies are 1/7 = 0.1429, 4/7 = 0.5714, and 2/7 = 0.2857.", "Percentages are approximately 14.29%, 57.14%, and 28.57%. The rounded percentages sum to 100.00%.", "State that the class convention assigns 70 mm to the second class and 80 mm to the third class, avoiding double counting."] },
+        { problem: "A dataset has 64 observations, a minimum of 12.4 MPa, and a maximum of 43.6 MPa. Use Sturges' rule as a starting point and estimate a class width.", solution: ["Calculate k = 1 + 3.322 log₁₀(64). Since log₁₀(64) ≈ 1.80618, k ≈ 1 + 6.000 = 7 classes.", "The range is 43.6 − 12.4 = 31.2 MPa.", "The approximate width is h = 31.2/7 = 4.457 MPa.", "A practical width of 5 MPa may be selected if the boundaries cover the data, for example 10–15, 15–20, and so on through a final class that includes 43.6 MPa.", "The choice is a presentation decision. Inspect the resulting histogram and retain the raw values because different reasonable widths can reveal different patterns."] }
+      ],
+      practiceExercises: [
+        "A frequency table contains class frequencies 4, 9, 12, and 5. Calculate n and the relative frequency of the third class.",
+        "Explain why the intervals 10–20, 20–30, and 30–40 are ambiguous if both endpoints are treated as included.",
+        "A histogram has 10 MPa-wide bins. Explain one situation where this width may hide an important engineering feature.",
+        "A sample has n = 100. Calculate the Sturges class-count guideline to the nearest whole class.",
+        "Explain why class frequency totals must equal the number of valid observations included in the analysis."
+      ],
+      answerKey: [
+        "n = 4 + 9 + 12 + 5 = 30. The third-class relative frequency is 12/30 = 0.40 or 40%.",
+        "Values such as 20 and 30 belong to two classes if both endpoints are included. Use a consistent half-open convention, such as [10,20), [20,30), [30,40].",
+        "A wide bin may conceal clustering, multiple peaks, or a concentration near a specification threshold. Try justified alternative widths and inspect the raw data.",
+        "k = 1 + 3.322 log₁₀(100) = 1 + 6.644 = 7.644, approximately 8 classes.",
+        "A mismatch indicates omitted, duplicated, or multiply assigned records, or a different definition of valid observations. Reconcile the table with the source dataset before interpretation."
+      ],
+      applications: ["Summarize concrete strength, aggregate gradation, soil index values, traffic counts, and survey residuals.", "Prepare frequency tables that can be audited and reproduced.", "Avoid double-counting observations at class boundaries."]
+    },
+    {
+      heading: "3. Histograms and distribution shape",
+      body: "A histogram displays the frequency distribution of a quantitative variable using adjacent rectangles. The horizontal axis represents class intervals, while the vertical axis represents frequency or frequency density. Unlike a bar chart of categories, histogram bars touch because the intervals represent a continuous numerical scale. The shape can reveal symmetry, skewness, multiple peaks, gaps, and possible unusual values.",
+      detail: [
+        "For equal-width bins, bar height can represent frequency. For unequal-width bins, use frequency density so that rectangle area, rather than height alone, represents frequency. Frequency density equals class frequency divided by class width.",
+        "A roughly symmetric, single-peaked histogram may be consistent with a bell-shaped distribution, but visual appearance alone does not prove normality. Sample size, binning, subgroup structure, and measurement limits affect the shape.",
+        "Right skew means a longer tail extends toward larger values; left skew means a longer tail extends toward smaller values. The mean can be pulled toward the tail, while the median is often more resistant to extreme observations.",
+        "Two or more peaks may indicate distinct material sources, construction shifts, equipment settings, site zones, or other subpopulations. Investigate the process and metadata before fitting one distribution to the combined dataset.",
+        "A gap may reflect a genuine process boundary, a missing range of possible values, data filtering, or small sample size. It is a prompt for investigation, not proof of an error.",
+        "A histogram can look different when the bin width or starting boundary changes. For important decisions, compare a small number of defensible bin choices and report the choice used.",
+        "If the vertical axis is density, the total area of the histogram is 1 for a relative-density histogram. If it is frequency density, the total bar area is n. State which convention is used.",
+        "Do not use a histogram for unordered categories. Use a bar chart for nominal or ordinal categories, with gaps between bars to show distinct categories.",
+        "Always include the unit on the horizontal axis and define whether the vertical axis is count, relative frequency, percentage, or density. Without this information, the visual scale can be misread."
+      ],
+      workedExamples: [
+        { problem: "Two equal-width classes of concrete strength each have width 5 MPa. Class A contains 8 results and Class B contains 15 results. Compare their histogram bar heights when the vertical axis is frequency.", solution: ["The classes have equal widths, so frequency can be represented directly by bar height.", "Class A has height 8 and Class B has height 15.", "Class B has 15/8 = 1.875 times the frequency of Class A.", "If the widths were unequal, comparing raw frequencies by height alone would be misleading; frequency density would be needed."] },
+        { problem: "A histogram of 120 aggregate test results has two distinct peaks. What should the engineer investigate before reporting one overall mean?", solution: ["Check whether observations come from different quarries, stockpiles, production dates, or sampling locations.", "Compare peaks with source and batch identifiers to determine whether the dataset combines distinct populations.", "Check units, test method, sampling procedures, and any changes in equipment or operator.", "Report subgroup summaries when the groups are physically meaningful and sufficiently supported.", "Do not delete one peak or assume an error merely because the distribution is not unimodal."] }
+      ],
+      applications: ["Inspect variability in compressive strength and aggregate test results.", "Identify potential mixtures of sources or production processes.", "Assess whether a single summary statistic adequately describes the observed data."]
+    },
+    {
+      heading: "4. Bar charts, line graphs, and scatter plots",
+      body: "Different graphs answer different questions. A bar chart compares categories, a line graph displays an ordered sequence, and a scatter plot displays paired quantitative observations. Selecting the wrong display can imply a relationship that does not exist or hide the order that matters to the engineering process.",
+      detail: [
+        "A bar chart uses separate bars for distinct categories. It is useful for comparing counts or proportions of pavement types, failure modes, inspection outcomes, or material suppliers. Category order should be logical, such as severity order or descending frequency, and should be explained.",
+        "A line graph connects observations in a meaningful order, commonly time or distance. Daily rainfall, settlement over time, traffic volume by hour, and pavement roughness along chainage are examples. Connecting unordered categories with a line can imply continuity that is not present.",
+        "A scatter plot places one quantitative variable on the horizontal axis and another on the vertical axis. It is useful for examining relationships such as water-cementitious ratio versus measured strength, density versus moisture content, or load versus deflection.",
+        "A scatter plot can reveal linear or curved patterns, clusters, outliers, and changing spread. It does not establish causation. A relationship may be influenced by confounding variables, selection effects, or a shared time trend.",
+        "Use the independent or explanatory variable on the horizontal axis when that interpretation is appropriate, but do not label a variable 'independent' merely because it is plotted horizontally. Observational data may not support causal claims.",
+        "If observations are grouped by material source, project lot, or test age, use distinct symbols or panels when this improves interpretation. Avoid excessive colors or legends that make the graph harder to read.",
+        "A time-series plot should preserve chronological order and show missing periods when they matter. Do not connect across long missing intervals without making the gap clear.",
+        "For a bar chart of percentages, state the denominator. A 20% failure rate from 5 observations is not as stable as 20% from 500 observations.",
+        "When plotting multiple series, use comparable axes and units. Separate panels may be clearer than a dual-axis plot, which can create an apparent relationship through arbitrary scaling."
+      ],
+      workedExamples: [
+        { problem: "A project compares the number of defects found in concrete, steel, and masonry inspections. Which graph is appropriate and why?", solution: ["The variable 'material inspected' is categorical and the response is a count.", "A bar chart is appropriate because it compares counts across distinct categories.", "Label the vertical axis as number of recorded defects and identify the inspection period and denominator or inspection effort if exposure differs.", "If the number of inspections differs greatly by material, compare rates per inspection or per inspected unit as well as raw counts."] },
+        { problem: "An engineer plots pavement deflection against axle load for 30 test points. The points show an upward trend. State what can and cannot be concluded.", solution: ["The scatter plot indicates a positive association between axle load and measured deflection in the observed data.", "The plot alone does not prove that load is the only cause. Pavement temperature, structure, moisture, test location, and equipment may also affect deflection.", "Check whether observations are independent and whether the range of loads and pavement conditions is adequate.", "A regression model may quantify the association, but interpretation must remain within the observed range and stated assumptions."] }
+      ],
+      applications: ["Compare defect categories and inspection outcomes with bar charts.", "Display monitoring measurements along time or chainage with line graphs.", "Explore relationships between engineering variables with scatter plots."]
+    },
+    {
+      heading: "5. Ogives and cumulative frequency interpretation",
+      body: "An ogive is a cumulative frequency graph. It displays the number or proportion of observations at or below a class boundary. Engineers can use it to estimate percentiles, compare cumulative distributions, and answer threshold questions. An ogive is based on grouped data when constructed from a frequency table, so percentile readings are estimates rather than exact individual observations.",
+      detail: [
+        "For a less-than ogive, plot cumulative frequency against the upper boundary of each class. Begin at the lower boundary of the first class with cumulative frequency zero, then plot the cumulative totals.",
+        "For a cumulative relative-frequency ogive, divide cumulative frequency by n. The vertical axis runs from 0 to 1 or 0% to 100%.",
+        "A percentile is a value below which a stated percentage of observations lies. The 90th percentile is the value at or below which approximately 90% of observations fall, subject to the percentile definition and interpolation method.",
+        "To estimate the median from an ogive, locate cumulative frequency n/2 or cumulative relative frequency 0.50 and read the corresponding horizontal-axis value.",
+        "To estimate the 75th percentile, locate 0.75n on a cumulative-frequency scale or 75% on a cumulative-percentage scale, then interpolate to the corresponding value.",
+        "An ogive can help estimate the proportion meeting a threshold. If the threshold is exactly a class boundary, the cumulative count may be read directly from the grouped table. If it lies inside a class, interpolation assumes observations are distributed approximately uniformly within that class.",
+        "Do not use an ogive to claim exact counts at an interior point unless the raw data are available. Report the estimate and method.",
+        "When comparing two groups, the curve that rises earlier has more observations at or below a given value over that range. Interpret this in the context of whether lower or higher values are desirable."
+      ],
+      equationNotes: [
+        { equation: "Cumulative relative frequency: F(x) = (Σ frequencies up to x) / n", variables: "The numerator is the cumulative count at boundary x; n is the total number of included observations.", assumptions: "Observations are ordered and each belongs to one class.", limitation: "For grouped data, values inside a class may require interpolation and are approximate." },
+        { equation: "Grouped percentile estimate: P_k = L + [(k n / 100 − CF_prev) / f] h", variables: "L is the lower boundary of the percentile class; k is the percentile; n is sample size; CF_prev is cumulative frequency before that class; f is class frequency; h is class width.", assumptions: "The percentile class is identified correctly and within-class observations are approximated as uniformly distributed.", limitation: "The result is an estimate based on grouped data; exact percentile conventions can differ." }
+      ],
+      workedExamples: [
+        { problem: "A grouped dataset has n = 40. The cumulative frequency reaches 18 at 25 MPa and 30 at 30 MPa. Estimate the median by linear interpolation within the interval 25–30 MPa.", solution: ["The median position is n/2 = 20.", "The cumulative frequency before the 25–30 MPa class is 18, and the class frequency is 30 − 18 = 12.", "The class lower boundary is L = 25 MPa and width h = 5 MPa.", "Interpolate: P₅₀ = 25 + [(20 − 18)/12] × 5.", "P₅₀ = 25 + 0.8333 = 25.83 MPa approximately.", "This is a grouped-data estimate. Use the raw observations for an exact sample median under the selected convention."] }
+      ],
+      practiceExercises: [
+        "A sample contains 80 observations. At what cumulative frequency position is the 25th percentile located?",
+        "Explain why a percentile estimated inside a grouped class is not necessarily an exact observed value.",
+        "An ogive reaches 60% at 18 mm. Interpret this statement in plain engineering language.",
+        "A less-than ogive is constructed using upper class boundaries. Explain why plotting cumulative counts at lower boundaries would misrepresent the distribution."
+      ],
+      answerKey: [
+        "The 25th percentile position is 0.25 × 80 = 20 observations.",
+        "The grouped table does not show the individual positions inside a class. Interpolation assumes a within-class distribution, commonly uniform, so the result is an estimate.",
+        "Approximately 60% of the included observations are at or below 18 mm, subject to the grouped-data construction and measurement convention.",
+        "The cumulative count at an upper boundary includes all observations in classes up to that boundary. Assigning it to a lower boundary shifts the cumulative total to an incorrect x-position."
+      ]
+    },
+    {
+      heading: "6. Box plots, quartiles, and outlier screening",
+      body: "A box plot summarizes a quantitative distribution using the median, lower quartile, upper quartile, and whiskers. It is useful for comparing groups and identifying possible unusual observations. A box plot is compact, but it does not display every value or establish why an observation is unusual. The definition of quartiles and whisker endpoints should be consistent across comparisons.",
+      detail: [
+        "The median is the middle observation after sorting, or the average of the two central observations when the sample size is even under the common median definition.",
+        "The first quartile Q₁ is a lower-quarter location and the third quartile Q₃ is an upper-quarter location. Different software packages may use different interpolation conventions, especially for small samples. State the method when exact quartile values matter.",
+        "The interquartile range is IQR = Q₃ − Q₁. It describes the spread of the middle half of the observations and is less sensitive to extreme values than the range or standard deviation.",
+        "A common screening rule flags observations below Q₁ − 1.5IQR or above Q₃ + 1.5IQR as potential outliers. These are screening fences, not automatic deletion rules and not universal engineering acceptance limits.",
+        "In a modified box plot, whiskers often extend to the most extreme observed values still within the 1.5IQR fences. Points beyond the whiskers are plotted individually. Some software uses different whisker conventions, so verify the display definition.",
+        "A long upper whisker and high-side points may indicate right skew or unusually large observations. A long lower whisker may indicate left skew. The plot should be considered with a histogram and raw records.",
+        "Box plots are especially useful for comparing strength distributions across suppliers, settlement across monitoring zones, or test results across construction lots. Ensure groups use the same measurement units and quartile convention.",
+        "The median line, box, whiskers, and points should be labeled or explained. If sample sizes differ, display n for each group because a box plot with few observations may be unstable.",
+        "An observation outside a screening fence may be genuine. Investigate specimen preparation, instrument calibration, material source, environmental conditions, and transcription before deciding whether to retain, correct, or exclude it."
+      ],
+      equationNotes: [
+        { equation: "IQR = Q₃ − Q₁", variables: "Q₁ is the first quartile and Q₃ is the third quartile.", assumptions: "Quartiles are calculated using a stated convention.", limitation: "Quartile values may differ slightly among software conventions for finite samples." },
+        { equation: "Lower fence = Q₁ − 1.5 IQR; Upper fence = Q₃ + 1.5 IQR", variables: "The fences are screening thresholds based on the interquartile range.", assumptions: "Used as a conventional exploratory rule for potential outlier identification.", limitation: "The fences are not specification limits, proof of error, or a basis for automatic deletion." }
+      ],
+      workedExamples: [
+        { problem: "For a dataset, Q₁ = 24 MPa and Q₃ = 32 MPa. Calculate the IQR and 1.5IQR screening fences.", solution: ["IQR = 32 − 24 = 8 MPa.", "1.5IQR = 1.5 × 8 = 12 MPa.", "Lower fence = 24 − 12 = 12 MPa.", "Upper fence = 32 + 12 = 44 MPa.", "An observation below 12 MPa or above 44 MPa is flagged for investigation under this rule. It is not automatically rejected."] },
+        { problem: "A box plot shows one concrete strength result above the upper fence. List a defensible investigation sequence.", solution: ["Confirm the specimen ID and trace the value to the original machine record.", "Check units, transcription, specimen dimensions, peak load, and strength calculation.", "Review sampling, curing, age, preparation, loading procedure, and equipment calibration records.", "Compare the specimen with its batch and material-source records to identify a real process difference.", "Retain the observation unless a documented measurement or data error justifies correction or exclusion. Report the decision and evidence."] }
+      ],
+      practiceExercises: [
+        "Calculate the IQR when Q₁ = 18.5 MPa and Q₃ = 27.5 MPa.",
+        "For Q₁ = 18.5 MPa and Q₃ = 27.5 MPa, calculate the lower and upper 1.5IQR fences.",
+        "Explain why an outlier flag is not the same as a failed engineering acceptance test.",
+        "State why the quartile calculation convention should be held constant when comparing suppliers."
+      ],
+      answerKey: [
+        "IQR = 27.5 − 18.5 = 9.0 MPa.",
+        "1.5IQR = 13.5 MPa. Lower fence = 18.5 − 13.5 = 5.0 MPa. Upper fence = 27.5 + 13.5 = 41.0 MPa.",
+        "An outlier rule is a statistical screening device based on the sample distribution. Acceptance is governed by the adopted specification, sampling plan, test method, and contractual criteria.",
+        "Different quartile algorithms can produce different values, especially with small samples. A consistent method ensures group differences are not artifacts of calculation conventions."
+      ]
+    },
+    {
+      heading: "7. Time-series and engineering monitoring plots",
+      body: "A time-series plot displays measurements in chronological order. It is important in engineering monitoring because many variables change with time and are affected by construction stages, weather, loading, maintenance, and operational cycles. Time order must be preserved; sorting the values by magnitude destroys the temporal information needed to interpret trends and events.",
+      detail: [
+        "Common engineering time series include settlement readings, groundwater levels, rainfall, streamflow, traffic counts, temperature, vibration, equipment output, and concrete strength by production date.",
+        "Use a consistent time zone and timestamp convention. Record whether time refers to measurement start, measurement end, sample collection, or laboratory test. Incorrect timestamps can shift events and create false lag relationships.",
+        "Plot missing periods explicitly when they matter. A line connecting two distant observations can imply continuous monitoring when no measurements were taken between them.",
+        "A trend is a persistent long-term movement. A seasonal pattern repeats over a known cycle. A sudden step may correspond to an intervention, instrument change, construction event, or actual physical response.",
+        "Annotate important events such as excavation stages, rainfall, loading, maintenance, sensor replacement, and changes in operating conditions. An annotation helps interpretation but does not prove causation.",
+        "Repeated measurements from the same station are often correlated over time. Ordinary independent-sample methods may be inappropriate if serial dependence is strong. Consider time-series methods or engineering models suited to the process.",
+        "A moving average smooths short-term fluctuation but can conceal peaks, sudden changes, and safety-relevant extremes. Keep the raw series visible or available and state the window length.",
+        "For settlement monitoring, plot settlement against time and, where useful, against construction stage. Verify benchmark stability, instrument setup, reading precision, and reference datum before interpreting a trend.",
+        "For rainfall and groundwater, consider lagged response. A groundwater level may respond after rainfall rather than at the same time. Use physically plausible time alignment and avoid claiming a causal relation from a simple plot alone.",
+        "If multiple monitoring stations have different baselines, plot them separately or use clearly labeled panels. Do not shift or normalize values without documenting the transformation."
+      ],
+      workedExamples: [
+        { problem: "A settlement marker records 2.1, 2.8, 3.4, and 7.9 mm at days 0, 7, 14, and 21. What should be checked before concluding that settlement accelerated?", solution: ["Plot the four readings against their actual dates and preserve the time order.", "Check whether the day-21 reading was measured using the same instrument, benchmark, setup, and procedure.", "Review construction activities, loading changes, rainfall, groundwater, and any nearby excavation between days 14 and 21.", "Check repeat readings and instrument notes for the day-21 observation.", "If verified, treat the increase as a potentially important change and follow the project's monitoring trigger and safety response procedures. Four values alone do not establish a reliable long-term trend."] }
+      ],
+      applications: ["Monitor settlement and deformation during construction.", "Display rainfall, groundwater, streamflow, and traffic variation over time.", "Relate observed changes to documented construction and operational events."]
+    },
+    {
+      heading: "8. Engineering plotting conventions, scales, and uncertainty displays",
+      body: "A graph is a measurement communication tool. Axis limits, tick intervals, units, symbols, line styles, and uncertainty displays influence what readers perceive. Engineering plots should be honest about scale and uncertainty while remaining legible when printed or viewed on a small screen.",
+      detail: [
+        "Label every quantitative axis with the variable and unit. Use SI units consistently where appropriate, and state any conversion. A label such as 'Strength' without MPa or another unit is incomplete.",
+        "Choose tick spacing that supports accurate reading. Avoid crowded labels and excessive decimal places. Tick intervals should be consistent and easy to interpret.",
+        "A zero baseline is important for many bar charts because bar length encodes magnitude. A line graph or scatter plot may use a nonzero axis range when the purpose is to examine variation, but disclose the scale and avoid exaggerating small differences.",
+        "Use logarithmic scales only when the data span several orders of magnitude or the model calls for multiplicative relationships. Label the base or tick convention and never treat equal distances on a log axis as equal additive differences.",
+        "A dual-axis plot can make unrelated variables appear to move together because each axis can be scaled independently. Prefer separate panels or a justified standardized representation.",
+        "Error bars must have a defined meaning. They may represent standard deviation, standard error, a confidence interval, instrument uncertainty, or a range. These are not interchangeable.",
+        "A confidence interval describes uncertainty in an estimated parameter under a statistical model. It is not the range containing a stated proportion of individual measurements; that is closer to the role of a prediction interval or tolerance interval, depending on context.",
+        "Instrument uncertainty and sample variability are different sources of uncertainty. A plot of repeated measurements may show observed spread, while a calibration certificate may report measurement uncertainty. Do not label one as the other.",
+        "When plotting a fitted regression line, display the observed data and, where relevant, a confidence band for the mean response or a prediction interval for a new observation. State which interval is shown.",
+        "Use symbols, line styles, and direct labels that remain distinguishable in grayscale printing. Avoid relying on color alone to encode categories.",
+        "Do not remove inconvenient observations to improve the appearance of a graph. If a record is excluded under a documented rule, state the reason and retain the original dataset.",
+        "A publication-quality engineering figure should have readable text, adequate contrast, a concise caption, and a source or dataset identifier. The caption should explain any abbreviations and special symbols."
+      ],
+      applications: ["Prepare figures for laboratory reports, design memoranda, and construction quality records.", "Communicate uncertainty without confusing standard deviation, standard error, and confidence intervals.", "Prevent visual distortion caused by inappropriate axis limits or dual-axis scaling."]
+    },
+    {
+      heading: "9. Worked example — a complete frequency table and graph plan",
+      body: "A laboratory records the following 20 compressive-strength results in MPa: 24, 26, 27, 28, 29, 29, 30, 31, 31, 32, 33, 33, 34, 35, 35, 36, 37, 38, 40, and 42. The task is to construct a grouped frequency table, check the counts, and choose useful graphical summaries. This is a descriptive exercise only; it does not determine compliance with a project acceptance specification.",
+      detail: [
+        "First, verify that the dataset contains 20 observations and that all values have the same unit and measurement definition.",
+        "The minimum is 24 MPa and the maximum is 42 MPa, giving a range of 18 MPa.",
+        "Choose four classes of width 5 MPa for a compact display: [20,25), [25,30), [30,35), and [35,45]. The last interval is wider to include the maximum; if equal widths are required, use five classes of width 5 MPa instead. The chosen unequal width must be considered when constructing a histogram.",
+        "Using the four stated classes, the frequencies are 1, 5, 7, and 7. Their sum is 20. Relative frequencies are 0.05, 0.25, 0.35, and 0.35.",
+        "Cumulative frequencies are 1, 6, 13, and 20. Cumulative percentages are 5%, 30%, 65%, and 100%.",
+        "Because the final class is wider, a histogram should use frequency density rather than raw frequency as bar height if the rectangle areas are to represent counts correctly.",
+        "A dot plot or stem-and-leaf display may be more informative for only 20 observations because it preserves individual values. A box plot can summarize the median and spread, while a histogram provides a grouped view.",
+        "A complete report should state the sample size, class boundaries, frequencies, units, and graph conventions. It should also retain the individual test results for traceability."
+      ],
+      workedExamples: [
+        { problem: "Using the four classes [20,25), [25,30), [30,35), and [35,45], calculate the relative and cumulative frequencies for the 20 observations.", solution: ["Frequencies are f = 1, 5, 7, 7.", "Check total: n = 1 + 5 + 7 + 7 = 20.", "Relative frequencies are 1/20 = 0.05, 5/20 = 0.25, 7/20 = 0.35, and 7/20 = 0.35.", "Cumulative frequencies are 1, 6, 13, and 20.", "Cumulative percentages are 5%, 30%, 65%, and 100%.", "The final class width is 10 MPa while the first three are 5 MPa. A histogram must use frequency density for unequal-width classes: 1/5 = 0.20, 5/5 = 1.00, 7/5 = 1.40, and 7/10 = 0.70 observations per MPa."] }
+      ],
+      practiceExercises: [
+        "For the same dataset, explain why a dot plot may preserve more information than the grouped histogram.",
+        "Calculate the frequency density for a class containing 12 observations with width 4 MPa.",
+        "Explain why the class frequency total must be checked before constructing an ogive.",
+        "Choose a graph for concrete strength measured across 12 consecutive production days and justify your choice."
+      ],
+      answerKey: [
+        "A dot plot shows every individual value and repeated observations, whereas grouping places several values into intervals and loses exact positions.",
+        "Frequency density = 12/4 = 3 observations per MPa.",
+        "An incorrect total means the cumulative counts and percentages are also incorrect and may not end at n or 100%.",
+        "A time-series line graph is appropriate because production day is an ordered time variable. Include units, dates, and relevant batch or process annotations."
+      ]
+    },
+    {
+      heading: "10. Common presentation errors and how to prevent them",
+      body: "Many errors in engineering reports are not arithmetic mistakes; they are communication errors that cause readers to misinterpret a result. A well-designed table or graph makes its construction transparent and allows another engineer to reproduce the summary from the underlying data.",
+      detail: [
+        "Omitting units makes values ambiguous. Include units in column headings and axes, and state any conversion.",
+        "Using a bar chart for a continuous distribution or a histogram for unordered categories confuses data types. Match the chart to the variable.",
+        "Using overlapping class boundaries can double-count observations. Define half-open intervals and state the convention.",
+        "Reporting percentages without denominators can conceal small sample sizes. Include n and define the eligible population.",
+        "Using a truncated bar-chart axis exaggerates category differences. Start bar charts at zero unless a clearly justified alternative is used and prominently disclosed.",
+        "Changing bin widths between groups can make histogram comparisons invalid. Use common boundaries and scales when comparing distributions.",
+        "Using a line to connect unordered categories implies a continuous progression. Use bars or points instead.",
+        "Removing outliers without investigation changes the distribution and may hide a real construction or material issue. Preserve and investigate unusual records.",
+        "Displaying a mean without spread can conceal high variability. Pair center summaries with standard deviation, IQR, range, or a distribution plot as appropriate.",
+        "Using excessive decimal places implies unsupported precision. Match displayed precision to instrument resolution and the decision requirement.",
+        "A figure without sample size or source may be impossible to audit. Include the data period, location, source, and relevant method.",
+        "A graph with a legend that does not explain symbols is incomplete. Use direct labels or a concise legend.",
+        "Do not compare raw counts when the amount of exposure differs. For example, defect counts should be interpreted alongside inspected units or inspection effort.",
+        "Do not infer causation from a scatter plot or a time-series coincidence. Consider confounding variables, design, and physical mechanisms.",
+        "Do not rely on a graph alone for contractual acceptance. Apply the governing test method, sampling plan, and project specification."
+      ],
+      applications: ["Improve quality-control reports and technical memoranda.", "Make comparisons between construction lots fair and transparent.", "Reduce the risk of decisions based on distorted or incomplete displays."]
+    },
+    {
+      heading: "11. Practice set — frequency tables, histograms, and graph selection",
+      body: "The exercises below develop the ability to construct and interpret common engineering displays. Show the class definitions, units, denominators, and checks in written solutions. For grouped calculations, identify when interpolation or a binning assumption is used.",
+      practiceExercises: [
+        "A sample of 25 soil moisture values is grouped into five classes with frequencies 2, 5, 9, 6, and 3. Verify the total and calculate all relative frequencies.",
+        "For the frequencies in Exercise 1, calculate cumulative frequencies and cumulative percentages.",
+        "A dataset has minimum 8.2% and maximum 23.7% moisture content. Three equal-width classes are proposed. Estimate a class width and state sensible boundaries.",
+        "Explain the difference between a frequency histogram and a relative-frequency histogram.",
+        "A histogram has unequal class widths. Explain why raw class frequency should not be used as bar height if area is intended to represent count.",
+        "A pavement survey records pavement type and measured roughness. Select a suitable graph for each variable.",
+        "A bridge monitoring system records deflection every hour for 14 days. Select a graph and identify two metadata fields that should accompany the readings.",
+        "A box plot has Q₁ = 3.2 mm and Q₃ = 8.6 mm for crack width. Calculate the IQR and 1.5IQR screening fences.",
+        "An ogive shows cumulative relative frequency 0.80 at 12 mm. Interpret this value.",
+        "A scatter plot shows an association between water content and soil strength. Explain why the plot does not prove that water content alone caused the strength change.",
+        "A bar chart compares 12 defects in Lot A and 15 defects in Lot B. Lot A had 100 inspected units and Lot B had 300. Calculate defect rates and explain why raw counts alone are misleading.",
+        "A report uses a vertical axis from 95 to 105 MPa for a bar chart. Explain the visual problem and propose a correction.",
+        "A time-series graph connects measurements across a two-week gap when no observations were collected. Explain the risk and a better display choice.",
+        "A laboratory has 18 compressive-strength results. Explain when a dot plot may be preferable to a histogram.",
+        "A frequency table has class frequencies that sum to 48, but the raw dataset contains 50 valid records. List possible causes and the reconciliation process."
+      ],
+      answerKey: [
+        "Total n = 2 + 5 + 9 + 6 + 3 = 25. Relative frequencies are 0.08, 0.20, 0.36, 0.24, and 0.12.",
+        "Cumulative frequencies are 2, 7, 16, 22, and 25. Cumulative percentages are 8%, 28%, 64%, 88%, and 100%.",
+        "Range = 23.7 − 8.2 = 15.5 percentage points. Approximate width = 15.5/3 = 5.17 percentage points. A practical width near 6 may be selected with boundaries that cover the data, such as 6–12, 12–18, and 18–24, using a consistent endpoint convention.",
+        "A frequency histogram uses counts; a relative-frequency histogram uses proportions or percentages. The vertical-axis label must identify which is shown.",
+        "For unequal widths, use frequency density so that rectangle area is proportional to the count. Otherwise wider classes can appear misleadingly comparable by height.",
+        "Pavement type is categorical and can be displayed with a bar chart. Roughness is quantitative and may use a histogram, box plot, or line plot by chainage or time depending on the question.",
+        "Use a time-series line plot. Include timestamp and station/sensor identifier; also record unit, datum, calibration status, or construction event metadata as relevant.",
+        "IQR = 8.6 − 3.2 = 5.4 mm. Fences are 3.2 − 8.1 = −4.9 mm and 8.6 + 8.1 = 16.7 mm. The negative lower fence is a statistical screening result, not a physically possible crack width.",
+        "Approximately 80% of included observations are at or below 12 mm, according to the grouped cumulative distribution.",
+        "Other variables may affect strength, and the data may be observational. Confounding, measurement error, and selection effects can explain part of the association.",
+        "Lot A rate = 12/100 = 12%. Lot B rate = 15/300 = 5%. Lot B has more defects in count but a lower rate per inspected unit.",
+        "A truncated baseline exaggerates the visual difference in bar heights. Start at zero or use a clearly justified alternative display that does not encode bar length misleadingly.",
+        "Connecting across the gap implies an observed continuous path. Show the missing interval, break the line, or annotate the gap so no unmeasured values are implied.",
+        "A dot plot preserves all 18 values and repeated values, while a histogram groups them. It is often clearer for a small sample.",
+        "Check excluded or unassigned values, boundary conventions, missing records, duplicates, filters, and transcription. Reconcile each raw record to exactly one class and document any legitimate exclusions."
+      ]
+    },
+    {
+      heading: "12. Reporting tables and figures in an engineering technical report",
+      body: "A technical report should make the route from raw observation to reported conclusion visible. Tables and figures are evidence, not decoration. Their captions, numbering, references, and explanatory text should allow a reader to locate, understand, and audit the displayed information without guessing how it was produced.",
+      detail: [
+        "Number tables and figures in the order they are first mentioned. Use descriptive titles and captions that identify the measured quantity, units, location, time period, and sample or group where relevant.",
+        "Place units in column headings rather than repeating them in every cell, provided all values in that column share the same unit. If units differ, include a unit column or separate tables.",
+        "Align numerical values consistently by decimal point when practical. Use a consistent number of decimal places that reflects the measurement resolution and purpose of the report.",
+        "Include sample size and summary definitions. A table column labeled 'Average' should state whether it is an arithmetic mean, weighted mean, or another measure when ambiguity is possible.",
+        "Identify the source of data, test method, instrument, and date when these affect interpretation. Distinguish project measurements from published reference values and simulated data.",
+        "State how missing records and exclusions were handled. If a table summarizes only valid observations, disclose the number excluded and why.",
+        "Mention the figure in the report text and explain the important pattern. Do not force readers to infer the engineering significance from a plot without interpretation.",
+        "Avoid duplicating every table value in prose. Use the text to highlight comparisons, trends, exceptions, and limitations rather than restating the entire dataset.",
+        "Use appendices for long raw data tables when appropriate, but keep the main report's key summaries accessible. Preserve an electronic data file and clear data dictionary for future review.",
+        "For contractual and regulated work, use the reporting format and acceptance criteria required by the governing contract, adopted standards, and responsible authority. A statistical plot does not replace a prescribed acceptance report."
+      ],
+      applications: ["Prepare laboratory reports and construction quality-control summaries.", "Communicate monitoring evidence to design reviewers and project managers.", "Preserve a reproducible record for audit, handover, and future investigations."]
+    },
   "Civil Engineering::MATH 122 — Engineering Data Analysis::Engineering data, variables, measurement scales, sampling frames, and data quality": [
     {
       heading: "1. What engineering data analysis means",
