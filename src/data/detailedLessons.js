@@ -2,6 +2,20 @@
 // Lesson modules are educational material; verify methods against course texts and current standards.
 
 export const subjectTopicCatalog = {
+  "CE 123 — Construction Materials and Testing 1": [
+    "Types of construction",
+    "Construction materials",
+    "Construction materials — field identification and selection",
+    "Construction testing — methods, procedures, and interpretation",
+    "Construction testing apparatus and laboratory equipment"
+  ],
+  "Construction Materials and Testing 1": [
+    "Types of construction",
+    "Construction materials",
+    "Construction materials — field identification and selection",
+    "Construction testing — methods, procedures, and interpretation",
+    "Construction testing apparatus and laboratory equipment"
+  ],
   "GEOE 111 — General Surveying 1": [
     "Surveying foundations and field operations: purpose, classifications, reference systems, procedures, and quality objectives",
     "Linear measurement and distance control: tapes, EDM principles, calibration, temperature, pull, slope, and correction concepts",
