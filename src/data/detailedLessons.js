@@ -672,6 +672,62 @@ export const subjectTopicCatalog = {
     "Engineering design criteria, constraints, alternatives, and decision matrices",
     "Design integration, calculations, drawings, specifications, and risk review",
     "Technical report writing, oral defense, reproducibility, and project handover"
+  ],,
+  "MATH 122 — Engineering Data Analysis": [
+    "Engineering data, variables, measurement scales, sampling frames, and data quality",
+    "Tabular and graphical presentation: frequency distributions, histograms, ogives, box plots, and engineering plots",
+    "Measures of central tendency and position: mean, median, mode, quartiles, and percentiles",
+    "Measures of dispersion: range, variance, standard deviation, coefficient of variation, and robust spread",
+    "Probability foundations, counting rules, conditional probability, and Bayes' theorem",
+    "Discrete probability distributions: Bernoulli, binomial, geometric, and Poisson models",
+    "Continuous probability distributions: uniform, normal, exponential, and sampling distributions",
+    "Sampling distributions, standard errors, confidence intervals, and estimation",
+    "Hypothesis testing: null and alternative hypotheses, test statistics, p-values, Type I and Type II errors, and power",
+    "Correlation and regression: least squares, residual analysis, prediction, and model limitations",
+    "Engineering measurement uncertainty, propagation of uncertainty, significant figures, and calibration",
+    "Statistical process control, control charts, reliability data, and engineering decision-making"
+  ],
+  "CE 122 — Geology for Civil Engineers": [
+    "Earth structure, plate tectonics, geologic time, and the engineering context of geology",
+    "Minerals: physical properties, identification, formation, and engineering significance",
+    "Igneous rocks: origin, texture, classification, weathering, and construction uses",
+    "Sedimentary rocks: deposition, lithification, structures, classification, and durability",
+    "Metamorphic rocks: metamorphism, foliation, classification, and engineering behavior",
+    "Weathering, erosion, soil formation, residual soils, and transported deposits",
+    "Structural geology: stress, strain, folds, faults, joints, bedding, and discontinuities",
+    "Geomorphology, landforms, drainage patterns, and interpretation of geologic maps",
+    "Groundwater occurrence, aquifers, permeability, seepage, and groundwater effects on construction",
+    "Site investigation: desk study, geological mapping, boreholes, sampling, and engineering logs",
+    "Rock-mass description, discontinuity surveys, weathering grades, and preliminary rock-mass classification",
+    "Geological hazards: landslides, earthquakes, liquefaction, subsidence, karst, flooding, and volcanic hazards"
+  ],
+  "ES 126 — Dynamics of Rigid Bodies": [
+    "Kinematics of particles: position, displacement, velocity, and acceleration",
+    "Rectilinear motion: constant and variable acceleration, graphical methods, and relative motion",
+    "Curvilinear motion: Cartesian, normal-tangential, and polar coordinates",
+    "Particle kinetics: Newton's second law, equations of motion, and force systems",
+    "Work and energy of particles: work, kinetic energy, potential energy, and conservation",
+    "Impulse and momentum: linear impulse, momentum, impact, and conservation laws",
+    "Systems of particles: mass center, linear momentum, and impact analysis",
+    "Rigid-body kinematics: translation, rotation about a fixed axis, and angular motion",
+    "General plane motion: velocity and acceleration relations, instantaneous centers, and relative motion",
+    "Rigid-body kinetics: force-acceleration, work-energy, and impulse-momentum methods",
+    "Mass moment of inertia, radius of gyration, and parallel-axis theorem",
+    "Engineering dynamics applications: mechanisms, vehicles, rotating equipment, vibration introduction, and computational checks"
+  ],
+  "ES 127 — Mechanics of Deformable Bodies 1": [
+    "Fundamental concepts: external loads, internal resultants, equilibrium, and material response",
+    "Normal stress and strain: axial tension, compression, average stress, and deformation",
+    "Mechanical properties: stress-strain diagrams, elasticity, plasticity, ductility, toughness, and factor of safety",
+    "Axially loaded members: deformation, stepped bars, temperature effects, and composite members",
+    "Statically indeterminate axial members: compatibility, redundant reactions, and support settlement",
+    "Torsion of circular shafts: shear stress, angle of twist, power transmission, and shaft design checks",
+    "Transverse shear in beams: shear force, shear stress distribution, and built-up members",
+    "Bending stress in beams: flexure formula, section modulus, neutral axis, and composite sections",
+    "Beam deflection: elastic curve, integration methods, and superposition",
+    "Combined stresses and stress transformation: plane stress, principal stresses, and maximum in-plane shear",
+    "Pressure vessels and thin-walled cylinders: hoop stress, longitudinal stress, and assumptions",
+    "Failure theories, stress concentrations, fatigue introduction, and design interpretation"
   ],
 };
 
