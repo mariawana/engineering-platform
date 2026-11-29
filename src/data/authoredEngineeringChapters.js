@@ -42,6 +42,7 @@ const simpleStressSections = [
 
 const chapters = {
 'Mechanics of Deformable Bodies::Simple Stress': simpleStressSections,
+  'Mechanics of Deformable Bodies 1::Simple stress: axial tension and compression, normal stress, allowable stress, and factor of safety': simpleStressSections,
   'Mechanics of Materials::Normal stress and strain': makeChapter({
     title:'Normal stress and strain',
     purpose:'This chapter develops the relationship between axial force, cross-sectional area, deformation, and material stiffness. It is the starting point for checking tension members, compression members, and material-test specimens.',
