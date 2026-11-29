@@ -217,6 +217,18 @@ export const subjectTopicCatalog = {
     "Setting-out calculations and construction layout control: coordinate stakeout, offsets, grade transfer, tolerance checks, and as-built comparison",
     "Survey control networks and coordinate reference practice: datum selection, control hierarchy, traverse and leveling integration, redundancy, and field-to-office quality assurance"
   ],
+  "Mechanics of Deformable Bodies 1": [
+    "Simple stress: axial tension and compression, normal stress, allowable stress, and factor of safety",
+    "Shearing stress: direct shear, single and double shear, shear force, and average shear stress",
+    "Bearing stress: projected contact area, pins, bolts, plates, and bearing failure checks",
+    "Thin-walled cylinders: hoop stress, longitudinal stress, internal pressure, and thin-wall assumptions",
+    "Simple strain: normal strain, lateral strain, Poisson ratio, and Hooke's law",
+    "Statically indeterminate members: compatibility, equilibrium, deformation, and redundant reactions",
+    "Thermal stresses: free thermal expansion, restrained members, temperature change, and composite bars",
+    "Shear and moment in beams: support reactions, load-shear-moment relationships, and diagram construction",
+    "Moving loads: influence lines, critical load positions, maximum shear, and maximum bending moment",
+    "Stresses in beams: flexural formula, neutral axis, section modulus, and transverse shear stress"
+  ],
   "Mechanics of Deformable Bodies": [
     "Stress and strain foundations: internal force, normal and shear stress, deformation, and sign conventions",
     "Axial loading: elastic deformation, Poisson effect, thermal stress, and statically indeterminate members",
