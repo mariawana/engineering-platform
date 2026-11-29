@@ -2314,6 +2314,132 @@ function normalizeTopicLearningContent(module) {
 function buildTopicModule(fieldName, subject, topic, lesson, index) {
   const disciplineBookLesson = getDisciplineFoundationLesson(fieldName, subject[0], topic, index) || getAdditionalEngineeringLesson(fieldName, subject[0], topic, index)
   if (disciplineBookLesson) return disciplineBookLesson
+  if (fieldName === 'Civil Engineering' && formatSubjectTitle(subject[0]) === 'Mechanics of Deformable Bodies 1' && topic === 'Simple Stress') {
+    return {
+      heading: 'Simple Stress — nine class problems with worked solutions',
+      body: 'This lesson follows the class handout titled “Simple Stress” and the handwritten solution pages supplied with it. It covers direct normal stress in tension and compression, equilibrium of cables and trusses, allowable stress, hollow circular sections, composite axial members, cable-supported bars, and force limits. The nine worked problems retain the given loads, dimensions, material limits, and reported results from the supplied material. Figure geometry is described in each problem. Use N and mm consistently when evaluating stress in MPa, because 1 MPa = 1 N/mm².',
+      prerequisites: [
+        'Resolve forces into horizontal and vertical components and apply ΣFx = 0, ΣFy = 0, and ΣM = 0.',
+        'Convert kN to N, m to mm when needed, and kg mass to weight using W = mg.',
+        'Recognize tension, compression, allowable stress, and cross-sectional area.'
+      ],
+      detail: [
+        'Normal stress: σ = P/A. Tensile stress acts away from a section; compressive stress acts toward the section.',
+        'For an allowable-stress problem, calculate the force capacity for every relevant member and use the smallest permitted load.',
+        'For a hollow circular section, A = (π/4)(Do² − Di²). For a tube with thickness t, the exact annular area is A = (π/4)[Do² − (Do − 2t)²].',
+        'For an axially loaded assembly, make a free-body diagram at each segment to determine its internal axial force before checking stress.',
+        'For a cable, use equilibrium to find cable tension first, then divide by the cable cross-sectional area to obtain stress.'
+      ],
+      equationNotes: [
+        { equation: 'σ = P/A', variables: 'σ = normal stress (MPa or N/mm²); P = axial force (N); A = cross-sectional area (mm²).', assumptions: 'The member is prismatic over the section and the axial force is concentric for the simple direct-stress model.', limitation: 'Does not by itself check buckling, stress concentrations, connection failure, fatigue, or other limit states.' },
+        { equation: 'A = πd²/4 (solid round); A = π/4(Do² − Di²) (hollow round)', variables: 'd = solid diameter; Do = outside diameter; Di = inside diameter; all diameters in the same length unit.', assumptions: 'Circular cross-sections are concentric and dimensions are measured consistently.', limitation: 'Use the actual net section and account for holes, corrosion, threads, or other reductions where applicable.' },
+        { equation: 'ΣFx = 0; ΣFy = 0; ΣM = 0', variables: 'Force components in N or kN; moments in N·m or kN·m.', assumptions: 'The body or joint is in static equilibrium.', limitation: 'Equilibrium must be applied to a correct free-body diagram; it does not establish material capacity on its own.' },
+        { equation: 'Pallow = σallow A', variables: 'Pallow = allowable axial force; σallow = allowable stress; A = effective cross-sectional area.', assumptions: 'The stated allowable stress applies to the material, loading direction, and member condition in the problem.', limitation: 'For compression members, buckling may govern before the simple stress capacity is reached.' }
+      ],
+      workedExamples: [
+        { title: 'Problem 1 — Maximum load carried by two inclined wires', problem: 'Determine the largest W supported at joint A by wires AB and AC. Wire AB is inclined 30° above the horizontal and wire AC is inclined 45° above the horizontal. The allowable stresses are 100 MPa in AB and 150 MPa in AC. Areas: AAB = 400 mm² and AAC = 200 mm².', solution: [
+          'At joint A, ΣFx = 0: TAB cos 30° = TAC cos 45°, so TAB = 0.81650 TAC.',
+          'ΣFy = 0: TAB sin 30° + TAC sin 45° = W. Substitution gives TAC = 0.89657W and TAB = 0.73205W.',
+          'For AB: (0.73205W)/400 ≤ 100 N/mm², giving W ≤ 54.64 kN.',
+          'For AC: (0.89657W)/200 ≤ 150 N/mm², giving W ≤ 33.46 kN.',
+          'The smaller capacity governs: Wmax = 33.46 kN.'
+        ]},
+        { title: 'Problem 2 — Stresses in truss members DF, CE, and BD', problem: 'For the truss shown in the handout, calculate stresses in DF, CE, and BD. Each member area is 1,200 mm². Loads are 100 kN downward at C and 200 kN downward at E. Bottom panel lengths are 4 m, 3 m, and 3 m; vertical dimensions are 6 m at B and 4 m at D. Indicate tension or compression.', solution: [
+          'Whole-truss moment equilibrium about A: Fv(10) − 100(4) − 200(7) = 0, so Fv = 180 kN upward.',
+          'Vertical equilibrium: Av + 180 − 100 − 200 = 0, so Av = 120 kN upward. Horizontal equilibrium gives Ah = 0.',
+          'At joint F, DF has a 3–4–5 direction: (4/5)FDF = 180 kN, hence FDF = 225 kN compression.',
+          'Using a section through the indicated members and moment equilibrium, the supplied handwritten solution reports FCE = 135 kN tension and FBD = 96.19 kN compression.',
+          'Divide by 1,200 mm²: σDF = 187.50 MPa (C); σCE = 112.50 MPa (T); σBD = 80.16 MPa (C).'
+        ]},
+        { title: 'Problem 3 — Required areas of truss bars BE, BF, and CF', problem: 'Determine the areas of BE, BF, and CF so stress does not exceed 100 MN/m² in tension or 80 MN/m² in compression. The truss has vertical dimensions 8 m above and below C, horizontal dimensions AC = 6 m, CF = 3 m, FG = 3 m, and downward loads of 40 kN at F and 50 kN at G.', solution: [
+          'Analyze the whole truss for support reactions, then use a section through BE, BF, and CF. The supplied handwritten solution reports FBE = 62.5 kN tension, FBF = 42.70 kN tension, and FCF = 52.5 kN compression.',
+          'BE: ABE = 62,500 N/(100 N/mm²) = 625 mm².',
+          'BF: ABF = 42,700/(100) ≈ 427.7 mm².',
+          'CF: ACF = 52,500/(80) = 656.25 mm². The lower compressive allowable stress is used as stated to reduce buckling risk.',
+          'Reported areas: ABE = 625 mm²; ABF ≈ 427.7 mm²; ACF = 656.25 mm².'
+        ]},
+        { title: 'Problem 4 — Inside diameter of a hollow cast-iron column', problem: 'A cast-iron column carries 250 kN axial compression. Outside diameter = 200 mm; limiting compressive stress = 50 MPa. Determine the inside diameter.', solution: [
+          'Required area: A = P/σ = 250,000/(50) = 5,000 mm².',
+          'For a hollow circular section: 5,000 = (π/4)(200² − Di²).',
+          'Rearrange: Di² = 40,000 − (4 × 5,000/π) = 33,633.8 mm².',
+          'Di = √33,633.8 = 183.4 mm, matching the supplied handwritten result.'
+        ]},
+        { title: 'Problem 5 — Outside diameter of a hollow steel tube', problem: 'A hollow steel tube carries 500 kN tension at 140 MN/m². Wall thickness is one-tenth of the outside diameter. Determine the outside diameter.', solution: [
+          'Let outside diameter be D and thickness t = 0.1D. The supplied handwritten solution uses the thin-wall approximation A ≈ πDt = πD²/10.',
+          'Using σ = P/A: 140 N/mm² = 500,000/[πD²/10].',
+          'D² = (500,000 × 10)/(140π) = 11,368.2 mm², so D ≈ 106.62 mm.',
+          'The reported 106.62 mm follows the thin-wall approximation. Using the exact annular area A = (π/4)[D² − (0.8D)²] gives a different result (about 112.7 mm); therefore, treat the handout answer as approximate, not exact.'
+        ]},
+        { title: 'Problem 6 — Maximum P in an aluminum–steel–bronze assembly', problem: 'A steel tube is rigidly attached between an aluminum rod and a bronze rod. Areas: aluminum 200 mm², steel 400 mm², bronze 500 mm². Axial loads shown are P at the left end, 3P acting leftward at the aluminum–steel junction, and 2P acting leftward at the steel–bronze junction. Allowable stresses: 80 MPa in aluminum, 150 MPa in steel, 100 MPa in bronze. Find maximum P.', solution: [
+          'Aluminum segment force = P. Capacity = 80 × 200 = 16,000 N = 16 kN, so P ≤ 16 kN.',
+          'Steel segment force magnitude = 2P. Capacity = 150 × 400 = 60 kN, so 2P ≤ 60 kN and P ≤ 30 kN.',
+          'Bronze segment force magnitude = 4P. Capacity = 100 × 500 = 50 kN, so 4P ≤ 50 kN and P ≤ 12.5 kN.',
+          'Bronze governs: Pmax = 12.5 kN.'
+        ]},
+        { title: 'Problem 7 — Stress in a cable supporting a homogeneous bar', problem: 'A homogeneous 150 kg bar AB carries a 2 kN downward force at A. It is pinned at B and supported by a 10 mm diameter cable CD attached at C. The bar is 6 m long; C is 3 m from A and 3 m from B; D is 4 m above B, forming a 3–4–5 cable triangle. Determine cable stress.', solution: [
+          'Bar weight: W = mg = 150(9.81) = 1,471.5 N = 1.4715 kN, acting at midpoint C.',
+          'Let T be cable tension. Its vertical component is (4/5)T. Moments about B: (4/5)T(3) = 2(6) + 1.4715(3), in kN·m.',
+          '2.4T = 16.4145, so T = 6.8394 kN.',
+          'Cable area = π(10²)/4 = 78.54 mm².',
+          'σCD = 6,839.4/78.54 = 87.08 MPa.'
+        ]},
+        { title: 'Problem 8 — Largest additional load and its position on a suspended bar', problem: 'A homogeneous 1,000 kg bar AB, 2 m long, is suspended by vertical cables AC and BD. Each cable area is 400 mm². Allowable stress is 100 MPa in AC and 50 MPa in BD. Determine the largest additional downward force P and its distance x from A.', solution: [
+          'Bar weight: W = 1,000(9.81) = 9.81 kN, acting 1 m from A.',
+          'Cable capacities: TAC = 100 × 400 = 40 kN; TBD = 50 × 400 = 20 kN.',
+          'Vertical equilibrium at both cable limits: P + W = TAC + TBD, so P = 40 + 20 − 9.81 = 50.19 kN.',
+          'Moments about A: TBD(2) = P(x) + W(1). Thus x = [20(2) − 9.81]/50.19 = 0.601 m.',
+          'Reported result: Pmax = 50.19 kN at x ≈ 0.60 m from A.'
+        ]},
+        { title: 'Problem 9 — Heaviest cylinder supported by a cable and bar', problem: 'A cylinder rests against a vertical wall and a weightless inclined bar AB. The bar is 10 m long, with horizontal projection 6 m and vertical rise 8 m. Cable BC is horizontal, has area 100 mm², and allowable stress 50 MN/m². The cylinder contacts the bar 4 m from A. Determine the heaviest cylinder.', solution: [
+          'Maximum cable tension: TBC = σallow A = 50 N/mm² × 100 mm² = 5,000 N = 5 kN.',
+          'The 6–8–10 geometry defines the bar direction. Taking moments about A for the weightless bar, the supplied solution obtains contact normal force N = 10 kN.',
+          'Resolve the contact force vertically using the 6–8–10 triangle: W = (6/10)N = 0.6(10) = 6 kN.',
+          'Reported maximum cylinder weight: Wmax = 6 kN.'
+        ]}
+      ],
+      applications: [
+        'Checking tie rods, hangers, cables, and tension members against allowable tensile stress.',
+        'Checking columns and hollow members under concentric compression while separately considering buckling.',
+        'Sizing bars in trusses and axial assemblies from member forces and allowable stresses.',
+        'Determining cable forces and support reactions in suspended bars and simple lifting arrangements.'
+      ],
+      practiceExercises: [
+        'Problem 1: Which wire governs the maximum load, AB or AC, and why?',
+        'Problem 2: State the support reactions and classify DF, CE, and BD as tension or compression.',
+        'Problem 3: Explain why the compressive allowable stress is lower than the tensile allowable stress in the handout.',
+        'Problem 4: Write the annular-area equation and solve for the unknown inside diameter.',
+        'Problem 5: Compare the thin-wall approximation with the exact annular-area equation.',
+        'Problem 6: Identify the segment that governs the maximum applied P.',
+        'Problem 7: Explain why only the vertical component of cable tension contributes to the moment about B.',
+        'Problem 8: Determine the load position from moment equilibrium after both cable limits are reached.',
+        'Problem 9: Explain how the 6–8–10 geometry is used to resolve the contact force.'
+      ],
+      answerKey: [
+        'AC governs; Wmax = 33.46 kN.',
+        'Av = 120 kN; Fv = 180 kN; DF = 187.50 MPa (C), CE = 112.50 MPa (T), BD = 80.16 MPa (C).',
+        'ABE = 625 mm²; ABF ≈ 427.7 mm²; ACF = 656.25 mm².',
+        'Di ≈ 183.4 mm.',
+        'D ≈ 106.62 mm using the supplied thin-wall approximation.',
+        'Bronze governs; Pmax = 12.5 kN.',
+        'σCD ≈ 87.08 MPa.',
+        'Pmax = 50.19 kN; x ≈ 0.60 m from A.',
+        'Wmax = 6 kN.'
+      ],
+      commonMistakes: [
+        'Using one member’s allowable stress for every member when materials or areas differ.',
+        'Forgetting to resolve an inclined cable force before applying equilibrium.',
+        'Mixing N with kN or m with mm in σ = P/A.',
+        'Using the outside-circle area instead of the annular area for a hollow member.',
+        'Treating a compressive stress check as a complete column design without checking buckling.',
+        'Treating Problem 5’s thin-wall approximation as exact; t/Do = 0.1 warrants checking the exact annular area.'
+      ],
+      sources: [
+        'Class handout supplied for the Simple Stress lesson, including the nine problem statements, figures, and handwritten worked solutions (six pages).',
+        'Numerical results are transcribed from the supplied handwritten solutions. Problem 5 is flagged because the handwritten thin-wall approximation differs from the exact annular-area calculation.'
+      ],
+      sectionSummary: 'The nine class problems apply direct stress, allowable stress, equilibrium, truss-member force analysis, hollow-section area, composite axial loading, cable tension, and moment equilibrium. The governing result is checked against every applicable member or material limit.'
+    }
+  }
   if (subject[0] === 'Engineering Mathematics 1') {
     const textbookChapter = getEngineeringMathematics1Chapter(topic, index)
     if (textbookChapter) return textbookChapter
@@ -2533,7 +2659,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
     'GEOE 129 — Geodetic Surveying': 'Integrates geodetic control design, horizontal and vertical observations, network establishment, terrestrial and satellite methods, monumentation, adjustment, and technical reporting.'
   }
   const activeSubjects = curriculumSubjectNames.map(name => {
-    const existing = currentField.subjects.find(subject => subject[0].toLowerCase() === name.toLowerCase())
+    const existing = currentField.subjects.find(subject => formatSubjectTitle(subject[0]).toLowerCase() === formatSubjectTitle(name).toLowerCase())
     return existing || [
       name,
       geodeticSubjectDescriptions[name] || `Core principles, methods, and engineering applications in ${name}.`,
