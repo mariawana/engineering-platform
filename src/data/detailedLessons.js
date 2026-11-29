@@ -1248,6 +1248,70 @@ export const detailedLessonCatalog = {
         "Problem 40 — What should a sampling plan record? Answer: target population, sampling unit and frame, method, sample-size rationale, locations or schedule, substitution rules, and procedures for invalid or inaccessible observations."
       ]
     }
+    ,
+    {
+      heading: "24. Probability foundations for engineering decisions",
+      body: "Probability provides a mathematical language for describing uncertainty when outcomes cannot be predicted with certainty. Civil engineering uses probability in rainfall analysis, material variability, traffic studies, construction quality control, geotechnical characterization, structural reliability, and risk assessment. Probability does not remove uncertainty; it makes assumptions explicit and supports decisions that account for possible outcomes.",
+      detail: [
+        "A random experiment is a process whose outcome is uncertain before it is observed. Examples include selecting a concrete cylinder from a production lot, recording the daily maximum rainfall, measuring the strength of a randomly selected soil specimen, or observing the number of vehicles arriving during a fixed interval.",
+        "The sample space, commonly denoted S or Ω, is the set of all possible outcomes under the experiment's definition. For a simplified pass/fail inspection, S = {pass, fail}. For a measured compressive strength, the outcome may be represented by a range of possible real values, subject to the measurement resolution and physical domain.",
+        "An event is a subset of the sample space. If A denotes the event that a concrete specimen meets a specified strength criterion, then A contains the outcomes classified as meeting that criterion. The exact criterion and test method must be defined before assigning probabilities.",
+        "A probability is a number from 0 to 1. A probability of 0 represents an impossible event under the adopted model, while a probability of 1 represents a certain event under that model. A value such as 0.08 may be expressed as 8 percent, but the precision of the number should reflect the evidence and model quality.",
+        "The complement of event A, written Aᶜ, contains outcomes that are not in A. The complement rule is P(Aᶜ) = 1 − P(A). If a model assigns probability 0.92 to a batch meeting a defined criterion, the probability of not meeting that criterion is 0.08 under the same model.",
+        "The addition rule is P(A ∪ B) = P(A) + P(B) − P(A ∩ B). The intersection is subtracted because outcomes belonging to both events would otherwise be counted twice. For mutually exclusive events, P(A ∩ B) = 0 and the rule reduces to P(A ∪ B) = P(A) + P(B).",
+        "Mutually exclusive events cannot occur together in one trial. For example, if a single inspected item is classified into exactly one of three mutually exclusive condition categories, the categories cannot overlap. By contrast, the events 'a concrete result is below target strength' and 'the specimen came from the night shift' are not necessarily mutually exclusive.",
+        "The multiplication rule is P(A ∩ B) = P(A)P(B|A), where P(B|A) is the conditional probability of B given that A has occurred. If A and B are independent, P(B|A) = P(B), so P(A ∩ B) = P(A)P(B). Independence is an assumption to justify, not a default property of observations.",
+        "Conditional probability is P(B|A) = P(A ∩ B)/P(A), provided P(A) is greater than zero. It describes the probability of B within the subset of cases where A is known to have occurred. In engineering, a conditional probability may describe the chance of a defect given a particular supplier, weather condition, production shift, or inspection result.",
+        "Independence means that learning whether A occurred does not change the probability assigned to B. Repeated measurements from the same specimen, samples from adjacent soil locations, and daily rainfall values in a storm season may be dependent. Treating dependent observations as independent can understate uncertainty.",
+        "A probability model can be based on equally likely outcomes, long-run relative frequency, or a defensible model informed by engineering knowledge and data. These interpretations are not interchangeable in every context. The analyst should state how the probability was obtained.",
+        "The law of total probability partitions the sample space into mutually exclusive and exhaustive events B1, B2, ..., Bk. For any event A, P(A) = Σ P(A|Bi)P(Bi). This is useful when the population consists of groups with different characteristics, such as suppliers, production shifts, soil zones, or equipment classes.",
+        "Bayes' theorem reverses conditional probabilities: P(Bj|A) = P(A|Bj)P(Bj)/P(A). It updates the probability of a possible cause after observing evidence. For quality control, it can help interpret a positive screening result when the underlying defect prevalence is not high.",
+        "A common engineering mistake is to confuse P(A|B) with P(B|A). The probability that a test flags a defective item is not the same as the probability that an item is defective after the test flags it. The latter also depends on defect prevalence and the test's false-positive behavior.",
+        "Probability values are conditional on the event definitions, population, time period, measurement process, and model assumptions. A probability estimated for one supplier, climate period, construction method, or geological formation should not be transferred to another setting without justification.",
+        "For a continuous measurement, the probability of one exact numerical value is generally zero in a continuous probability model. Probabilities are assigned to intervals, such as the chance that compressive strength lies between two limits. The probability density itself is not a probability at a point.",
+        "Probability calculations should not be presented with more decimal places than the data and model justify. Reporting 0.1234567 can imply unjustified certainty when the input estimates are rough or the sample is small.",
+        "When probabilities inform safety or acceptance decisions, the engineer must distinguish statistical probability from regulatory acceptance requirements. A probability model does not override a governing code, specification, approved inspection plan, or professional duty."
+      ]
+    },
+    {
+      heading: "25. Worked examples — event rules and conditional probability",
+      body: "The examples use deliberately simple numbers to demonstrate the rules. They are not universal defect rates or acceptance limits. In an actual project, probabilities must be estimated from relevant records or an appropriate engineering model.",
+      detail: [
+        "Example 1 — Complement rule. Suppose a preliminary model assigns probability 0.94 to a randomly selected tested batch meeting a defined quality criterion. Let A be the event that the batch meets the criterion. Then P(Aᶜ) = 1 − P(A) = 1 − 0.94 = 0.06. The modeled probability of not meeting the criterion is 6 percent.",
+        "Example 2 — Mutually exclusive outcomes. A simplified inspection classifies a randomly selected pavement panel as good, moderate, or poor, with probabilities 0.70, 0.22, and 0.08. These categories are defined to be mutually exclusive and exhaustive. The probability of moderate or poor condition is 0.22 + 0.08 = 0.30, or 30 percent.",
+        "Example 3 — Overlapping events. Suppose P(A) = 0.30 for a sample being from a wet-weather placement, P(B) = 0.25 for a sample requiring additional review, and P(A ∩ B) = 0.12. Then P(A ∪ B) = 0.30 + 0.25 − 0.12 = 0.43. Adding 0.30 and 0.25 without subtracting the overlap would double-count cases in both groups.",
+        "Example 4 — Independent events. If two independently selected components each have modeled probability 0.98 of passing an individual check, the probability that both pass is 0.98 × 0.98 = 0.9604. This multiplication is valid only if the selections and pass events can reasonably be treated as independent under the model.",
+        "Example 5 — Conditional probability. In a hypothetical inspection dataset, 18 of 60 records are from wet-weather placements, and 9 of those 18 require additional review. The observed conditional proportion is P(review|wet) = 9/18 = 0.50. It describes this dataset and should not be generalized without considering how the records were selected.",
+        "Example 6 — Bayes' theorem and screening. Suppose 2 percent of items in a population are defective. A screening method flags 90 percent of defective items and incorrectly flags 5 percent of nondefective items. Let D mean defective and F mean flagged. P(D) = 0.02, P(F|D) = 0.90, and P(F|Dᶜ) = 0.05. The total flag probability is P(F) = 0.90(0.02) + 0.05(0.98) = 0.018 + 0.049 = 0.067. Therefore P(D|F) = 0.018/0.067 ≈ 0.2687, or about 26.9 percent. Even with a 90 percent detection rate, a flagged item is not automatically defective because the assumed defect prevalence is low and false positives occur.",
+        "Example 7 — Total probability across suppliers. Suppose 60 percent of a project's deliveries come from Supplier A and 40 percent from Supplier B. Historical, relevant records suggest review rates of 3 percent and 7 percent respectively. The overall modeled review probability is 0.60(0.03) + 0.40(0.07) = 0.018 + 0.028 = 0.046, or 4.6 percent. The result depends on the supplier proportions and the applicability of the historical rates."
+      ]
+    },
+    {
+      heading: "26. Practice problems — probability foundations",
+      body: "Use the event definitions given in each question. Show the formula before substituting values, and state whether independence or mutual exclusivity is assumed.",
+      detail: [
+        "Problem 41 — If P(A) = 0.87, find P(Aᶜ). Solution: 1 − 0.87 = 0.13, or 13 percent.",
+        "Problem 42 — Two mutually exclusive inspection outcomes have probabilities 0.12 and 0.18. Find the probability of either outcome. Solution: 0.12 + 0.18 = 0.30.",
+        "Problem 43 — P(A) = 0.40, P(B) = 0.35, and P(A ∩ B) = 0.15. Find P(A ∪ B). Solution: 0.40 + 0.35 − 0.15 = 0.60.",
+        "Problem 44 — Two independent components have pass probabilities 0.95 and 0.96. Find the probability both pass. Solution: 0.95 × 0.96 = 0.912, or 91.2 percent.",
+        "Problem 45 — Of 80 soil samples, 20 are from Zone 1 and 8 of those have a specified characteristic. Find the observed conditional proportion for that characteristic given Zone 1. Solution: 8/20 = 0.40, or 40 percent.",
+        "Problem 46 — Explain why repeated readings from one concrete cylinder may not be independent. Answer: they share the same specimen, preparation, curing history, and many testing conditions, so their errors and values can be correlated.",
+        "Problem 47 — A test has P(flag|defect) = 0.95. Does this mean P(defect|flag) = 0.95? Answer: no. The reverse conditional probability also depends on defect prevalence and the false-positive rate.",
+        "Problem 48 — A population is 70 percent Supplier A and 30 percent Supplier B. Their modeled nonconformance probabilities are 0.02 and 0.06. Find the overall probability. Solution: 0.70(0.02) + 0.30(0.06) = 0.014 + 0.018 = 0.032, or 3.2 percent.",
+        "Problem 49 — Events A and B are independent with probabilities 0.20 and 0.50. Find P(A ∩ B). Solution: 0.20 × 0.50 = 0.10.",
+        "Problem 50 — If P(A ∩ B) = 0.08 and P(A) = 0.20, find P(B|A). Solution: 0.08/0.20 = 0.40.",
+        "Problem 51 — Why is P(A ∪ B) not always equal to P(A) + P(B)? Answer: overlapping outcomes would be counted twice; subtract P(A ∩ B) unless the events are mutually exclusive.",
+        "Problem 52 — A daily rainfall model gives P(rain) = 0.35. Under the same model, find P(no rain). Solution: 1 − 0.35 = 0.65. This is conditional on the model's location, season, and definition of a rainy day.",
+        "Problem 53 — A sample is selected from one of four suppliers. What must be known before using the law of total probability? Answer: the supplier groups must form a mutually exclusive and exhaustive partition, and the group proportions and conditional event probabilities must be defined.",
+        "Problem 54 — In Example 6, calculate the probability that a randomly selected item is flagged. Solution: 0.90(0.02) + 0.05(0.98) = 0.067, or 6.7 percent.",
+        "Problem 55 — In Example 6, calculate the probability that an item is defective given that it is flagged. Solution: 0.018/0.067 ≈ 0.2687, or 26.9 percent. This illustrates why a positive screening result is not identical to a confirmed defect.",
+        "Problem 56 — Give one reason a historical probability may not apply to a new project. Answer: the supplier, material, process, climate, population, inspection method, or operating conditions may differ.",
+        "Problem 57 — What is the probability range? Answer: every probability must satisfy 0 ≤ P(A) ≤ 1.",
+        "Problem 58 — If an event has probability 1 under a model, does that prove it is physically impossible for the complement to occur in every conceivable real-world circumstance? Answer: no. Probability 1 is a statement within the defined model and assumptions; model limitations still matter.",
+        "Problem 59 — A dataset records 12 failures among 300 inspected units. Find the observed relative frequency. Solution: 12/300 = 0.04, or 4 percent. Whether this estimates a population probability depends on the sampling design and representativeness.",
+        "Problem 60 — Distinguish an event from its probability. Answer: an event is a defined set of outcomes; its probability is a numerical measure assigned to that event under a probability model."
+      ]
+    }
   ],
 
 };
