@@ -1239,6 +1239,354 @@ export const detailedLessonCatalog = {
       applications: ["Prepare laboratory reports and construction quality-control summaries.", "Communicate monitoring evidence to design reviewers and project managers.", "Preserve a reproducible record for audit, handover, and future investigations."]
     },
   ],
+
+  "Civil Engineering::MATH 122 — Engineering Data Analysis::Descriptive statistics: measures of center, position, variability, and distribution shape": [
+    {
+      heading: "1. Purpose and limits of descriptive statistics",
+      body: "Descriptive statistics are numerical summaries used to describe the observations that have actually been collected. They help an engineer communicate a dataset's typical value, variability, relative position, and distribution shape. They do not, by themselves, prove that a sample represents an entire site, establish a causal relationship, or demonstrate compliance with a contract specification. The choice of summary must match the measurement scale, sample design, and engineering question.",
+      detail: [
+        "A measure of center describes a typical or central value. Common measures are the arithmetic mean, median, and mode. They answer different questions and are not interchangeable.",
+        "A measure of spread describes how much observations vary. Common measures are range, interquartile range, variance, and standard deviation. A mean without a spread measure can conceal important inconsistency.",
+        "Measures of position describe where a value lies within an ordered dataset. Quartiles, deciles, percentiles, and standardized scores are examples.",
+        "Measures of shape describe features such as symmetry, skewness, and tail weight. Shape matters when choosing a statistical model and when interpreting whether a mean and standard deviation adequately summarize the data.",
+        "For categorical data, use counts, proportions, and the mode. Computing an arithmetic mean of labels such as soil type or failure mode is meaningless even if software stores the labels as numbers.",
+        "For ordinal ratings, the median and category frequencies are often more defensible than a mean because the gaps between ordered categories may not be equal.",
+        "For ratio-scale engineering measurements such as length, mass, load, and strength, arithmetic operations are generally meaningful when the measurement definitions and units are compatible.",
+        "Always identify whether the values describe a complete population or a sample. Population formulas use population parameters such as μ and σ²; sample estimates commonly use x̄ and s².",
+        "A summary can hide subgroups. If test results combine multiple suppliers, soil layers, production shifts, or curing ages, calculate and inspect group summaries before relying on one overall statistic.",
+        "Descriptive statistics are the first stage of analysis. They should be paired with data validation, plots, context, and a clear statement of limitations."
+      ],
+      applications: ["Summarize concrete strength and aggregate test variability.", "Describe survey residuals and repeated measurement precision.", "Compare geotechnical properties across soil layers or sampling locations."]
+    },
+    {
+      heading: "2. Arithmetic mean and weighted mean",
+      body: "The arithmetic mean is the sum of the observations divided by the number of observations. It uses every value and is useful when the observations have comparable meaning and equal analytical weight. Because extreme values affect the sum, the mean can be pulled toward a long tail or a data error.",
+      detail: [
+        "For n observations x₁, x₂, …, xₙ, the sample arithmetic mean is x̄ = (Σxᵢ)/n. Its unit is the same as the original variable.",
+        "The population mean is μ = (Σxᵢ)/N when all N population values are known. The sample mean is an estimate of μ when only a sample is observed.",
+        "The mean is sensitive to extreme observations. Before interpreting an unexpectedly high or low mean, inspect the distribution, source records, units, and possible subgroups.",
+        "A weighted mean assigns a weight wᵢ to each value: x̄w = Σ(wᵢxᵢ)/Σwᵢ. Weights must have a defensible meaning, such as represented quantity, exposure, or a defined sampling weight.",
+        "Do not weight observations merely because one value seems more believable. Weighting changes the estimand and must be justified by the study design or engineering quantity being estimated.",
+        "For combined group means, the overall mean is the sum of each group mean multiplied by its group count, divided by the total count. Averaging group means directly is wrong when group sizes differ.",
+        "For example, if one lot has 5 specimens and another has 20, the overall mean specimen result is (5 times the first lot mean plus 20 times the second lot mean) divided by 25, assuming all specimens are equally weighted observations.",
+        "The mean of rates or ratios may require special care. A ratio of totals can differ from the arithmetic mean of individual ratios. Choose the calculation that matches the quantity being reported."
+      ],
+      equationNotes: [
+        { equation: "Sample mean: x̄ = (Σxᵢ) / n", variables: "xᵢ is observation i; n is the number of valid observations.", assumptions: "Observations represent the same defined variable and use compatible units.", limitation: "Sensitive to extreme values and may not describe a skewed or mixed distribution well." },
+        { equation: "Weighted mean: x̄w = Σ(wᵢxᵢ) / Σwᵢ", variables: "xᵢ is an observed value and wᵢ is its justified nonnegative weight.", assumptions: "Weights represent the intended contribution of each observation.", limitation: "An unjustified weighting scheme changes the result and can misrepresent the target quantity." }
+      ],
+      workedExamples: [
+        { problem: "Five concrete cylinder strengths are 24, 26, 27, 29, and 34 MPa. Calculate the arithmetic mean.", solution: ["Add the observations: Σxᵢ = 24 + 26 + 27 + 29 + 34 = 140 MPa.", "Count the observations: n = 5.", "Calculate x̄ = 140/5 = 28 MPa.", "The mean is 28 MPa. It is a descriptive average of these five results, not an acceptance decision."] },
+        { problem: "Lot A has 5 equally weighted test results with mean 25 MPa. Lot B has 15 results with mean 29 MPa. Calculate the combined mean.", solution: ["The total number of observations is 5 + 15 = 20.", "The combined sum represented by Lot A is 5 × 25 = 125 MPa-observations.", "The combined sum represented by Lot B is 15 × 29 = 435 MPa-observations.", "Combined mean = (125 + 435)/20 = 560/20 = 28 MPa.", "The unweighted average of 25 and 29 would be 27 MPa and is incorrect because the lot sizes differ."] }
+      ],
+      practiceExercises: [
+        "Calculate the mean of 12, 15, 18, 19, and 21 mm.",
+        "A group of 8 tests has mean 32 MPa and a group of 12 tests has mean 28 MPa. Calculate the combined mean.",
+        "Explain why the mean of soil classification codes is not a meaningful engineering average.",
+        "Give one example where a weighted mean is appropriate and state what the weights represent."
+      ],
+      answerKey: [
+        "Mean = (12 + 15 + 18 + 19 + 21)/5 = 85/5 = 17 mm.",
+        "Combined mean = (8 × 32 + 12 × 28)/(8 + 12) = (256 + 336)/20 = 29.6 MPa.",
+        "Classification codes are labels for categories, not measurements with meaningful numerical distances. Use counts, proportions, or a suitable ordinal summary instead.",
+        "One example is average production output weighted by the number of operating hours represented by each shift, provided the hours are the correct exposure weights for the intended average."]
+    },
+    {
+      heading: "3. Median, mode, and robust measures of center",
+      body: "The median is the middle value after sorting observations. It is resistant to the magnitude of extreme observations and is often useful for skewed distributions. The mode is the most frequently occurring value or category. A dataset may have one mode, several modes, or no uniquely useful mode.",
+      detail: [
+        "Sort all n observations from smallest to largest before identifying the median. For odd n, the median is the value at position (n + 1)/2. For even n, it is the arithmetic mean of the two central ordered values under the common convention.",
+        "The median is expressed in the same unit as the variable. It is a 50th-percentile measure, although percentile calculation conventions can vary for finite samples.",
+        "The median is less affected by extreme magnitudes than the mean. This makes it useful for strongly skewed quantities such as repair cost, travel time, or some environmental measurements.",
+        "The mode is the most frequent observed value. For continuous measurements, exact repeats may be uncommon, so a grouped modal class or a density estimate may be more informative than an exact mode.",
+        "A distribution can be bimodal or multimodal. Multiple peaks may indicate different sources, material batches, soil strata, operating conditions, or a mixture of populations.",
+        "For categorical variables, the mode identifies the most common category. Do not calculate a mean or median for nominal labels.",
+        "The mean and median together provide a basic indication of asymmetry. A mean substantially above the median may be consistent with right skew, while a mean below the median may be consistent with left skew. A plot is needed to assess the full shape.",
+        "Robust summaries such as the median and IQR are valuable when data contain extreme values, but they should not be used to ignore genuine high or low engineering observations.",
+        "When reporting the median, state the sample size and, when relevant, the quartile convention or percentile method used by the software."
+      ],
+      workedExamples: [
+        { problem: "Find the median of 14, 9, 12, 20, 11, and 18 mm.", solution: ["Sort the data: 9, 11, 12, 14, 18, 20 mm.", "There are six observations, an even number.", "The two central values are 12 and 14 mm.", "Median = (12 + 14)/2 = 13 mm."] },
+        { problem: "A dataset of repair durations is 2, 3, 3, 4, 5, and 40 hours. Compare its mean and median.", solution: ["Mean = (2 + 3 + 3 + 4 + 5 + 40)/6 = 57/6 = 9.5 hours.", "Sorted middle values are 3 and 4 hours, so median = 3.5 hours.", "The 40-hour observation pulls the mean upward, while the median remains closer to the central cluster.", "Investigate the long repair duration; it may be genuine and important. The median does not justify removing it."] }
+      ],
+      practiceExercises: [
+        "Find the median of 6, 8, 10, 11, and 15 kN.",
+        "Find the median of 4, 7, 8, 12, 15, and 20 mm.",
+        "Find the mode of 2, 3, 3, 4, 4, 4, and 5.",
+        "Explain why the median may be a better center summary than the mean for a strongly right-skewed repair-cost dataset."
+      ],
+      answerKey: [
+        "The ordered middle value is 10 kN.",
+        "Median = (8 + 12)/2 = 10 mm.",
+        "The mode is 4 because it occurs three times, more than any other value.",
+        "A few very high costs can pull the mean upward. The median is resistant to the magnitude of those high values, although both summaries and the distribution should be reported when useful."]
+    },
+    {
+      heading: "4. Range, interquartile range, and quartiles",
+      body: "Measures of spread describe how dispersed the observations are. The range uses only the minimum and maximum, while the interquartile range describes the middle half of the ordered data. Quartiles divide an ordered distribution into four parts. Their calculation can vary slightly among accepted conventions, particularly for small samples.",
+      detail: [
+        "The range is R = x_max − x_min. It is easy to calculate but depends entirely on the two extreme observations and is therefore sensitive to outliers.",
+        "The first quartile Q₁ is the lower-quarter position and the third quartile Q₃ is the upper-quarter position. The median is Q₂.",
+        "The interquartile range is IQR = Q₃ − Q₁. It describes the spread of the middle 50% of observations and is less sensitive to extreme values than the range.",
+        "One hand-calculation convention is to split an ordered dataset into lower and upper halves and take the medians of those halves. Other percentile interpolation methods exist. State the convention and use it consistently.",
+        "For odd sample sizes, some conventions include the overall median in both halves while others exclude it. Software packages may implement different algorithms, so verify settings before comparing reported quartiles.",
+        "A small IQR indicates that the middle half of observations is relatively concentrated; a large IQR indicates greater central spread. The engineering meaning depends on units, tolerances, and process context.",
+        "The range and IQR are not measures of measurement uncertainty. They describe observed sample spread. Instrument uncertainty is a separate quantity that comes from calibration, resolution, repeatability, and the measurement model.",
+        "A negative lower outlier fence is possible for a nonnegative physical variable. This does not imply physically negative measurements; it is a mathematical screening boundary."
+      ],
+      equationNotes: [
+        { equation: "Range: R = x_max − x_min", variables: "x_max is the largest observation; x_min is the smallest.", assumptions: "Both extreme observations are valid and use the same unit.", limitation: "Uses only two values and is highly sensitive to extremes." },
+        { equation: "Interquartile range: IQR = Q₃ − Q₁", variables: "Q₁ and Q₃ are the first and third quartiles.", assumptions: "Quartiles are computed using a stated, consistent convention.", limitation: "Does not describe tail behavior outside the middle 50%." }
+      ],
+      workedExamples: [
+        { problem: "For measurements 18, 20, 21, 23, 24, 26, 28, and 31 mm, calculate the range and quartiles using the median-of-halves convention.", solution: ["The data are already ordered.", "Range = 31 − 18 = 13 mm.", "The lower half is 18, 20, 21, 23; Q₁ = (20 + 21)/2 = 20.5 mm.", "The upper half is 24, 26, 28, 31; Q₃ = (26 + 28)/2 = 27 mm.", "IQR = 27 − 20.5 = 6.5 mm.", "This result uses the median-of-halves convention; another software percentile convention may differ slightly."] }
+      ],
+      practiceExercises: [
+        "Calculate the range of 42, 38, 45, 41, and 39 MPa.",
+        "If Q₁ = 16 mm and Q₃ = 25 mm, calculate the IQR.",
+        "For Q₁ = 16 mm and Q₃ = 25 mm, calculate the 1.5IQR lower and upper fences.",
+        "Explain why range and IQR can tell different stories about a dataset."
+      ],
+      answerKey: [
+        "Range = 45 − 38 = 7 MPa.",
+        "IQR = 25 − 16 = 9 mm.",
+        "1.5IQR = 13.5 mm. Lower fence = 16 − 13.5 = 2.5 mm; upper fence = 25 + 13.5 = 38.5 mm.",
+        "The range depends only on the two extremes, while the IQR describes the central half. A single extreme observation can greatly increase the range without changing the IQR much."]
+    },
+    {
+      heading: "5. Variance and standard deviation",
+      body: "Variance and standard deviation quantify spread using deviations from the mean. Variance is an average squared deviation and therefore has squared units. Standard deviation is the square root of variance and returns to the original measurement unit. These measures are widely used in engineering quality control and statistical inference, but they can be sensitive to extreme values and are most directly interpretable when the distribution is reasonably summarized by mean and spread.",
+      detail: [
+        "For a complete population of N values, population variance is σ² = Σ(xᵢ − μ)²/N. Population standard deviation is σ = √σ².",
+        "For a sample of n observations, the commonly used unbiased sample variance estimator is s² = Σ(xᵢ − x̄)²/(n − 1). Sample standard deviation is s = √s².",
+        "The n − 1 denominator is Bessel's correction. Because the sample mean is estimated from the same sample, the squared deviations have one degree of freedom used in estimating the center. Under independent random sampling with finite variance, dividing by n − 1 makes sample variance unbiased for population variance.",
+        "The sample standard deviation itself is not generally an unbiased estimator of the population standard deviation, even though sample variance is unbiased under the stated conditions.",
+        "A deviation is xᵢ − x̄. Squaring prevents positive and negative deviations from canceling and gives greater weight to large deviations.",
+        "Variance has squared units. If strength is measured in MPa, variance is in MPa². Standard deviation is in MPa.",
+        "Standard deviation is not the same as standard error. Standard deviation describes spread among observations; standard error describes the sampling variability of an estimator, such as the mean.",
+        "The familiar interpretation that about 68%, 95%, and 99.7% of values lie within one, two, and three standard deviations of the mean applies approximately to a normal distribution, not to every dataset.",
+        "When a distribution is strongly skewed or contains influential extremes, report median and IQR alongside or instead of relying only on mean and standard deviation.",
+        "For repeated measurements, distinguish variation among specimens from repeatability of the instrument. A large observed standard deviation may combine material variability, sampling variability, and measurement-system effects."
+      ],
+      equationNotes: [
+        { equation: "Population variance: σ² = Σ(xᵢ − μ)² / N", variables: "xᵢ is population observation i; μ is population mean; N is population size.", assumptions: "All population values in the defined population are included.", limitation: "Variance is in squared units and can be strongly influenced by extreme observations." },
+        { equation: "Sample variance: s² = Σ(xᵢ − x̄)² / (n − 1)", variables: "xᵢ is sample observation i; x̄ is sample mean; n is sample size.", assumptions: "Used as an estimator of population variance; the usual unbiasedness result assumes independent random sampling and finite population variance.", limitation: "The estimator can be unstable for very small samples and is sensitive to outliers." },
+        { equation: "Sample standard deviation: s = √s²", variables: "s² is sample variance.", assumptions: "The sample variance has been calculated with consistent units and observations.", limitation: "Standard deviation does not describe skewness or identify the cause of variation." }
+      ],
+      workedExamples: [
+        { problem: "Calculate the sample variance and sample standard deviation for 4, 6, and 8 mm.", solution: ["Mean: x̄ = (4 + 6 + 8)/3 = 6 mm.", "Deviations are −2, 0, and +2 mm.", "Squared deviations are 4, 0, and 4 mm²; their sum is 8 mm².", "Sample variance: s² = 8/(3 − 1) = 4 mm².", "Sample standard deviation: s = √4 = 2 mm.", "The result describes the spread of these three observations using the sample estimator."] },
+        { problem: "A sample of five strengths has mean 30 MPa and squared deviations that sum to 20 MPa². Calculate s² and s.", solution: ["n = 5 and Σ(xᵢ − x̄)² = 20 MPa².", "Sample variance s² = 20/(5 − 1) = 5 MPa².", "Sample standard deviation s = √5 = 2.236 MPa approximately.", "Report the standard deviation with sensible precision, for example 2.24 MPa, and retain MPa² for the variance."] }
+      ],
+      practiceExercises: [
+        "Calculate the population variance and standard deviation of 2, 4, and 6.",
+        "For a sample with n = 6 and sum of squared deviations 50 mm², calculate s² and s.",
+        "Explain why sample variance uses n − 1 rather than n.",
+        "A concrete-strength dataset has standard deviation 3.2 MPa. State what this quantity describes and what it does not establish."
+      ],
+      answerKey: [
+        "Population mean = 4. Population squared deviations are 4, 0, and 4. Population variance = 8/3 = 2.667 units²; population standard deviation = √(8/3) = 1.633 units.",
+        "s² = 50/(6 − 1) = 10 mm²; s = √10 = 3.162 mm.",
+        "The sample mean is estimated from the sample, costing one degree of freedom. Under independent random sampling and finite variance, n − 1 gives an unbiased estimator of population variance.",
+        "It describes the observed sample's spread around its sample mean, calculated using the sample standard deviation convention. It does not alone prove compliance, measurement uncertainty, normality, or the cause of variation."]
+    },
+    {
+      heading: "6. Coefficient of variation and relative variability",
+      body: "The coefficient of variation expresses standard deviation relative to the mean. It is commonly reported as a percentage and can help compare variability between datasets measured on different scales. It is meaningful primarily for ratio-scale variables with a nonzero mean and a meaningful zero. It can become unstable or misleading when the mean is close to zero.",
+      detail: [
+        "The sample coefficient of variation is CV = (s/x̄) × 100%. Use a consistent definition of sample or population standard deviation.",
+        "CV is dimensionless because the numerator and denominator have the same unit. It describes relative spread, not absolute spread.",
+        "A dataset with mean 100 and standard deviation 5 has CV = 5%; another with mean 20 and standard deviation 4 has CV = 20%. The second dataset has smaller absolute standard deviation but greater spread relative to its mean.",
+        "Do not compare CV values for interval-scale variables with arbitrary zero points, such as Celsius temperature. A change of temperature scale changes the numerical CV.",
+        "Do not rely on CV when the mean is zero, close to zero, negative, or not physically meaningful. The ratio may be undefined or unstable.",
+        "CV can be affected by skewness and outliers because both mean and standard deviation can be sensitive to extreme observations.",
+        "A lower CV may indicate more consistent production relative to the mean, but it does not establish that the process meets a specification. A consistently low-strength process can have a small CV and still be unacceptable.",
+        "When comparing materials or processes, report the mean, standard deviation, CV, sample size, and relevant conditions together rather than presenting CV alone."
+      ],
+      equationNotes: [
+        { equation: "CV = (s / x̄) × 100%", variables: "s is sample standard deviation and x̄ is sample mean.", assumptions: "The variable is ratio-scale, the mean is positive and sufficiently far from zero, and the sample is meaningfully summarized by these measures.", limitation: "Not suitable for arbitrary-zero scales or means near zero; sensitive to outliers and distribution shape." }
+      ],
+      workedExamples: [
+        { problem: "Material A has mean density 2,400 kg/m³ and standard deviation 24 kg/m³. Material B has mean density 1,800 kg/m³ and standard deviation 36 kg/m³. Calculate and compare their CV values.", solution: ["For A: CV = (24/2400) × 100% = 1.0%.", "For B: CV = (36/1800) × 100% = 2.0%.", "Material B has twice the relative standard deviation of Material A in these samples.", "This comparison does not establish which material is suitable; density requirements and sampling conditions must also be considered."] }
+      ],
+      practiceExercises: [
+        "Calculate CV for a sample mean of 50 mm and standard deviation 2.5 mm.",
+        "A process has mean output 200 units and standard deviation 10 units. Calculate CV.",
+        "Explain why CV is unsuitable for Celsius temperature.",
+        "A process has a small CV but its mean is below a minimum strength requirement. Explain the engineering conclusion."
+      ],
+      answerKey: [
+        "CV = (2.5/50) × 100% = 5%.",
+        "CV = (10/200) × 100% = 5%.",
+        "Celsius has an arbitrary zero; converting to Kelvin changes the ratio and therefore the CV even though the physical temperature is unchanged.",
+        "The process may be consistent but still under-strength. Low relative variation does not compensate for failure to meet the applicable acceptance requirement."]
+    },
+    {
+      heading: "7. Percentiles, standardized scores, and relative position",
+      body: "Measures of position describe the location of an observation within an ordered dataset or relative to a distribution. Percentiles and quartiles are useful for reporting thresholds and comparing observations. A standardized score expresses distance from the mean in standard-deviation units, but its interpretation depends on the distribution and the assumptions used.",
+      detail: [
+        "The pth percentile is a value at or below which approximately p percent of observations lie. Several interpolation conventions are used by statistical software, so the method should be identified when exact percentile values matter.",
+        "The median is the 50th percentile; the first and third quartiles are commonly associated with the 25th and 75th percentiles.",
+        "A percentile rank describes the relative position of a value, while a percentile value describes the measurement threshold associated with a specified percentage. These terms should not be confused.",
+        "A z-score is z = (x − μ)/σ for a population distribution, or commonly z = (x − x̄)/s as a sample-standardized score. It expresses the signed distance from the reference mean in standard-deviation units.",
+        "A positive z-score is above the reference mean; a negative z-score is below it. A z-score of +2 means the observation is two reference standard deviations above the mean.",
+        "A z-score does not automatically give a probability. Converting z to a normal probability requires an appropriate normal-distribution model or a justified approximation.",
+        "For a small sample, a sample-standardized score can be influenced by the observation itself because that observation contributes to the mean and standard deviation. It is not identical to a leave-one-out diagnostic.",
+        "Percentiles are useful in traffic, hydrology, environmental measurements, and quality summaries, but the chosen population, observation period, and method must be stated.",
+        "A percentile is not an engineering safety factor or acceptance limit unless a governing design or specification explicitly defines it for that purpose."
+      ],
+      equationNotes: [
+        { equation: "Standard score: z = (x − μ) / σ", variables: "x is the observation; μ is population mean; σ is population standard deviation.", assumptions: "The reference population parameters are known or a model justifies their estimates.", limitation: "A z-score alone does not imply a normal probability or identify an erroneous observation." }
+      ],
+      workedExamples: [
+        { problem: "A measured value is 36 MPa, the reference mean is 30 MPa, and the reference standard deviation is 3 MPa. Calculate and interpret z.", solution: ["z = (36 − 30)/3 = 6/3 = +2.", "The value is two reference standard deviations above the mean.", "A probability interpretation would require a distributional model; the z-score alone does not prove that the observation is rare or unacceptable."] }
+      ],
+      practiceExercises: [
+        "Calculate z when x = 18, μ = 15, and σ = 1.5.",
+        "Interpret z = −1.2 in words.",
+        "Explain the difference between the 90th-percentile value and the percentile rank of a particular observation.",
+        "Explain why a z-score should not automatically be converted to a normal probability for a strongly skewed dataset."
+      ],
+      answerKey: [
+        "z = (18 − 15)/1.5 = 2.",
+        "The observation is 1.2 reference standard deviations below the mean.",
+        "The 90th-percentile value is a measurement threshold with about 90% of observations at or below it. A percentile rank tells the relative standing of a particular observed value.",
+        "The normal distribution may not describe the data. A z-score is a standardized distance, not proof of normality."]
+    },
+    {
+      heading: "8. Distribution shape, skewness, and kurtosis",
+      body: "Distribution shape describes how observations are arranged around the center and through the tails. A symmetric distribution has broadly balanced sides; a skewed distribution has an extended tail on one side. Shape affects the usefulness of mean and standard deviation, the interpretation of outliers, and the suitability of probability models.",
+      detail: [
+        "A symmetric distribution has similar shape on either side of its center. In a unimodal symmetric distribution, mean and median are often close, although equality is not guaranteed for every finite sample.",
+        "Positive or right skew indicates a longer or heavier upper tail. A few large observations may pull the mean above the median.",
+        "Negative or left skew indicates a longer or heavier lower tail. A few small observations may pull the mean below the median.",
+        "Skewness is a numerical measure of asymmetry. The sample estimate depends on the formula and bias correction used by software, so report the convention if the exact coefficient matters.",
+        "Kurtosis describes aspects of tail weight and peak concentration relative to a reference distribution, depending on the definition. Excess kurtosis subtracts 3 so that a normal distribution has excess kurtosis zero under the population convention.",
+        "A high kurtosis estimate can indicate heavier tails or influential extremes, but kurtosis should not be interpreted as a simple measure of peakedness alone.",
+        "A multimodal distribution has multiple peaks. It may arise from combined subpopulations, such as results from different quarries or production lines. Stratifying by meaningful metadata may explain the pattern.",
+        "A bounded physical variable can be skewed because values cannot extend beyond a physical limit. A normal model may then assign probability to impossible values, which is a warning against uncritical model use.",
+        "Use histograms, box plots, quantile summaries, and engineering knowledge together. A numerical shape coefficient is not a substitute for inspecting the observations.",
+        "When shape is strongly skewed, median and IQR may be more informative than mean and standard deviation. For inferential work, consider transformations or probability models only when justified and validated."
+      ],
+      applications: ["Assess whether concrete strength results combine distinct production populations.", "Describe skewed rainfall, flood, repair-time, and cost measurements.", "Identify when a normal-model assumption requires further checking."]
+    },
+    {
+      heading: "9. Choosing summaries for different engineering data",
+      body: "A good summary is selected according to variable type, distribution shape, sampling design, and engineering purpose. There is no single statistic that should be reported for every dataset. The following choices are practical starting points rather than universal rules.",
+      detail: [
+        "Nominal categorical data: report category counts, percentages, and possibly the mode. Include the denominator and define missing or unclassified records.",
+        "Ordinal data: report category counts and percentages; median or quantiles may be useful when the order is meaningful. Avoid assuming equal spacing between categories without justification.",
+        "Approximately symmetric quantitative data without influential outliers: mean and standard deviation are common summaries, supplemented by sample size and a plot.",
+        "Strongly skewed quantitative data: median and IQR are often useful. Also consider reporting minimum and maximum or selected percentiles when tails matter to engineering risk.",
+        "Time-series data: report time-indexed plots and summaries that preserve order. A single mean and standard deviation may hide trend, seasonality, or change points.",
+        "Spatial data: report location and depth alongside summaries. A site-wide mean may hide spatially distinct layers or localized weak zones.",
+        "Paired measurements: preserve the pairing and summarize differences when the engineering question concerns change between two conditions or instruments.",
+        "Quality-control data: show individual results in sequence, process center and spread, and specification limits separately. Do not confuse control limits, which describe process behavior, with specification limits, which describe requirements.",
+        "Small samples: show the individual observations where possible. Summary statistics can be unstable and may conceal the limited evidence.",
+        "Every reported summary should identify n, units, inclusion rules, and relevant grouping. If the data are weighted or clustered, explain how that structure was handled."
+      ],
+      workedExamples: [
+        { problem: "A report contains soil type labels, concrete strength results, and daily settlement readings. Recommend an appropriate descriptive summary for each.", solution: ["Soil type is nominal categorical data: report counts and percentages by soil type, with the sample denominator and location or depth.", "Concrete strength is quantitative: inspect a histogram and box plot; report mean and standard deviation if reasonably symmetric, and median and IQR if skewed or affected by extremes.", "Settlement readings are time ordered: plot settlement against time, preserve timestamps, and annotate construction stages. A single unordered summary would conceal the monitoring trend."] }
+      ],
+      practiceExercises: [
+        "Select center and spread measures for a strongly right-skewed construction repair-cost dataset.",
+        "Select summaries for pavement type categories recorded at 200 inspection locations.",
+        "Explain why a site-wide average soil strength may conceal an important weak layer.",
+        "Explain the difference between process control limits and contractual specification limits."
+      ],
+      answerKey: [
+        "Median and IQR are robust starting summaries; report upper percentiles or maxima as appropriate and inspect the distribution.",
+        "Counts and percentages for each pavement type, including the denominator and any missing classifications.",
+        "Different layers have different physical properties and spatial extent. A combined average can mask a localized weak stratum that controls design.",
+        "Control limits describe the behavior of a process over time; specification limits define required product or performance criteria. They answer different questions."]
+    },
+    {
+      heading: "10. Full worked example — descriptive analysis of laboratory strengths",
+      body: "A laboratory obtains seven compressive-strength results from a trial concrete batch: 24, 26, 27, 27, 29, 31, and 34 MPa. The objective is to calculate several descriptive statistics and explain what each one communicates. The dataset is small and is treated as a sample for this worked example.",
+      detail: [
+        "Check the data definition first: all seven values must refer to the same test age, specimen type, test method, and unit. If these conditions differ, the observations should not automatically be combined.",
+        "The sample size is n = 7. The minimum is 24 MPa and the maximum is 34 MPa.",
+        "The sum is 24 + 26 + 27 + 27 + 29 + 31 + 34 = 198 MPa-observations. The mean is 198/7 = 28.2857 MPa.",
+        "The ordered median is the fourth value, 27 MPa. The mode is 27 MPa because it occurs twice while the other values occur once.",
+        "The range is 34 − 24 = 10 MPa.",
+        "Using the median-of-halves convention and excluding the overall median from each half, the lower half is 24, 26, 27, so Q₁ = 26 MPa. The upper half is 29, 31, 34, so Q₃ = 31 MPa.",
+        "The IQR is 31 − 26 = 5 MPa. The lower 1.5IQR fence is 26 − 7.5 = 18.5 MPa; the upper fence is 31 + 7.5 = 38.5 MPa. No observation lies outside these fences.",
+        "For sample variance, first calculate squared deviations from the exact mean. The sum of squared deviations is approximately 68.8571 MPa².",
+        "Sample variance is s² = 68.8571/(7 − 1) = 11.4762 MPa². Sample standard deviation is s = √11.4762 = 3.3877 MPa.",
+        "The coefficient of variation is approximately (3.3877/28.2857) × 100% = 11.97%. This is a relative spread description, not a compliance statistic.",
+        "The mean is slightly above the median, which may be consistent with a modest upper tail. With only seven observations, do not make a strong claim about distribution shape or normality.",
+        "The appropriate report would state n = 7, the measurement conditions, mean and standard deviation, median and IQR, and a plot showing individual results. Acceptance must be assessed separately using the project's adopted requirements."
+      ],
+      workedExamples: [
+        { problem: "Verify the mean, median, range, and sample standard deviation for the seven results.", solution: ["Mean = 198/7 = 28.2857 MPa.", "The ordered fourth value is the median: 27 MPa.", "Range = 34 − 24 = 10 MPa.", "Using the mean 28.2857 MPa, the sum of squared deviations is approximately 68.8571 MPa².", "s² = 68.8571/6 = 11.4762 MPa².", "s = √11.4762 = 3.3877 MPa."] }
+      ],
+      practiceExercises: [
+        "For the seven results, calculate the coefficient of variation to two decimal places.",
+        "Using the stated quartile convention, calculate the IQR.",
+        "Explain why the absence of 1.5IQR outliers does not prove that all specimens comply with a project specification.",
+        "State two additional records needed before comparing these results with another batch."
+      ],
+      answerKey: [
+        "CV = (3.3877/28.2857) × 100% ≈ 11.97%.",
+        "Q₁ = 26 MPa and Q₃ = 31 MPa, so IQR = 5 MPa.",
+        "The 1.5IQR rule is a statistical screening rule, not a contractual acceptance criterion. Compliance depends on the specified test method, sampling plan, test age, and governing project requirements.",
+        "Examples include test age, specimen dimensions and type, curing conditions, batch ID, sampling location, test method, machine calibration, and supplier or mix designation."]
+    },
+    {
+      heading: "11. Reporting descriptive statistics and avoiding common mistakes",
+      body: "A defensible engineering report explains what was summarized, how it was calculated, and what the summary can and cannot support. A number without a definition, unit, sample size, or context is difficult to audit and easy to misuse.",
+      detail: [
+        "Report the variable name, unit, sample size, source, date range, location, and test or measurement method.",
+        "State whether the data represent a sample or a complete population and whether observations were weighted, grouped, filtered, or transformed.",
+        "Use consistent notation. Distinguish population mean μ from sample mean x̄, population variance σ² from sample variance s², and standard deviation from standard error.",
+        "Do not round intermediate values excessively. Retain sufficient precision during calculations and round the final result to a precision justified by the measurement and engineering decision.",
+        "Do not report standard deviation in squared units. Variance has squared units; standard deviation has the original unit.",
+        "Do not interpret a small standard deviation as proof of accuracy. A measurement system can be precise but biased.",
+        "Do not interpret a small CV as proof of acceptable performance. The process mean may still violate a minimum or maximum requirement.",
+        "Do not remove extreme values without traceable evidence. Investigate the source record and document any correction or exclusion.",
+        "Do not compare means without considering sample sizes, spread, test conditions, and whether the groups are comparable.",
+        "When multiple groups are combined, use the correct weighted calculation. Do not simply average group means if group sizes differ.",
+        "For small samples, display the individual values and avoid overconfident claims about distribution shape.",
+        "When a statistic is used for design or acceptance, identify the applicable code, standard, contract specification, and decision rule separately from the descriptive calculation."
+      ],
+      applications: ["Prepare traceable construction quality-control summaries.", "Compare suppliers and production lots without hiding differences in sample size.", "Communicate both central tendency and variability to design and construction teams."]
+    },
+    {
+      heading: "12. Extended practice set — center, spread, and interpretation",
+      body: "Solve each problem using a clear sequence: identify the data type, sort observations where necessary, write the formula, substitute values with units, calculate, and interpret the result. For quartiles, state the convention. For sample variance, use n − 1. Retain enough precision in intermediate steps.",
+      practiceExercises: [
+        "Calculate the arithmetic mean of 18, 20, 22, 24, and 26 mm.",
+        "Find the median of 11, 8, 14, 17, 10, and 12 kN.",
+        "Find the mode of 5, 7, 7, 8, 9, 9, 9, and 10.",
+        "Calculate the range of 31.2, 29.8, 30.4, 32.1, and 28.9 MPa.",
+        "A dataset has Q₁ = 14 and Q₃ = 22. Calculate the IQR and the 1.5IQR fences.",
+        "Calculate the sample variance and standard deviation of 3, 5, and 7 m.",
+        "A sample of 10 tests has a mean of 42 MPa and a standard deviation of 2.1 MPa. Calculate the coefficient of variation.",
+        "Group A has 6 observations with mean 18 mm; Group B has 14 observations with mean 22 mm. Calculate the combined mean.",
+        "A measured value is 75, with reference mean 60 and standard deviation 5. Calculate its z-score.",
+        "A dataset has mean 16 and median 12. What type of skewness might this suggest, and what should be checked?",
+        "Explain why standard deviation and standard error are not interchangeable.",
+        "A process has a low CV but its mean is below the required minimum. State the correct engineering interpretation.",
+        "Explain why the mean of nominal pavement-type codes is meaningless.",
+        "A dataset combines test results from two quarries and has two peaks. Identify a defensible next analysis step.",
+        "For a small sample of six observations, explain why displaying all individual values may be preferable to reporting only mean and standard deviation."
+      ],
+      answerKey: [
+        "Mean = (18 + 20 + 22 + 24 + 26)/5 = 110/5 = 22 mm.",
+        "Sorted values: 8, 10, 11, 12, 14, 17. Median = (11 + 12)/2 = 11.5 kN.",
+        "Mode = 9, occurring three times.",
+        "Range = 32.1 − 28.9 = 3.2 MPa.",
+        "IQR = 22 − 14 = 8. Fences: 14 − 12 = 2 and 22 + 12 = 34.",
+        "Mean = 5 m. Squared deviations = 4 + 0 + 4 = 8 m². Sample variance = 8/(3 − 1) = 4 m²; sample standard deviation = 2 m.",
+        "CV = (2.1/42) × 100% = 5%.",
+        "Combined mean = (6 × 18 + 14 × 22)/20 = (108 + 308)/20 = 20.8 mm.",
+        "z = (75 − 60)/5 = +3.",
+        "It may suggest right skew because the mean is above the median. Inspect the histogram, box plot, raw observations, and possible subgroup structure before concluding.",
+        "Standard deviation describes spread among observations. Standard error describes sampling variability of an estimator such as the mean.",
+        "The process may be relatively consistent but does not meet the minimum requirement. Investigate and correct the process; a low CV is not an acceptance pass.",
+        "The codes are category labels without meaningful numerical distances. Use counts or proportions by pavement type.",
+        "Stratify the data by quarry, compare within-quarry distributions, and check source and sampling metadata before modeling the combined dataset.",
+        "A six-value dataset is small; a plot preserves the observed values, reveals clustering or extremes, and avoids hiding the limited evidence behind two summaries."]
+    }
   "Civil Engineering::MATH 122 — Engineering Data Analysis::Engineering data, variables, measurement scales, sampling frames, and data quality": [
     {
       heading: "1. What engineering data analysis means",
