@@ -645,13 +645,21 @@ export const subjectTopicCatalog = {
     "Coastal engineering studies, environmental impacts, and design limitations"
   ],
   "CE-E 160 — Construction Engineering and Project Controls": [
-    "Construction project delivery methods and procurement strategies",
-    "Work breakdown structures, scope definition, and execution planning",
-    "Construction scheduling, CPM networks, float, and critical path",
-    "Resource allocation, productivity, equipment, and crew planning",
-    "Cost control, earned value, cash flow, and progress measurement",
-    "Construction quality management, inspection, and nonconformance control",
-    "Site safety, risk management, claims, change orders, and project closeout"
+    "Construction management foundations: industry, project life cycle, stakeholders, and management functions",
+    "Construction project organization: owner, designer, engineer, contractor, subcontractors, and project manager",
+    "Project initiation, feasibility, scope definition, requirements, and project charter",
+    "Project delivery systems, procurement routes, tendering, bidding, and contractor selection",
+    "Construction contracts, contract documents, roles, responsibilities, and administration",
+    "Work breakdown structures, work packages, method statements, and execution planning",
+    "Construction scheduling: bar charts, CPM, precedence networks, PERT, float, and critical path",
+    "Construction estimating, project budgets, cash flow, and cost planning",
+    "Resource, labor, equipment, materials, productivity, and site logistics management",
+    "Construction execution, site supervision, documentation, meetings, and progress reporting",
+    "Project monitoring and control: earned value, schedule variance, cost variance, and forecasting",
+    "Quality assurance, quality control, inspection and test plans, and nonconformance management",
+    "Construction occupational safety, health, environmental controls, and risk management",
+    "Change management, claims, disputes, delay analysis, project closeout, and handover",
+    "Value engineering, lean construction, sustainability, and BIM-enabled project management"
   ],
   "CE-E 161 — Quantity Surveying and Cost Engineering": [
     "Quantity takeoff principles, drawings, specifications, and measurement rules",
