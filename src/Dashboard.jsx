@@ -2666,7 +2666,16 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
         geodeticSubjectDescriptions[name] || `Core principles, methods, and engineering applications in ${formatSubjectTitle(name)}.`,
         subjectTopicCatalog[name] || subjectTopicCatalog[formatSubjectTitle(name)] || [`Course overview and scope — ${formatSubjectTitle(name)}`]
       ]
-      const uniqueTopics = [...new Map((source[2] || []).filter(Boolean).map(topic => [normalizeCurriculumLabel(topic), topic])).values()]
+      const isConstructionMaterialsSubject = fieldName === 'Civil Engineering'
+        && normalizeCurriculumLabel(name) === normalizeCurriculumLabel('CE 123 — Construction Materials and Testing 1')
+      const constructionMaterialsTopics = [
+        'Types of construction',
+        'Twenty basic construction materials',
+        'Twenty construction testing methods',
+        'Construction testing apparatus and laboratory equipment'
+      ]
+      const topicSource = isConstructionMaterialsSubject ? constructionMaterialsTopics : (source[2] || [])
+      const uniqueTopics = [...new Map(topicSource.filter(Boolean).map(topic => [normalizeCurriculumLabel(topic), topic])).values()]
       return [source[0], source[1], uniqueTopics]
     })
     .filter((subject, index, list) => list.findIndex(item => normalizeCurriculumLabel(formatSubjectTitle(item[0])) === normalizeCurriculumLabel(formatSubjectTitle(subject[0]))) === index)
