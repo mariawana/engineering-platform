@@ -2368,7 +2368,7 @@ function buildTopicModule(fieldName, subject, topic, lesson, index) {
           'Let outside diameter be D and thickness t = 0.1D. The supplied handwritten solution uses the thin-wall approximation A ≈ πDt = πD²/10.',
           'Using σ = P/A: 140 N/mm² = 500,000/[πD²/10].',
           'D² = (500,000 × 10)/(140π) = 11,368.2 mm², so D ≈ 106.62 mm.',
-          'The reported 106.62 mm follows the thin-wall approximation. Using the exact annular area A = (π/4)[D² − (0.8D)²] gives a different result (about 112.7 mm); therefore, treat the handout answer as approximate, not exact.'
+          'The reported 106.62 mm follows the thin-wall approximation. Using the exact annular area A = (π/4)[D² − (0.8D)²] gives a different result (about 112.4 mm); therefore, treat the handout answer as approximate, not exact.'
         ]},
         { title: 'Problem 6 — Maximum P in an aluminum–steel–bronze assembly', problem: 'A steel tube is rigidly attached between an aluminum rod and a bronze rod. Areas: aluminum 200 mm², steel 400 mm², bronze 500 mm². Axial loads shown are P at the left end, 3P acting leftward at the aluminum–steel junction, and 2P acting leftward at the steel–bronze junction. Allowable stresses: 80 MPa in aluminum, 150 MPa in steel, 100 MPa in bronze. Find maximum P.', solution: [
           'Aluminum segment force = P. Capacity = 80 × 200 = 16,000 N = 16 kN, so P ≤ 16 kN.',
