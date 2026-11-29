@@ -5,6 +5,7 @@ export const subjectTopicCatalog = {
   "CE 123 — Construction Materials and Testing 1": [
     "Types of construction",
     "Construction materials",
+    "Twenty basic construction materials",
     "Construction materials — field identification and selection",
     "Construction testing — methods, procedures, and interpretation",
     "Construction testing apparatus and laboratory equipment"
