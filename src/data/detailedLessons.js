@@ -546,7 +546,133 @@ export const subjectTopicCatalog = {
     "Radiation protection and nuclear safety: shielding, dose, defense in depth, waste management, and regulation",
     "Nuclear reactor fundamentals and radiation engineering: fission chain reactions, neutron moderation, reactor components, shielding, and radiation protection",
     "Radiation detection and shielding fundamentals: interaction mechanisms, detector response, attenuation, dose quantities, shielding calculations, and ALARA practice"
-  ]
+  ],
+  "CE-E 150 — Soil Mechanics and Geotechnical Engineering": [
+    "Soil formation, phase relationships, index properties, and soil description",
+    "Soil classification systems, grain-size distribution, and Atterberg limits",
+    "Compaction, moisture-density relationships, and field density control",
+    "Permeability, seepage, flow nets, and effective stress",
+    "Consolidation, settlement, and compressibility of soils",
+    "Shear strength, Mohr-Coulomb model, and laboratory strength tests",
+    "Lateral earth pressure, slope stability, and introductory foundation behavior"
+  ],
+  "CE-E 151 — Environmental Engineering": [
+    "Environmental engineering scope, sustainability, and regulatory framework",
+    "Water quality parameters, sampling, and analytical interpretation",
+    "Mass balance and contaminant transport in environmental systems",
+    "Air pollution sources, dispersion, and control technologies",
+    "Solid waste characterization, collection, recovery, and disposal",
+    "Environmental impact assessment, mitigation, and monitoring plans",
+    "Environmental risk, climate resilience, and infrastructure life-cycle assessment"
+  ],
+  "CE-E 152 — Sanitary Engineering and Wastewater Treatment": [
+    "Public health engineering and sanitation system planning",
+    "Water demand, source assessment, and drinking-water quality",
+    "Water treatment: screening, coagulation, flocculation, sedimentation, and filtration",
+    "Disinfection, residual control, and treated-water storage",
+    "Wastewater characteristics, flow estimation, and sewer collection systems",
+    "Primary, secondary, and tertiary wastewater treatment processes",
+    "Sludge handling, effluent monitoring, and treatment-plant operation"
+  ],
+  "CE-E 153 — Water Resources Engineering": [
+    "Water resources systems, hydrologic cycle, and watershed concepts",
+    "Rainfall analysis, design storms, and frequency methods",
+    "Runoff estimation, hydrographs, and rainfall-runoff modeling",
+    "Reservoir storage, routing, yield, and operating rules",
+    "Irrigation demand, canal systems, and water distribution",
+    "Flood estimation, flood routing, and river engineering",
+    "Water resources planning, optimization, climate risk, and integrated management"
+  ],
+  "CE-E 154 — Fluid Mechanics for Civil Engineers": [
+    "Fluid properties, pressure, and hydrostatic forces",
+    "Fluid statics, manometry, buoyancy, and stability",
+    "Continuity, energy equation, and Bernoulli applications",
+    "Momentum equation and forces in flow systems",
+    "Pipe flow, friction losses, and hydraulic networks",
+    "Dimensional analysis, similitude, and model testing",
+    "Open-channel flow fundamentals and engineering applications"
+  ],
+  "CE-E 155 — Pavement and Highway Materials Engineering": [
+    "Highway pavement systems, functions, and design inputs",
+    "Subgrade evaluation, soil support, and stabilization",
+    "Aggregate properties, gradation, durability, and testing",
+    "Asphalt binder properties, grading, and mixture components",
+    "Asphalt mix design, volumetrics, and performance testing",
+    "Flexible pavement construction, compaction, and quality control",
+    "Rigid pavement materials, joints, distress, evaluation, and rehabilitation"
+  ],
+  "CE-E 156 — Advanced Structural Analysis": [
+    "Structural idealization, stability, determinacy, and compatibility",
+    "Force method for statically indeterminate structures",
+    "Displacement method, slope-deflection, and moment distribution",
+    "Matrix stiffness method for trusses and frames",
+    "Influence lines and moving-load analysis",
+    "Approximate analysis of multistory frames and lateral systems",
+    "Structural modeling, verification, and interpretation of analysis results"
+  ],
+  "CE-E 157 — Structural Dynamics and Earthquake Engineering": [
+    "Single-degree-of-freedom systems and dynamic properties",
+    "Free vibration, damping, and harmonic excitation",
+    "Response to transient loads and response spectra",
+    "Multi-degree-of-freedom systems and modal analysis",
+    "Earthquake ground motion, site effects, and seismic hazard",
+    "Lateral-force-resisting systems, ductility, and capacity design concepts",
+    "Seismic analysis, detailing principles, performance objectives, and limitations"
+  ],
+  "CE-E 158 — Bridge Engineering and Design": [
+    "Bridge types, components, load paths, and site constraints",
+    "Bridge planning, alignment, hydrology, and geotechnical inputs",
+    "Dead, live, dynamic, wind, braking, and other bridge loads",
+    "Influence lines and analysis of bridge superstructures",
+    "Reinforced-concrete, prestressed-concrete, and steel bridge systems",
+    "Bearings, expansion joints, foundations, and substructure design concepts",
+    "Bridge inspection, deterioration, load rating, maintenance, and rehabilitation"
+  ],
+  "CE-E 159 — Coastal and Harbor Engineering": [
+    "Coastal processes, tides, waves, and nearshore circulation",
+    "Wave theories, transformation, refraction, diffraction, and breaking",
+    "Sediment transport, shoreline change, and coastal morphology",
+    "Coastal structures: seawalls, revetments, breakwaters, and groynes",
+    "Harbor layout, navigation channels, berthing, and port facilities",
+    "Storm surge, coastal flooding, erosion, and climate adaptation",
+    "Coastal engineering studies, environmental impacts, and design limitations"
+  ],
+  "CE-E 160 — Construction Engineering and Project Controls": [
+    "Construction project delivery methods and procurement strategies",
+    "Work breakdown structures, scope definition, and execution planning",
+    "Construction scheduling, CPM networks, float, and critical path",
+    "Resource allocation, productivity, equipment, and crew planning",
+    "Cost control, earned value, cash flow, and progress measurement",
+    "Construction quality management, inspection, and nonconformance control",
+    "Site safety, risk management, claims, change orders, and project closeout"
+  ],
+  "CE-E 161 — Quantity Surveying and Cost Engineering": [
+    "Quantity takeoff principles, drawings, specifications, and measurement rules",
+    "Earthwork, excavation, backfill, and disposal quantity calculations",
+    "Concrete, formwork, and reinforcement quantity takeoff",
+    "Masonry, finishes, roofing, doors, windows, and building services quantities",
+    "Labor, equipment, material pricing, and productivity-based unit costs",
+    "BOQ preparation, indirect costs, taxes, contingency, and bid analysis",
+    "Cost estimates, cost plans, variation valuation, and estimate reconciliation"
+  ],
+  "CE-E 162 — Computer Applications and BIM for Civil Engineering": [
+    "Engineering data management, spreadsheets, and computational reproducibility",
+    "CAD drafting standards, layers, coordinates, and drawing production",
+    "BIM concepts, object-based modeling, and information requirements",
+    "Model coordination, clash detection, and interdisciplinary workflows",
+    "GIS and spatial data applications in civil infrastructure",
+    "Structural and geotechnical software modeling: assumptions and validation",
+    "Digital project delivery, model checking, documentation, and limitations"
+  ],
+  "CE-E 163 — Civil Engineering Research Methods and Capstone Design": [
+    "Engineering problem definition, literature review, and research questions",
+    "Research ethics, source evaluation, and technical referencing",
+    "Experimental design, variables, sampling, and measurement uncertainty",
+    "Data analysis, statistical inference, and presentation of results",
+    "Engineering design criteria, constraints, alternatives, and decision matrices",
+    "Design integration, calculations, drawings, specifications, and risk review",
+    "Technical report writing, oral defense, reproducibility, and project handover"
+  ],
 };
 
 export const detailedLessonCatalog = {
