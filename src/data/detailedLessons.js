@@ -18,7 +18,7 @@ export const subjectTopicCatalog = {
     "Construction materials — field identification and selection",
     "Construction testing — methods, procedures, and interpretation",
     "Construction testing apparatus and laboratory equipment",
-    "Hydraulic cement: composition, hydration, properties, and laboratory testing"
+    "Hydraulic cement: composition, hydration, properties, and laboratory testing",
     "Fine and coarse aggregates: properties, grading, sampling, and laboratory testing",
   ],
   "GEOE 111 — General Surveying 1": [
