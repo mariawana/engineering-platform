@@ -672,7 +672,7 @@ export const subjectTopicCatalog = {
     "Engineering design criteria, constraints, alternatives, and decision matrices",
     "Design integration, calculations, drawings, specifications, and risk review",
     "Technical report writing, oral defense, reproducibility, and project handover"
-  ],,
+  ],
   "MATH 122 — Engineering Data Analysis": [
     "Engineering data, variables, measurement scales, sampling frames, and data quality",
     "Tabular and graphical presentation: frequency distributions, histograms, ogives, box plots, and engineering plots",
