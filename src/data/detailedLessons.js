@@ -688,7 +688,66 @@ export const subjectTopicCatalog = {
     "Design integration, calculations, drawings, specifications, and risk review",
     "Technical report writing, oral defense, reproducibility, and project handover"
   ],
-  "MATH 122 — Engineering Data Analysis": [
+    "CE-E 164 — Construction Methods, Equipment and Temporary Works": [
+    "Construction methods selection: constructability, sequencing, site constraints, and method statements",
+    "Earthmoving and excavation operations: dozers, excavators, loaders, haul units, and production cycles",
+    "Lifting and material-handling equipment: cranes, hoists, rigging fundamentals, and lift planning",
+    "Concrete construction operations: batching, transport, placement, compaction, curing, and pumping",
+    "Formwork and falsework systems: components, loads, erection, inspection, reshoring, and striking",
+    "Road and pavement construction methods: subgrade, aggregates, asphalt, concrete paving, and compaction",
+    "Temporary works engineering coordination: design responsibility, approvals, inspections, and change control",
+    "Equipment productivity, ownership and operating costs, fleet planning, and equipment selection",
+    "Mechanized construction, automation, robotics, and digital equipment monitoring"
+  ],
+  "CE-E 165 — Construction Safety, Health and Environmental Management": [
+    "Construction safety management systems, legal duties, leadership, and worker participation",
+    "Hazard identification, risk assessment, job safety analysis, and hierarchy of controls",
+    "Work at height, scaffolding, ladders, fall protection, and dropped-object prevention",
+    "Excavation, trenching, shoring, underground utilities, and confined-space hazards",
+    "Lifting operations, cranes, rigging, electrical safety, and lockout/tagout principles",
+    "Concrete, steel, welding, demolition, hot work, and temporary-works safety",
+    "Occupational health: dust, silica, noise, vibration, heat stress, ergonomics, and exposure controls",
+    "Emergency preparedness, incident reporting, investigation, and corrective actions",
+    "Environmental management: erosion, sediment, wastewater, dust, noise, waste, and spill prevention",
+    "Construction safety audits, leading and lagging indicators, and continual improvement"
+  ],
+  "CE-E 166 — Construction Contracts, Procurement and Claims Management": [
+    "Construction procurement strategy, tender documents, bid evaluation, and award procedures",
+    "Contract structures, parties, obligations, risk allocation, and commercial principles",
+    "Contract documents, specifications, drawings, BOQ, precedence, and document interpretation",
+    "Subcontracts, purchase orders, bonds, insurance, warranties, and securities",
+    "Contract administration: instructions, RFIs, submittals, notices, records, and approvals",
+    "Variations, change orders, valuation, extensions of time, and payment certification",
+    "Delay analysis, disruption, acceleration, claims preparation, and contemporaneous records",
+    "Dispute avoidance, negotiation, mediation, adjudication, arbitration, and litigation overview",
+    "Philippine construction procurement and legal framework: applicability checks and current-rule verification",
+    "Contract closeout, defects liability, final accounts, warranties, and release of securities"
+  ],
+  "CE-E 167 — Construction Quality Management and Productivity": [
+    "Quality management principles, quality planning, assurance, control, and improvement",
+    "Project quality plans, inspection and test plans, hold points, witness points, and checklists",
+    "Material submittals, sampling, laboratory testing, traceability, and acceptance records",
+    "Concrete, earthworks, steel, asphalt, and construction workmanship quality controls",
+    "Nonconformance reports, corrective action, preventive action, and root-cause analysis",
+    "Statistical quality control, sampling plans, control charts, and process capability concepts",
+    "Construction productivity measurement: output rates, crew balance, and work sampling",
+    "Productivity losses, rework, waiting, congestion, variability, and constraint removal",
+    "Lean construction, Last Planner System concepts, reliable promises, and percent plan complete",
+    "Quality audits, commissioning, punch lists, turnover dossiers, and lessons learned"
+  ],
+  "CE-E 168 — Construction Economics, Finance and Infrastructure Asset Management": [
+    "Engineering economics foundations: cash flows, equivalence, interest, and time value of money",
+    "Present worth, annual worth, future worth, rate of return, and benefit-cost analysis",
+    "Construction project feasibility, investment appraisal, sensitivity, and risk analysis",
+    "Project financing, funding sources, cash-flow forecasts, payment cycles, and working capital",
+    "Construction cost accounts, overheads, markups, contingencies, escalation, and financial controls",
+    "Equipment economics: depreciation, replacement, life-cycle cost, and ownership versus rental",
+    "Infrastructure asset management: asset registers, condition assessment, and service levels",
+    "Maintenance strategies: preventive, corrective, predictive, rehabilitation, and renewal planning",
+    "Life-cycle costing, deterioration, risk-based prioritization, and capital planning",
+    "Asset handover, operations data, performance monitoring, and whole-life sustainability"
+  ],
+"MATH 122 — Engineering Data Analysis": [
     "Engineering data, variables, measurement scales, sampling frames, and data quality",
     "Tabular and graphical presentation: frequency distributions, histograms, ogives, box plots, and engineering plots",
     "Measures of central tendency and position: mean, median, mode, quartiles, and percentiles",
