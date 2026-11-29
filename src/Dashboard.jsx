@@ -1891,20 +1891,6 @@ const engineeringBooks = {
   ]
 }
 
-const topicLessonSequence = [
-  'Chapter purpose and engineering context',
-  'Learning outcomes, prerequisites, and terminology',
-  'Physical principles and conceptual model',
-  'System boundaries, assumptions, and diagrams',
-  'Governing equations, symbols, and SI units',
-  'Derivation and method selection',
-  'Fully worked engineering calculation',
-  'Interpretation, applications, and design implications',
-  'Advanced considerations, uncertainty, and limitations',
-  'Common errors and engineering safety',
-  'Practice problems and explained answer guide',
-  'Chapter review and further reading'
-]
 
 const forceSystemsStaticalLessons = [
   {
