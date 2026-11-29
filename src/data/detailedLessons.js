@@ -1170,6 +1170,83 @@ export const detailedLessonCatalog = {
         "Problem 24 — Why can a large dataset still be poor evidence? Answer: large size does not fix biased sampling, invalid measurement methods, systematic errors, duplicated records, confounding, or poor variable definitions.",
         "Problem 25 — A field instrument is used outside its calibrated range. What is the concern? Answer: the calibration relationship may not be valid in that range, so the reported result may be unreliable. Use an appropriate instrument or method and document the limitation."
       ]
+    }    ,
+    {
+      heading: "19. Sampling design for civil engineering investigations",
+      body: "Sampling design determines which units, locations, times, or specimens enter an analysis. It is one of the most important parts of an engineering data investigation because statistical calculations describe the data that were collected, not automatically the entire project or population. A carefully selected sample can support useful estimates with fewer observations than an uncontrolled collection of many convenient measurements. A poor sampling design can produce a precise-looking but systematically misleading result.",
+      detail: [
+        "Define the target population before choosing a sampling method. For concrete quality control, the population might be all batches produced during a defined placement, all cylinders representing a batch, or all concrete placed in a structural element. These are different populations and require different sampling units.",
+        "The sampling frame is the operational list or physical set from which units can be selected. If a list omits night-shift production or inaccessible site areas, a random sample drawn from that incomplete frame may still be biased relative to the intended population.",
+        "A simple random sample gives each eligible unit a known and equal selection probability. Random selection can reduce selection bias, but it does not guarantee that a small sample will look exactly like the population. Random variation remains.",
+        "Systematic sampling selects units at a fixed interval after a random start. It can be efficient for long roads, production lines, or regularly spaced observations. It can be misleading if the interval aligns with a repeating pattern in the process or site.",
+        "Stratified sampling divides the population into meaningful groups and samples within each group. Examples include soil zones, pavement sections, suppliers, shifts, or concrete production periods. Stratification can improve representation when groups differ and can support separate estimates.",
+        "Cluster sampling selects groups or clusters first, then observes units within selected clusters. It can reduce travel and field cost, but observations within a cluster may be similar. The effective information can be less than the same number of independently selected observations.",
+        "Convenience sampling selects what is easiest to reach. It may be acceptable for preliminary exploration or a clearly limited descriptive purpose, but it usually does not support unbiased population estimates without additional justification.",
+        "Judgmental or purposive sampling selects locations because an engineer expects them to be informative, such as suspected weak zones or visible defects. It is valuable for diagnosis but should not be confused with a probability sample for estimating prevalence.",
+        "For spatial investigations, record coordinates, depth, orientation, and local conditions. A sample's location is part of its meaning. A soil specimen without depth and location metadata may have little value for interpreting ground conditions.",
+        "For time-dependent measurements, define the observation window and interval. Traffic counts during school dismissal cannot automatically represent an average day; rainfall measurements during a storm cannot represent a seasonal distribution.",
+        "Sample size should be chosen in relation to the objective, expected variability, desired precision, confidence level, cost, and consequences of a wrong decision. A universal sample size is not appropriate for every engineering question.",
+        "Pilot data can help estimate variability and test the feasibility of collection procedures. Pilot estimates should be treated cautiously when the pilot sample is small or unrepresentative.",
+        "Nonresponse and inaccessible locations should be recorded. Replacing a selected location with the nearest convenient alternative can change selection probabilities and introduce bias.",
+        "A sampling plan should state the population, sampling unit, frame, selection method, sample size rationale, collection schedule, substitution rules, and treatment of damaged or invalid specimens."
+      ]
+    },
+    {
+      heading: "20. Worked example — stratified sampling of a road corridor",
+      body: "A 12 km road corridor contains three sections with different pavement histories: Section A is 3 km, Section B is 5 km, and Section C is 4 km. An investigation needs 24 core locations. Proportional allocation is used here as a teaching example; the actual number and locations of cores must follow the investigation objective and applicable project requirements.",
+      detail: [
+        "Total corridor length is 3 + 5 + 4 = 12 km. The proportional allocation for each section is n_h = n(N_h/N), where n is the total sample count and N_h is the section measure used for allocation.",
+        "Section A allocation: 24(3/12) = 6 cores. Section B allocation: 24(5/12) = 10 cores. Section C allocation: 24(4/12) = 8 cores. The allocations sum to 24.",
+        "Within each section, identify eligible stations and select locations using a documented random or systematic procedure. Do not select all cores near access points unless that is the stated investigation objective.",
+        "If the sections have very different variability or consequences, proportional allocation may not be the most efficient design. A precision-focused allocation may assign more samples to a highly variable or critical section.",
+        "The report should describe the strata, allocation rule, actual selected locations, inaccessible points, substitutions, and any departures from the original plan."
+      ]
+    },
+    {
+      heading: "21. Sample size, precision, and practical constraints",
+      body: "Sample size planning balances the precision of an estimate against cost, time, safety, and the availability of valid observations. More observations generally reduce random sampling uncertainty under suitable conditions, but the improvement is not linear and cannot correct systematic bias.",
+      detail: [
+        "For estimating a population mean under a simple random sampling model with known or planning value for population standard deviation sigma, a common approximate planning relationship is n = (z sigma/E)^2, where z is the standard normal critical value for the chosen confidence level and E is the desired margin of error. The result is rounded upward.",
+        "The planning equation depends on assumptions: the sampling design, an appropriate estimate of sigma, a meaningful margin of error, and an applicable distributional approximation. It is not a substitute for a design-specific sample-size calculation.",
+        "If sigma is unknown, pilot data, historical records, or a conservative planning value may be used. The source and uncertainty of the planning estimate should be documented.",
+        "For a finite population sampled without replacement, a finite-population correction may reduce the required sample size when the sampling fraction is substantial. Its use depends on the design and estimation method.",
+        "For estimating a proportion, the planning calculation depends on the anticipated proportion p and desired margin of error. If p is unknown, a conservative value may be used for planning, subject to the study's assumptions.",
+        "Clustered observations often contain less independent information than a simple random sample of the same nominal size. A design effect or a model that accounts for clustering may be necessary.",
+        "Safety and access constraints can affect the sampling frame. A statistically elegant plan that cannot be implemented safely is not a valid field plan. Document practical restrictions and their consequences for inference.",
+        "When sample sizes are small, uncertainty intervals can be wide and distributional assumptions matter more. Avoid presenting a small sample's mean as a definitive description of a large, heterogeneous site."
+      ]
+    },
+    {
+      heading: "22. Worked example — planning a sample size for a mean",
+      body: "A preliminary dataset suggests a standard deviation of 4 MPa for a material property. The engineer wants an approximate 95% confidence margin of error of 1.5 MPa for a mean under a simple random sampling approximation. Use z = 1.96 for this planning illustration.",
+      detail: [
+        "Given sigma = 4 MPa, E = 1.5 MPa, and z = 1.96. The approximate sample size is n = (z sigma/E)^2.",
+        "Substitute: n = (1.96 × 4/1.5)^2 = (7.84/1.5)^2 = (5.2267)^2 = 27.318 approximately.",
+        "Round upward to obtain a planning minimum of 28 observations under the stated approximation. Rounding downward would not meet the calculated target.",
+        "This is not a universal requirement for material testing. The actual design must consider the governing test standard, lot definition, acceptance plan, expected distribution, finite population, cost, and consequences of error.",
+        "If the preliminary standard deviation is underestimated, the achieved margin of error may be larger than planned. A sensitivity check using plausible higher variability values is useful before finalizing the plan."
+      ]
+    },
+    {
+      heading: "23. Expanded practice problems — sampling design",
+      body: "These questions test the ability to choose and defend a sampling approach. In each case, distinguish a design intended to estimate a population characteristic from a design intended to investigate a suspected problem.",
+      detail: [
+        "Problem 26 — An engineer samples only the first five concrete trucks because they arrive near the laboratory. What is the concern? Answer: the sample may not represent later production, shifts, suppliers, or changing batch conditions. The selection rule can introduce time-related selection bias.",
+        "Problem 27 — A site has three distinct geological zones. Which sampling approach can ensure each zone is represented? Answer: stratified sampling, with each geological zone treated as a stratum and a documented allocation of samples to each.",
+        "Problem 28 — A crew tests every tenth lamp post after randomly choosing the first post. Name the method. Answer: systematic sampling with a random start. Check whether the spacing aligns with a repeating pattern in the asset population.",
+        "Problem 29 — Why might a cluster sample of nearby households contain less independent information than a simple random sample of the same size? Answer: households within a cluster may share characteristics and therefore have correlated responses.",
+        "Problem 30 — An investigation deliberately samples visible pavement failures. Can the resulting proportion of failed samples estimate the network-wide failure rate? Answer: not without a defensible probability sampling design or suitable adjustment. The sample was selected because failures were visible.",
+        "Problem 31 — A road has sections of 2 km, 3 km, and 5 km. Allocate 20 samples proportionally by length. Solution: total length = 10 km. Allocations are 20(2/10) = 4, 20(3/10) = 6, and 20(5/10) = 10.",
+        "Problem 32 — In the sample-size approximation n = (z sigma/E)^2, what happens to n if the desired margin of error is cut in half while other terms remain fixed? Answer: n becomes four times as large because E is squared in the denominator.",
+        "Problem 33 — Does increasing a biased sample from 20 to 2,000 observations necessarily remove bias? Answer: no. A larger sample can estimate the biased selection process more precisely without representing the target population.",
+        "Problem 34 — A field team cannot access several selected locations. What should it do? Answer: document the inaccessible locations and follow a pre-established substitution or nonresponse procedure; do not silently replace them with convenient points.",
+        "Problem 35 — A study measures traffic only on weekdays. What limitation should be stated? Answer: the data may not represent weekend patterns or a full weekly traffic population unless the target question is explicitly limited to weekdays.",
+        "Problem 36 — Why should the sampling unit be stated? Answer: it defines what each observation represents and prevents confusion between specimens, batches, locations, time intervals, or project lots.",
+        "Problem 37 — A sample-size calculation gives 31.2. What number should be used for planning? Answer: round upward to 32, subject to the assumptions and design requirements.",
+        "Problem 38 — A sample includes ten readings from one concrete cylinder. Are these automatically ten independent specimens? Answer: no. They are repeated readings on one specimen and may be correlated; the experimental or sampling unit remains the specimen unless the design defines otherwise.",
+        "Problem 39 — When is purposive sampling useful? Answer: when the objective is to investigate specific suspected conditions, mechanisms, or defects. It is not automatically suitable for estimating population prevalence.",
+        "Problem 40 — What should a sampling plan record? Answer: target population, sampling unit and frame, method, sample-size rationale, locations or schedule, substitution rules, and procedures for invalid or inaccessible observations."
+      ]
     }
   ],
 
