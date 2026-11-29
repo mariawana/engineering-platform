@@ -2690,7 +2690,6 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
     ...(topicModule?.detail || []),
     ...(topicModule?.workedExamples || []).flatMap(example => [example.title || '', example.problem || '', ...(example.solution || [])]),
     ...(topicModule?.applications || []),
-    ...(topicModule?.learningObjectives || []),
     ...(topicModule?.prerequisites || []),
     ...(topicModule?.keyTerms || []).flatMap(item => [item.term || '', item.meaning || '']),
     ...(topicModule?.equationNotes || []).flatMap(item => [item.equation || '', item.variables || '', item.assumptions || '', item.limitation || '']),
@@ -2708,21 +2707,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
     .trim()
     .split(/\s+/)
     .filter(Boolean).length
-  const wordsNeeded = Math.max(0, 5001 - lessonWordCount)
-  const meetsLessonWordMinimum = lessonWordCount >= 5001
-  const lessonQualityChecks = [
-    { label: 'Sufficient instructional depth', passed: meetsLessonWordMinimum },
-    { label: 'Learning objectives', passed: (topicModule?.learningObjectives || []).length >= 3 },
-    { label: 'Prerequisite knowledge', passed: (topicModule?.prerequisites || []).length >= 2 },
-    { label: 'Detailed topic explanation', passed: (topicModule?.body || '').trim().length >= 500 },
-    { label: 'Formula notes with units and conditions', passed: (topicModule?.equationNotes || []).length >= 2 },
-    { label: 'Derivation or step-by-step method', passed: (topicModule?.derivationSteps || []).length >= 4 },
-    { label: 'At least two worked examples', passed: (topicModule?.workedExamples || []).filter(example => example.problem && (example.solution || []).length >= 3).length >= 2 },
-    { label: 'Practical engineering applications', passed: (topicModule?.applications || []).length >= 2 },
-    { label: 'Practice exercises and answer key', passed: (topicModule?.practiceExercises || []).length >= 3 && Boolean(topicModule?.answerKey?.length || topicModule?.answerKey) },
-    { label: 'Review questions and references', passed: (topicModule?.reviewQuestions || []).length >= 5 && (topicModule?.sources || []).length >= 2 }
-  ]
-  const lessonQualityPassed = lessonQualityChecks.every(check => check.passed)
+  const meetsLessonWordMinimum = lessonWordCount >= 30000
   const authoredMathChapter = currentSubject[0] === 'Engineering Mathematics 1' ? engineeringMathematics1Textbook.chapters[currentTopic] : null
   const disciplineFoundationBook = getDisciplineFoundationBook(fieldName, currentSubject[0]) || getAdditionalEngineeringBook(fieldName, currentSubject[0])
   const disciplineBookPart = disciplineFoundationBook ? Object.entries(disciplineFoundationBook.parts).find(([, chapters]) => chapters.some(chapter => chapter.title === currentTopic)) : null
@@ -2878,7 +2863,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
 
   async function toggleComplete() {
     const wasCompleted = completed.includes(topicKey)
-    if (!wasCompleted && !lessonQualityPassed) return
+    if (!wasCompleted && !meetsLessonWordMinimum) return
     const next = wasCompleted
       ? completed.filter(item => item !== topicKey)
       : [...completed, topicKey]
