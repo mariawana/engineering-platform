@@ -1587,6 +1587,7 @@ export const detailedLessonCatalog = {
         "Stratify the data by quarry, compare within-quarry distributions, and check source and sampling metadata before modeling the combined dataset.",
         "A six-value dataset is small; a plot preserves the observed values, reveals clustering or extremes, and avoids hiding the limited evidence behind two summaries."]
     }
+  ],
   "Civil Engineering::MATH 122 — Engineering Data Analysis::Engineering data, variables, measurement scales, sampling frames, and data quality": [
     {
       heading: "1. What engineering data analysis means",
