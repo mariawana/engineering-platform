@@ -136,20 +136,25 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#080d18] px-4 py-10 text-slate-200">
-      <div className="mx-auto flex min-h-[85vh] max-w-6xl items-center justify-center">
-        <div className="grid w-full overflow-hidden rounded-3xl border border-white/10 bg-[#101827] shadow-2xl lg:grid-cols-2">
+    <div className="relative isolate min-h-screen overflow-hidden bg-[#070b14] px-4 py-7 text-slate-200 sm:px-6 sm:py-10">
+      <div className="pointer-events-none absolute -left-32 top-[-8rem] h-96 w-96 rounded-full bg-cyan-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -right-24 h-[30rem] w-[30rem] rounded-full bg-indigo-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute inset-0 opacity-[0.035]" style={{ backgroundImage: "linear-gradient(rgba(148,163,184,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.5) 1px, transparent 1px)", backgroundSize: "42px 42px" }} />
+      <div className="relative mx-auto flex min-h-[calc(100svh-3.5rem)] w-full max-w-6xl items-center justify-center">
+        <div className="grid w-full overflow-hidden rounded-[28px] border border-white/10 bg-[#0d1626]/95 shadow-[0_30px_100px_-35px_rgba(0,0,0,.9)] backdrop-blur-xl lg:grid-cols-[1.02fr_.98fr]">
 
-          <div className="relative hidden min-h-[650px] flex-col justify-between overflow-hidden bg-gradient-to-br from-[#102638] via-[#14213b] to-[#211c3d] p-10 lg:flex">
-            <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full border border-cyan-300/10" />
+          <div className="relative hidden min-h-[700px] flex-col justify-between overflow-hidden border-r border-white/10 bg-gradient-to-br from-[#0b3444] via-[#12243d] to-[#171a35] p-10 xl:p-14 lg:flex">
+            <div className="absolute -right-20 -top-20 h-80 w-80 rounded-full border border-cyan-300/15" />
+            <div className="absolute right-[-3rem] top-16 h-64 w-64 rounded-full border border-cyan-300/10" />
+            <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "linear-gradient(rgba(165,243,252,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(165,243,252,.7) 1px, transparent 1px)", backgroundSize: "34px 34px" }} />
             <div className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full border border-violet-300/10" />
 
             <div className="relative flex items-center gap-3">
-              <div className="rounded-xl bg-cyan-400/15 p-3 text-cyan-300">
+              <div className="rounded-2xl border border-cyan-200/20 bg-gradient-to-br from-cyan-300/20 to-cyan-500/5 p-3.5 text-cyan-200 shadow-lg shadow-cyan-950/30">
                 <HardHat size={30} />
               </div>
               <div>
-                <p className="font-bold tracking-widest text-white">ENGINEERING HUB</p>
+                <p className="text-sm font-bold tracking-[0.2em] text-white">ENGINEERING HUB</p>
                 <p className="text-[10px] tracking-widest text-cyan-300">
                   ALL ENGINEERING FIELDS
                 </p>
@@ -157,22 +162,22 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
             </div>
 
             <div className="relative">
-              <p className="mb-4 text-xs uppercase tracking-[0.25em] text-cyan-300">
+              <p className="mb-5 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-cyan-200">
                 One platform. Every engineering field.
               </p>
 
-              <h1 className="text-5xl font-bold leading-tight text-white">
+              <h1 className="max-w-lg text-5xl font-semibold leading-[1.08] tracking-tight text-white xl:text-6xl">
                 Think bigger.
                 <br />
                 Engineer anything.
               </h1>
 
-              <p className="mt-5 max-w-md leading-7 text-slate-300">
+              <p className="mt-6 max-w-md text-[15px] leading-7 text-slate-300/90">
                 Learn, calculate, organize and explore your engineering ideas
                 in one connected workspace.
               </p>
 
-              <div className="mt-10 flex flex-wrap gap-2">
+              <div className="mt-9 flex flex-wrap gap-2">
                 {[
                   "Civil",
                   "Mechanical",
@@ -184,7 +189,7 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
                 ].map(item => (
                   <span
                     key={item}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-2 text-xs text-slate-300"
+                    className="rounded-full border border-white/10 bg-slate-950/20 px-3.5 py-2 text-[11px] font-medium tracking-wide text-slate-300 backdrop-blur"
                   >
                     {item}
                   </span>
@@ -197,10 +202,10 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
             </p>
           </div>
 
-          <div className="flex items-center justify-center p-6 sm:p-10 lg:p-14">
-            <div className="w-full max-w-md">
+          <div className="flex items-center justify-center px-6 py-8 sm:px-10 sm:py-12 lg:px-12 xl:px-16">
+            <div className="w-full max-w-[420px]">
 
-              <div className="mb-8 flex items-center gap-3 lg:hidden">
+              <div className="mb-9 flex items-center gap-3 lg:hidden">
                 <div className="rounded-xl bg-cyan-400/15 p-3 text-cyan-300">
                   <HardHat size={26} />
                 </div>
@@ -214,16 +219,14 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
                 </div>
               </div>
 
-              <div className="mb-8">
-                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300">
-                  <ShieldCheck size={25} />
-                </div>
+              <div className="mb-7">
+                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-300/15 bg-cyan-300/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-200"><ShieldCheck size={13}/> Secure workspace access</div>
 
-                <h2 className="text-3xl font-bold text-white">
+                <h2 className="text-[2rem] font-semibold tracking-tight text-white sm:text-4xl">
                   {titles[mode]}
                 </h2>
 
-                <p className="mt-2 text-sm leading-6 text-slate-400">
+                <p className="mt-3 max-w-sm text-sm leading-6 text-slate-400">
                   {descriptions[mode]}
                 </p>
               </div>
@@ -243,11 +246,11 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
               <form onSubmit={handleSubmit} className="space-y-5">
                 {mode !== "update" && (
                   <div>
-                    <label className="mb-2 block text-sm text-slate-300">
+                    <label className="mb-2.5 block text-xs font-semibold tracking-wide text-slate-300">
                       Email address
                     </label>
 
-                    <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#080d18] px-4 focus-within:border-cyan-400">
+                    <div className="flex min-h-[54px] items-center gap-3 rounded-xl border border-white/10 bg-[#080e19]/90 px-4 transition duration-200 focus-within:border-cyan-300/70 focus-within:ring-4 focus-within:ring-cyan-300/10">
                       <Mail size={18} className="text-slate-500" />
 
                       <input
@@ -257,7 +260,7 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
                         onChange={e => setEmail(e.target.value)}
                         placeholder="you@example.com"
                         autoComplete="email"
-                        className="w-full bg-transparent py-3.5 text-sm text-white outline-none placeholder:text-slate-600"
+                        className="w-full bg-transparent py-4 text-sm text-white outline-none placeholder:text-slate-600"
                       />
                     </div>
                   </div>
@@ -285,7 +288,7 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="text-slate-500 hover:text-cyan-300"
+                        className="rounded-lg p-1 text-slate-500 transition hover:text-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-300/30"
                         aria-label="Toggle password visibility"
                       >
                         {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -317,7 +320,7 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
                 )}
 
                 {mode === "login" && (
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-400">
                       <input
                         type="checkbox"
@@ -341,7 +344,7 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 py-3.5 font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="group flex min-h-[54px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 via-cyan-300 to-teal-300 px-5 py-3.5 text-sm font-bold text-[#06111b] shadow-lg shadow-cyan-950/30 transition duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-900/30 active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading && <Loader2 size={19} className="animate-spin" />}
 
@@ -407,9 +410,7 @@ function AuthScreen({ initialMode = "login", onPasswordUpdated }) {
                 )}
               </div>
 
-              <p className="mt-10 text-center text-xs leading-5 text-slate-600">
-                Keep your account credentials secure.
-              </p>
+              <div className="mt-8 flex items-center justify-center gap-2 text-[11px] text-slate-500"><span className="h-px w-8 bg-white/10"/><p className="text-center leading-5">Your engineering workspace, in one place.</p><span className="h-px w-8 bg-white/10"/></div>
             </div>
           </div>
         </div>
