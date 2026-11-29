@@ -919,4 +919,138 @@ export const detailedLessonCatalog = {
       ]
     }
   ]
+  "Civil Engineering::MATH 122 — Engineering Data Analysis::Engineering data analysis: purpose, scope, workflow, and the role of statistics in civil engineering": [
+    {
+      heading: "1. What engineering data analysis means",
+      body: "Engineering data analysis is the disciplined process of collecting, checking, organizing, summarizing, modeling, and interpreting observations so that engineering decisions are supported by evidence. It connects measurements to decisions. A laboratory result, a survey coordinate, a rainfall record, a concrete cylinder strength, a traffic count, or a soil index value is not useful merely because it has been recorded. The engineer must determine what was measured, how it was measured, how reliable the observation is, what variation is expected, and what conclusion the data can legitimately support.",
+      detail: [
+        "A measurement is an observed value produced by an instrument, test, survey, count, or documented record. Examples include a concrete compressive strength of 28.4 MPa, a road traffic count of 1,240 vehicles per day, a soil water content of 18.2%, or a benchmark elevation of 42.615 m.",
+        "A dataset is a structured collection of observations. Each row should represent a clearly defined observational unit, and each column should represent a variable. Record units, dates, locations, methods, equipment, and identifiers so that the data can be interpreted later.",
+        "A population is the complete set of units or outcomes about which a study seeks information. A sample is the subset actually observed. For example, all concrete batches produced for a project may form the population, while 12 sampled batches form the sample.",
+        "A parameter describes a population, such as population mean μ or population variance σ². A statistic is calculated from a sample, such as sample mean x̄ or sample variance s². Statistics are used to estimate unknown population parameters.",
+        "Descriptive statistics summarize the data that were observed. Inferential statistics use sample information to estimate, test, or predict something about a wider population, subject to assumptions and uncertainty.",
+        "A statistical model is a simplified mathematical representation of a data-generating process. A model is not the physical system itself. Its usefulness depends on assumptions, data quality, the range of application, and validation."
+      ]
+    },
+    {
+      heading: "2. Why civil engineers analyze data",
+      body: "Civil engineering decisions often involve variability. Materials are not perfectly uniform, construction processes fluctuate, natural systems change over time, and measurements contain uncertainty. Data analysis helps quantify this variability instead of hiding it behind a single average.",
+      detail: [
+        "Materials testing: strength results vary between specimens because of material variability, batching, curing, specimen preparation, testing equipment, and operator effects. A mean alone does not describe the spread or guarantee that every batch meets a specified requirement.",
+        "Geotechnical engineering: water content, unit weight, grain-size distribution, Atterberg limits, and strength parameters vary spatially. Sampling plans and statistical summaries help describe the tested material while recognizing that a few samples cannot perfectly represent an entire site.",
+        "Surveying: repeated distance, angle, and elevation observations differ. Residuals, standard deviations, adjustment methods, and uncertainty propagation help assess the quality of observations and adjusted coordinates.",
+        "Hydrology: rainfall, streamflow, and flood records are time-dependent and variable. Frequency analysis may support design estimates, but extrapolation beyond the observed record requires careful model selection and uncertainty communication.",
+        "Transportation: traffic volume, speed, headway, and crash records vary by location, time, weather, and user behavior. Sampling and statistical comparisons help evaluate operational changes and safety interventions.",
+        "Construction quality control: control charts, acceptance sampling, trend analysis, and process capability concepts can identify unusual variation. Statistical evidence complements, but does not replace, the contract specifications and applicable standards."
+      ]
+    },
+    {
+      heading: "3. The engineering data-analysis workflow",
+      body: "A defensible analysis follows a traceable sequence. Skipping early steps can make later calculations mathematically correct but practically misleading.",
+      detail: [
+        "Step 1 — Define the engineering question. State the decision to be supported, the target population, the response variable, the relevant time and location, and the required precision. Avoid vague questions such as 'Are the results good?'",
+        "Step 2 — Define variables and operational meanings. Specify exactly how each variable is measured, its unit, allowable values, resolution, and whether it is categorical, discrete, or continuous.",
+        "Step 3 — Design the data collection. Identify the sampling frame, sampling method, sample size rationale, measurement procedure, equipment, calibration status, and quality checks. Avoid convenience sampling when it cannot represent the target population.",
+        "Step 4 — Preserve raw observations. Keep original records unchanged. Store corrections, exclusions, and transformations as separate documented fields so the analysis can be audited.",
+        "Step 5 — Validate and clean the dataset. Check missing values, impossible values, duplicate records, inconsistent units, transcription errors, timestamps, and instrument limits. Do not delete an unusual value solely because it is inconvenient.",
+        "Step 6 — Explore the data. Use plots and descriptive statistics to identify center, spread, shape, trends, clusters, and potential outliers. Examine the data by location, batch, operator, date, or other meaningful grouping.",
+        "Step 7 — Select a method that matches the question and assumptions. A confidence interval, hypothesis test, regression, distribution model, or simulation should be selected for a reason, not because software offers a button for it.",
+        "Step 8 — Calculate and verify. Show formulas, units, intermediate values, software settings, and independent checks. Where possible, compare a software result with a hand calculation or an alternative implementation.",
+        "Step 9 — Interpret in engineering terms. Explain the magnitude, direction, uncertainty, practical importance, and limitations. Statistical significance is not automatically engineering significance.",
+        "Step 10 — Report reproducibly. Include the question, source and method of data collection, sample description, assumptions, calculations, figures, results, limitations, and decision implications."
+      ]
+    },
+    {
+      heading: "4. Variables, observations, and units",
+      body: "A variable is a characteristic that can take different values across observational units. Correct variable definitions prevent unit errors, category confusion, and invalid calculations.",
+      detail: [
+        "Quantitative variables are numerical measurements or counts. Examples are compressive strength in MPa, pavement thickness in mm, daily rainfall in mm, and number of vehicles counted in an hour.",
+        "Qualitative variables describe categories. Examples include pavement type, soil classification group, concrete supplier, failure mode, and inspection status. Category labels may be coded numerically, but the codes do not automatically become quantitative measurements.",
+        "Discrete variables take separate countable values, commonly integers, such as number of defects or number of vehicles. Continuous variables can take values throughout an interval, such as length, mass, time, temperature, and strength.",
+        "Measurement scales matter. Nominal categories have no inherent order; ordinal categories have an order but not necessarily equal spacing; interval scales have meaningful differences but no absolute zero; ratio scales have a meaningful zero and support ratios.",
+        "Use coherent units. Convert measurements to a common unit before combining them. For example, 250 mm and 0.40 m must be converted to the same unit before calculating a total length.",
+        "A data dictionary should record variable name, definition, unit, type, permitted range, missing-value code, collection method, and source. A value such as 999 should not be used as a missing-value marker unless it is explicitly distinguished from a real measurement."
+      ]
+    },
+    {
+      heading: "5. Worked example — concrete strength dataset",
+      body: "A laboratory tests six concrete cylinders from a trial batch. The measured compressive strengths are 27, 29, 28, 31, 26, and 29 MPa. Treat these six values as a sample for this introductory calculation. The example illustrates a sample mean, range, and sample standard deviation; it does not establish code acceptance for a project.",
+      detail: [
+        "Given: n = 6 and observations xᵢ = 27, 29, 28, 31, 26, 29 MPa.",
+        "Step 1 — Calculate the sample mean: x̄ = Σxᵢ/n = (27 + 29 + 28 + 31 + 26 + 29)/6 = 170/6 = 28.333 MPa.",
+        "Step 2 — Calculate the range: maximum − minimum = 31 − 26 = 5 MPa.",
+        "Step 3 — Calculate deviations from the mean. The deviations are −1.333, 0.667, −0.333, 2.667, −2.333, and 0.667 MPa.",
+        "Step 4 — Square the deviations and add them. The sum of squared deviations is approximately 17.333 MPa².",
+        "Step 5 — Calculate the sample variance using s² = Σ(xᵢ − x̄)²/(n − 1) = 17.333/5 = 3.467 MPa².",
+        "Step 6 — Calculate sample standard deviation: s = √3.467 = 1.862 MPa.",
+        "Interpretation: the six observations have a mean of approximately 28.33 MPa and a sample standard deviation of approximately 1.86 MPa. The standard deviation describes spread in this sample; it is not a guaranteed error bound and does not by itself determine acceptance."
+      ]
+    },
+    {
+      heading: "6. Worked example — measurement unit consistency",
+      body: "A site engineer records three pipe lengths as 2.4 m, 1850 mm, and 3.15 m. Determine the total length in metres.",
+      detail: [
+        "Convert 1850 mm to metres: 1850 mm ÷ 1000 mm/m = 1.850 m.",
+        "Add only after unit conversion: L = 2.400 + 1.850 + 3.150 = 7.400 m.",
+        "The total is 7.40 m at a precision consistent with the recorded values. Retain unrounded values during intermediate calculations and round the final result according to measurement precision and project requirements.",
+        "A common error is to add 2.4 + 1850 + 3.15 without converting units. The arithmetic operation is possible, but the result has no coherent physical meaning."
+      ]
+    },
+    {
+      heading: "7. Common sources of error and misleading conclusions",
+      body: "Data analysis cannot repair every weakness in data collection. An analysis should identify the limits of the evidence rather than presenting a precise-looking number as certainty.",
+      detail: [
+        "Sampling bias occurs when the selection process systematically excludes or overrepresents part of the target population. Increasing the sample size does not automatically remove bias.",
+        "Measurement error can arise from calibration, resolution, environmental conditions, operator technique, specimen preparation, and instrument drift. Record the measurement method and relevant conditions.",
+        "Confounding occurs when another variable is associated with both the explanatory variable and the response. A simple correlation may then be mistaken for a causal relationship.",
+        "Outliers may be genuine extreme observations, data-entry errors, or evidence of a different process. Investigate their origin and retain a documented decision trail.",
+        "Averages can conceal subgroups. Results from two suppliers or two site zones may have the same overall mean but very different within-group behavior.",
+        "Correlation does not prove causation. A strong relationship may arise from a common cause, time trend, selection effect, or coincidence.",
+        "Extrapolation uses a model outside the range represented by the data. It is risky unless supported by physical theory and independent validation.",
+        "Rounding too early can accumulate error. Preserve adequate precision in intermediate calculations and report a justified number of significant digits."
+      ]
+    },
+    {
+      heading: "8. Engineering interpretation and reporting",
+      body: "A technically useful report explains what the numbers mean for the engineering question. It distinguishes observed facts, statistical estimates, assumptions, and professional decisions.",
+      detail: [
+        "Identify the dataset: source, date, location, sampling unit, number of observations, equipment, method, and relevant standard or specification edition.",
+        "Describe the sample: include units, descriptive statistics, plots, missing data, exclusions, and any meaningful grouping.",
+        "State the method: provide the equation or model, assumptions, significance level if relevant, software or spreadsheet version, and verification checks.",
+        "Report results with units and suitable precision. Include uncertainty or confidence intervals when the method supports them.",
+        "Separate statistical findings from acceptance decisions. Acceptance criteria must come from the governing contract, adopted code, project specification, and applicable test method—not from a generic classroom example.",
+        "State limitations: small sample size, nonrandom sampling, missing records, instrument limits, unverified assumptions, or a short observation period.",
+        "Make the conclusion proportional to the evidence. Say 'the sample mean was...' rather than claiming that every item in the population has that value."
+      ]
+    },
+    {
+      heading: "9. Practice problems with answers and solutions",
+      body: "Attempt each problem before reading the solution. Keep units visible and distinguish sample statistics from population parameters.",
+      detail: [
+        "Problem 1 — A survey crew measures a baseline as 12.45 m, 12.48 m, and 12.42 m. Find the mean. Solution: x̄ = (12.45 + 12.48 + 12.42)/3 = 37.35/3 = 12.45 m.",
+        "Problem 2 — A material test dataset is 18, 20, 22, 24, and 26 MPa. Find the range. Solution: 26 − 18 = 8 MPa.",
+        "Problem 3 — Convert 7250 mm to metres. Solution: 7250/1000 = 7.25 m.",
+        "Problem 4 — Explain why five convenience samples taken from the easiest-to-reach part of a site may not represent the entire site. Answer: the selection mechanism may systematically omit different soil or ground conditions, producing sampling bias.",
+        "Problem 5 — A spreadsheet records pavement thickness as 180, 185, 0.19, and 178, with the first, second, and fourth values in mm and the third in metres. What should be done before computing a mean? Answer: convert 0.19 m to 190 mm, verify the source and units, then analyze the consistent dataset.",
+        "Problem 6 — A report says the average concrete strength is 30 MPa. Name three additional items needed for interpretation. Answer: sample size and individual spread, sampling/testing method and specimen age, and the governing acceptance specification or decision context.",
+        "Problem 7 — Six values have a mean of 15. If every observation is increased by 4, what is the new mean? Solution: adding a constant c to every value adds c to the mean; new mean = 15 + 4 = 19.",
+        "Problem 8 — If every length in a dataset is converted from metres to millimetres, how does the standard deviation change numerically? Answer: it is multiplied by 1000 because standard deviation has the same unit and scale factor as the observations.",
+        "Problem 9 — Can a large sample eliminate a badly calibrated instrument's systematic bias? Answer: no. Repetition may reduce random uncertainty in an average, but a systematic calibration bias can remain.",
+        "Problem 10 — A correlation coefficient is close to +1 between rainfall and river level. Does this alone prove rainfall is the only cause of river level changes? Answer: no. Correlation describes association; catchment condition, upstream releases, drainage, time lag, and other factors may also matter."
+      ]
+    },
+    {
+      heading: "10. Summary and further study",
+      body: "Engineering data analysis turns observations into defensible evidence. The foundation is not a formula but a clear engineering question, sound data collection, transparent variable definitions, unit consistency, quality control, appropriate statistical methods, and careful interpretation.",
+      detail: [
+        "Remember the core distinctions: population versus sample; parameter versus statistic; descriptive versus inferential analysis; quantitative versus qualitative variables; discrete versus continuous variables.",
+        "For a sample x₁, …, xₙ, the arithmetic mean is x̄ = Σxᵢ/n. The sample variance is s² = Σ(xᵢ − x̄)²/(n − 1), and the sample standard deviation is s = √s².",
+        "Always preserve raw data, document transformations, investigate outliers, verify units, and avoid unsupported causal or population-wide claims.",
+        "Further reading: NIST/SEMATECH e-Handbook of Statistical Methods, sections on exploratory data analysis, process characterization, regression, and measurement process characterization.",
+        "Further reading: OpenStax Introductory Statistics, chapters on data, descriptive statistics, probability, distributions, sampling distributions, confidence intervals, and hypothesis testing.",
+        "Further reading: IIT Kanpur, Statistical Analysis for Civil Engineers course materials; consult the current course page and verify coverage against the instructor's syllabus."
+      ]
+    }
+  ],
+
 };
