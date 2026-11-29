@@ -2461,9 +2461,7 @@ function SavedLessonsWorkspace({ onOpen }) {
   const lessons = saved.map(key => {
     const [field, subject, ...topicParts] = String(key).split('::')
     const topic = topicParts.join('::')
-    const fieldData = studyCurriculum.find(item => item.field === field)
-    const subjectData = fieldData?.subjects.find(item => item[0] === subject)
-    return { key, field, subject, topic, valid: Boolean(subjectData?.[2]?.includes(topic)) }
+    return { key, field, subject, topic, valid: Boolean(field && subject && topic) }
   }).filter(item => item.valid)
   const filtered = lessons.filter(item => `${item.field} ${item.subject} ${item.topic}`.toLowerCase().includes(query.toLowerCase()))
 
@@ -2756,6 +2754,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
     const next = isSaved ? saved.filter(item => item !== topicKey) : [...saved, topicKey]
     setSaved(next)
     localStorage.setItem('engineering-hub-study-saved', JSON.stringify(next))
+    window.dispatchEvent(new Event('engineering-saved-lessons-updated'))
     if (!isSaved) setSavedToast({ id: Date.now(), title: currentTopic, message: 'Saved successfully. Find it under Learning → Saved Lessons.' })
     else setSavedToast({ id: Date.now(), title: currentTopic, message: 'Removed from Saved Lessons.' })
   }
@@ -2795,7 +2794,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
 
   return (
     <section>
-      {savedToast && <div role="status" aria-live="polite" className="fixed bottom-6 right-4 z-[100] w-[min( calc(100vw - 2rem), 360px)] rounded-2xl border border-cyan-300/30 bg-[#101d2d] p-4 shadow-2xl shadow-black/40 animate-in slide-in-from-bottom-3"><div className="flex items-start gap-3"><span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan-400/15 text-cyan-300"><CheckCircle2 size={18}/></span><div className="min-w-0 flex-1"><p className="text-sm font-semibold text-white">{savedToast.title}</p><p className="mt-1 text-xs leading-5 text-slate-300">{savedToast.message}</p><p className="mt-2 text-xs font-semibold text-cyan-300">Learning → Saved Lessons</p></div><button type="button" onClick={() => setSavedToast(null)} aria-label="Dismiss notification" className="text-slate-400 hover:text-white"><X size={16}/></button></div></div>}
+      {savedToast && <div role="status" aria-live="polite" className="fixed bottom-6 right-4 z-[100] w-[min(360px,calc(100vw-2rem))] rounded-2xl border border-cyan-300/30 bg-[#101d2d] p-4 shadow-2xl shadow-black/40 animate-in slide-in-from-bottom-3"><div className="flex items-start gap-3"><span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cyan-400/15 text-cyan-300"><CheckCircle2 size={18}/></span><div className="min-w-0 flex-1"><p className="text-sm font-semibold text-white">{savedToast.title}</p><p className="mt-1 text-xs leading-5 text-slate-300">{savedToast.message}</p><p className="mt-2 text-xs font-semibold text-cyan-300">Learning → Saved Lessons</p></div><button type="button" onClick={() => setSavedToast(null)} aria-label="Dismiss notification" className="text-slate-400 hover:text-white"><X size={16}/></button></div></div>}
       {!embedded && <PageHeading eyebrow="Curriculum · subjects · lessons" title="Areas of Study" description="Explore structured subjects and topic lessons across all 20 engineering disciplines." />}
       <Panel className="mb-5 p-5">
         <div className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs uppercase tracking-wider text-cyan-300">Curriculum progress</p><p className="mt-1 text-2xl font-bold text-white">{completed.filter(item => allTopics.includes(item)).length} / {allTopics.length} topics completed</p></div><p className="text-3xl font-bold text-cyan-300">{progress}%</p></div>
