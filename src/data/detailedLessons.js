@@ -2317,6 +2317,246 @@ export const detailedLessonCatalog = {
         "A shared supply is a common-cause failure mechanism that can affect both pumps simultaneously.",
         "The prior is the defect rate before the test; the likelihood is the chance of a positive result under each state; the posterior is the updated defect probability after observing the positive result."
       ]
+    },
+    {
+      heading: "12. Probability models: defining the engineering question",
+      body: "A probability model is a simplified mathematical representation of uncertainty. It should be built around the engineering question rather than around a formula that happens to be familiar. Begin by defining the system boundary, the event of interest, the exposure period, the population, and the available evidence. A calculation can be arithmetically correct and still be irrelevant if it describes the wrong population or time horizon. For example, the probability that a specimen fails under a laboratory loading protocol is not automatically the probability that a structural member fails in service. The member has different geometry, boundary conditions, load combinations, deterioration mechanisms, and quality-control history.",
+      detail: [
+        "Define the system boundary. For a drainage exceedance analysis, specify the catchment, rainfall duration, outlet, and performance criterion. For a member reliability analysis, identify the member, resistance mechanism, load effect, and limit state.",
+        "Define failure operationally. Failure may mean loss of required function, leakage above a limit, settlement beyond a serviceability criterion, first cracking, or collapse. These events have different probabilities.",
+        "State the time basis. A probability per load cycle differs from a probability per year or over a full design life. Do not compare them as if they were the same quantity.",
+        "Identify the target population. Tests from one concrete batch may represent that batch but may not represent an entire plant, a different supplier, or future production.",
+        "Separate observations from assumptions. A recorded failure count is an observation. Independence, constant event probability, a distributional form, and representativeness are assumptions that require justification.",
+        "Choose a model that is as simple as possible while still answering the question. Extra parameters can increase uncertainty and make validation harder.",
+        "Document data sources, exclusions, units, model version, and calculation steps. Reproducibility allows an independent reviewer to audit the result.",
+        "Check physical plausibility. A model that predicts a negative probability, a probability above one, or an impossible event sequence is not acceptable, regardless of how neatly the equations are written.",
+        "Do not extrapolate far beyond observed data without a defensible physical or statistical basis. Extreme-event estimates are especially sensitive to distribution choice and data limitations.",
+        "State what the calculation cannot establish. A probability estimate alone does not prove code compliance, lot acceptance, structural adequacy, or safety of the complete system."
+      ],
+      workedExamples: [
+        { problem: "A report states that a pavement distress event has a 4% probability but gives no time horizon or event definition. Identify the missing information.", solution: ["Define the distress event, such as rut depth exceeding a stated limit or cracking reaching a specified extent.", "State whether 4% refers to one year, a construction stage, or the entire design period.", "Identify the pavement population, traffic, climate, maintenance assumptions, and data source.", "Clarify whether 4% is an observed sample proportion, a statistical estimate, or a model output.", "Without these details, the value cannot be compared fairly with another design alternative."] }
+      ],
+      applications: ["Develop reproducible risk models for design alternatives.", "Review whether a probability estimate actually answers the engineering question."]
+    },
+    {
+      heading: "13. Probability trees and sequential processes",
+      body: "A probability tree represents a process in which events occur in stages. The first branches describe initial outcomes, and later branches describe conditional outcomes given the earlier path. Each complete path is a sequence of events. Multiply the conditional branch probabilities along a path to obtain its joint probability. If several mutually exclusive paths lead to the event of interest, add their path probabilities. This structure is useful for inspection followed by repair, repair followed by retesting, alarms followed by operator response, and other sequential processes.",
+      detail: [
+        "Begin with the earliest event or the event that defines the initial condition. Label each branch with a probability conditional on the path reaching that branch.",
+        "At every node, exhaustive branch probabilities must sum to one. If they do not, either a branch is missing or the values are inconsistent.",
+        "For a path A followed by B, the path probability is P(A)P(B|A). This is the multiplication rule and does not require independence.",
+        "Add probabilities only for mutually exclusive paths. If two paths overlap, use an inclusion-exclusion calculation or redesign the event classification.",
+        "Changing the order of branches is allowed, but conditional probabilities must change consistently. P(A)P(B|A) and P(B)P(A|B) both represent P(A∩B).",
+        "Repair success may depend on defect severity, access, repair method, temperature, or crew experience. Use the appropriate conditional probability for each state rather than one pooled value without justification.",
+        "For many stages, a tree may become difficult to read. A state-transition model, event table, or reliability block diagram may communicate the same logic more clearly."
+      ],
+      workedExamples: [
+        { problem: "A component has a 0.10 probability of failing its first inspection. If it fails, repair succeeds with probability 0.80. If repair succeeds, the retest passes with probability 0.95. Find the probability of this complete path.", solution: ["The path is initial failure, successful repair, then retest pass.", "Multiply the branch probabilities: 0.10×0.80×0.95.", "The path probability is 0.076, or 7.6%.", "The multiplication uses conditional probabilities for later stages, so independence is not assumed.", "The result is valid only if the stated conditional rates apply to this component population and repair process."] }
+      ],
+      applications: ["Model inspection, repair, retesting, and acceptance sequences.", "Represent alarms, operator response, and protection-system outcomes."]
+    },
+    {
+      heading: "14. Fault-tree logic and combinations of failure events",
+      body: "Fault-tree analysis begins with an undesired top event and decomposes it into contributing events using logical gates. An OR gate means any input event can produce the output event. An AND gate means all specified input events must occur together. The tree helps identify combinations of failures, but numerical evaluation requires assumptions about dependence and a complete description of the failure logic.",
+      detail: [
+        "Define the top event in operational terms, such as 'required pumping function unavailable during the duty period'. Avoid vague labels such as 'pump problem'.",
+        "For an OR gate, the output event is the union of input events. For two inputs, use P(A∪B)=P(A)+P(B)−P(A∩B).",
+        "For an AND gate, the output event is the intersection. Multiply marginal probabilities only when independence is justified; otherwise use conditional probabilities or a joint model.",
+        "A minimal cut set is a smallest combination of basic events sufficient to cause the top event. It can identify critical combinations that deserve design or maintenance attention.",
+        "Common-cause events should be modeled when one condition can disable several nominally redundant components. Examples include shared electrical supply, flooding, fire, control logic, and common installation defects.",
+        "Fault trees are qualitative before they are quantitative. A diagram does not prove that all failure mechanisms have been identified or that the numerical inputs are reliable.",
+        "When dependence is unknown, state the limitation and examine plausible bounds or scenarios. Do not silently assume independence merely because it simplifies the calculation."
+      ],
+      workedExamples: [
+        { problem: "A system fails if either independent component A or component B fails. Their failure probabilities over the same mission are 0.02 and 0.03. Find the system failure probability.", solution: ["The top event is A failure OR B failure.", "P(A∩B)=0.02×0.03=0.0006 under independence.", "P(A∪B)=0.02+0.03−0.0006=0.0494.", "The system failure probability is 4.94% for the stated mission.", "The result assumes no additional common-cause failure mechanism."] }
+      ],
+      applications: ["Identify combinations of failures that can disable a system.", "Prioritize controls for high-consequence common-cause events."]
+    },
+    {
+      heading: "15. Binomial probability model for repeated trials",
+      body: "The binomial model describes the number of successes in a fixed number of independent trials when each trial has two possible outcomes and a constant success probability. It can represent a count of defective units in a sample when the assumptions are reasonable. Its conditions are restrictive: a changing defect rate, dependence from sampling without replacement, or multiple outcome categories requires a different model.",
+      detail: [
+        "The usual conditions are a fixed number n of trials, two outcomes per trial, independent trials, and a constant probability p of the designated success.",
+        "For X successes, P(X=x)=nCx p^x(1−p)^(n−x), for x=0,1,...,n.",
+        "The expected count is E(X)=np. The variance is Var(X)=np(1−p), and the standard deviation is the square root of the variance.",
+        "The definition of success is arbitrary but must remain consistent. In a quality study, success may be defined as finding a defective item if the objective is to count defects.",
+        "Sampling without replacement from a small finite lot creates dependence. A hypergeometric model is generally more appropriate when the lot size and number of defective items are known.",
+        "The probability of exactly x successes differs from the probability of at most x or at least x. Cumulative events require summing the relevant point probabilities or using a justified complement.",
+        "The expected count is not a guaranteed observed count. It is the long-run model average across repeated comparable samples."
+      ],
+      equationNotes: [
+        { equation: "P(X=x)=nCx p^x(1−p)^(n−x)", variables: "n is the number of trials; x is the success count; p is the constant success probability.", assumptions: "Fixed n, two outcomes, independent trials, and constant p.", limitation: "Dependence or changing probabilities require another model." },
+        { equation: "E(X)=np; Var(X)=np(1−p)", variables: "E(X) is expected count and Var(X) is variance.", assumptions: "X follows a binomial distribution with parameters n and p.", limitation: "These are model properties, not guaranteed values for one sample." }
+      ],
+      workedExamples: [
+        { problem: "Each unit independently has a 0.05 probability of being defective. For a sample of four units, find the probability exactly one is defective.", solution: ["X is binomial with n=4 and p=0.05 under the stated assumptions.", "P(X=1)=4C1(0.05)(0.95)^3.", "4C1=4 and 0.95^3=0.857375.", "P(X=1)=4×0.05×0.857375=0.171475.", "The modeled probability is approximately 17.15%. Check independence and constant-rate assumptions for the actual lot."] }
+      ],
+      applications: ["Model defect counts when independent-trial assumptions are credible.", "Estimate expected defect counts and their variability."]
+    },
+    {
+      heading: "16. Sampling without replacement and the hypergeometric model",
+      body: "When a finite lot contains a known number of target items and a sample is drawn without replacement, draws are dependent. The hypergeometric model calculates the probability of obtaining a specified number of target items. It is often more faithful than a binomial model for finite-lot sampling.",
+      detail: [
+        "Let N be lot size, K the number of target items, n the sample size, and x the number of target items in the sample.",
+        "The probability is P(X=x)=[KCx][(N−K)C(n−x)]/[NCn], for feasible x values.",
+        "The numerator counts ways to select x target items and n−x non-target items. The denominator counts all possible samples of size n.",
+        "The probability changes after each draw because selected items are not returned. This dependence distinguishes the model from independent Bernoulli trials.",
+        "In practice, the true number of defective units may not be known. The model can still evaluate a sampling plan at specified possible lot-quality levels.",
+        "A sample result is evidence under a defined plan; it does not prove that every untested unit conforms."
+      ],
+      workedExamples: [
+        { problem: "A lot contains 20 units, of which 4 are defective. Three units are selected without replacement. Find the probability of exactly one defective unit.", solution: ["N=20, K=4, n=3, x=1.", "P(X=1)=[4C1][16C2]/[20C3].", "4C1=4, 16C2=120, and 20C3=1140.", "P(X=1)=480/1140≈0.4211.", "The probability is about 42.11%, assuming uniform random selection without replacement."] }
+      ],
+      applications: ["Evaluate finite-lot inspection plans.", "Explain why small-lot sampling does not satisfy independent-trial assumptions."]
+    },
+    {
+      heading: "17. Reliability across multiple time periods",
+      body: "Reliability is tied to a time interval and operating condition. A one-year failure probability is not a lifetime failure probability. Conversion between time horizons requires assumptions about how risk accumulates. Under a constant independent-period survival model, survival across n periods is the product of the period survival probabilities. This simplified relation may not fit infrastructure whose risk changes with deterioration, fatigue, corrosion, maintenance, or operating intensity.",
+      detail: [
+        "If survival probability per period is R and periods are independent with the same survival probability, survival across n periods is R^n.",
+        "The probability of at least one failure across n periods is 1−R^n under the same assumptions.",
+        "If annual failure probability is q, annual reliability is 1−q. The expression (1−q)^n is valid only for the stated constant independent-period model.",
+        "A constant failure rate is not automatically appropriate for civil infrastructure. Deterioration and changing exposure can alter risk over time.",
+        "Repairable systems require a distinction between failure, repair, downtime, and restoration. Availability is not identical to reliability.",
+        "Design-life probability should be connected to a defined hazard process and performance criterion. Do not exponentiate a probability without checking temporal assumptions."
+      ],
+      workedExamples: [
+        { problem: "A component has a constant independent annual survival probability of 0.98. Under this simplified model, find its five-year survival probability.", solution: ["Annual reliability R=0.98 and n=5.", "Five-year survival is R^5=0.98^5≈0.9039.", "The probability of at least one failure is 1−0.9039≈0.0961.", "The modeled five-year failure probability is about 9.61%.", "This relies on constant independent annual survival and does not account for deterioration or repair effects."] }
+      ],
+      applications: ["Translate period reliability into a multi-period estimate when assumptions are justified.", "Recognize when deterioration requires a time-varying reliability model."]
+    },
+    {
+      heading: "18. Sampling uncertainty in estimated probabilities",
+      body: "A probability estimated from data is itself uncertain. A small number of observed failures does not reveal the true long-run probability exactly. The sample proportion is a point estimate, but its precision depends on sample size, event rate, and sampling design. Engineers should report the number of observations, the target population, the time period, and an uncertainty interval where appropriate. Zero observed failures does not prove that the underlying failure probability is zero.",
+      detail: [
+        "For n independent Bernoulli trials with x observed successes, the sample proportion is p-hat=x/n.",
+        "An approximate standard error is sqrt[p-hat(1−p-hat)/n]. This normal approximation can be poor for small samples or rates near zero or one.",
+        "Exact binomial intervals or other suitable methods may be preferable for small samples and rare events. Select and document the method rather than applying a convenient formula automatically.",
+        "If no failures occur, the point estimate is zero but uncertainty remains. The data may still be compatible with a small nonzero failure probability.",
+        "A large biased sample can precisely estimate the wrong population. Representativeness matters as much as sample size.",
+        "Clustering matters. Specimens from one batch or observations from one storm may be correlated. Treating them as independent can understate uncertainty.",
+        "High-consequence decisions require suitable reliability methods and conservative interpretation, not an uncritical use of a small sample proportion."
+      ],
+      workedExamples: [
+        { problem: "Six defective units are observed among 120 randomly selected units. Calculate the sample proportion and explain its meaning.", solution: ["p-hat=6/120=0.05.", "The observed sample defect proportion is 5%.", "It estimates the target population probability only if the sampling design supports that inference.", "The estimate has sampling uncertainty and should be accompanied by sample size and, when needed, an interval.", "It does not guarantee that exactly 5% of every future lot will be defective."] }
+      ],
+      applications: ["Report uncertainty around quality and failure-rate estimates.", "Avoid interpreting zero observed failures as zero risk."]
+    },
+    {
+      heading: "19. Probability calculation review and common errors",
+      body: "Many probability mistakes arise from incorrect event definitions or assumptions rather than arithmetic. A dependable calculation begins with a precise event statement and ends with a reasonableness check. Reviewers should verify the denominator, overlap, dependence, base rate, sampling mechanism, time horizon, and interpretation before accepting a result.",
+      detail: [
+        "Check the denominator in conditional probability. It is the probability of the condition already known to have occurred.",
+        "Check overlap before adding probabilities. Use inclusion-exclusion when events can occur together.",
+        "Check independence before multiplying marginal probabilities. Shared utilities, environmental exposures, crews, and maintenance practices can create dependence.",
+        "Check the base rate in diagnostic calculations. Sensitivity alone does not give the probability that a positive result is a true defect.",
+        "Check the sample space. A probability table must include all relevant outcomes and avoid overlapping categories.",
+        "Check units of exposure and time. A per-cycle probability differs from an annual probability.",
+        "Check sampling design. Convenience samples, clusters, and sampling without replacement may violate elementary assumptions.",
+        "Check numerical bounds. Every probability must lie between zero and one, and cumulative probability cannot decrease as an event expands.",
+        "Check significant digits. Do not report more precision than the data and model support.",
+        "Check consequences. Probability alone does not determine whether a design is safe, acceptable, or compliant.",
+        "Keep a calculation record with equations, substitutions, units, assumptions, data sources, and interpretation so another engineer can audit the result."
+      ],
+      applications: ["Use a consistent review process for probability calculations.", "Prevent conditional-probability and independence errors."]
+    },
+    {
+      heading: "20. Applied case study: supplier quality and diagnostic evidence",
+      body: "Consider a fictional precast production program in which units arrive from two suppliers. Each supplier has a different historical defect rate. A visual screening method is applied before installation, and a positive result triggers a detailed examination. This case connects partitions, total probability, conditional probability, and Bayes' theorem. The values are illustrative teaching data, not acceptance criteria or substitutes for project specifications.",
+      detail: [
+        "Define the population as all units delivered to the project during a stated production period. Supplier source forms a partition if each unit comes from exactly one of the two suppliers.",
+        "Suppose Supplier A provides 60% of units and Supplier B provides 40%. Let D denote the specified defect. Assume P(D|A)=0.02 and P(D|B)=0.05.",
+        "The overall defect probability is P(D)=0.60(0.02)+0.40(0.05)=0.032, or 3.2%.",
+        "Suppose screening sensitivity is 0.90 and specificity is 0.95. The false-positive probability is 0.05.",
+        "The overall positive-screen probability is P(+)=0.90(0.032)+0.05(0.968)=0.0772.",
+        "The probability of a true defect given a positive screen is P(D|+)=0.90(0.032)/0.0772≈0.3731, or about 37.3%.",
+        "This posterior means a positive screen should trigger further investigation; it is not definitive proof. A confirmatory test with different performance can update the probability again.",
+        "Verify that supplier rates and test characteristics apply to current materials, operators, surface conditions, defect severity, and procedures.",
+        "If supplier proportions change, the prior defect probability changes. If test performance differs by supplier or defect type, one pooled sensitivity may be inappropriate.",
+        "Final disposition must follow project specifications, approved inspection plans, applicable standards, and responsible engineering review."
+      ],
+      workedExamples: [
+        { problem: "Using the case values, calculate the overall defect probability and the probability that a positive screen indicates a defect.", solution: ["P(D)=0.60(0.02)+0.40(0.05)=0.032.", "The overall defect probability is 3.2%.", "P(+)=0.90(0.032)+0.05(0.968)=0.0772.", "P(D|+)=0.0288/0.0772≈0.3731.", "The posterior is about 37.3% under the illustrative assumptions."] }
+      ],
+      practiceExercises: [
+        "Explain why supplier categories form a partition only when each unit belongs to exactly one supplier category.",
+        "Recalculate overall defect probability if Supplier A provides 80% and Supplier B 20%, using the same conditional defect rates.",
+        "Using the original supplier shares, calculate the probability of a negative screen.",
+        "Explain the difference between sensitivity and positive predictive value.",
+        "Give two reasons why pooled screening sensitivity might not apply to every delivered unit."
+      ],
+      answerKey: [
+        "A partition requires mutually exclusive categories that cover the entire defined population.",
+        "0.80(0.02)+0.20(0.05)=0.026, or 2.6%.",
+        "P(negative)=1−0.0772=0.9228, or 92.28%.",
+        "Sensitivity is P(positive|defect); positive predictive value is P(defect|positive).",
+        "Examples include defect severity, surface condition, operator differences, calibration, and supplier-specific defect types."
+      ]
+    },
+    {
+      heading: "21. Technical reporting of probability results",
+      body: "A probability result becomes useful only when communicated with enough context to be interpreted correctly. A technical report should identify the question, population, event, time horizon, data, model, assumptions, calculation, uncertainty, and decision relevance. A bare percentage can be misused by readers who assume it refers to another population or period.",
+      detail: [
+        "Write the event in plain language before presenting notation. For example, define D as the event that a randomly selected delivered anchor has a defect exceeding a stated inspection threshold.",
+        "State the population and time period. Identify whether the analysis concerns a production lot, construction stage, asset group, or design-life exposure.",
+        "Identify whether probabilities are assigned by a model, estimated from observed frequencies, or taken from a reliability study. These sources have different limitations.",
+        "Define every symbol and include units for measured variables. Probability itself is dimensionless.",
+        "Show substitutions and enough intermediate arithmetic for independent checking.",
+        "Place assumptions near the result. Independence, stationarity, equal selection chances, and representativeness are especially important.",
+        "Distinguish a point estimate from an interval or scenario range. Communicate uncertainty rather than presenting an estimate as exact.",
+        "Avoid causal language unless the study design supports causal inference. 'Associated with' is often more accurate than 'caused by'.",
+        "State what the calculation does not establish, including code compliance, acceptance of a lot, or adequacy of a complete structure.",
+        "Use traceable data and method references. Identify the edition of a project standard or procedure and consult the official document."
+      ],
+      applications: ["Prepare auditable engineering probability reports.", "Communicate risk estimates without overstating precision or certainty."]
+    },
+    {
+      heading: "22. Extended dedicated practice set",
+      body: "These exercises belong only to this probability topic. They are not copied from worked examples or chapter review material. Show the event definitions, formula selection, substitutions, and interpretation. State assumptions explicitly whenever independence, equal likelihood, or random sampling is used.",
+      practiceExercises: [
+        "A fair die is rolled. Define the event of obtaining a prime number and calculate its probability.",
+        "P(A)=0.40, P(B)=0.35, and P(A∩B)=0.10. Calculate P(A∪B).",
+        "A sample of 3 specimens is selected from 8. Explain why combinations are used when the selected group is the only concern.",
+        "Among 150 members, 24 have corrosion and 15 have both corrosion and cracking. If 30 have cracking, calculate P(corrosion|cracking).",
+        "Two independent components fail with probabilities 0.02 and 0.05. Calculate the probability both fail.",
+        "Supplier X provides 70% of units with a 1% defect rate; Supplier Y provides 30% with a 4% defect rate. Find the overall defect probability.",
+        "A test has 95% sensitivity and 90% specificity. Explain why these values do not directly give P(defect|positive).",
+        "A component has reliability 0.97 over one year. Calculate its one-year failure probability.",
+        "Explain why two pumps sharing an electrical supply may not be independent.",
+        "A positive inspection is observed. Identify the prior, likelihood, and posterior in a Bayes calculation.",
+        "For P(A)=0.25, find P(A complement).",
+        "Two disjoint events have probabilities 0.12 and 0.18. Find the probability that either occurs.",
+        "A system succeeds only if three independent components succeed. Their reliabilities are 0.95, 0.96, and 0.98. Calculate system reliability.",
+        "Two independent backup units each fail with probability 0.08. Calculate the probability that at least one remains available.",
+        "A lot has 30 units, 6 defective. A sample of 2 is drawn without replacement. State the appropriate distribution and calculate the probability both are defective.",
+        "A binomial process has n=5 and p=0.10. Calculate the probability of zero successes.",
+        "A process has probability 0.20 of a first-stage delay. Given a delay, the probability of a second-stage delay is 0.30. Find the joint probability.",
+        "Explain why the arithmetic average of two supplier defect rates may be wrong when supplier volumes differ.",
+        "A screening method has a 2% false-positive probability. Explain the practical meaning of this value.",
+        "Describe two limitations of estimating a rare failure probability from a small sample with no observed failures."
+      ],
+      answerKey: [
+        "Prime outcomes are {2,3,5}; probability is 3/6=0.50.",
+        "0.40+0.35−0.10=0.65.",
+        "Order does not change group membership; use combinations.",
+        "15/30=0.50.",
+        "0.02×0.05=0.001, or 0.1%.",
+        "0.70(0.01)+0.30(0.04)=0.019, or 1.9%.",
+        "Sensitivity is P(positive|defect); the posterior P(defect|positive) also requires the prior rate and Bayes' theorem.",
+        "1−0.97=0.03, or 3% over one year.",
+        "The common supply can fail and disable both units, creating a common-cause dependency.",
+        "Prior: defect probability before the test; likelihood: probability of the observed result under each state; posterior: updated probability after the result.",
+        "1−0.25=0.75.",
+        "0.12+0.18=0.30 because the events are disjoint.",
+        "0.95×0.96×0.98=0.89376.",
+        "1−(0.08×0.08)=0.9936, or 99.36%.",
+        "Use the hypergeometric model: (6C2)/(30C2)=15/435≈0.03448, or 3.45%.",
+        "P(X=0)=(0.90)^5=0.59049.",
+        "0.20×0.30=0.06, or 6%.",
+        "The overall rate is a volume-weighted average, not necessarily the simple average.",
+        "Among units without the defect, 2% are expected to produce a positive result under the stated test model.",
+        "The sample may be too small to constrain a rare probability tightly, and zero observed events does not prove zero underlying risk."
+      ]
     }
   ],
 
