@@ -1238,6 +1238,7 @@ export const detailedLessonCatalog = {
       ],
       applications: ["Prepare laboratory reports and construction quality-control summaries.", "Communicate monitoring evidence to design reviewers and project managers.", "Preserve a reproducible record for audit, handover, and future investigations."]
     },
+  ],
   "Civil Engineering::MATH 122 — Engineering Data Analysis::Engineering data, variables, measurement scales, sampling frames, and data quality": [
     {
       heading: "1. What engineering data analysis means",
