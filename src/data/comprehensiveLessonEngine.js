@@ -181,13 +181,6 @@ export function buildComprehensiveLesson(fieldName, subjectName, topicName, inde
     "For a linear proportional relationship, a 10% input increase produces a 10% output increase when all other variables remain fixed. For nonlinear models, recalculate using the full equation rather than assuming proportionality.",
     "Examples include friction, heat loss, leakage, nonuniform material properties, instrument error, human factors, component tolerances, transient loads, and local code requirements. Select the limitation that is relevant to the actual topic."
   ] : [];
-  const learningObjectives = [
-    `Explain the purpose and engineering scope of ${topicName} within ${subjectName}.`,
-    `Identify the governing principles, variables, and boundary conditions relevant to ${topicName}.`,
-    `Select and justify an appropriate analysis method for a clearly defined ${fieldName.toLowerCase()} problem.`,
-    `Carry out a traceable solution using consistent SI units, stated assumptions, and independent checks.`,
-    `Interpret the result and explain its practical limitations, safety implications, and relevance to engineering decisions.`
-  ];
   const prerequisites = [
     "Algebraic rearrangement, ratios, scientific notation, and dimensional consistency.",
     "SI base and derived units, prefixes, significant figures, and unit conversion.",
@@ -236,7 +229,6 @@ export function buildComprehensiveLesson(fieldName, subjectName, topicName, inde
     heading:sectionTitles[index] || sectionTitles[0],
     body,
     detail:detailSets[index] || detailSets[0],
-    learningObjectives,
     prerequisites,
     keyTerms,
     equationNotes,
