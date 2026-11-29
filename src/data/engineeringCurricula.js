@@ -20,7 +20,23 @@ export const engineeringCurricula = {
       },
       "Year 4": {
         "First Semester": ["CE 141 — Geotechnical Engineering 1 (Soil Mechanics)", "CE 142 — Principles of Transportation Engineering", "CE 143 — CE Project 1", "CE 144 — Foundation Engineering", "CE 145 — Seminars and Field Trips", "CES 141 — Computer Softwares in Structural Analysis", "CES 142 — Design of Steel Structure", "CES 143 — Reinforced/Prestressed Concrete Design", "ES 141 — Computer Aided Drafting 2"],
-        "Second Semester": ["CE 146 — CE Project 2", "CE 147 — Quantity Surveying", "CE 148 — Construction Methods & Project Management", "CE 149 — CE Correlation 2", "CES 144 — Earthquake Engineering", "CES 145 — Bridge Engineering", "CES 146 — Foundation and Retaining Wall Design"]
+        "Second Semester": ["CE 146 — CE Project 2", "CE 147 — Quantity Surveying", "CE 148 — Construction Methods & Project Management", "CE 149 — CE Correlation 2", "CES 144 — Earthquake Engineering", "CES 145 — Bridge Engineering", "CES 146 — Foundation and Retaining Wall Design"],
+        "Additional Technical Subjects & Electives": [
+          "CE-E 150 — Soil Mechanics and Geotechnical Engineering",
+          "CE-E 151 — Environmental Engineering",
+          "CE-E 152 — Sanitary Engineering and Wastewater Treatment",
+          "CE-E 153 — Water Resources Engineering",
+          "CE-E 154 — Fluid Mechanics for Civil Engineers",
+          "CE-E 155 — Pavement and Highway Materials Engineering",
+          "CE-E 156 — Advanced Structural Analysis",
+          "CE-E 157 — Structural Dynamics and Earthquake Engineering",
+          "CE-E 158 — Bridge Engineering and Design",
+          "CE-E 159 — Coastal and Harbor Engineering",
+          "CE-E 160 — Construction Engineering and Project Controls",
+          "CE-E 161 — Quantity Surveying and Cost Engineering",
+          "CE-E 162 — Computer Applications and BIM for Civil Engineering",
+          "CE-E 163 — Civil Engineering Research Methods and Capstone Design"
+        ]
       }
     }
   },
