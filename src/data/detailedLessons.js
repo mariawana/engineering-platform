@@ -919,7 +919,7 @@ export const detailedLessonCatalog = {
       ]
     }
   ],
-  "Civil Engineering::MATH 122 — Engineering Data Analysis::Engineering data analysis: purpose, scope, workflow, and the role of statistics in civil engineering": [
+  "Civil Engineering::MATH 122 — Engineering Data Analysis::Engineering data, variables, measurement scales, sampling frames, and data quality": [
     {
       heading: "1. What engineering data analysis means",
       body: "Engineering data analysis is the disciplined process of collecting, checking, organizing, summarizing, modeling, and interpreting observations so that engineering decisions are supported by evidence. It connects measurements to decisions. A laboratory result, a survey coordinate, a rainfall record, a concrete cylinder strength, a traffic count, or a soil index value is not useful merely because it has been recorded. The engineer must determine what was measured, how it was measured, how reliable the observation is, what variation is expected, and what conclusion the data can legitimately support.",
