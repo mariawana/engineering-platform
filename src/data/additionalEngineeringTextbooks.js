@@ -828,6 +828,10 @@ export function getAdditionalEngineeringBook(fieldName, subjectName) {
   const subjectAliases = {
     "Geodetic Engineering": {
       "GEOE 111 — General Surveying 1": "Surveying Fundamentals"
+    },
+    "Civil Engineering": {
+      "CE 123 — Construction Materials and Testing 1": "Construction Engineering",
+      "Construction Materials and Testing 1": "Construction Engineering"
     }
   };
   const alias = subjectAliases[fieldName]?.[subjectName];
