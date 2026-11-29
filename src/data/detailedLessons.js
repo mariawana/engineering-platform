@@ -918,7 +918,7 @@ export const detailedLessonCatalog = {
         "Further reading: OpenStax, Precalculus, chapters on functions and their graphs. Confirm notation and course coverage with your syllabus."
       ]
     }
-  ]
+  ],
   "Civil Engineering::MATH 122 — Engineering Data Analysis::Engineering data analysis: purpose, scope, workflow, and the role of statistics in civil engineering": [
     {
       heading: "1. What engineering data analysis means",
