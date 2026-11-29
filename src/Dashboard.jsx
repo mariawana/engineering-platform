@@ -2722,7 +2722,7 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const rawLessonSequence = authoredMathChapter ? authoredMathChapter.sections.map(section => section.heading) : disciplineBookChapter ? disciplineBookChapter.sections.map(section => section.heading) : authoredEngineeringChapter ? authoredEngineeringChapter.map(section => section.heading) : []
   const currentLessonSequence = [...new Map(rawLessonSequence.filter(Boolean).map(heading => [normalizeCurriculumLabel(heading), heading])).values()]
   const subLessonCount = Math.max(1, currentLessonSequence.length)
-  const allTopics = [...new Set(studyCurriculum.flatMap(field => field.subjects.flatMap(subject => [...new Set(subject[2].map(topic => normalizeCurriculumLabel(topic)))].map(topic => `${field.field}::${subject[0]}::${topic}`))))]
+  const allTopics = [...new Set(studyCurriculum.flatMap(field => field.subjects.flatMap(subject => [...new Map(subject[2].map(topic => [normalizeCurriculumLabel(topic), topic])).values()].map(topic => `${field.field}::${subject[0]}::${topic}`))))]
   const progress = allTopics.length ? Math.round(completed.filter(item => allTopics.includes(item)).length / allTopics.length * 100) : 0
   const filteredSubjects = activeSubjects.filter(subject => `${subject[0]} ${subject[1]} ${subject[2].join(' ')}`.toLowerCase().includes(search.toLowerCase()))
   const totalInSubject = currentSubject[2].length
