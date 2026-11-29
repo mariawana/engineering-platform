@@ -2657,14 +2657,19 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
     'GEOE 128 — Geodetic Computations and Adjustments': 'Applies numerical and computational techniques to coordinate transformations, projections, traverse and network adjustment, area and volume calculations, and uncertainty reporting.',
     'GEOE 129 — Geodetic Surveying': 'Integrates geodetic control design, horizontal and vertical observations, network establishment, terrestrial and satellite methods, monumentation, adjustment, and technical reporting.'
   }
-  const activeSubjects = curriculumSubjectNames.map(name => {
-    const existing = currentField.subjects.find(subject => formatSubjectTitle(subject[0]).toLowerCase() === formatSubjectTitle(name).toLowerCase())
-    return existing || [
-      name,
-      geodeticSubjectDescriptions[name] || `Core principles, methods, and engineering applications in ${name}.`,
-      subjectTopicCatalog[name] || ['Introduction and scope', 'Fundamental concepts and terminology', 'Engineering principles and assumptions', 'Units, dimensions, and measurements', 'Governing equations and variables', 'Step-by-step problem-solving method', 'Worked engineering application', 'Common errors and practical limitations']
-    ]
-  })
+  const normalizeCurriculumLabel = value => String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+  const activeSubjects = curriculumSubjectNames
+    .map(name => {
+      const existing = currentField.subjects.find(subject => normalizeCurriculumLabel(formatSubjectTitle(subject[0])) === normalizeCurriculumLabel(formatSubjectTitle(name)))
+      const source = existing || [
+        name,
+        geodeticSubjectDescriptions[name] || `Core principles, methods, and engineering applications in ${formatSubjectTitle(name)}.`,
+        subjectTopicCatalog[name] || subjectTopicCatalog[formatSubjectTitle(name)] || [`Course overview and scope — ${formatSubjectTitle(name)}`]
+      ]
+      const uniqueTopics = [...new Map((source[2] || []).filter(Boolean).map(topic => [normalizeCurriculumLabel(topic), topic])).values()]
+      return [source[0], source[1], uniqueTopics]
+    })
+    .filter((subject, index, list) => list.findIndex(item => normalizeCurriculumLabel(formatSubjectTitle(item[0])) === normalizeCurriculumLabel(formatSubjectTitle(subject[0]))) === index)
   const currentSubject = activeSubjects[subjectIndex] || activeSubjects[0] || currentField.subjects[0]
   const currentTopic = currentSubject[2][topicIndex] || currentSubject[2][0]
   const topicKey = `${fieldName}::${currentSubject[0]}::${currentTopic}`
@@ -2714,9 +2719,10 @@ function AreasOfStudyWorkspace({ initialField = 'Civil Engineering', embedded = 
   const disciplineBookPart = disciplineFoundationBook ? Object.entries(disciplineFoundationBook.parts).find(([, chapters]) => chapters.some(chapter => chapter.title === currentTopic)) : null
   const disciplineBookChapter = disciplineBookPart?.[1]?.find(chapter => chapter.title === currentTopic) ?? null
   const authoredEngineeringChapter = getAuthoredEngineeringChapter(currentSubject[0], currentTopic)
-  const currentLessonSequence = authoredMathChapter ? authoredMathChapter.sections.map(section => section.heading) : disciplineBookChapter ? disciplineBookChapter.sections.map(section => section.heading) : authoredEngineeringChapter ? authoredEngineeringChapter.map(section => section.heading) : []
+  const rawLessonSequence = authoredMathChapter ? authoredMathChapter.sections.map(section => section.heading) : disciplineBookChapter ? disciplineBookChapter.sections.map(section => section.heading) : authoredEngineeringChapter ? authoredEngineeringChapter.map(section => section.heading) : []
+  const currentLessonSequence = [...new Map(rawLessonSequence.filter(Boolean).map(heading => [normalizeCurriculumLabel(heading), heading])).values()]
   const subLessonCount = Math.max(1, currentLessonSequence.length)
-  const allTopics = studyCurriculum.flatMap(field => field.subjects.flatMap(subject => subject[2].map(topic => `${field.field}::${subject[0]}::${topic}`)))
+  const allTopics = [...new Set(studyCurriculum.flatMap(field => field.subjects.flatMap(subject => [...new Set(subject[2].map(topic => normalizeCurriculumLabel(topic)))].map(topic => `${field.field}::${subject[0]}::${topic}`))))]
   const progress = allTopics.length ? Math.round(completed.filter(item => allTopics.includes(item)).length / allTopics.length * 100) : 0
   const filteredSubjects = activeSubjects.filter(subject => `${subject[0]} ${subject[1]} ${subject[2].join(' ')}`.toLowerCase().includes(search.toLowerCase()))
   const totalInSubject = currentSubject[2].length
