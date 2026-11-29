@@ -757,7 +757,7 @@ const chapters = {
     application:'Derivative-based optimization is used in minimum-cost design, material-efficient containers, beam and column sizing, process settings, energy optimization, and geometric design. Multivariable and constrained optimization extend the same ideas to more complex engineering systems.',
     cautions:'A mathematical optimum may violate strength, stability, manufacturability, safety, environmental, or code requirements. Verify the model assumptions and the feasible domain. For noisy, discontinuous, or non-differentiable models, numerical or other optimization methods may be more appropriate.',
     references:['Stewart, J., Clegg, D. & Watson, S., Calculus: Early Transcendentals, 9th edition, Cengage.','Thomas, G. B. et al., Thomas’ Calculus, 15th edition, Pearson.','Kreyszig, E., Advanced Engineering Mathematics, 10th edition, Wiley.']
-  }),,
+  }),
 'CE 123 — Construction Materials and Testing 1::Twenty basic construction materials': makeChapter({
     title:'Twenty basic construction materials: properties, selection, defects, and testing',
     purpose:'A material name is not a complete specification. Before a material is accepted, the engineer must identify its product form, grade, intended function, exposure, relevant properties, sampling plan, test method, acceptance criteria, and traceability documents. This chapter surveys twenty material families used in civil engineering and explains the properties that control their selection.',
