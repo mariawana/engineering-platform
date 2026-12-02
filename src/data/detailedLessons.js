@@ -816,6 +816,17 @@ export const subjectTopicCatalog = {
     "Statistical process control, control charts, reliability data, and engineering decision-making"
   ],
   "CE 122 — Geology for Civil Engineers": [
+    "Introduction to geology: meaning, scope, Earth history, origin, composition, processes, and civil-engineering relevance",
+    "Earth science and geoscience: interdisciplinary scope and connections among physical, chemical, biological, and Earth-system sciences",
+    "The four Earth spheres: geosphere/lithosphere, hydrosphere, atmosphere, and biosphere; interactions and feedbacks",
+    "Earth movements: rotation and revolution, day and night, axial tilt, seasons, orbital period, and leap-year calendar",
+    "Astronomy for Earth science: galaxies, the Milky Way, stars, the Sun, solar system, planets, moons, asteroids, comets, and Earth's origin",
+    "Structure of Earth: continental and oceanic crust, mantle, outer core, inner core, seismic evidence, pressure, temperature, and density",
+    "Branches of Earth science: meteorology, oceanography, hydrology, astronomy, and geology",
+    "Main branches of geology: physical geology, mineralogy, petrology, structural geology, historical geology/stratigraphy, paleontology, and economic geology",
+    "Allied branches: engineering geology, mining geology, geophysics, geohydrology/hydrogeology, and geochemistry",
+    "Scope of geology in civil engineering: site selection, foundations, dams, tunnels, roads, bridges, construction materials, groundwater, and geohazards",
+    "Earth-system chain reactions: interactions among Earth's spheres during earthquakes, volcanism, weathering, erosion, and human activity",
     "Earth structure, plate tectonics, geologic time, and the engineering context of geology",
     "Minerals: physical properties, identification, formation, and engineering significance",
     "Igneous rocks: origin, texture, classification, weathering, and construction uses",
