@@ -5115,7 +5115,7 @@ function App({ accountEmail, onSignOut }) {
     : []
 
   return (
-<div data-theme={theme} className={`app-shell min-h-screen w-full overflow-x-hidden text-slate-200 md:flex ${theme === "light" ? "theme-light" : "theme-dark"} ${reduceMotion ? "reduce-motion" : ""}`}>      <style>{`
+<div data-theme={theme} className={`app-shell min-h-screen w-full overflow-x-hidden text-slate-200 md:flex md:h-screen md:min-h-0 md:overflow-hidden ${theme === "light" ? "theme-light" : "theme-dark"} ${reduceMotion ? "reduce-motion" : ""}`}>      <style>{`
         .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }\n        .field-input {
           width: 100%;
           border: 1px solid rgba(255,255,255,.1);
@@ -5187,7 +5187,7 @@ function App({ accountEmail, onSignOut }) {
         </button>
       </aside>
 
-      <main className="min-w-0 flex-1">
+      <main className="min-w-0 flex-1 md:h-screen md:min-h-0 md:overflow-y-auto md:overscroll-y-contain">
         <header className="sticky top-0 z-20 flex min-h-20 flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#080d18]/95 px-4 py-4 backdrop-blur md:px-8">
           <div className="flex items-center gap-3">
             <button onClick={() => {
