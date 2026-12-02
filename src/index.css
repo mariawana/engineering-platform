@@ -615,3 +615,45 @@ button {
 .theme-light [class~="text-cyan-400"] { color: #08758a !important; }
 .theme-light [class~="bg-cyan-400"] { background-color: #167f91 !important; color: #fff !important; }
 .theme-light .eh-engineering-math-block { background: #e9e8e1; border-color: #d8d6cd; }
+
+
+/* Eye-comfort refinement: reduce glare and decorative light intensity */
+.app-shell:not(.theme-light) {
+  background: #0d1420;
+  color: #d8dee7;
+}
+.app-shell:not(.theme-light) .eh-dashboard-hero::after {
+  opacity: .28;
+}
+.app-shell:not(.theme-light) main [class~="text-white"] {
+  color: #e2e6ec;
+}
+.app-shell:not(.theme-light) main [class~="bg-white/10"] {
+  background-color: rgba(203, 213, 225, .07);
+}
+.app-shell.theme-light {
+  background: #e9e8e2;
+  color: #343941;
+}
+.theme-light [class~="bg-[#080d18]"],
+.theme-light [class~="bg-[#0b1220]"],
+.theme-light [class~="bg-[#101827]"] {
+  background-color: #f0efe9 !important;
+}
+.theme-light header,
+.theme-light aside {
+  background: #eeede7;
+  border-color: #d5d3ca;
+}
+.theme-light .eh-dashboard-hero::after {
+  opacity: .18;
+}
+.theme-light .eh-dashboard-card,
+.theme-light main article,
+.theme-light main section {
+  box-shadow: 0 4px 14px rgba(42, 45, 48, .045);
+}
+@media (prefers-contrast: more) {
+  .app-shell.theme-light { color: #252a31; }
+  .app-shell:not(.theme-light) { color: #eef1f5; }
+}
