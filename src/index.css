@@ -578,3 +578,40 @@ button {
   .app-shell main .mt-8 { margin-top: .9rem; }
   .app-shell main .mt-6 { margin-top: .75rem; }
 }
+
+
+/* Eye-comfort light theme: soften glare while preserving readable contrast */
+.app-shell.theme-light {
+  color-scheme: light;
+  background: #f1f0eb;
+  color: #30343b;
+}
+.theme-light [class~="bg-[#080d18]"],
+.theme-light [class~="bg-[#0b1220]"],
+.theme-light [class~="bg-[#101827]"] {
+  background-color: #f8f7f3 !important;
+}
+.theme-light [class~="bg-white/5"] { background-color: #eeede7 !important; }
+.theme-light [class~="bg-white/10"] { background-color: #e7e6df !important; }
+.theme-light [class~="border-white/5"],
+.theme-light [class~="border-white/10"] { border-color: #dcdad1 !important; }
+.theme-light [class~="text-white"] { color: #30343b !important; }
+.theme-light [class~="text-slate-200"] { color: #3c424a !important; }
+.theme-light [class~="text-slate-300"] { color: #4d535b !important; }
+.theme-light [class~="text-slate-400"] { color: #626971 !important; }
+.theme-light [class~="text-slate-500"] { color: #707780 !important; }
+.theme-light [class~="text-slate-600"] { color: #7c838b !important; }
+.theme-light header,
+.theme-light aside { background: #f7f6f1; border-color: #dedcd3; }
+.theme-light .field-input,
+.theme-light .field-input option { background: #fbfaf6; color: #30343b; border-color: #d8d6cd; }
+.theme-light [class~="bg-gradient-to-r"] {
+  background-image: linear-gradient(110deg, #e8eeeb, #eeede8 55%, #efebe9) !important;
+}
+.theme-light [class~="bg-gradient-to-br"] {
+  background-image: linear-gradient(135deg, #e9eeeb, #ecebe6 55%, #efebe9) !important;
+}
+.theme-light [class~="text-cyan-300"],
+.theme-light [class~="text-cyan-400"] { color: #08758a !important; }
+.theme-light [class~="bg-cyan-400"] { background-color: #167f91 !important; color: #fff !important; }
+.theme-light .eh-engineering-math-block { background: #e9e8e1; border-color: #d8d6cd; }
