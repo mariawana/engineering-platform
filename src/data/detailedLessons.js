@@ -1,6 +1,8 @@
 // Subject-specific topic outlines and authored lesson modules.
 // Lesson modules are educational material; verify methods against course texts and current standards.
 
+import { materialsEngineeringTopicCatalog } from './materialsEngineeringCurriculum';
+
 export const subjectTopicCatalog = {
   "CE 123 — Construction Materials and Testing 1": [
     "Construction materials science: classification, selection criteria, sustainability, and service-life requirements",
@@ -813,6 +815,9 @@ export const subjectTopicCatalog = {
     "Failure theories, stress concentrations, fatigue introduction, and design interpretation"
   ],
 };
+
+// Integrate the complete Materials Engineering module and topic outline.
+Object.assign(subjectTopicCatalog, materialsEngineeringTopicCatalog);
 
 export const detailedLessonCatalog = {
   "Civil Engineering::Calculus 1::Functions and engineering models": [
