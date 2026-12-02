@@ -18,7 +18,19 @@ export const subjectTopicCatalog = {
     "Steel reinforcement and masonry materials: grades, mechanical properties, testing, detailing interfaces, units, mortar, and workmanship",
     "Bituminous and asphalt materials: binder properties, aggregate systems, asphalt mixtures, volumetrics, and performance tests",
     "Soil and pavement materials, quality control, laboratory reporting, uncertainty, acceptance, and nonconformance",
-    "Materials engineering specializations for civil construction: metallurgical, polymer, ceramic and glass, composite, cement and concrete, construction aggregates, asphalt and bituminous, corrosion and surface, semiconductor and electronic, biomaterials, nanomaterials, sustainable materials, materials testing and characterization, and failure analysis"
+    "Materials engineering specializations in civil infrastructure: roles, scopes of practice, coordination with civil engineers, and material selection responsibilities",
+    "Metallurgical and steel materials engineering: reinforcing steel, structural steel, grades, mill certificates, tensile properties, ductility, weldability, corrosion, and acceptance testing",
+    "Polymer materials engineering for construction: PVC, HDPE, geomembranes, geotextiles, sealants, coatings, polymer-modified binders, aging, and field quality checks",
+    "Ceramic, glass, masonry, and mineral-based materials engineering: bricks, blocks, tiles, glass products, dimensional tolerances, absorption, strength, and durability",
+    "Composite materials engineering for infrastructure: fiber-reinforced polymers, fiber-reinforced concrete, constituent roles, anisotropy, bonding, installation, inspection, and durability limits",
+    "Cement and concrete materials engineering: cement types, supplementary cementitious materials, admixtures, hydration, mix design, fresh-concrete behavior, strength, permeability, and service life",
+    "Construction aggregates and natural materials engineering: geology, source approval, gradation, particle shape, deleterious materials, moisture, abrasion resistance, and stockpile control",
+    "Asphalt and bituminous materials engineering: binder grades, aggregate-binder compatibility, mixture volumetrics, mix design, production control, compaction, and pavement distress",
+    "Corrosion and surface engineering for civil works: corrosion mechanisms, reinforcing-steel corrosion, protective coatings, galvanizing, surface preparation, inspection, and mitigation",
+    "Materials testing and characterization engineering: sampling plans, specimen preparation, test equipment, calibration, standard test methods, uncertainty, reporting, and interpretation",
+    "Failure analysis and materials reliability engineering: cracking, fracture, fatigue, creep, wear, deterioration, root-cause investigation, evidence preservation, and corrective measures",
+    "Sustainable and recycled construction materials engineering: recycled aggregates, reclaimed asphalt, supplementary cementitious materials, embodied carbon, life-cycle assessment, and performance verification",
+    "Advanced and functional materials overview for civil infrastructure: nanomaterials, smart materials, sensors, self-healing systems, and limits of field application"
   ],
   "Construction Materials and Testing 1": [
     "Construction materials science: classification, selection criteria, sustainability, and service-life requirements",
@@ -36,7 +48,21 @@ export const subjectTopicCatalog = {
     "Soil and pavement materials, quality control, laboratory reporting, uncertainty, acceptance, and nonconformance"
   ],
   "CE 148 — Construction Methods & Project Management": [
-    "Construction materials management and materials-engineering coordination: specialist roles, material submittals, specifications, procurement, supplier qualification, sampling and testing plans, receiving inspection, storage and handling, traceability, quality assurance and quality control, nonconformance, corrective action, substitution review, value engineering, cost and schedule impacts, sustainability, and service-life performance"
+    "Materials engineering roles in construction project delivery: owner, designer, contractor, materials engineer, laboratory, supplier, inspector, and authority responsibilities",
+    "Reading and coordinating material specifications, drawings, codes, approved submittals, performance requirements, and inspection hold points",
+    "Material procurement planning: quantity take-off, lead times, approved sources, supplier prequalification, quotations, purchase orders, and delivery sequencing",
+    "Material submittals and technical review: product data, certificates, test reports, samples, mock-ups, compliance matrices, and approval workflows",
+    "Construction materials testing and inspection plans: sampling frequency, lot definition, test methods, acceptance criteria, witness points, and independent laboratory coordination",
+    "Receiving inspection and site acceptance: delivery documents, certificates, visual checks, identification, sampling, quarantine, rejection, and release records",
+    "Storage, handling, preservation, and inventory control for cement, aggregates, steel, admixtures, asphalt products, masonry, polymers, and sensitive materials",
+    "Material traceability and documentation: batch numbers, heat numbers, production dates, chain of custody, test registers, inspection records, and as-built records",
+    "Quality assurance and quality control for construction materials: inspection and test plans, process control, audit evidence, verification, and responsibility boundaries",
+    "Nonconforming materials and corrective action: nonconformance reports, root-cause analysis, disposition, repair or replacement, re-testing, and closeout",
+    "Material substitution and change management: equivalency review, design approval, compatibility, code compliance, cost, schedule, and documented authorization",
+    "Value engineering and life-cycle material selection: initial cost, constructability, maintenance, durability, risk, embodied carbon, and whole-life value",
+    "Construction materials cost and schedule control: waste factors, price escalation, delivery constraints, storage losses, testing delays, and procurement risk registers",
+    "Environmental and safety management for construction materials: dust, chemical handling, silica exposure, waste segregation, recycled content, and responsible disposal",
+    "Materials quality records, turnover, and performance evaluation: test summaries, warranties, defects, durability monitoring, lessons learned, and handover documentation"
   ],
   "GEOE 111 — General Surveying 1": [
     "Surveying foundations and field operations: purpose, classifications, reference systems, procedures, and quality objectives",
