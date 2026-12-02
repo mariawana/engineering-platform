@@ -22,8 +22,29 @@
 <meta name="pb-print-isbn" content="978-1-77420-027-8" />
 <meta name="pb-about-unlimited" content="Physical Geology is a comprehensive introductory text on the physical aspects of geology, including rocks and minerals, plate tectonics, earthquakes, volcanoes, glaciation, groundwater, streams, coasts, mass wasting, climate change, planetary geology and much more. It has a strong emphasis on examples from western Canada, especially British Columbia, and also includes a chapter devoted to the geological history of western Canada. The book is a collaboration of faculty from Earth Science departments at Universities and Colleges across British Columbia and elsewhere." />
 <title>Physical Geology - 2nd Edition</title>
-</head>
-<body lang='en' >
+<style id="engineering-hub-reader-style">
+:root{scroll-behavior:smooth;scroll-padding-top:118px}
+body{font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif!important;color:#233244!important;background:#f5f7f9!important;margin:0!important}
+#eh-readerbar{position:sticky;top:0;z-index:9999;background:#102536;color:#eef7fb;padding:10px 14px;box-shadow:0 3px 14px #0002;border-bottom:1px solid #29485d}
+#eh-readerinner{max-width:1180px;margin:auto;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#eh-readerbrand{font-weight:750;font-size:13px;letter-spacing:.04em;color:#8fe4d6;white-space:nowrap}
+#eh-search{flex:1;min-width:210px;padding:9px 12px;border:1px solid #527083;border-radius:8px;background:#f8fbfd;color:#142535;font:inherit;font-size:14px}
+#eh-chaptermenu{max-width:1180px;margin:12px auto;padding:0 14px}
+#eh-chaptermenu details{background:#fff;border:1px solid #d6e0e7;border-radius:10px;overflow:hidden}
+#eh-chaptermenu summary{cursor:pointer;padding:10px 13px;font-weight:700;color:#20394c}
+#eh-chapterlinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:5px;padding:0 10px 12px;max-height:42vh;overflow:auto}
+#eh-chapterlinks a{display:block;padding:6px 8px;border-radius:6px;color:#24546b;text-decoration:none;font-size:13px;line-height:1.35}
+#eh-chapterlinks a:hover{background:#eaf4f5}
+#eh-searchstatus{font-size:12px;color:#c5d8e2;min-width:95px}
+#eh-readerbar button{border:1px solid #527083;border-radius:7px;background:#1d3a4d;color:#fff;padding:8px 10px;cursor:pointer}
+body> #toc{max-width:1180px;margin:14px auto;padding:18px 24px;background:#fff;border:1px solid #dce4e9;border-radius:10px}
+body>div:not(#eh-readerbar):not(#eh-chaptermenu){max-width:1180px;margin-left:auto!important;margin-right:auto!important;padding-left:24px;padding-right:24px}
+body p,body li{color:#263747}
+body img{max-width:100%;height:auto}
+#eh-no-results{display:none;color:#ffe1a6;font-size:12px}
+@media(max-width:650px){#eh-readerbar{padding:8px}#eh-readerinner{gap:7px}#eh-readerbrand{width:100%}#eh-search{min-width:0;width:100%}#eh-chapterlinks{grid-template-columns:1fr;max-height:48vh}body>div:not(#eh-readerbar):not(#eh-chaptermenu){padding-left:14px;padding-right:14px}}
+</style></head>
+<body lang='en' ><div id="eh-readerbar"><div id="eh-readerinner"><span id="eh-readerbrand">PHYSICAL GEOLOGY · 2ND EDITION</span><input id="eh-search" type="search" placeholder="Search all chapters, topics, and terms…" aria-label="Search textbook"><span id="eh-searchstatus">22 chapters</span><button type="button" id="eh-clear">Clear</button></div></div><nav id="eh-chaptermenu" aria-label="Textbook chapters"><details><summary>☰ Chapter menu · All 22 chapters</summary><div id="eh-chapterlinks"></div></details></nav>
 <div id="half-title-page"><h1 class="title">Physical Geology - 2nd Edition</h1></div>
 <div id="title-page">
 			<h1 class="title">Physical Geology - 2nd Edition</h1>
@@ -3044,5 +3065,7 @@
 				
 	</div>
 
-</body>
+<script id="engineering-hub-reader-script">
+(()=>{const toc=document.querySelector('#toc');if(!toc)return;const links=[...toc.querySelectorAll('a[href^="#"]')];const chapters=links.filter(a=>/^Chapter\\s+\\d+/i.test(a.textContent.trim())||/^\\d+\\.\\d+/.test(a.textContent.trim()));const menu=document.querySelector('#eh-chapterlinks');const search=document.querySelector('#eh-search');const status=document.querySelector('#eh-searchstatus');const clear=document.querySelector('#eh-clear');const norm=s=>(s||'').toLowerCase().replace(/\\s+/g,' ').trim();const items=chapters.map(a=>({a,title:a.textContent.replace(/\\s+/g,' ').trim(),href:a.getAttribute('href')}));menu.innerHTML=items.map((x,i)=>'<a href="'+x.href.replace(/&/g,'&amp;')+'">'+x.title.replace(/</g,'&lt;')+'</a>').join('');const menuLinks=[...menu.querySelectorAll('a')];function run(){const q=norm(search.value);let count=0;menuLinks.forEach((a,i)=>{const hit=!q||norm(items[i].title).includes(q)||(()=>{const target=document.querySelector(items[i].href);return target&&norm(target.textContent).includes(q)})();a.hidden=!hit;if(hit)count++});status.textContent=q?(count+' chapter matches'):'22 chapters';}search.addEventListener('input',run);clear.addEventListener('click',()=>{search.value='';run();search.focus()});menu.addEventListener('click',e=>{if(e.target.closest('a'))document.querySelector('#eh-chaptermenu details').open=false});run();})();
+</script></body>
 </html>
