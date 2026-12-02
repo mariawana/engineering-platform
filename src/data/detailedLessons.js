@@ -45,7 +45,20 @@ export const subjectTopicCatalog = {
     "Concrete mix proportioning: absolute-volume method, trial batches, moisture corrections, yield checks, and field adjustments",
     "Steel reinforcement and masonry materials: grades, mechanical properties, testing, detailing interfaces, units, mortar, and workmanship",
     "Bituminous and asphalt materials: binder properties, aggregate systems, asphalt mixtures, volumetrics, and performance tests",
-    "Soil and pavement materials, quality control, laboratory reporting, uncertainty, acceptance, and nonconformance"
+    "Soil and pavement materials, quality control, laboratory reporting, uncertainty, acceptance, and nonconformance",
+    "Materials engineering specializations in civil infrastructure: roles, scopes of practice, coordination with civil engineers, and material selection responsibilities",
+    "Metallurgical and steel materials engineering: reinforcing steel, structural steel, grades, mill certificates, tensile properties, ductility, weldability, corrosion, and acceptance testing",
+    "Polymer materials engineering for construction: PVC, HDPE, geomembranes, geotextiles, sealants, coatings, polymer-modified binders, aging, and field quality checks",
+    "Ceramic, glass, masonry, and mineral-based materials engineering: bricks, blocks, tiles, glass products, dimensional tolerances, absorption, strength, and durability",
+    "Composite materials engineering for infrastructure: fiber-reinforced polymers, fiber-reinforced concrete, constituent roles, anisotropy, bonding, installation, inspection, and durability limits",
+    "Cement and concrete materials engineering: cement types, supplementary cementitious materials, admixtures, hydration, mix design, fresh-concrete behavior, strength, permeability, and service life",
+    "Construction aggregates and natural materials engineering: geology, source approval, gradation, particle shape, deleterious materials, moisture, abrasion resistance, and stockpile control",
+    "Asphalt and bituminous materials engineering: binder grades, aggregate-binder compatibility, mixture volumetrics, mix design, production control, compaction, and pavement distress",
+    "Corrosion and surface engineering for civil works: corrosion mechanisms, reinforcing-steel corrosion, protective coatings, galvanizing, surface preparation, inspection, and mitigation",
+    "Materials testing and characterization engineering: sampling plans, specimen preparation, test equipment, calibration, standard test methods, uncertainty, reporting, and interpretation",
+    "Failure analysis and materials reliability engineering: cracking, fracture, fatigue, creep, wear, deterioration, root-cause investigation, evidence preservation, and corrective measures",
+    "Sustainable and recycled construction materials engineering: recycled aggregates, reclaimed asphalt, supplementary cementitious materials, embodied carbon, life-cycle assessment, and performance verification",
+    "Advanced and functional materials overview for civil infrastructure: nanomaterials, smart materials, sensors, self-healing systems, and limits of field application"
   ],
   "CE 148 — Construction Methods & Project Management": [
     "Materials engineering roles in construction project delivery: owner, designer, contractor, materials engineer, laboratory, supplier, inspector, and authority responsibilities",
