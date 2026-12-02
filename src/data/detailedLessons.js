@@ -827,7 +827,17 @@ export const subjectTopicCatalog = {
     "Groundwater occurrence, aquifers, permeability, seepage, and groundwater effects on construction",
     "Site investigation: desk study, geological mapping, boreholes, sampling, and engineering logs",
     "Rock-mass description, discontinuity surveys, weathering grades, and preliminary rock-mass classification",
-    "Geological hazards: landslides, earthquakes, liquefaction, subsidence, karst, flooding, and volcanic hazards"
+    "Geological hazards: landslides, earthquakes, liquefaction, subsidence, karst, flooding, and volcanic hazards",
+    "Engineering geological maps and field mapping: map symbols, lithologic boundaries, structural measurements, terrain interpretation, and limitations of map scale",
+    "Rock mechanics for civil engineering: intact-rock strength, discontinuity-controlled behavior, deformation, failure modes, and laboratory index tests",
+    "Rock-mass characterization and classification: RQD, discontinuity condition, groundwater, GSI, RMR, Q-system concepts, and appropriate limits of empirical ratings",
+    "Slope processes and engineering slope stability: triggering mechanisms, planar and wedge failure, toppling, rotational slides, drainage, and stabilization concepts",
+    "Geophysical methods for site characterization: seismic refraction, electrical resistivity, ground-penetrating radar, method selection, interpretation, and verification by drilling",
+    "Geological investigation for foundations, dams, tunnels, roads, and bridges: project-specific ground models, weak layers, karst, faults, seepage, and design coordination",
+    "Geologic materials in construction: dimension stone, aggregates, riprap, borrow materials, quarry evaluation, source variability, and environmental constraints",
+    "Groundwater and seepage assessment for excavations and underground works: water levels, hydraulic gradients, uplift, piping, dewatering, and monitoring",
+    "Geological risk assessment and reporting: hazard identification, likelihood and consequence, uncertainty, ground-model updates, mitigation, and communication to the design team",
+    "Applied engineering geology case studies: integrate maps, field observations, borehole logs, laboratory data, and hazard evidence into defensible recommendations"
   ],
   "ES 126 — Dynamics of Rigid Bodies": [
     "Kinematics of particles: position, displacement, velocity, and acceleration",
