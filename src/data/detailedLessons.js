@@ -17,7 +17,8 @@ export const subjectTopicCatalog = {
     "Concrete mix proportioning: absolute-volume method, trial batches, moisture corrections, yield checks, and field adjustments",
     "Steel reinforcement and masonry materials: grades, mechanical properties, testing, detailing interfaces, units, mortar, and workmanship",
     "Bituminous and asphalt materials: binder properties, aggregate systems, asphalt mixtures, volumetrics, and performance tests",
-    "Soil and pavement materials, quality control, laboratory reporting, uncertainty, acceptance, and nonconformance"
+    "Soil and pavement materials, quality control, laboratory reporting, uncertainty, acceptance, and nonconformance",
+    "Materials engineering specializations for civil construction: metallurgical, polymer, ceramic and glass, composite, cement and concrete, construction aggregates, asphalt and bituminous, corrosion and surface, semiconductor and electronic, biomaterials, nanomaterials, sustainable materials, materials testing and characterization, and failure analysis"
   ],
   "Construction Materials and Testing 1": [
     "Construction materials science: classification, selection criteria, sustainability, and service-life requirements",
@@ -33,6 +34,9 @@ export const subjectTopicCatalog = {
     "Steel reinforcement and masonry materials: grades, mechanical properties, testing, detailing interfaces, units, mortar, and workmanship",
     "Bituminous and asphalt materials: binder properties, aggregate systems, asphalt mixtures, volumetrics, and performance tests",
     "Soil and pavement materials, quality control, laboratory reporting, uncertainty, acceptance, and nonconformance"
+  ],
+  "CE 148 — Construction Methods & Project Management": [
+    "Construction materials management and materials-engineering coordination: specialist roles, material submittals, specifications, procurement, supplier qualification, sampling and testing plans, receiving inspection, storage and handling, traceability, quality assurance and quality control, nonconformance, corrective action, substitution review, value engineering, cost and schedule impacts, sustainability, and service-life performance"
   ],
   "GEOE 111 — General Surveying 1": [
     "Surveying foundations and field operations: purpose, classifications, reference systems, procedures, and quality objectives",
