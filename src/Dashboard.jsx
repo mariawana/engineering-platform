@@ -27,6 +27,685 @@ import {
   X, Plus, CheckCircle2, Circle, Gauge, Wrench, Pencil, Save, Copy, History, Inbox, CheckCheck, Sun, Moon, Mail, ExternalLink, Link2, ShieldCheck
 } from 'lucide-react'
 
+const disciplineFormulaReferences = {
+  "Civil Engineering": [
+    [
+      "Beam flexure",
+      "σ = My / I",
+      "σ = bending stress (MPa); M = internal moment (N·mm); y = distance from neutral axis (mm); I = second moment of area (mm⁴). Elastic beam theory; verify section behavior and code limits."
+    ],
+    [
+      "Effective stress in soil",
+      "σ′ = σ − u",
+      "σ′ = effective stress; σ = total stress; u = pore-water pressure (kPa). Applies to saturated soil using consistent stress datum."
+    ],
+    [
+      "Darcy flow",
+      "Q = k i A",
+      "Q = seepage discharge (m³/s); k = hydraulic conductivity (m/s); i = hydraulic gradient; A = flow area (m²). Laminar seepage through soil; check anisotropy and boundary conditions."
+    ],
+    [
+      "Rational method",
+      "Q = C i A",
+      "Q = peak runoff (use consistent units); C = runoff coefficient; i = rainfall intensity; A = catchment area. Small catchment approximation; select duration and return period from local criteria."
+    ],
+    [
+      "Open-channel Manning",
+      "V = (1/n) Rₕ^(2/3) S^(1/2)",
+      "V = mean velocity (m/s); n = Manning roughness; Rₕ = hydraulic radius (m); S = energy slope. Steady uniform flow approximation; validate roughness and flow regime."
+    ]
+  ],
+  "Mechanical Engineering": [
+    [
+      "Rotational power",
+      "P = Tω",
+      "P = shaft power (W); T = torque (N·m); ω = angular speed (rad/s). Use transmitted torque and actual angular speed."
+    ],
+    [
+      "First law, closed system",
+      "Q − W = ΔU + ΔKE + ΔPE",
+      "Q = heat into system; W = work by system; energy terms in J. Define system boundary and sign convention before calculation."
+    ],
+    [
+      "Fourier conduction",
+      "q̇ = −kA(dT/dx)",
+      "q̇ = heat-transfer rate (W); k = conductivity (W/m·K); A = area (m²). One-dimensional conduction form; account for contact and temperature-dependent properties."
+    ],
+    [
+      "Reynolds number",
+      "Re = ρVD/μ",
+      "ρ = density (kg/m³); V = mean speed (m/s); D = characteristic diameter (m); μ = dynamic viscosity (Pa·s). Use correct characteristic length and flow regime."
+    ],
+    [
+      "Thin-wall hoop stress",
+      "σₕ = pD/(2t)",
+      "p = internal gauge pressure; D = diameter; t = wall thickness. Thin-wall approximation; not valid near discontinuities or when wall is not thin."
+    ]
+  ],
+  "Electrical Engineering": [
+    [
+      "Ohm's law",
+      "V = IR",
+      "V = voltage (V); I = current (A); R = resistance (Ω). Linear ohmic element at stated operating conditions."
+    ],
+    [
+      "Single-phase real power",
+      "P = VI cosφ",
+      "P = real power (W); V and I are RMS values; φ = phase angle. Sinusoidal steady state; distinguish real, reactive and apparent power."
+    ],
+    [
+      "Three-phase real power",
+      "P = √3 Vₗ Iₗ cosφ",
+      "Vₗ = line voltage (V); Iₗ = line current (A); φ = power-factor angle. Balanced three-phase system; specify line quantities."
+    ],
+    [
+      "Inductive reactance",
+      "Xₗ = 2πfL",
+      "f = frequency (Hz); L = inductance (H); Xₗ = reactance (Ω). Sinusoidal steady-state AC."
+    ],
+    [
+      "Transformer ratio",
+      "V₁/V₂ = N₁/N₂",
+      "V = winding RMS voltage; N = turns. Ideal transformer approximation; real losses and regulation require equivalent-circuit analysis."
+    ]
+  ],
+  "Electronics Engineering": [
+    [
+      "Diode equation",
+      "I_D = I_S(e^(V_D/(nV_T)) − 1)",
+      "I_D = diode current; I_S = saturation current; V_D = junction voltage; n = ideality factor; V_T = thermal voltage. Temperature-sensitive model; use valid device parameters."
+    ],
+    [
+      "LED series resistor",
+      "R = (V_S − V_F)/I_F",
+      "R = resistance (Ω); V_S = supply (V); V_F = LED forward voltage; I_F = target current (A). Check resistor power and LED maximum ratings."
+    ],
+    [
+      "RC time constant",
+      "τ = RC",
+      "τ = seconds; R = Ω; C = F. First-order ideal RC response; initial/final conditions determine transient equation."
+    ],
+    [
+      "Non-inverting amplifier",
+      "Aᵥ = 1 + R_f/R_g",
+      "Aᵥ = closed-loop voltage gain; resistors in Ω. Assumes ideal op-amp feedback and operation within supply/output limits."
+    ],
+    [
+      "Sampling condition",
+      "f_s > 2f_max",
+      "f_s = sampling frequency; f_max = highest signal frequency. Ideal Nyquist lower bound; practical systems need anti-alias filtering and margin."
+    ]
+  ],
+  "Computer Engineering": [
+    [
+      "CPU execution time",
+      "T_CPU = IC × CPI / f_clk",
+      "IC = instruction count; CPI = average cycles/instruction; f_clk = clock frequency (Hz). Compare equivalent workloads and include memory/I/O effects when relevant."
+    ],
+    [
+      "Amdahl's law",
+      "S = 1/[(1−p)+p/s]",
+      "p = parallelizable fraction; s = speedup of parallel portion; S = total speedup. Fixed-workload model; overhead can reduce actual gain."
+    ],
+    [
+      "Data transfer time",
+      "t = B/R",
+      "B = data size (bits); R = effective throughput (bit/s). Include protocol overhead, latency and unit conversions."
+    ],
+    [
+      "Two's-complement range",
+      "−2^(n−1) to 2^(n−1)−1",
+      "n = number of bits. Signed two's-complement representation; arithmetic overflow must be checked."
+    ],
+    [
+      "IPv4 subnet count",
+      "Hosts/subnet = 2^h − 2",
+      "h = host bits for conventional subnetting. Traditional network/broadcast reservation; /31 and /32 have special uses."
+    ]
+  ],
+  "Chemical Engineering": [
+    [
+      "Component material balance",
+      "Input − Output + Generation − Consumption = Accumulation",
+      "All terms use the same component and mass or molar basis per time. Define control volume and steady/unsteady state."
+    ],
+    [
+      "Ideal gas equation",
+      "PV = nRT",
+      "P = absolute pressure; V = volume; n = amount (mol); R = gas constant; T = absolute temperature (K). Check pressure range and non-ideality."
+    ],
+    [
+      "Molarity",
+      "C = n/V",
+      "C = mol/L; n = solute amount (mol); V = final solution volume (L). Specify temperature where volume changes matter."
+    ],
+    [
+      "Reactor conversion",
+      "X_A = (F_A0 − F_A)/F_A0",
+      "F_A0 and F_A = inlet and outlet molar flow of A. Steady flow basis; account for stoichiometry and changing total flow."
+    ],
+    [
+      "Heat duty",
+      "Q̇ = ṁ C_p ΔT",
+      "ṁ = mass flow (kg/s); C_p = heat capacity (J/kg·K); ΔT = temperature change (K). Sensible heat only; include phase change/reaction separately."
+    ]
+  ],
+  "Industrial Engineering": [
+    [
+      "Productivity",
+      "Productivity = Output/Input",
+      "Use a defined output and matching input basis (units, labor-hours, machine-hours or cost). Compare like periods and product mix."
+    ],
+    [
+      "Takt time",
+      "Takt = Available production time / Customer demand",
+      "Use net available time after planned breaks; demand and time must share the same period."
+    ],
+    [
+      "Economic order quantity",
+      "Q* = √(2DS/H)",
+      "D = annual demand (units/year); S = ordering cost/order; H = holding cost/unit-year. Basic EOQ assumptions exclude quantity discounts and shortages."
+    ],
+    [
+      "Break-even quantity",
+      "Q_BE = Fixed cost/(Price − Variable cost/unit)",
+      "All costs and price use same currency and period; contribution margin must be positive."
+    ],
+    [
+      "Process capability",
+      "C_p = (USL − LSL)/(6σ)",
+      "USL/LSL = specification limits; σ = within-process standard deviation. Assumes stable, approximately normal process; Cpk also considers centering."
+    ]
+  ],
+  "Geodetic Engineering": [
+    [
+      "Plane-coordinate distance",
+      "D = √[(E₂−E₁)² + (N₂−N₁)²]",
+      "E,N = easting and northing in the same projected coordinate system; D in same linear unit. Grid distance may require projection/ground corrections."
+    ],
+    [
+      "Azimuth from coordinates",
+      "Az = atan2(ΔE, ΔN)",
+      "ΔE = E₂−E₁; ΔN = N₂−N₁. Convert to 0–360° and use surveying azimuth convention clockwise from north."
+    ],
+    [
+      "Leveling height of instrument",
+      "HI = RL_BM + BS; RL_P = HI − FS",
+      "RL = reduced level; BS = backsight; FS = foresight. Use consistent units and apply turning-point/check arithmetic."
+    ],
+    [
+      "Traverse latitude and departure",
+      "Lat = L cosθ; Dep = L sinθ",
+      "L = horizontal line length; θ = bearing angle from the correct reference axis. Apply quadrant signs consistently."
+    ],
+    [
+      "Ellipsoidal height",
+      "h = H + N",
+      "h = ellipsoidal height; H = orthometric height; N = geoid undulation. Heights must use compatible vertical datum and geoid model."
+    ]
+  ],
+  "Agricultural and Biosystems Engineering": [
+    [
+      "Application rate",
+      "R = Q/A",
+      "R = irrigation/application depth per time; Q = applied volume per time; A = area. Ensure consistent units and account for distribution uniformity."
+    ],
+    [
+      "Pump hydraulic power",
+      "P_h = ρgQH",
+      "ρ = fluid density; Q = flow (m³/s); H = total head (m). Shaft input power is higher by pump efficiency."
+    ],
+    [
+      "Field capacity",
+      "C_th = Wv/10",
+      "C_th = theoretical field capacity (ha/h); W = implement width (m); v = speed (km/h). Effective capacity includes field efficiency."
+    ],
+    [
+      "Irrigation water duty",
+      "d = V/A",
+      "V = water volume; A = irrigated area. State depth/volume units and crop/soil/time basis."
+    ],
+    [
+      "Moisture content, dry basis",
+      "MC_db = (m_wet−m_dry)/m_dry × 100%",
+      "Masses measured before and after specified drying procedure; report method and sample condition."
+    ]
+  ],
+  "Aerospace Engineering": [
+    [
+      "Lift",
+      "L = ½ρV²SC_L",
+      "ρ = air density; V = true airspeed; S = reference wing area; C_L = lift coefficient. Coefficient depends on configuration, angle of attack and flow regime."
+    ],
+    [
+      "Drag",
+      "D = ½ρV²SC_D",
+      "ρ, V, S as defined for lift; C_D = drag coefficient. Use appropriate polar/configuration and compressibility effects."
+    ],
+    [
+      "Thrust-to-weight ratio",
+      "T/W = T/W_g",
+      "T = thrust (N); W_g = aircraft weight (N). State flight condition and engine rating."
+    ],
+    [
+      "Mach number",
+      "M = V/a",
+      "V = local flow speed; a = local speed of sound. Sound speed depends on local thermodynamic state."
+    ],
+    [
+      "Specific impulse",
+      "I_sp = F/(ṁg₀)",
+      "F = thrust; ṁ = propellant mass flow; g₀ = standard gravity. Use consistent units and state propulsion convention."
+    ]
+  ],
+  "Biomedical Engineering": [
+    [
+      "Ohmic electrode relation",
+      "V = IR",
+      "V = potential difference; I = current; R = effective resistance. Biological interfaces are often frequency-dependent and non-ohmic; use only as a simplified model."
+    ],
+    [
+      "Sampling frequency",
+      "f_s ≥ 2f_max",
+      "f_max = highest signal frequency. Practical biomedical acquisition requires anti-alias filtering and adequate margin."
+    ],
+    [
+      "ADC quantization step",
+      "Δ = V_range/2^n",
+      "V_range = full-scale input range; n = ADC bits. Ideal uniform quantizer; distinguish resolution from accuracy/noise."
+    ],
+    [
+      "Poiseuille flow",
+      "Q = πr⁴ΔP/(8μL)",
+      "r = vessel/tube radius; ΔP = pressure drop; μ = dynamic viscosity; L = length. Ideal laminar Newtonian flow in a rigid circular tube; physiology may violate assumptions."
+    ],
+    [
+      "BMI",
+      "BMI = m/h²",
+      "m = mass (kg); h = height (m). Screening index only; not a direct measure of body composition or diagnosis."
+    ]
+  ],
+  "Environmental Engineering": [
+    [
+      "Pollutant mass loading",
+      "Load = Q C",
+      "Q = flow rate; C = concentration. Convert units carefully to obtain mass/time; use representative flow and concentration."
+    ],
+    [
+      "First-order removal",
+      "C_t = C₀e^(−kt)",
+      "C₀ and C_t = initial and final concentrations; k = rate constant (1/time); t = time. Valid only when first-order kinetics are suitable."
+    ],
+    [
+      "Dilution mixing",
+      "C_mix = (Q₁C₁+Q₂C₂)/(Q₁+Q₂)",
+      "Flows and concentrations for completely mixed streams; assumes conservative constituent and steady mixing."
+    ],
+    [
+      "Hydraulic retention time",
+      "HRT = V/Q",
+      "V = effective reactor volume; Q = flow rate. Nominal value; short-circuiting and dead zones alter actual residence-time distribution."
+    ],
+    [
+      "Removal efficiency",
+      "η = (C_in−C_out)/C_in × 100%",
+      "Influent and effluent concentrations use same basis and representative sampling period."
+    ]
+  ],
+  "Geological Engineering": [
+    [
+      "Factor of safety, planar sliding",
+      "FS = resisting shear / driving shear",
+      "Use forces or stresses on the same potential failure plane. Select drained/undrained strength parameters consistent with pore pressure and loading."
+    ],
+    [
+      "Mohr-Coulomb shear strength",
+      "τ_f = c′ + σ′ tanφ′",
+      "c′ = effective cohesion; σ′ = effective normal stress; φ′ = effective friction angle. Parameters depend on drainage, stress history and test interpretation."
+    ],
+    [
+      "Hydraulic gradient",
+      "i = Δh/L",
+      "Δh = head loss; L = flow length. Use compatible piezometric head datum and representative flow path."
+    ],
+    [
+      "Rock quality designation",
+      "RQD = Σ core pieces ≥100 mm / core run × 100%",
+      "Measure sound, qualifying core pieces along run; document drilling and core handling because breakage affects result."
+    ],
+    [
+      "Barton-style discontinuity shear",
+      "τ ≈ σ′ₙ tan[JRC log₁₀(JCS/σ′ₙ)+φ_r]",
+      "JRC = roughness coefficient; JCS = joint-wall compressive strength; φ_r = residual friction angle. Empirical model; respect parameter ranges and scale effects."
+    ]
+  ],
+  "Marine Engineering": [
+    [
+      "Propeller/shaft power",
+      "P = 2πnT",
+      "n = rotational speed (rev/s); T = shaft torque (N·m). Use consistent shaft station and account for transmission losses."
+    ],
+    [
+      "Hydrostatic pressure",
+      "p = ρgh",
+      "ρ = fluid density; g = gravity; h = depth below free surface. Gauge pressure for a static fluid of approximately constant density."
+    ],
+    [
+      "Displacement mass",
+      "m = ρ∇",
+      "ρ = water density; ∇ = displaced volume (m³). State water density/salinity and loading condition."
+    ],
+    [
+      "Brake specific fuel consumption",
+      "BSFC = ṁ_f/P_b",
+      "ṁ_f = fuel mass flow; P_b = brake power. Report units and engine operating point."
+    ],
+    [
+      "Propeller advance ratio",
+      "J = V_A/(nD)",
+      "V_A = advance speed; n = rev/s; D = propeller diameter. Use consistent test/operating definitions."
+    ]
+  ],
+  "Mining Engineering": [
+    [
+      "Ore grade",
+      "Grade = valuable mineral mass / ore mass × 100%",
+      "Use a stated mass basis and assay method; distinguish head grade, concentrate grade and tailings grade."
+    ],
+    [
+      "Metal recovery",
+      "Recovery = metal in product / metal in feed × 100%",
+      "Use compatible mass/assay data and accounting period; reconcile plant mass balance."
+    ],
+    [
+      "Ventilation quantity",
+      "Q = AV",
+      "Q = airflow (m³/s); A = airway area (m²); V = average air velocity (m/s). Measure representative velocity profile and operating condition."
+    ],
+    [
+      "Blasting powder factor",
+      "PF = explosive mass / rock volume",
+      "State whether expressed as kg/m³ or tonnes/kg; design depends on rock mass, explosive and regulatory constraints."
+    ],
+    [
+      "Shaft power",
+      "P = ρgQH/η",
+      "ρ = fluid density; Q = flow; H = head; η = pump efficiency. Include system curve and duty point."
+    ]
+  ],
+  "Metallurgical Engineering": [
+    [
+      "Lever rule, two-phase region",
+      "W_α = (C_β−C₀)/(C_β−C_α)",
+      "C values are phase-diagram compositions on the same basis. Applies to equilibrium two-phase tie-line conditions."
+    ],
+    [
+      "Bragg's law",
+      "nλ = 2d sinθ",
+      "λ = X-ray wavelength; d = interplanar spacing; θ = Bragg angle. Confirm whether instrument reports 2θ."
+    ],
+    [
+      "Fick's first law",
+      "J = −D(dC/dx)",
+      "J = diffusion flux; D = diffusivity; C = concentration. Steady one-dimensional diffusion approximation."
+    ],
+    [
+      "Corrosion penetration rate",
+      "CR = K W/(ρAt)",
+      "W = mass loss; ρ = density; A = exposed area; t = exposure time; K = unit conversion constant. State units and standardized cleaning procedure."
+    ],
+    [
+      "Theoretical density",
+      "ρ = (nA)/(N_A V_c)",
+      "n = atoms per unit cell; A = atomic mass; N_A = Avogadro constant; V_c = unit-cell volume. Ideal crystal without porosity/defects."
+    ]
+  ],
+  "Sanitary Engineering": [
+    [
+      "Population projection, geometric",
+      "P_n = P₀(1+r)^n",
+      "P₀ = base population; r = annual growth rate; n = years. Select method based on local demographic trend and planning guidance."
+    ],
+    [
+      "Average water demand",
+      "Q_avg = P q",
+      "P = design population; q = per-capita demand. Convert daily volume to required flow units and add appropriate demand components."
+    ],
+    [
+      "Detention time",
+      "t = V/Q",
+      "V = effective tank volume; Q = flow rate. Nominal hydraulic detention; verify baffling and short-circuiting."
+    ],
+    [
+      "Chlorine dose",
+      "Dose = applied chlorine mass / water volume",
+      "Distinguish dose from residual; account for chlorine demand, contact time, pH and water quality."
+    ],
+    [
+      "BOD exertion",
+      "BOD_t = L₀(1−e^(−kt))",
+      "L₀ = ultimate BOD; k = deoxygenation constant; t = time. Temperature and test method affect k."
+    ]
+  ],
+  "Petroleum Engineering": [
+    [
+      "Hydrostatic well pressure",
+      "P = ρgh",
+      "ρ = fluid density; g = gravity; h = true vertical depth. Use consistent density profile and pressure datum."
+    ],
+    [
+      "Darcy radial flow, oilfield units",
+      "q = 0.00708 k h Δp/[μB(ln(r_e/r_w)+s)]",
+      "k = permeability (mD); h = pay thickness (ft); Δp = pressure difference (psi); μ = viscosity (cP); B = formation volume factor; radii in consistent units; s = skin. Verify unit system and flow assumptions."
+    ],
+    [
+      "Porosity",
+      "φ = V_p/V_b",
+      "V_p = pore volume; V_b = bulk volume. State effective or total porosity and measurement method."
+    ],
+    [
+      "Water saturation",
+      "S_w = V_w/V_p",
+      "V_w = water volume in pores; V_p = pore volume. Saturations sum to unity only for all included fluid phases."
+    ],
+    [
+      "Productivity index",
+      "J = q/(p_r−p_wf)",
+      "q = production rate; p_r = reservoir pressure; p_wf = flowing bottom-hole pressure. State test conditions and flow regime."
+    ]
+  ],
+  "Materials Engineering": [
+    [
+      "Density",
+      "ρ = m/V",
+      "m = mass; V = bulk or true volume. Specify whether porosity is included and measurement method."
+    ],
+    [
+      "Thermal expansion",
+      "ΔL = αL₀ΔT",
+      "α = linear expansion coefficient (1/K); L₀ = initial length; ΔT = temperature change. Constant α approximation over stated temperature interval."
+    ],
+    [
+      "Elastic modulus",
+      "E = σ/ε",
+      "σ = normal stress; ε = axial strain. Linear-elastic region; use engineering or true measures consistently."
+    ],
+    [
+      "Diffusion length scale",
+      "x ≈ √(Dt)",
+      "D = diffusivity (m²/s); t = time. Order-of-magnitude scale, not a full boundary-value solution."
+    ],
+    [
+      "Rule of mixtures, longitudinal",
+      "E_c ≈ V_fE_f + V_mE_m",
+      "V and E are volume fractions and moduli of fiber/matrix. Ideal continuous aligned fibers and perfect bonding along loading direction."
+    ]
+  ],
+  "Nuclear Engineering": [
+    [
+      "Radioactive decay",
+      "N = N₀e^(−λt)",
+      "N₀ and N = initial/current nuclei or activity; λ = decay constant (1/time); t = time. Single radionuclide exponential decay."
+    ],
+    [
+      "Half-life",
+      "t₁/₂ = ln2/λ",
+      "λ = decay constant. Use consistent time units."
+    ],
+    [
+      "Activity",
+      "A = λN",
+      "A = activity (Bq); λ = s⁻¹; N = number of undecayed nuclei."
+    ],
+    [
+      "Mass-energy equivalence",
+      "E = mc²",
+      "m = mass defect (kg); c = speed of light (m/s). Distinguish mass defect from total system mass."
+    ],
+    [
+      "Attenuation",
+      "I = I₀e^(−μx)",
+      "μ = linear attenuation coefficient; x = material thickness. Narrow-beam exponential model; buildup/scattering require corrections."
+    ]
+  ]
+};
+
+const disciplineEngineeringConditions = {
+  "Civil Engineering": [
+    "Load path, support restraint, structural stability and construction sequence",
+    "Material strength, age, durability, cracking, creep and shrinkage",
+    "Soil stratigraphy, groundwater, drainage, effective stress and settlement",
+    "Rainfall intensity, catchment response, flood level, channel roughness and design return period",
+    "Applicable Philippine/local codes, geotechnical reports, exposure class and construction tolerances"
+  ],
+  "Mechanical Engineering": [
+    "Operating speed, torque, vibration, alignment and transient loading",
+    "Temperature range, thermal expansion, heat rejection and insulation",
+    "Lubrication, wear, fatigue, corrosion and maintenance condition",
+    "Fluid properties, pressure, cavitation risk and flow regime",
+    "Material limits, factor of safety, manufacturing tolerances and applicable machinery codes"
+  ],
+  "Electrical Engineering": [
+    "Nominal voltage, frequency, phase arrangement and grounding system",
+    "Continuous, peak, starting and fault current conditions",
+    "Power factor, harmonics, voltage drop and conductor temperature",
+    "Insulation class, ambient temperature, enclosure/IP rating and installation method",
+    "Protection coordination, short-circuit level, earthing and applicable electrical code"
+  ],
+  "Electronics Engineering": [
+    "Supply rails, signal amplitude, frequency and source/load impedance",
+    "Component tolerances, temperature drift and device operating region",
+    "Noise, grounding, shielding, parasitic capacitance/inductance and bandwidth",
+    "Thermal dissipation, junction temperature and heat sinking",
+    "ESD handling, isolation, current limits and safe measurement practice"
+  ],
+  "Computer Engineering": [
+    "Clock rate, workload, instruction mix and memory hierarchy",
+    "Word length, signedness, overflow, precision and numerical representation",
+    "Bandwidth, latency, packet loss, protocol overhead and network topology",
+    "Power budget, thermal throttling, cooling and reliability",
+    "Hardware/software interface, timing constraints, security and fault tolerance"
+  ],
+  "Chemical Engineering": [
+    "Control-volume boundary, steady or transient operation and stream basis",
+    "Temperature, absolute pressure, phase equilibrium and non-ideal behavior",
+    "Composition, concentration, reaction stoichiometry and conversion",
+    "Heat/mass transfer resistance, mixing, residence time and equipment limits",
+    "Corrosion, toxicity, flammability, pressure relief and process safety constraints"
+  ],
+  "Industrial Engineering": [
+    "Demand variability, product mix, takt and service-level requirements",
+    "Labor availability, ergonomic limits, fatigue and safe work design",
+    "Machine capacity, downtime, bottlenecks, setup and changeover losses",
+    "Inventory lead time, uncertainty, storage and supply-chain constraints",
+    "Data quality, process stability, specification limits and economic assumptions"
+  ],
+  "Geodetic Engineering": [
+    "Reference ellipsoid, geodetic datum, coordinate reference system and epoch",
+    "Projection scale, grid-to-ground distance and meridian convergence",
+    "Instrument calibration, centering, collimation, prism constants and setup stability",
+    "Atmospheric refraction, temperature/pressure corrections and line-of-sight conditions",
+    "Vertical datum, geoid model, tidal datum and uncertainty/closure tolerances"
+  ],
+  "Agricultural and Biosystems Engineering": [
+    "Soil texture, infiltration, field slope, crop water demand and root depth",
+    "Rainfall, evapotranspiration, seasonal climate and water availability",
+    "Pump duty point, suction lift, friction losses and system efficiency",
+    "Machinery speed, implement width, field efficiency and soil trafficability",
+    "Food/product moisture, temperature, hygiene and postharvest storage conditions"
+  ],
+  "Aerospace Engineering": [
+    "Altitude, air density, temperature, pressure and atmospheric model",
+    "Mach number, Reynolds number, compressibility and boundary-layer state",
+    "Angle of attack, configuration, control surface and stability margins",
+    "Flight load factor, gust, maneuver and fatigue spectrum",
+    "Propulsion operating limits, thermal loads, vibration and certification requirements"
+  ],
+  "Biomedical Engineering": [
+    "Patient/user safety, biocompatibility and intended-use classification",
+    "Signal bandwidth, sampling, filtering, noise and electrode/sensor interface",
+    "Calibration, accuracy, resolution, drift and measurement uncertainty",
+    "Electrical isolation, leakage current, sterilization and infection control",
+    "Physiological variability, ethical constraints and applicable medical-device standards"
+  ],
+  "Environmental Engineering": [
+    "Influent flow variability, peak factor and representative sampling",
+    "pH, temperature, alkalinity, dissolved oxygen and chemical speciation",
+    "Hydraulic residence time, mixing, short-circuiting and treatment loading",
+    "Receiving-water criteria, discharge limits and seasonal conditions",
+    "Sludge/residual handling, worker exposure and environmental permitting"
+  ],
+  "Geological Engineering": [
+    "Lithology, discontinuities, weathering grade and rock-mass structure",
+    "Groundwater level, pore pressure, seepage and seasonal variation",
+    "Stress history, drainage condition, excavation sequence and disturbance",
+    "Slope geometry, seismic loading, erosion and potential failure mechanism",
+    "Scale effects, investigation coverage, uncertainty and monitoring triggers"
+  ],
+  "Marine Engineering": [
+    "Seawater density, salinity, temperature, depth and corrosion exposure",
+    "Hull loading, displacement, trim, stability and free-surface effects",
+    "Engine load, shaft speed, vibration, lubrication and cooling conditions",
+    "Cavitation, propeller immersion, wake and sea-state effects",
+    "Fire/flooding safety, class requirements and maintainability at sea"
+  ],
+  "Mining Engineering": [
+    "Orebody geometry, grade variability, dilution and recovery targets",
+    "Rock mass rating, stress regime, groundwater and excavation stability",
+    "Ventilation quantity, contaminant levels, heat and occupational exposure",
+    "Explosive type, blast geometry, vibration limits and exclusion zones",
+    "Haulage capacity, equipment availability, mine sequencing and regulatory controls"
+  ],
+  "Metallurgical Engineering": [
+    "Alloy composition, phase constitution and impurity content",
+    "Thermal history, heating/cooling rate and atmosphere",
+    "Grain size, segregation, porosity and prior deformation",
+    "Corrosion environment, oxidation potential and service temperature",
+    "Sampling representativeness, test method, calibration and acceptance criteria"
+  ],
+  "Sanitary Engineering": [
+    "Design population, per-capita demand and peak factors",
+    "Raw-water quality, turbidity, pH, temperature and seasonal variation",
+    "Hydraulic loading, detention time, mixing and short-circuiting",
+    "Disinfection demand, residual, contact time and pathogen targets",
+    "Sludge handling, worker safety, discharge permits and public-health criteria"
+  ],
+  "Petroleum Engineering": [
+    "Reservoir pressure, temperature, fluid composition and PVT properties",
+    "Porosity, permeability, saturation, heterogeneity and anisotropy",
+    "Well geometry, true vertical depth, trajectory and completion condition",
+    "Multiphase flow, skin, relative permeability and production regime",
+    "Well integrity, kick/loss risk, H₂S exposure and pressure-control barriers"
+  ],
+  "Materials Engineering": [
+    "Composition, phase distribution, microstructure and processing history",
+    "Temperature, strain rate, loading direction and service environment",
+    "Defects, porosity, anisotropy, residual stress and surface condition",
+    "Corrosion, oxidation, UV, moisture, fatigue and creep exposure",
+    "Specimen preparation, test standard, calibration and uncertainty"
+  ]
+};
+
 const fields = [
   {
     name: 'Civil Engineering',
@@ -34,12 +713,8 @@ const fields = [
     desc: 'Structures, construction, transportation and surveying',
     focus: ['Structural Engineering', 'Geotechnical Engineering', 'Transportation Engineering', 'Hydraulics', 'Construction Management'],
     tools: ['Concrete volume estimator', 'Beam load reference', 'Slope calculator', 'Earthwork estimator'],
-    formulas: [
-      ['Stress', 'σ = F / A', 'Force divided by cross-sectional area'],
-      ['Strain', 'ε = ΔL / L', 'Change in length divided by original length'],
-      ['Bending stress', 'σ = My / I', 'Bending moment relation for elastic beams'],
-      ['Hydrostatic pressure', 'P = ρgh', 'Pressure due to a fluid column']
-    ]
+    formulas: disciplineFormulaReferences['Civil Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Civil Engineering']
   },
   {
     name: 'Mechanical Engineering',
@@ -47,12 +722,8 @@ const fields = [
     desc: 'Machines, mechanics, energy and thermodynamics',
     focus: ['Mechanics of Materials', 'Thermodynamics', 'Fluid Mechanics', 'Machine Design', 'Heat Transfer'],
     tools: ['Torque calculator', 'Mechanical power calculator', 'Kinetic energy calculator', 'Pressure conversion'],
-    formulas: [
-      ['Torque', 'τ = rF sin θ', 'Moment of a force about an axis'],
-      ['Mechanical power', 'P = τω', 'Torque multiplied by angular velocity'],
-      ['Kinetic energy', 'KE = ½mv²', 'Energy due to motion'],
-      ['Heat transfer', 'Q = mcΔT', 'Sensible heat for a temperature change']
-    ]
+    formulas: disciplineFormulaReferences['Mechanical Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Mechanical Engineering']
   },
   {
     name: 'Electrical Engineering',
@@ -60,12 +731,8 @@ const fields = [
     desc: 'Circuits, power systems and electrical machines',
     focus: ['Circuit Theory', 'Power Systems', 'Electrical Machines', 'Control Systems', 'Renewable Energy'],
     tools: ['Ohm’s law calculator', 'Electrical power calculator', 'Series resistance', 'Parallel resistance'],
-    formulas: [
-      ['Ohm’s Law', 'V = IR', 'Voltage equals current multiplied by resistance'],
-      ['Electrical power', 'P = VI', 'Power for a DC circuit'],
-      ['Series resistance', 'Rₜ = R₁ + R₂ + …', 'Total resistance in series'],
-      ['Capacitive reactance', 'Xc = 1 / (2πfC)', 'Opposition of a capacitor to AC']
-    ]
+    formulas: disciplineFormulaReferences['Electrical Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Electrical Engineering']
   },
   {
     name: 'Electronics Engineering',
@@ -73,12 +740,8 @@ const fields = [
     desc: 'Electronic circuits, devices and communication systems',
     focus: ['Analog Electronics', 'Digital Electronics', 'Microprocessors', 'Signals and Systems', 'Communications'],
     tools: ['Ohm’s law calculator', 'LED resistor estimator', 'RC time constant', 'Frequency calculator'],
-    formulas: [
-      ['Ohm’s Law', 'V = IR', 'Voltage, current and resistance relationship'],
-      ['LED resistor', 'R = (Vs − Vf) / I', 'Series resistor estimate for an LED'],
-      ['RC time constant', 'τ = RC', 'Time constant of a resistor-capacitor circuit'],
-      ['Frequency', 'f = 1 / T', 'Frequency is the reciprocal of period']
-    ]
+    formulas: disciplineFormulaReferences['Electronics Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Electronics Engineering']
   },
   {
     name: 'Computer Engineering',
@@ -86,12 +749,8 @@ const fields = [
     desc: 'Computer hardware, software, embedded systems and networks',
     focus: ['Computer Architecture', 'Digital Systems', 'Embedded Systems', 'Networking', 'Programming'],
     tools: ['Number base converter', 'Data transfer time', 'CPU execution time', 'IPv4 subnet planner', 'Logic gate calculator'],
-    formulas: [
-      ['Binary place value', 'N = Σ bᵢ2ⁱ', 'Weighted sum of binary digits'],
-      ['Data rate', 'Rate = Data / Time', 'Amount of data transferred per unit time'],
-      ['CPU time', 'T = IC × CPI × Clock cycle', 'Simplified CPU execution-time relation'],
-      ['Ohm’s Law', 'V = IR', 'Useful for hardware and circuit fundamentals']
-    ]
+    formulas: disciplineFormulaReferences['Computer Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Computer Engineering']
   },
   {
     name: 'Chemical Engineering',
@@ -99,12 +758,8 @@ const fields = [
     desc: 'Chemical processes, reactions and process equipment',
     focus: ['Material Balances', 'Thermodynamics', 'Reaction Engineering', 'Mass Transfer', 'Process Control'],
     tools: ['Molarity calculator', 'Dilution calculator', 'Ideal gas calculator', 'Percent yield calculator', 'Material balance calculator'],
-    formulas: [
-      ['Density', 'ρ = m / V', 'Mass divided by volume'],
-      ['Molarity', 'M = n / V', 'Moles of solute per liter of solution'],
-      ['Ideal gas law', 'PV = nRT', 'Relationship among gas state variables'],
-      ['Mass balance', 'Input − Output + Generation − Consumption = Accumulation', 'General conservation statement']
-    ]
+    formulas: disciplineFormulaReferences['Chemical Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Chemical Engineering']
   },
   {
     name: 'Industrial Engineering',
@@ -112,26 +767,35 @@ const fields = [
     desc: 'Operations, productivity, quality and systems optimization',
     focus: ['Operations Research', 'Work Study', 'Quality Engineering', 'Production Planning', 'Supply Chain'],
     tools: ['Productivity calculator', 'Process efficiency calculator', 'Takt time calculator', 'Break-even calculator', 'Economic order quantity'],
-    formulas: [
-      ['Productivity', 'P = Output / Input', 'Output produced per unit of input'],
-      ['Efficiency', 'η = (Output / Input) × 100%', 'Ratio of useful output to input'],
-      ['Takt time', 'Available time / Customer demand', 'Pace needed to meet demand'],
-      ['Break-even quantity', 'Q = Fixed Cost / (Price − Variable Cost)', 'Units needed to cover costs']
-    ]
+    formulas: disciplineFormulaReferences['Industrial Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Industrial Engineering']
   },
-  { name: 'Geodetic Engineering', icon: Ruler, desc: 'Land measurement, positioning, mapping and geospatial data', focus: ["Geodesy","Surveying","Photogrammetry","Remote Sensing","GIS"], tools: ["Coordinate distance calculator","Traverse calculator","Leveling calculator","Area computation"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
-  { name: 'Agricultural and Biosystems Engineering', icon: Cog, desc: 'Agricultural machinery, water, structures and biosystems', focus: ["Soil and Water Engineering","Farm Machinery","Irrigation","Postharvest Systems"], tools: ["Irrigation calculator","Pump power calculator","Machinery field capacity"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
-  { name: 'Aerospace Engineering', icon: Cpu, desc: 'Aircraft, spacecraft, aerodynamics and propulsion', focus: ["Aerodynamics","Flight Mechanics","Propulsion","Aircraft Structures"], tools: ["Lift calculator","Thrust-to-weight calculator","Atmospheric properties"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
-  { name: 'Biomedical Engineering', icon: Activity, desc: 'Medical devices, biomechanics and engineering in healthcare', focus: ["Biomaterials","Biomechanics","Medical Imaging","Biomedical Instrumentation"], tools: ["Signal calculator","Unit conversion","Sampling calculator"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
-  { name: 'Environmental Engineering', icon: FlaskConical, desc: 'Water, air, waste and environmental protection systems', focus: ["Water Treatment","Wastewater","Air Pollution Control","Environmental Impact"], tools: ["Flow calculator","Dilution calculator","Mass balance"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
-  { name: 'Geological Engineering', icon: Layers, desc: 'Earth materials, rock mechanics and geohazard assessment', focus: ["Engineering Geology","Rock Mechanics","Hydrogeology","Slope Stability"], tools: ["Slope calculator","Coordinate calculator","Unit conversion"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
-  { name: 'Marine Engineering', icon: Cog, desc: 'Ship machinery, marine power and onboard systems', focus: ["Marine Engines","Marine Boilers","Ship Construction","Marine Electrical Systems"], tools: ["Power calculator","Fuel rate calculator","Pressure conversion"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
-  { name: 'Mining Engineering', icon: HardHat, desc: 'Mine design, excavation, ventilation and mineral processing', focus: ["Mine Surveying","Drilling and Blasting","Mine Ventilation","Mineral Processing"], tools: ["Volume calculator","Ventilation calculator","Grade calculator"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
-  { name: 'Metallurgical Engineering', icon: FlaskConical, desc: 'Metal extraction, processing, properties and performance', focus: ["Extractive Metallurgy","Physical Metallurgy","Corrosion","Mineral Processing"], tools: ["Mass balance","Concentration calculator","Heat calculator"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
-  { name: 'Sanitary Engineering', icon: FlaskConical, desc: 'Public health infrastructure, water and wastewater systems', focus: ["Water Supply","Water Treatment","Wastewater Treatment","Solid Waste"], tools: ["Flow calculator","Tank volume calculator","Detention time"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
-  { name: 'Petroleum Engineering', icon: Gauge, desc: 'Reservoirs, drilling, wells and hydrocarbon production', focus: ["Drilling Engineering","Reservoir Engineering","Well Logging","Production Engineering"], tools: ["Pressure calculator","Flow calculator","Material balance"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
-  { name: 'Materials Engineering', icon: Layers, desc: 'Material structure, properties, processing and selection', focus: ["Materials Science","Polymers","Ceramics","Composites"], tools: ["Density calculator","Stress calculator","Thermal expansion"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
-  { name: 'Nuclear Engineering', icon: Activity, desc: 'Nuclear systems, radiation, reactor theory and safety', focus: ["Nuclear Physics","Reactor Theory","Radiation Protection","Nuclear Safety"], tools: ["Half-life calculator","Energy calculator","Unit conversion"], formulas: [['Engineering relationship', 'Use the governing model for the stated system', 'Check assumptions, units, and applicable standards']] },
+  { name: 'Geodetic Engineering', icon: Ruler, desc: 'Land measurement, positioning, mapping and geospatial data', focus: ["Geodesy","Surveying","Photogrammetry","Remote Sensing","GIS"], tools: ["Coordinate distance calculator","Traverse calculator","Leveling calculator","Area computation"], formulas: disciplineFormulaReferences['Geodetic Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Geodetic Engineering'] },
+  { name: 'Agricultural and Biosystems Engineering', icon: Cog, desc: 'Agricultural machinery, water, structures and biosystems', focus: ["Soil and Water Engineering","Farm Machinery","Irrigation","Postharvest Systems"], tools: ["Irrigation calculator","Pump power calculator","Machinery field capacity"], formulas: disciplineFormulaReferences['Agricultural and Biosystems Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Agricultural and Biosystems Engineering'] },
+  { name: 'Aerospace Engineering', icon: Cpu, desc: 'Aircraft, spacecraft, aerodynamics and propulsion', focus: ["Aerodynamics","Flight Mechanics","Propulsion","Aircraft Structures"], tools: ["Lift calculator","Thrust-to-weight calculator","Atmospheric properties"], formulas: disciplineFormulaReferences['Aerospace Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Aerospace Engineering'] },
+  { name: 'Biomedical Engineering', icon: Activity, desc: 'Medical devices, biomechanics and engineering in healthcare', focus: ["Biomaterials","Biomechanics","Medical Imaging","Biomedical Instrumentation"], tools: ["Signal calculator","Unit conversion","Sampling calculator"], formulas: disciplineFormulaReferences['Biomedical Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Biomedical Engineering'] },
+  { name: 'Environmental Engineering', icon: FlaskConical, desc: 'Water, air, waste and environmental protection systems', focus: ["Water Treatment","Wastewater","Air Pollution Control","Environmental Impact"], tools: ["Flow calculator","Dilution calculator","Mass balance"], formulas: disciplineFormulaReferences['Environmental Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Environmental Engineering'] },
+  { name: 'Geological Engineering', icon: Layers, desc: 'Earth materials, rock mechanics and geohazard assessment', focus: ["Engineering Geology","Rock Mechanics","Hydrogeology","Slope Stability"], tools: ["Slope calculator","Coordinate calculator","Unit conversion"], formulas: disciplineFormulaReferences['Geological Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Geological Engineering'] },
+  { name: 'Marine Engineering', icon: Cog, desc: 'Ship machinery, marine power and onboard systems', focus: ["Marine Engines","Marine Boilers","Ship Construction","Marine Electrical Systems"], tools: ["Power calculator","Fuel rate calculator","Pressure conversion"], formulas: disciplineFormulaReferences['Marine Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Marine Engineering'] },
+  { name: 'Mining Engineering', icon: HardHat, desc: 'Mine design, excavation, ventilation and mineral processing', focus: ["Mine Surveying","Drilling and Blasting","Mine Ventilation","Mineral Processing"], tools: ["Volume calculator","Ventilation calculator","Grade calculator"], formulas: disciplineFormulaReferences['Mining Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Mining Engineering'] },
+  { name: 'Metallurgical Engineering', icon: FlaskConical, desc: 'Metal extraction, processing, properties and performance', focus: ["Extractive Metallurgy","Physical Metallurgy","Corrosion","Mineral Processing"], tools: ["Mass balance","Concentration calculator","Heat calculator"], formulas: disciplineFormulaReferences['Metallurgical Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Metallurgical Engineering'] },
+  { name: 'Sanitary Engineering', icon: FlaskConical, desc: 'Public health infrastructure, water and wastewater systems', focus: ["Water Supply","Water Treatment","Wastewater Treatment","Solid Waste"], tools: ["Flow calculator","Tank volume calculator","Detention time"], formulas: disciplineFormulaReferences['Sanitary Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Sanitary Engineering'] },
+  { name: 'Petroleum Engineering', icon: Gauge, desc: 'Reservoirs, drilling, wells and hydrocarbon production', focus: ["Drilling Engineering","Reservoir Engineering","Well Logging","Production Engineering"], tools: ["Pressure calculator","Flow calculator","Material balance"], formulas: disciplineFormulaReferences['Petroleum Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Petroleum Engineering'] },
+  { name: 'Materials Engineering', icon: Layers, desc: 'Material structure, properties, processing and selection', focus: ["Materials Science","Polymers","Ceramics","Composites"], tools: ["Density calculator","Stress calculator","Thermal expansion"], formulas: disciplineFormulaReferences['Materials Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Materials Engineering'] },
+  { name: 'Nuclear Engineering', icon: Activity, desc: 'Nuclear systems, radiation, reactor theory and safety', focus: ["Nuclear Physics","Reactor Theory","Radiation Protection","Nuclear Safety"], tools: ["Half-life calculator","Energy calculator","Unit conversion"], formulas: disciplineFormulaReferences['Nuclear Engineering'],
+    engineeringConditions: disciplineEngineeringConditions['Nuclear Engineering'] },
 ]
 
 const modules = [
@@ -515,6 +1179,13 @@ function FieldWorkspace({ field, onBack, onOpenModule, initialSavedLesson = null
             </Panel>
           ))}
         </div>
+      )}
+      {tab === 'Formula Sheet' && (
+        <Panel className="mt-5 p-5">
+          <h2 className="text-lg font-semibold text-white">Engineering conditions for {field.name}</h2>
+          <p className="mt-1 text-sm text-slate-400">Check these operating, environmental, material and design conditions before selecting or applying an equation.</p>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">{(field.engineeringConditions || []).map((condition, index) => <li key={index} className="rounded-xl border border-white/10 bg-[#0b1220] p-3 text-sm leading-6 text-slate-300"><span className="mr-2 font-semibold text-cyan-300">{index + 1}.</span>{condition}</li>)}</ul>
+        </Panel>
       )}
     </section>
   )
