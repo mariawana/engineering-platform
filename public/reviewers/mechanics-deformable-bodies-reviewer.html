@@ -1,0 +1,561 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mechanics of Deformable Bodies</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column, sticky progress bar, problem cards with figure beside the question on wide screens.
+   Direction: engineering notebook; drafting-blue accent on cool grey-blue paper. */
+:root{
+  --bg:#eef2f6; --surface:#ffffff; --surface2:#f5f8fb; --fg:#15202b; --fg2:#4a5a6a; --line:#d3dce6;
+  --accent:#1b5fc1; --on:#ffffff; --accent-soft:#e1ecfb; --load:#c2410c; --good:#17703f; --good-soft:#dff3e8; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --hd:'Space Grotesk',system-ui,sans-serif; --tx:'Inter',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e151d; --surface:#16202b; --surface2:#1b2733; --fg:#e5ecf4; --fg2:#9fb0c1; --line:#2a3846;
+  --accent:#6fa8ff; --on:#0e151d; --accent-soft:#1c2f4a; --load:#ff9a62; --good:#5fd196; --good-soft:#14382a; --bad:#ff8a80; --bad-soft:#3a1d1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e151d; --surface:#16202b; --surface2:#1b2733; --fg:#e5ecf4; --fg2:#9fb0c1; --line:#2a3846;
+  --accent:#6fa8ff; --on:#0e151d; --accent-soft:#1c2f4a; --load:#ff9a62; --good:#5fd196; --good-soft:#14382a; --bad:#ff8a80; --bad-soft:#3a1d1b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--tx);margin:0;
+  padding-block:0 3rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:var(--hd);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);letter-spacing:-.01em}
+h2{font-size:1.45rem;margin-top:2.5rem}
+h3{font-size:1.1rem}
+p{margin:.5rem 0}
+.sub{color:var(--fg2);max-width:62ch;margin-top:.6rem}
+header.top{padding-top:2.2rem}
+.eyebrow{font:500 .72rem var(--tx);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:.7rem 0;margin-top:1rem;border-bottom:1px solid var(--line);display:flex;gap:.9rem;align-items:center;flex-wrap:wrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.meter{flex:1;min-width:140px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.bar span{font:500 .85rem var(--mono);font-variant-numeric:tabular-nums}
+.bar nav{display:flex;gap:.3rem;flex-wrap:wrap}
+.bar nav a{font:500 .8rem var(--mono);text-decoration:none;color:var(--fg);border:1px solid var(--line);background:var(--surface);padding:.15rem .5rem;border-radius:4px}
+.bar nav a.done{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.outline{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 0;padding:0;list-style:none}
+.outline li{font-size:.82rem;border:1px solid var(--line);padding:.2rem .6rem;border-radius:4px;color:var(--fg2);background:var(--surface)}
+.outline li.on{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.note{font-size:.85rem;color:var(--fg2);margin-top:.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.9rem;margin-top:1rem}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1rem;min-width:0}
+.box h3{margin-bottom:.4rem}
+.eq{font-family:var(--mono);font-size:.88rem;background:var(--surface2);border:1px solid var(--line);border-radius:5px;padding:.35rem .6rem;margin:.4rem 0;overflow-x:auto;white-space:nowrap}
+ul.tight{margin:.3rem 0;padding-left:1.1rem}
+ul.tight li{margin:.25rem 0}
+details{border-top:1px solid var(--line);padding:.55rem 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600}
+summary:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qa details p{color:var(--fg2)}
+.prob{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:1.2rem;scroll-margin-top:90px}
+.prob header{display:flex;gap:.7rem;align-items:baseline;padding:1rem 1.1rem .2rem;flex-wrap:wrap}
+.pn{font:700 .8rem var(--mono);background:var(--accent);color:var(--on);padding:.1rem .5rem;border-radius:4px}
+.tag{font-size:.78rem;color:var(--fg2)}
+.badge{margin-left:auto;font:600 .75rem var(--tx);padding:.1rem .55rem;border-radius:99px;background:var(--good-soft);color:var(--good);border:1px solid var(--good)}
+.body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.1rem;padding:.4rem 1.1rem 1.1rem}
+@media (max-width:760px){.body{grid-template-columns:minmax(0,1fr)}}
+.q{font-size:1rem}
+.gr{font-size:.88rem;color:var(--fg2);margin:.6rem 0 0}
+.gr b{color:var(--fg)}
+.fig{width:100%;height:auto;max-height:340px;background:var(--surface2);border:1px solid var(--line);border-radius:6px}
+.fig .m{stroke:var(--fg);stroke-width:2;fill:none;stroke-linecap:round}
+.fig .th{stroke:var(--fg);stroke-width:3.5;fill:none;stroke-linecap:round}
+.fig .g{stroke:var(--fg2);stroke-width:1.2;fill:none}
+.fig .ds{stroke:var(--fg2);stroke-width:1.2;fill:none;stroke-dasharray:5 4}
+.fig .ld{stroke:var(--load);stroke-width:2.2;fill:none}
+.fig .fl{fill:var(--surface);stroke:var(--fg);stroke-width:2}
+.fig .fa{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.fig .ft{fill:var(--fg2);font:500 12px var(--tx)}
+.fig .fn{fill:var(--fg);font:700 13px var(--tx)}
+.fig .loadtxt{fill:var(--load);font:600 12px var(--tx)}
+.mk{fill:var(--load)}
+.mkg{fill:var(--fg2)}
+.check{border-top:1px dashed var(--line);padding:.9rem 1.1rem;display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:.2rem;font-size:.78rem;color:var(--fg2)}
+.fld span.u{font-family:var(--mono)}
+.fld .row{display:flex;gap:.35rem;align-items:center}
+.fld input{width:7.5rem;font:500 .95rem var(--mono);padding:.4rem .5rem;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--fg)}
+.fld input.ok{border-color:var(--good);background:var(--good-soft)}
+.fld input.no{border-color:var(--bad);background:var(--bad-soft)}
+button{font:600 .85rem var(--tx);padding:.5rem .9rem;border-radius:5px;border:1px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+.msg{font-size:.85rem;font-weight:600;min-height:1.2em;flex-basis:100%}
+.msg.ok{color:var(--good)} .msg.no{color:var(--bad)}
+.sol{padding:0 1.1rem 1.2rem}
+.sol h4{font:700 .72rem var(--tx);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:.9rem 0 .3rem}
+ol.steps{padding-left:1.2rem;margin:.4rem 0}
+ol.steps>li{margin:.7rem 0;padding-left:.2rem}
+ol.steps b.st{font-family:var(--hd)}
+.final{border:2px solid var(--accent);border-radius:6px;padding:.6rem .8rem;background:var(--accent-soft);font-weight:600;margin-top:.8rem}
+.warn{border-left:3px solid var(--load);padding:.35rem .7rem;background:var(--surface2);font-size:.88rem;margin-top:.8rem}
+#th,#calcBtn{padding:.3rem .7rem;font-size:.8rem;white-space:nowrap}
+.menu{flex-basis:100%;display:flex;justify-content:space-between;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
+.links{display:flex;gap:1.1rem;flex-wrap:wrap}
+.bar .links a{font:600 .95rem var(--hd);color:var(--fg);text-decoration:none;padding:.15rem 0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none}
+.bar .links a:hover{border-bottom-color:var(--accent)}
+.tools{display:flex;gap:.4rem}
+h2[id],.prob{scroll-margin-top:130px}
+@media (max-width:640px){.bar nav#nav{display:none}}
+#calc{position:fixed;z-index:20;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 32px));
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:.8rem}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;font:700 .95rem var(--hd)}
+.chead button{padding:.15rem .55rem}
+#cin{width:100%;font:500 1.15rem var(--mono);padding:.5rem .6rem;border:1px solid var(--line);border-radius:6px;background:var(--surface2);color:var(--fg);text-align:right}
+#cout{font:600 1.35rem var(--mono);text-align:right;min-height:1.9rem;padding:.25rem .2rem;color:var(--accent);overflow-x:auto;white-space:nowrap}
+#cout.err{color:var(--bad);font-size:1rem}
+.ck{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem;margin-top:.4rem}
+.ck button{padding:.55rem 0;font:600 .9rem var(--mono);background:var(--surface2);color:var(--fg);border:1px solid var(--line);min-width:0}
+.ck button.op{color:var(--accent)}
+.ck button.eqb{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.cnote{font-size:.72rem;color:var(--fg2);margin-top:.5rem}
+.by{font:600 .9rem var(--hd);color:var(--accent);margin-top:.5rem;letter-spacing:.02em}
+footer{margin-top:2.5rem;color:var(--fg2);font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="mk" d="M0 0L10 5L0 10z"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="mkg" d="M0 0L10 5L0 10z"/></marker>
+</defs></svg>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Simple Stress Reviewer · Topic 1 of 10</div>
+  <h1>Mechanics of Deformable Bodies</h1>
+  <div class="by">by kilme gwapo</div>
+  <p class="sub">Nine problems from the Simple Stress problem set. Try each one, check your answer, then open the full step-by-step solution. All answers were recomputed independently.</p>
+  <ol class="outline" aria-label="Course outline">
+    <li class="on">1. Simple Stress</li><li>2. Shearing Stress</li><li>3. Bearing Stress</li><li>4. Thin-Walled Cylinders</li><li>5. Simple Strain</li><li>6. Statically Indeterminate Members</li><li>7. Thermal Stresses</li><li>8. Shear &amp; Moment in Beams</li><li>9. Moving Loads</li><li>10. Stresses in Beams</li>
+  </ol>
+  <p class="note">The problem set supplied covers topic 1 only, so topics 2 to 10 are listed for reference and are not included here.</p>
+</header>
+
+<div class="bar" id="bar">
+  <div class="menu">
+    <nav class="links" aria-label="Sections"><a href="#formulas">Formulas</a><a href="#concepts">Concept check</a><a href="#problems-h">Problems</a></nav>
+    <div class="tools">
+      <button type="button" id="calcBtn" aria-expanded="false" aria-controls="calc">Calculator</button>
+      <button type="button" id="th" class="ghost" aria-label="Switch between light and dark mode">Dark mode</button>
+    </div>
+  </div>
+  <div class="meter" aria-hidden="true"><i id="mi"></i></div>
+  <span id="mt">0 / 9 solved</span>
+  <nav id="nav" aria-label="Jump to problem"></nav>
+</div>
+
+<h2 id="formulas">Formulas and methods</h2>
+<div class="grid">
+  <div class="box"><h3>Normal stress</h3>
+    <div class="eq">σ = P / A</div>
+    <div class="eq">P_allow = σ_allow × A</div>
+    <ul class="tight"><li>1 MPa = 1 N/mm² = 1 MN/m²</li><li>Convert kN to N before dividing by mm².</li><li>Tension (T) pulls on the section; compression (C) pushes.</li></ul></div>
+  <div class="box"><h3>Equilibrium</h3>
+    <div class="eq">ΣF_x = 0 &nbsp; ΣF_y = 0 &nbsp; ΣM = 0</div>
+    <ul class="tight"><li>Take moments about a point where unknown forces cross, so they drop out.</li><li>Weight: W = m × g, with g = 9.81 m/s².</li></ul></div>
+  <div class="box"><h3>Trusses</h3>
+    <ul class="tight"><li><b>Joint method:</b> use at a joint with two unknown members.</li><li><b>Section method:</b> cut through at most three members, then take moments about the point where two of them meet.</li><li>Assume every member is in tension. A negative result means compression.</li></ul></div>
+  <div class="box"><h3>Areas</h3>
+    <div class="eq">Circle: A = (π/4)d²</div>
+    <div class="eq">Ring: A = (π/4)(D² − d²)</div>
+    <ul class="tight"><li>When several members share one load, find the load each allows. The smallest one governs.</li></ul></div>
+</div>
+
+<h2 id="concepts">Concept check</h2>
+<div class="box qa">
+  <details><summary>Why is 1 MPa the same as 1 N/mm²?</summary><p>1 MPa = 10⁶ N/m². One square metre is 10⁶ mm², so 10⁶ N/m² = 1 N/mm². That is why N and mm² give MPa directly.</p></details>
+  <details><summary>Two members support one load and have different allowable stresses. Which load do you report?</summary><p>Compute the load each member allows. Report the smallest. Any larger load overstresses the member that reaches its limit first.</p></details>
+  <details><summary>Why is the allowable stress lower in compression in Problem 3?</summary><p>A slender member in compression can buckle before the material reaches its strength. The lower limit adds a margin for that.</p></details>
+  <details><summary>How do you know whether a truss member is in tension or compression?</summary><p>Assume tension on the free-body diagram. A positive answer means tension. A negative answer means the force acts the other way, so the member is in compression.</p></details>
+  <details><summary>Why use a section instead of joints in Problems 2 and 3?</summary><p>A section reaches a member in the middle of a truss in one step. The joint method would need many joints solved in order.</p></details>
+  <details><summary>Does the length of a bar change its stress in Problem 6?</summary><p>No. Stress depends on force and area only. The 1 m, 2 m and 2.5 m lengths matter later, for strain and elongation.</p></details>
+</div>
+
+<h2 id="problems-h">Problems</h2>
+<div id="problems"></div>
+
+<footer>Simple Stress problem set, problems 1 to 9. Answers are checked within 1%.</footer>
+</div>
+
+<section id="calc" role="dialog" aria-label="Calculator" hidden>
+  <div class="chead"><span>Calculator</span><button type="button" id="cclose" class="ghost" aria-label="Close calculator">Close</button></div>
+  <input id="cin" type="text" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Expression" placeholder="0">
+  <div id="cout" aria-live="polite"></div>
+  <div class="ck" id="ckeys"></div>
+  <p class="cnote">Type or tap. Use ^ for powers, * and / work too. MPa = N/mm², so enter forces in N and areas in mm².</p>
+</section>
+
+<script>
+/* ---------- Calculator ---------- */
+(function(){
+  const panel=document.getElementById('calc'),btn=document.getElementById('calcBtn'),inp=document.getElementById('cin'),out=document.getElementById('cout'),keys=document.getElementById('ckeys');
+  let deg=true,ans=0;
+  const KEYS=[
+    ['DEG','mode','op'],['C','clr','op'],['⌫','bs','op'],['(','('],[')',')'],
+    ['sin','sin(','op'],['cos','cos(','op'],['tan','tan(','op'],['√','sqrt(','op'],['^','^','op'],
+    ['asin','asin(','op'],['acos','acos(','op'],['atan','atan(','op'],['log','log(','op'],['x²','^2','op'],
+    ['7','7'],['8','8'],['9','9'],['÷','/','op'],['π','pi'],
+    ['4','4'],['5','5'],['6','6'],['×','*','op'],['e','e'],
+    ['1','1'],['2','2'],['3','3'],['−','-','op'],['ln','ln(','op'],
+    ['0','0'],['.','.'],['Ans','ans','op'],['+','+','op'],['=','eq','eqb']
+  ];
+  keys.innerHTML=KEYS.map(k=>`<button type="button" class="${k[2]||''}" data-k="${k[1]}">${k[0]}</button>`).join('');
+  const modeBtn=keys.querySelector('[data-k="mode"]');
+
+  /* safe evaluator: tokenizer + recursive descent, no eval */
+  function evaluate(src){
+    const s=src.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/,/g,'');
+    const t=[];let i=0;
+    while(i<s.length){
+      const c=s[i];
+      if(/\s/.test(c)){i++;continue}
+      if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;
+        if(/[eE]/.test(s[j]||'')&&/[0-9+\-]/.test(s[j+1]||'')&&!/[a-z]/i.test(s[j+2]||'0')){let k=j+1;if(/[+\-]/.test(s[k]))k++;while(k<s.length&&/[0-9]/.test(s[k]))k++;j=k}
+        const n=parseFloat(s.slice(i,j));if(isNaN(n))throw 0;t.push({n});i=j;continue}
+      if(/[a-z]/i.test(c)){let j=i;while(j<s.length&&/[a-z0-9]/i.test(s[j]))j++;t.push({id:s.slice(i,j).toLowerCase()});i=j;continue}
+      if('+-*/^()%'.includes(c)){t.push({op:c});i++;continue}
+      throw 0;
+    }
+    let p=0;
+    const peek=()=>t[p],isOp=o=>t[p]&&t[p].op===o;
+    const toR=x=>deg?x*Math.PI/180:x, fromR=x=>deg?x*180/Math.PI:x;
+    const F={sin:x=>Math.sin(toR(x)),cos:x=>Math.cos(toR(x)),tan:x=>Math.tan(toR(x)),asin:x=>fromR(Math.asin(x)),acos:x=>fromR(Math.acos(x)),atan:x=>fromR(Math.atan(x)),sqrt:Math.sqrt,ln:Math.log,log:Math.log10,abs:Math.abs};
+    const C={pi:Math.PI,e:Math.E,ans:ans};
+    function expr(){let v=term();while(isOp('+')||isOp('-')){const o=t[p++].op;const r=term();v=o==='+'?v+r:v-r}return v}
+    function term(){let v=unary();
+      for(;;){
+        if(isOp('*')||isOp('/')){const o=t[p++].op;const r=unary();v=o==='*'?v*r:v/r}
+        else if(peek()&&(peek().n!==undefined||peek().id||isOp('('))){v*=unary()}
+        else break}
+      return v}
+    function unary(){if(isOp('-')){p++;return -unary()}if(isOp('+')){p++;return unary()}return power()}
+    function power(){let b=post();if(isOp('^')){p++;return Math.pow(b,unary())}return b}
+    function post(){let v=prim();while(isOp('%')){p++;v/=100}return v}
+    function prim(){
+      const k=t[p++];if(!k)throw 0;
+      if(k.n!==undefined)return k.n;
+      if(k.op==='('){const v=expr();if(!isOp(')'))throw 0;p++;return v}
+      if(k.id){
+        if(k.id in F){if(!isOp('('))throw 0;p++;const v=expr();if(!isOp(')'))throw 0;p++;return F[k.id](v)}
+        if(k.id in C)return C[k.id];
+      }
+      throw 0;
+    }
+    const v=expr();if(p!==t.length)throw 0;
+    if(!isFinite(v))throw 0;
+    return v;
+  }
+  const fmt=v=>{const r=parseFloat(v.toPrecision(12));return Math.abs(r)>=1e12||(Math.abs(r)<1e-9&&r!==0)?r.toExponential(6):String(r)};
+  function live(){
+    out.classList.remove('err');
+    if(!inp.value.trim()){out.textContent='';return}
+    try{out.textContent='= '+fmt(evaluate(inp.value))}catch(e){out.textContent=''}
+  }
+  function equals(){
+    if(!inp.value.trim())return;
+    try{const v=evaluate(inp.value);ans=v;out.classList.remove('err');out.textContent='= '+fmt(v)}
+    catch(e){out.classList.add('err');out.textContent='Check the expression'}
+  }
+  function insert(txt){
+    const a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??inp.value.length;
+    inp.value=inp.value.slice(0,a)+txt+inp.value.slice(b);
+    const c=a+txt.length;inp.setSelectionRange(c,c);live();
+  }
+  keys.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const k=b.dataset.k;
+    if(k==='eq')equals();
+    else if(k==='clr'){inp.value='';out.textContent='';out.classList.remove('err')}
+    else if(k==='bs'){const a=inp.selectionStart,z=inp.selectionEnd;if(a!==z){inp.value=inp.value.slice(0,a)+inp.value.slice(z);inp.setSelectionRange(a,a)}else if(a>0){inp.value=inp.value.slice(0,a-1)+inp.value.slice(a);inp.setSelectionRange(a-1,a-1)}live()}
+    else if(k==='mode'){deg=!deg;modeBtn.textContent=deg?'DEG':'RAD';live()}
+    else insert(k);
+    if(k!=='eq')inp.focus({preventScroll:true});
+  });
+  inp.addEventListener('input',live);
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();equals()}});
+  function setOpen(o){
+    panel.hidden=!o;btn.setAttribute('aria-expanded',String(o));
+    if(o){inp.inputMode='text';inp.focus({preventScroll:true})}
+  }
+  btn.addEventListener('click',()=>setOpen(panel.hidden));
+  document.getElementById('cclose').addEventListener('click',()=>{setOpen(false);btn.focus()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){setOpen(false);btn.focus()}});
+  window.__calcEval=evaluate;
+})();
+
+/* ---------- Theme toggle ---------- */
+(function(){
+  const rt=document.documentElement,btn=document.getElementById('th');
+  const sys=()=>window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  const cur=()=>rt.getAttribute('data-theme')||sys();
+  const label=()=>{btn.textContent=cur()==='dark'?'Light mode':'Dark mode'};
+  try{const t=localStorage.getItem('simple-stress-theme');if(t==='dark'||t==='light')rt.setAttribute('data-theme',t)}catch(e){}
+  label();
+  btn.addEventListener('click',()=>{
+    const n=cur()==='dark'?'light':'dark';
+    rt.setAttribute('data-theme',n);
+    try{localStorage.setItem('simple-stress-theme',n)}catch(e){}
+    label();
+  });
+})();
+
+/* ---------- SVG helpers ---------- */
+const f=n=>Math.round(n*10)/10;
+const ln=(a,b,c,d,k='m')=>`<line class="${k}" x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}"/>`;
+const tx=(x,y,s,k='ft',an='middle')=>`<text class="${k}" x="${f(x)}" y="${f(y)}" text-anchor="${an}">${s}</text>`;
+const ar=(a,b,c,d)=>`<line class="ld" x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}" marker-end="url(#ah)"/>`;
+const dim=(a,b,c,d)=>`<line class="g" x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}" marker-start="url(#ag)" marker-end="url(#ag)"/>`;
+const pin=(x,y)=>`<polygon class="fl" points="${f(x)},${f(y)} ${f(x-10)},${f(y+16)} ${f(x+10)},${f(y+16)}"/>`;
+const roller=(x,y)=>`<polygon class="fl" points="${f(x)},${f(y)} ${f(x-10)},${f(y+14)} ${f(x+10)},${f(y+14)}"/><circle class="fl" cx="${f(x-5)}" cy="${f(y+19)}" r="4"/><circle class="fl" cx="${f(x+5)}" cy="${f(y+19)}" r="4"/>`;
+const hgr=(x1,y,x2)=>{let s=ln(x1,y,x2,y,'g');for(let x=x1+6;x<=x2;x+=8)s+=ln(x,y,x-6,y+7,'g');return s};
+const vgr=(x,y1,y2,d=-1)=>{let s=ln(x,y1,x,y2,'g');for(let y=y1+6;y<=y2;y+=8)s+=ln(x,y,x+d*7,y+6,'g');return s};
+const svg=(w,h,label,body)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`;
+
+/* ---------- Figures ---------- */
+function fig1(){
+  const Ax=262,Ay=160,B=[20,20],C=[402,20];
+  return svg(440,260,'Block W hung from point A by wire AB at 30 degrees and wire AC at 45 degrees',
+   hgr(10,20,430)+ln(B[0],B[1],Ax,Ay)+ln(Ax,Ay,C[0],C[1])+ln(Ax-90,Ay,Ax+90,Ay,'ds')+
+   `<circle class="fl" cx="${Ax}" cy="${Ay}" r="5"/>`+ln(Ax,Ay+5,Ax,200)+
+   `<rect class="fl" x="${Ax-22}" y="200" width="44" height="34"/>`+tx(Ax,222,'W','fn')+
+   tx(B[0]+8,14,'B','fn','start')+tx(C[0]-4,14,'C','fn','end')+tx(Ax+10,150,'A','fn','start')+
+   tx(Ax-60,Ay-6,'30°')+tx(Ax+58,Ay-6,'45°')+tx(150,100,'AB','ft')+tx(345,100,'AC','ft'));
+}
+function fig2(){
+  const s=30,x0=40,y0=230,P=(x,y)=>[x0+s*x,y0-s*y];
+  const N={A:P(0,0),B:P(4,6),C:P(4,0),D:P(7,4),E:P(7,0),F:P(10,0)};
+  const M=['AB','AC','BC','BD','CD','CE','DE','DF','EF'];
+  let b=M.map(m=>ln(...N[m[0]],...N[m[1]])).join('');
+  b+=pin(...N.A)+roller(N.F[0],N.F[1]);
+  b+=ar(N.C[0],N.C[1]+8,N.C[0],N.C[1]+52)+ar(N.E[0],N.E[1]+8,N.E[0],N.E[1]+52);
+  b+=tx(N.C[0],N.C[1]+66,'100 kN','loadtxt')+tx(N.E[0],N.E[1]+66,'200 kN','loadtxt');
+  const sx=x0+s*5.6;b+=ln(sx,N.B[1]-6,sx,y0+14,'ds')+tx(sx,N.B[1]-10,'a')+tx(sx,y0+28,'a');
+  b+=tx(N.A[0]-12,N.A[1]+4,'A','fn')+tx(N.B[0],N.B[1]-8,'B','fn')+tx(N.C[0]-10,N.C[1]-6,'C','fn')+tx(N.D[0]+10,N.D[1]-6,'D','fn','start')+tx(N.E[0]+8,N.E[1]-6,'E','fn','start')+tx(N.F[0]+14,N.F[1]+4,'F','fn','start');
+  b+=dim(N.A[0],y0+78,N.C[0],y0+78)+tx((N.A[0]+N.C[0])/2,y0+92,'4 m')+dim(N.C[0],y0+78,N.E[0],y0+78)+tx((N.C[0]+N.E[0])/2,y0+92,'3 m')+dim(N.E[0],y0+78,N.F[0],y0+78)+tx((N.E[0]+N.F[0])/2,y0+92,'3 m');
+  b+=tx(N.B[0]-24,(N.B[1]+y0)/2,'6 m','ft','end')+tx(N.D[0]+10,(N.D[1]+y0)/2,'4 m','ft','start');
+  return svg(400,330,'Plane truss with 100 kN at C and 200 kN at E, supported at A and F',b);
+}
+function fig3(){
+  const s=18,x0=40,y0=160,P=(x,y)=>[x0+s*x,y0-s*y];
+  const N={A:P(0,0),B:P(6,8),C:P(6,0),D:P(6,-8),E:P(9,4),F:P(9,0),G:P(12,0)};
+  const M=['AB','AC','AD','BC','CD','BF','BG','EF','CF','FG'];
+  let b=vgr(x0-8,y0-60,y0+60)+M.map(m=>ln(...N[m[0]],...N[m[1]])).join('');
+  b+=`<circle class="fl" cx="${N.A[0]}" cy="${N.A[1]}" r="5"/>`+pin(N.D[0],N.D[1])+hgr(N.D[0]-24,N.D[1]+16,N.D[0]+24);
+  b+=ar(N.F[0],N.F[1]+6,N.F[0],N.F[1]+46)+ar(N.G[0],N.G[1]+6,N.G[0],N.G[1]+46);
+  b+=tx(N.F[0],N.F[1]+60,'40 kN','loadtxt')+tx(N.G[0]+4,N.G[1]+60,'50 kN','loadtxt');
+  const sx=x0+s*7.5;b+=ln(sx,N.B[1]-4,sx,y0+20,'ds')+tx(sx,N.B[1]-8,'a')+tx(sx,y0+34,'a');
+  b+=tx(N.A[0]-4,N.A[1]-10,'A','fn','end')+tx(N.B[0]+10,N.B[1]+4,'B','fn','start')+tx(N.C[0]-10,N.C[1]-6,'C','fn','end')+tx(N.D[0]+14,N.D[1]+20,'D','fn','start')+tx(N.E[0]+8,N.E[1]-4,'E','fn','start')+tx(N.F[0]+8,N.F[1]-6,'F','fn','start')+tx(N.G[0]+4,N.G[1]-8,'G','fn','start');
+  b+=tx((N.A[0]+N.C[0])/2,N.C[1]+16,'6 m')+tx((N.C[0]+N.F[0])/2,N.C[1]+16,'3 m')+tx((N.F[0]+N.G[0])/2+4,N.C[1]+16,'3 m');
+  b+=tx(N.C[0]-8,(N.B[1]+N.C[1])/2,'8 m','ft','end')+tx(N.C[0]-8,(N.C[1]+N.D[1])/2,'8 m','ft','end');
+  return svg(330,330,'Truss with bars AB, AC, AD, BC, CD, BE, BF, CF with loads of 40 kN at F and 50 kN at G',b);
+}
+function fig4(){
+  return svg(300,230,'Hollow cast-iron column cross-section under axial compressive load',
+   ar(150,10,150,56)+tx(150,8,'250 kN','loadtxt')+
+   `<ellipse class="fa" cx="150" cy="150" rx="82" ry="30"/>`+`<path class="fa" d="M68 150 V110 A82 30 0 0 1 232 110 V150"/>`+
+   `<ellipse class="fl" cx="150" cy="110" rx="82" ry="30"/><ellipse class="fl" cx="150" cy="110" rx="48" ry="17"/>`+
+   `<path class="m" d="M68 110 V150 A82 30 0 0 0 232 150 V110"/>`+
+   dim(68,205,232,205)+tx(150,222,'outside diameter 200 mm')+tx(150,112,'d = ?','fn'));
+}
+function fig5(){
+  return svg(300,230,'Hollow steel tube cross-section with wall thickness one tenth of outside diameter',
+   `<circle class="fa" cx="110" cy="115" r="80"/><circle class="fl" cx="110" cy="115" r="64"/>`+
+   dim(30,115,190,115)+tx(110,108,'D','fn')+
+   ln(46,115,46,115)+tx(206,60,'t = D/10','ft','start')+tx(206,80,'d = D − 2t','ft','start')+tx(206,100,'= 0.8 D','ft','start')+
+   tx(206,140,'P = 500 kN (T)','loadtxt','start')+tx(110,215,'Cross-section of the tube'));
+}
+function fig6(){
+  const y=110;
+  return svg(320,200,'Aluminum, steel and bronze rods in series with axial loads P, 3P and 2P',
+   `<rect class="fl" x="40" y="${y-14}" width="40" height="28"/><rect class="fl" x="80" y="${y-24}" width="90" height="48"/><rect class="fl" x="170" y="${y-30}" width="110" height="60"/>`+
+   vgr(280,y-50,y+50)+
+   ar(10,y,40,y)+tx(18,y-10,'P','loadtxt')+ar(112,y-34,82,y-34)+tx(118,y-38,'3P','loadtxt','start')+ar(198,y-40,170,y-40)+tx(204,y-44,'2P','loadtxt','start')+
+   tx(60,y+4,'Al')+tx(125,y+4,'Steel')+tx(225,y+4,'Bronze')+
+   tx(60,y-60,'A = 200 mm²')+tx(125,y-78,'A = 400 mm²')+tx(225,y-90,'A = 500 mm²')+
+   dim(40,y+60,80,y+60)+tx(60,y+76,'1 m')+dim(80,y+60,170,y+60)+tx(125,y+76,'2 m')+dim(170,y+60,280,y+60)+tx(225,y+76,'2.5 m'));
+}
+function fig7(){
+  const by=235,A=[40,by],B=[340,by],C=[190,by],D=[340,by-200];
+  return svg(420,310,'Bar AB pinned at B to a wall, supported by cable CD, with a 2 kN force at A',
+   vgr(348,D[1]-10,by+20,1)+ln(...A,...B,'th')+ln(...C,...D)+
+   `<circle class="fl" cx="${B[0]}" cy="${B[1]}" r="5"/><circle class="fl" cx="${D[0]}" cy="${D[1]}" r="5"/>`+
+   ar(A[0],A[1]+6,A[0],A[1]+48)+tx(A[0],A[1]+62,'2 kN','loadtxt')+
+   tx(A[0]-6,A[1]-8,'A','fn','end')+tx(C[0],C[1]+18,'C','fn')+tx(B[0]-8,B[1]+18,'B','fn','end')+tx(D[0]-8,D[1]+4,'D','fn','end')+
+   dim(A[0],by+78,C[0],by+78)+tx(115,by+93,'3 m')+dim(C[0],by+78,B[0],by+78)+tx(265,by+93,'3 m')+
+   dim(380,D[1],380,by)+tx(398,(D[1]+by)/2,'4 m','ft','middle'));
+}
+function fig8(){
+  const A=[60,200],B=[260,200];
+  return svg(320,260,'Bar AB suspended by cables AC and BD with a movable force P at distance x from A',
+   hgr(40,24,280)+ln(A[0],24,A[0],A[1])+ln(B[0],24,B[0],B[1])+ln(...A,...B,'th')+
+   ar(130,120,130,196)+tx(130,114,'P','loadtxt')+dim(60,148,130,148)+tx(95,142,'x')+
+   tx(A[0]-8,100,'1.8 m','ft','end')+tx(B[0]+8,100,'1.8 m','ft','start')+tx(A[0],16,'C','fn')+tx(B[0],16,'D','fn')+
+   tx(A[0]-10,A[1]+16,'A','fn','end')+tx(B[0]+10,B[1]+16,'B','fn','start')+dim(60,236,260,236)+tx(160,252,'2 m'));
+}
+function fig9(){
+  const A=[40,270],B=[220,30],Cc=[40,30];
+  return svg(300,310,'Cylinder resting on bar AB and against a wall, bar held by horizontal cable BC',
+   vgr(40,16,284)+ln(...A,...B,'th')+ln(...Cc,...B)+
+   `<circle class="fl" cx="80" cy="150" r="40"/>`+ar(80,150,80,212)+tx(94,206,'W','loadtxt','start')+
+   tx(Cc[0]+8,Cc[1]-6,'C','fn','start')+tx(B[0]+8,B[1]+4,'B','fn','start')+tx(A[0]+10,A[1]+16,'A','fn','start')+
+   tx(130,24,'6 m')+tx(196,140,'6 m','ft','start')+tx(104,238,'4 m','ft','start'));
+}
+
+/* ---------- Problems ---------- */
+const step=(t,b)=>`<li><b class="st">${t}</b><br>${b}</li>`;
+const P=[
+{n:1,tag:'Two wires · joint equilibrium',fig:fig1,
+ q:'Determine the largest W which can be supported by the two wires shown. The stresses in wires AB and AC are not to exceed 100 MPa and 150 MPa, respectively. The cross-sectional areas are 400 mm² for wire AB and 200 mm² for wire AC.',
+ given:'σ<sub>AB</sub> ≤ 100 MPa, σ<sub>AC</sub> ≤ 150 MPa; A<sub>AB</sub> = 400 mm², A<sub>AC</sub> = 200 mm². AB makes 30° and AC makes 45° with the horizontal.',
+ req:'W<sub>max</sub>',
+ ans:[{l:'W max',v:33.46,u:'kN'}],
+ steps:[
+  step('Allowable force in each wire','P = σA<br><div class="eq">P_AB = 100 × 400 = 40,000 N = 40 kN</div><div class="eq">P_AC = 150 × 200 = 30,000 N = 30 kN</div>'),
+  step('Equilibrium of joint A','ΣF<sub>x</sub> = 0: AB cos 30° = AC cos 45°<div class="eq">AB = 0.8165 AC</div>ΣF<sub>y</sub> = 0: AB sin 30° + AC sin 45° = W<div class="eq">0.5 AB + 0.7071 AC = W</div>Substitute AB: W = 0.5(0.8165 AC) + 0.7071 AC = 1.1154 AC.<div class="eq">AC = 0.8966 W &nbsp;&nbsp; AB = 0.7321 W</div>'),
+  step('Load each wire allows','<div class="eq">AB limit: W = 40 / 0.7321 = 54.64 kN</div><div class="eq">AC limit: W = 30 / 0.8966 = 33.46 kN</div>'),
+  step('Choose the smaller','AC reaches its limit first. Check AB at W = 33.46 kN: AB = 0.7321 × 33.46 = 24.49 kN, so σ<sub>AB</sub> = 24,490 / 400 = 61.2 MPa, below 100 MPa.')],
+ final:'W<sub>max</sub> = 33.46 kN (wire AC governs)',
+ warn:'The key shows AC = 0.89057 W at one step. The correct coefficient is 0.8966 W. The final 33.46 kN is unchanged.'},
+{n:2,tag:'Plane truss · method of sections',fig:fig2,
+ q:'For the truss shown, calculate the stresses in members DF, CE and BD. The cross-sectional area of each member is 1200 mm². Indicate tension (T) or compression (C).',
+ given:'A = 1200 mm² for every member. Loads: 100 kN at C, 200 kN at E. A to C = 4 m, C to E = 3 m, E to F = 3 m. B is 6 m above C, D is 4 m above E.',
+ req:'σ<sub>DF</sub>, σ<sub>CE</sub>, σ<sub>BD</sub>',
+ ans:[{l:'σ DF (C)',v:187.5,u:'MPa'},{l:'σ CE (T)',v:112.5,u:'MPa'},{l:'σ BD (C)',v:80.12,u:'MPa'}],
+ steps:[
+  step('Support reactions','ΣM<sub>A</sub> = 0: F<sub>v</sub>(10) = 100(4) + 200(7) = 1800, so F<sub>v</sub> = 180 kN.<br>ΣF<sub>y</sub> = 0: A<sub>v</sub> = 300 − 180 = 120 kN. ΣF<sub>x</sub> = 0: A<sub>h</sub> = 0.'),
+  step('Member DF (joint F)','DF has 3 m horizontal and 4 m vertical, a 3-4-5 triangle. At joint F: ΣF<sub>y</sub> = 0, (4/5) DF = F<sub>v</sub>.<div class="eq">DF = 180 × 5/4 = 225 kN (C)</div><div class="eq">σ_DF = 225,000 / 1200 = 187.5 MPa (C)</div>'),
+  step('Member CE (section a–a, moments about D)','Cut through BD, CD and CE and keep the right part. Moments about D remove BD and CD. The 200 kN load is on the vertical line through D, so it adds no moment.<div class="eq">CE(4) = F_v(3) = 180(3) = 540</div><div class="eq">CE = 135 kN (T)</div><div class="eq">σ_CE = 135,000 / 1200 = 112.5 MPa (T)</div>'),
+  step('Member BD (section a–a, moments about C)','BD runs 3 m across and 2 m down (length √13). Its components act at D, which is 3 m right of and 4 m above C. Moment arm total: (2/√13)(3) + (3/√13)(4) = 18/√13 = 4.992 m.<div class="eq">4.992 BD + 200(3) = F_v(6)</div><div class="eq">4.992 BD = 1080 − 600 = 480</div><div class="eq">BD = 96.15 kN (C)</div><div class="eq">σ_BD = 96,150 / 1200 = 80.12 MPa (C)</div>')],
+ final:'σ<sub>DF</sub> = 187.5 MPa (C) &nbsp;·&nbsp; σ<sub>CE</sub> = 112.5 MPa (T) &nbsp;·&nbsp; σ<sub>BD</sub> = 80.12 MPa (C)',
+ warn:'The key rounds the arm to 4.99 m and gets 80.16 MPa. Carrying 4.992 m gives 80.12 MPa.'},
+{n:3,tag:'Truss design · allowable stress',fig:fig3,
+ q:'For the truss shown, determine the cross-sectional areas of bars BE, BF and CF so that the stresses will not exceed 100 MN/m² in tension or 80 MN/m² in compression. A reduced stress in compression is specified to avoid the danger of buckling.',
+ given:'σ<sub>T</sub> ≤ 100 MPa, σ<sub>C</sub> ≤ 80 MPa. Loads: 40 kN at F, 50 kN at G. A to C = 6 m, C to F = 3 m, F to G = 3 m. B is 8 m above C and D is 8 m below C. E lies on line BG, 4 m above F.',
+ req:'A<sub>BE</sub>, A<sub>BF</sub>, A<sub>CF</sub>',
+ ans:[{l:'A BE',v:625,u:'mm²'},{l:'A BF',v:427.2,u:'mm²'},{l:'A CF',v:656.25,u:'mm²'}],
+ steps:[
+  step('Choose the section','Section a–a cuts BE, BF and CF. Keep the right part. It holds the loads at F and G, so no support reaction is needed.'),
+  step('Bar BE (moments about F)','BF and CF pass through F. BE has components 3/5 horizontal and 4/5 vertical, and acts at E, 4 m above F. Only the horizontal component has an arm.<div class="eq">(3/5) BE (4) = 50 (3)</div><div class="eq">2.4 BE = 150 → BE = 62.5 kN (T)</div><div class="eq">A = P/σ = 62,500 / 100 = 625 mm²</div>'),
+  step('Bar BF (moments about G)','BE and CF pass through G. BF has a vertical component (8/√73) BF acting at F, 3 m from G.<div class="eq">(8/√73) BF (3) = 40 (3)</div><div class="eq">BF = 5√73 = 42.72 kN (T)</div><div class="eq">A = 42,720 / 100 = 427.2 mm²</div>'),
+  step('Bar CF (moments about B)','BE and BF pass through B. CF is 8 m below B. Loads 40 kN and 50 kN are 3 m and 6 m from B horizontally.<div class="eq">CF(8) = 40(3) + 50(6) = 420</div><div class="eq">CF = 52.5 kN (C)</div>CF is in compression, so use 80 MPa: <div class="eq">A = 52,500 / 80 = 656.25 mm²</div>')],
+ final:'A<sub>BE</sub> = 625 mm² &nbsp;·&nbsp; A<sub>BF</sub> = 427.2 mm² &nbsp;·&nbsp; A<sub>CF</sub> = 656.25 mm²'},
+{n:4,tag:'Hollow column',fig:fig4,
+ q:'A cast-iron column supports an axial compressive load of 250 kN. Determine the inside diameter of the column if its outside diameter is 200 mm and the limiting compressive stress is 50 MPa.',
+ given:'P = 250 kN (C), D = 200 mm, σ = 50 MPa.',req:'Inside diameter d',
+ ans:[{l:'d',v:183.4,u:'mm'}],
+ steps:[
+  step('Required area','<div class="eq">A = P/σ = 250,000 / 50 = 5000 mm²</div>'),
+  step('Ring area','<div class="eq">(π/4)(200² − d²) = 5000</div><div class="eq">200² − d² = 5000 × 4/π = 6366.2</div><div class="eq">d² = 40,000 − 6366.2 = 33,633.8</div><div class="eq">d = 183.40 mm</div>')],
+ final:'d = 183.4 mm'},
+{n:5,tag:'Hollow tube · exact ring area',fig:fig5,
+ q:'Determine the outside diameter of a hollow steel tube that will carry a tensile load of 500 kN at a stress of 140 MN/m². Assume the wall thickness to be one-tenth of the outside diameter.',
+ given:'P = 500 kN (T), σ = 140 MPa, t = D/10.',req:'Outside diameter D',
+ ans:[{l:'D',v:112.4,u:'mm'}],
+ steps:[
+  step('Required area','<div class="eq">A = P/σ = 500,000 / 140 = 3571.4 mm²</div>'),
+  step('Ring area in terms of D','The inside diameter is d = D − 2t = D − 0.2D = 0.8D.<div class="eq">A = (π/4)(D² − 0.64D²) = (π/4)(0.36) D² = 0.28274 D²</div>'),
+  step('Solve','<div class="eq">D² = 3571.4 / 0.28274 = 12,631.3</div><div class="eq">D = 112.39 mm</div>Then d = 0.8D = 89.9 mm and t = 11.24 mm.')],
+ final:'D = 112.4 mm',
+ warn:'The key uses A = πDt, which treats the wall as thin, and gets 106.62 mm. That area is too large for this thick wall (t is 10% of D). The exact ring area gives 112.4 mm.'},
+{n:6,tag:'Rods in series',fig:fig6,
+ q:'A steel tube is rigidly attached between an aluminum rod and a bronze rod as shown. Axial loads are applied at the positions indicated. Find the maximum value of P that will not exceed a stress in aluminum of 80 MPa, in steel of 150 MPa, or in bronze of 100 MPa.',
+ given:'Aluminum A = 200 mm² (80 MPa); steel A = 400 mm² (150 MPa); bronze A = 500 mm² (100 MPa). Loads: P at the free end, 3P at the Al–steel joint, 2P at the steel–bronze joint (as drawn).',
+ req:'P<sub>max</sub>',
+ ans:[{l:'P max',v:12.5,u:'kN'}],
+ steps:[
+  step('Internal force in each segment','Cut each segment and balance along the axis. Take P as positive to the right.<div class="eq">Aluminum: P_al = P (T)</div><div class="eq">Steel: P_st = 3P − P = 2P (C)</div><div class="eq">Bronze: P_br = 3P + 2P − P = 4P (C)</div>'),
+  step('Limit from each material','<div class="eq">Al: P = 80 × 200 = 16,000 N → P = 16 kN</div><div class="eq">Steel: 2P = 150 × 400 = 60,000 N → P = 30 kN</div><div class="eq">Bronze: 4P = 100 × 500 = 50,000 N → P = 12.5 kN</div>'),
+  step('Choose the smallest','Bronze governs. At P = 12.5 kN the stresses are 62.5 MPa (Al), 62.5 MPa (steel) and 100 MPa (bronze), all within limits.')],
+ final:'P<sub>max</sub> = 12.5 kN',
+ warn:'The segment lengths (1 m, 2 m, 2.5 m) are not needed for stress. They matter for elongation.'},
+{n:7,tag:'Bar and cable · moments',fig:fig7,
+ q:'A homogeneous 150-kg bar AB carries a 2-kN force as shown. It is supported by a pin at B and a 10-mm-diameter cable CD. Determine the stress in the cable.',
+ given:'m = 150 kg, cable diameter 10 mm, AB = 6 m with C at midspan, D is 4 m above B, 2 kN at A.',req:'σ<sub>CD</sub>',
+ ans:[{l:'σ CD',v:87.08,u:'MPa'}],
+ steps:[
+  step('Weight of the bar','<div class="eq">W = mg = 150 × 9.81 = 1471.5 N</div>It acts at the midpoint of AB, which is C, 3 m from B.'),
+  step('Cable geometry','C is 3 m from B horizontally and D is 4 m above B, so CD = 5 m. The vertical component of the cable force is (4/5) CD.'),
+  step('Moments about B','<div class="eq">(4/5) CD (3) = 2000 (6) + 1471.5 (3)</div><div class="eq">2.4 CD = 12,000 + 4414.5 = 16,414.5</div><div class="eq">CD = 6839.4 N</div>'),
+  step('Stress in the cable','<div class="eq">A = (π/4)(10)² = 78.54 mm²</div><div class="eq">σ = 6839.4 / 78.54 = 87.08 MPa</div>')],
+ final:'σ<sub>CD</sub> = 87.08 MPa'},
+{n:8,tag:'Suspended bar · largest extra load',fig:fig8,
+ q:'A 1000-kg homogeneous bar AB is suspended from two cables AC and BD, each with cross-sectional area 400 mm². Determine the magnitude P and location x of the largest additional force which can be applied to the bar. The stresses in cables AC and BD are limited to 100 MPa and 50 MPa, respectively.',
+ given:'m = 1000 kg, AB = 2 m, A<sub>AC</sub> = A<sub>BD</sub> = 400 mm², σ<sub>AC</sub> ≤ 100 MPa, σ<sub>BD</sub> ≤ 50 MPa. x is measured from A.',req:'P and x',
+ ans:[{l:'P',v:50.19,u:'kN'},{l:'x from A',v:0.6,u:'m'}],
+ steps:[
+  step('Cable limits','<div class="eq">AC = 100 × 400 = 40,000 N = 40 kN</div><div class="eq">BD = 50 × 400 = 20,000 N = 20 kN</div>The largest P loads both cables to their limits.'),
+  step('Weight of the bar','<div class="eq">W = 1000 × 9.81 = 9810 N = 9.81 kN</div>It acts at midspan, 1 m from A.'),
+  step('Vertical equilibrium','<div class="eq">P + W = AC + BD</div><div class="eq">P = 40 + 20 − 9.81 = 50.19 kN</div>'),
+  step('Moments about A','<div class="eq">P(x) + W(1) = BD(2)</div><div class="eq">50.19 x + 9.81 = 40</div><div class="eq">x = 30.19 / 50.19 = 0.60 m from A</div>'),
+  step('Check about B','50.19(2 − 0.60) + 9.81(1) = 70.27 + 9.81 ≈ 80 = AC(2) = 40(2). ✓')],
+ final:'P = 50.19 kN, applied 0.60 m from A'},
+{n:9,tag:'Cylinder on a bar · cable stress',fig:fig9,
+ q:'Determine the weight of the heaviest cylinder which can be placed in the position shown without exceeding a stress of 50 MN/m² in the cable BC. Neglect the weight of bar AB. The cross-sectional area of cable BC is 100 mm².',
+ given:'σ<sub>BC</sub> ≤ 50 MPa, A<sub>BC</sub> = 100 mm². AB = 10 m with its horizontal projection 6 m. BC is horizontal. The cylinder touches the bar 4 m from A and rests against the wall.',req:'W',
+ ans:[{l:'W',v:6,u:'kN'}],
+ steps:[
+  step('Largest cable force','<div class="eq">P_BC = 50 × 100 = 5000 N = 5 kN</div>'),
+  step('Height of B above A','The bar is 10 m long and spans 6 m horizontally.<div class="eq">y = √(10² − 6²) = 8 m</div>'),
+  step('Force N between cylinder and bar','The cylinder pushes on the bar perpendicular to it, 4 m from A. Moments about A on the bar (cable pulls horizontally at B, 8 m above A):<div class="eq">N(4) = BC(8) = 5(8) = 40</div><div class="eq">N = 10 kN</div>'),
+  step('Weight of the cylinder','The bar is inclined with cos θ = 6/10. The bar pushes back on the cylinder perpendicular to itself, and the vertical component of that force carries W. The wall takes the horizontal component.<div class="eq">W = (6/10) N = 0.6 (10) = 6 kN</div>')],
+ final:'W = 6 kN'}
+];
+
+/* ---------- Render ---------- */
+const KEY='simple-stress-done-v1';
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){done={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const root=document.getElementById('problems'),nav=document.getElementById('nav');
+
+root.innerHTML=P.map(p=>{
+  const inputs=p.ans.map((a,i)=>`<label class="fld" for="p${p.n}a${i}">${a.l}<span class="row"><input id="p${p.n}a${i}" inputmode="decimal" autocomplete="off" aria-label="${a.l}"><span class="u">${a.u}</span></span></label>`).join('');
+  return `<article class="prob" id="p${p.n}">
+  <header><span class="pn">Problem ${p.n}</span><h3 style="font-size:1rem">${p.tag}</h3><span class="badge" id="b${p.n}" hidden>Solved</span></header>
+  <div class="body"><div><p class="q">${p.q}</p><p class="gr"><b>Given:</b> ${p.given}</p><p class="gr"><b>Required:</b> ${p.req}</p></div><div>${p.fig()}</div></div>
+  <div class="check">${inputs}<button type="button" data-chk="${p.n}">Check answer</button><button type="button" class="ghost" data-sol="${p.n}" aria-expanded="false" aria-controls="s${p.n}">Show solution</button><div class="msg" id="m${p.n}" role="status"></div></div>
+  <div class="sol" id="s${p.n}" hidden><h4>Solution</h4><ol class="steps">${p.steps.join('')}</ol><div class="final">${p.final}</div>${p.warn?`<div class="warn"><b>Note:</b> ${p.warn}</div>`:''}</div>
+</article>`}).join('');
+nav.innerHTML=P.map(p=>`<a href="#p${p.n}" id="n${p.n}">${p.n}</a>`).join('');
+
+function refresh(){
+  let c=0;
+  P.forEach(p=>{const d=!!done[p.n];if(d)c++;document.getElementById('b'+p.n).hidden=!d;document.getElementById('n'+p.n).classList.toggle('done',d)});
+  document.getElementById('mt').textContent=c+' / '+P.length+' solved';
+  document.getElementById('mi').style.width=(c/P.length*100)+'%';
+}
+refresh();
+
+root.addEventListener('click',e=>{
+  const c=e.target.closest('[data-chk]'),s=e.target.closest('[data-sol]');
+  if(c){
+    const p=P[c.dataset.chk-1];let ok=0,empty=0;
+    p.ans.forEach((a,i)=>{
+      const el=document.getElementById('p'+p.n+'a'+i);
+      const raw=el.value.trim().replace(/,/g,'');
+      el.classList.remove('ok','no');
+      if(raw===''||isNaN(parseFloat(raw))){empty++;return}
+      const v=parseFloat(raw);
+      if(Math.abs(v-a.v)/a.v<=0.01){ok++;el.classList.add('ok')}else el.classList.add('no');
+    });
+    const m=document.getElementById('m'+p.n);
+    if(empty){m.className='msg no';m.textContent='Enter a number in every box first.';return}
+    if(ok===p.ans.length){m.className='msg ok';m.textContent='Correct.';done[p.n]=1;save();refresh()}
+    else{m.className='msg no';m.textContent=ok+' of '+p.ans.length+' correct. Check the red boxes, or open the solution.'}
+  }
+  if(s){
+    const box=document.getElementById('s'+s.dataset.sol);
+    box.hidden=!box.hidden;
+    s.textContent=box.hidden?'Show solution':'Hide solution';
+    s.setAttribute('aria-expanded',String(!box.hidden));
+  }
+});
+root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.fld input')){e.target.closest('.check').querySelector('[data-chk]').click()}});
+</script>
+
+</body></html>
