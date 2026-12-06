@@ -69,7 +69,7 @@ export default function EngineeringMath({ value, className = '', display = false
   // Semicolons and explicit newlines separate complete equations in display mode.
   const lines = source.split(/(?:\s*;\s*|\n)+/).map(line => line.trim()).filter(Boolean)
   const renderLine = (line, lineIndex) => {
-    const normalized = line.replace(/(\S+)\s*\/\s*(\S+)/g, '$1/$2')
+    const normalized = line
     const tokens = normalized.split(/(\s+)/)
     return <span className="eh-engineering-equation" key={lineIndex}>
       {tokens.map((token, index) => (
