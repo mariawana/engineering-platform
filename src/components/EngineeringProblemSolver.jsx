@@ -246,7 +246,7 @@ function analyzeTruss(loadF,loadG,tensionLimit,compressionLimit){
   const values=solveLinearSystem(equations.map(e=>e.row),equations.map(e=>e.load))
   return {forces:Object.fromEntries(TRUSS_MEMBERS.map(([name],i)=>[name,values[i]])),reactions:{RAx:values[unknowns.indexOf('RAx')],RAy:values[unknowns.indexOf('RAy')],RDy:values[unknowns.indexOf('RDy')]},areas:Object.fromEntries(TRUSS_MEMBERS.map(([name],i)=>{const force=values[i];return [name,Math.abs(force)*1000/(force>=0?tensionLimit:compressionLimit)]}))}
 }
-function TrussSolver(){
+export function TrussSolver(){
   const [loadF,setLoadF]=useState('40')
   const [loadG,setLoadG]=useState('50')
   const [tension,setTension]=useState('100')
