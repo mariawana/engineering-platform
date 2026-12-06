@@ -11,14 +11,26 @@ function buildSeries(solved, samples = 100) {
     return [...left, ...right]
   }
   if (kind === 'Multiple point loads') {
-    const total = loads.reduce((s, p) => s + p.P, 0)
     const RA = loads.reduce((s, p) => s + p.P * (span - p.a) / span, 0)
-    return Array.from({ length: samples + 1 }, (_, i) => {
-      const x = span * i / samples
-      const shear = RA - loads.reduce((s, p) => s + (x >= p.a ? p.P : 0), 0)
-      const moment = RA * x - loads.reduce((s, p) => s + (x >= p.a ? p.P * (x - p.a) : 0), 0)
-      return { x, shear, moment }
-    })
+    const positions = [...new Set([
+      ...Array.from({ length: samples + 1 }, (_, i) => span * i / samples),
+      ...loads.map(p => p.a)
+    ])].sort((a, b) => a - b)
+    const series = []
+    for (const x of positions) {
+      const atLoad = loads.filter(p => Math.abs(p.a - x) < 1e-10)
+      const priorLoad = loads.filter(p => p.a < x - 1e-10)
+      const moment = RA * x - loads.reduce((sum, p) => sum + (x >= p.a ? p.P * (x - p.a) : 0), 0)
+      const shearBefore = RA - priorLoad.reduce((sum, p) => sum + p.P, 0)
+      const jump = atLoad.reduce((sum, p) => sum + p.P, 0)
+      if (atLoad.length) {
+        series.push({ x, shear: shearBefore, moment })
+        series.push({ x, shear: shearBefore - jump, moment })
+      } else {
+        series.push({ x, shear: shearBefore, moment })
+      }
+    }
+    return series
   }
   return Array.from({ length: samples + 1 }, (_, i) => { const x = span * i / samples; return { x, shear: load * (span / 2 - x), moment: load * x * (span - x) / 2 } })
 }
