@@ -149,7 +149,14 @@ export default function BeamAnalysis() {
       // E: GPa to kN/m² (×1,000,000); I: cm⁴ to m⁴ (×1e-8).
       // Therefore EI in kN·m² equals E × I × 0.01.
       const EI = E * I * 0.01
-      const deflectionAt=x=>loads.reduce((sum,p)=>{const a=p.a,b=L-a,Pn=p.P*1000;const delta=x<=a?Pn*b*x*(L*L-b*b-x*x)/(6*L*EI):Pn*a*(L-x)*(L*L-a*a-(L-x)*(L-x))/(6*L*EI);return sum+delta},0)
+      const deflectionAt = x => loads.reduce((sum, p) => {
+        const a = p.a, b = L - a
+        // Loads are already in kN; EI is in kN·m², so no ×1000 is needed.
+        const delta = x <= a
+          ? p.P * b * x * (L * L - b * b - x * x) / (6 * L * EI)
+          : p.P * a * (L - x) * (L * L - a * a - (L - x) * (L - x)) / (6 * L * EI)
+        return sum + delta
+      }, 0)
       const peakDeflection = findPeakDeflection(deflectionAt, L)
       setSolved({kind,load:0,span:L,loads,reactions:RA,rightReaction:RB,maxShear:peakShear,maxMoment:Math.abs(peakMomentPoint.moment),maxMomentAt:peakMomentPoint.x,deflectionMm:peakDeflection.delta*1000,maxDeflectionAt:peakDeflection.x})
       return
