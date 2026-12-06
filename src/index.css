@@ -679,9 +679,12 @@ button {
   padding-inline: .18em;
 }
 .eh-engineering-math-block {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .85rem;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  align-items: baseline;
+  column-gap: .6em;
+  row-gap: .65em;
   line-height: 2.15;
   padding: .8rem 1rem;
 }
