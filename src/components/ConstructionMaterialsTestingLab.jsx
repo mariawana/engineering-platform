@@ -7,8 +7,8 @@ const tests = [
   {id:'cement',name:'Cement Fineness by Sieve',formula:'Fineness residue (%) = retained cement mass / original sample mass × 100',fields:[['sample','Original cement sample mass (g)','100'],['retained','Mass retained on specified sieve (g)','4.5']],kind:'cement'},
   {id:'wood',name:'Wood Moisture Content',formula:'MC (%) = [(wet mass − oven-dry mass) / oven-dry mass] × 100',fields:[['wet','Initial / wet mass (g)','125'],['dry','Oven-dry mass (g)','100']],kind:'wood'},
   {id:'setting',name:'Cement Setting Time Tracker',formula:'Elapsed setting time = observation time − time of water addition',fields:[['start','Time of water addition (HH:MM)','09:00'],['initial','Initial-set observation time (HH:MM)','13:15'],['final','Final-set observation time (HH:MM, optional)','15:30']],kind:'setting'},
-  {id:'slump',name:'Concrete Slump Test',formula:'Slump = original cone height − height of slumped concrete',fields:[['cone','Cone height (mm)','300'],['height','Concrete height after lifting cone (mm)','220'],['shape','Observed slump shape (true / shear / collapse)','true']],kind:'slump'},
-  {id:'compression',name:'Concrete Compressive Strength',formula:'fᶜ = P / A; cylinder area A = πd² / 4',fields:[['load','Maximum load (kN)','650'],['diameter','Specimen diameter (mm)','150'],['count','Number of specimens in group (for average)','1']],kind:'compression'}
+  {id:'slump',name:'Concrete Slump Test',formula:'Slump = original cone height − height of slumped concrete',fields:[['cone','Cone height (mm)','300'],['height','Concrete height after lifting cone (mm)','220']],kind:'slump'},
+  {id:'compression',name:'Concrete Compressive Strength',formula:'fᶜ = P / A; cylinder area A = πd² / 4',fields:[['load','Maximum load (kN)','650'],['diameter','Specimen diameter (mm)','150']],kind:'compression'}
 ]
 
 function solve(test,v){
@@ -22,7 +22,7 @@ function solve(test,v){
   return {headline:total.toFixed(2)+' g total recovered',unit:'Sieve analysis results',rows:table,steps:['Total mass = '+total.toFixed(3)+' g','Percentage retained = individual retained mass / total recovered mass × 100','Cumulative retained and percentage passing are calculated from the entered sieve order.','Estimated fineness modulus (sieves entered at or above 0.15 mm): '+fm.toFixed(3)],note:'Enter sieves from largest to smallest opening and include the pan as opening 0. Check mass loss against the original sample mass. Fineness modulus is only meaningful when the prescribed standard sieve series is used; this display uses the entered rows.'}
  }
  if(test.kind==='gravity'){
-  const [A,B,C]=['A','B','C'].map(n);if(A<=0||B<=C||C<=0||B<A)throw Error('Check masses: A must be positive, B must be at least A, and B must exceed C.')
+  const [A,B,C]=['A','B','C'].map(n);if(A<=0||B<=C||C<=0||B<A||A<=C)throw Error('Check masses: A must be positive, B must be at least A, and B must exceed C.')
   return {headline:'Bulk SG (OD): '+(A/(B-C)).toFixed(3),unit:'Specific gravity and absorption',steps:['Bulk specific gravity (OD) = A / (B − C) = '+(A/(B-C)).toFixed(4),'Bulk specific gravity (SSD) = B / (B − C) = '+(B/(B-C)).toFixed(4),'Apparent specific gravity = A / (A − C) = '+(A/(A-C)).toFixed(4),'Water absorption = [(B − A) / A] × 100 = '+((B-A)/A*100).toFixed(3)+'%'],note:'Uses the saturated-surface-dry basket method mass definitions: A = oven-dry mass in air, B = SSD mass in air, C = apparent mass in water. Use the correct aggregate-specific test method and conditioning procedure.'}
  }
  if(test.kind==='unit'){
@@ -49,9 +49,9 @@ function solve(test,v){
   const slump=n('cone')-n('height');return {headline:slump.toFixed(1)+' mm slump',unit:'Concrete consistency observation',steps:['Slump = '+n('cone')+' − '+n('height')+' = '+slump.toFixed(1)+' mm','Observed shape: '+v.shape],note:'Report the measured slump and observed shape. A shear or collapse result may indicate an invalid/nonrepresentative test and should be handled according to the applicable method. Slump is not a direct strength measurement.'}
  }
  if(test.kind==='compression'){
-  if(n('load')<=0||n('diameter')<=0||!Number.isInteger(n('count'))||n('count')<1)throw Error('Load and diameter must be positive; specimen count must be a positive whole number.')
+  if(n('load')<=0||n('diameter')<=0)throw Error('Load and diameter must be positive; specimen count must be a positive whole number.')
   const area=Math.PI*n('diameter')**2/4,stress=n('load')*1000/area
-  return {headline:stress.toFixed(2)+' MPa',unit:'Compressive strength',steps:['Cross-sectional area = π × '+n('diameter')+'² / 4 = '+area.toFixed(2)+' mm²','Maximum load = '+n('load')+' kN = '+(n('load')*1000).toFixed(2)+' N','Compressive strength = P / A = '+stress.toFixed(3)+' MPa','Specimens entered for group average: '+n('count')],note:'Single-specimen result based on a circular cylinder and its measured diameter. Enter each specimen separately to calculate a group average; apply the correct cylinder/cube geometry, loading rate, end preparation, age, and acceptance criteria from the specified test method.'}
+  return {headline:stress.toFixed(2)+' MPa',unit:'Compressive strength',steps:['Cross-sectional area = π × '+n('diameter')+'² / 4 = '+area.toFixed(2)+' mm²','Maximum load = '+n('load')+' kN = '+(n('load')*1000).toFixed(2)+' N','Compressive strength = P / A = '+stress.toFixed(3)+' MPa'],note:'Single-specimen result based on a circular cylinder and its measured diameter. Enter each specimen separately and calculate the arithmetic mean externally for a group average; apply the correct cylinder/cube geometry, loading rate, end preparation, age, and acceptance criteria from the specified test method.'}
  }
 }
 
