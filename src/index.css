@@ -715,3 +715,44 @@ button {
     line-height: 2.1;
   }
 }
+
+
+/* Equation layout: keep each complete formula together and separate stacked lines. */
+.eh-engineering-math-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: .85rem;
+  overflow-x: auto;
+  overflow-y: visible;
+  white-space: normal;
+  line-height: 2.15;
+}
+.eh-engineering-equation {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: .32em;
+  row-gap: .55em;
+  max-width: 100%;
+  min-width: 0;
+  line-height: 2.1;
+}
+.eh-engineering-math-block .eh-engineering-equation {
+  width: 100%;
+  padding: .2rem 0;
+}
+.eh-engineering-equation .eh-shared-math {
+  flex: 0 0 auto;
+  vertical-align: middle;
+  margin-inline: .12em;
+}
+.eh-engineering-math-block .eh-shared-math {
+  font-size: 1.2em;
+  padding: .18em .12em;
+}
+@media (max-width: 640px) {
+  .eh-engineering-math-block { gap: .7rem; line-height: 2.05; }
+  .eh-engineering-math-block .eh-shared-math { font-size: 1.1em; }
+}
