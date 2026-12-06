@@ -69,13 +69,23 @@ export default function EngineeringMath({ value, className = '', display = false
   // Semicolons and explicit newlines separate complete equations in display mode.
   const lines = source.split(/(?:\s*;\s*|\n)+/).map(line => line.trim()).filter(Boolean)
   const renderLine = (line, lineIndex) => {
-    const normalized = line
-    const tokens = normalized.split(/(\s+)/)
+    // Join spaced simple ratios (for example, A / B) before token rendering.
+    const words = line.split(/\\s+/).filter(Boolean)
+    const tokens = []
+    for (let i = 0; i < words.length; i += 1) {
+      if (words[i + 1] === '/' && words[i + 2]) {
+        tokens.push(words[i] + '/' + words[i + 2])
+        i += 2
+      } else {
+        tokens.push(words[i])
+      }
+    }
     return <span className="eh-engineering-equation" key={lineIndex}>
       {tokens.map((token, index) => (
-        !token || /^\s+$/.test(token)
-          ? <span key={index}>{token}</span>
-          : renderToken(token, index)
+        <span key={index}>
+          {index > 0 ? ' ' : ''}
+          {renderToken(token, index)}
+        </span>
       ))}
     </span>
   }
