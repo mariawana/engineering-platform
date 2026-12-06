@@ -65,7 +65,10 @@ function renderToken(token, key) {
  * It is not a full LaTeX typesetter; complex nested expressions should be supplied as structured MathML.
  */
 export default function EngineeringMath({ value, className = '', display = false }) {
-  const tokens = String(value ?? '').split(/(\\s+)/)
+  // Keep spaced ratios such as `F / A` together so they render as stacked fractions.
+  // Operators surrounded by other terms remain separate because only the two adjacent operands are joined.
+  const normalizedValue = String(value ?? '').replace(/(\\S+)\\s*\\/\\s*(\\S+)/g, '$1/$2')
+  const tokens = normalizedValue.split(/(\\s+)/)
   const content = tokens.map((token, index) => (
     !token || /^\\s+$/.test(token)
       ? <span key={index}>{token}</span>
