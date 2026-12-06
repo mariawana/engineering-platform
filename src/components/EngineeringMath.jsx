@@ -65,16 +65,25 @@ function renderToken(token, key) {
  * It is not a full LaTeX typesetter; complex nested expressions should be supplied as structured MathML.
  */
 export default function EngineeringMath({ value, className = '', display = false }) {
-  // Keep spaced ratios such as `F / A` together so they render as stacked fractions.
-  // Operators surrounded by other terms remain separate because only the two adjacent operands are joined.
-  const normalizedValue = String(value ?? '').replace(/(\S+)\s*\/\s*(\S+)/g, '$1/$2')
-  const tokens = normalizedValue.split(/(\s+)/)
-  const content = tokens.map((token, index) => (
-    !token || /^\s+$/.test(token)
-      ? <span key={index}>{token}</span>
-      : renderToken(token, index)
-  ))
+  const source = String(value ?? '').trim()
+  // Semicolons and explicit newlines separate complete equations in display mode.
+  const lines = source.split(/(?:\\s*;\\s*|\\n)+/).map(line => line.trim()).filter(Boolean)
+  const renderLine = (line, lineIndex) => {
+    const normalized = line.replace(/(\\S+)\\s*\\/\\s*(\\S+)/g, '$1/$2')
+    const tokens = normalized.split(/(\\s+)/)
+    return <span className="eh-engineering-equation" key={lineIndex}>
+      {tokens.map((token, index) => (
+        !token || /^\\s+$/.test(token)
+          ? <span key={index}>{token}</span>
+          : renderToken(token, index)
+      ))}
+    </span>
+  }
   return display
-    ? <div className={`eh-engineering-math-block ${className}`}>{content}</div>
-    : <span className={`eh-engineering-math ${className}`}>{content}</span>
+    ? <div className={`eh-engineering-math-block ${className}`}>
+        {lines.map(renderLine)}
+      </div>
+    : <span className={`eh-engineering-math ${className}`}>
+        {lines.map((line, index) => <span key={index}>{index > 0 ? '; ' : ''}{renderLine(line, index)}</span>)}
+      </span>
 }
