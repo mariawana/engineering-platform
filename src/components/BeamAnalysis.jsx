@@ -38,15 +38,24 @@ function buildSeries(solved, samples = 100) {
 function Diagram({ points, field, label, unit }) {
   const max = Math.max(1e-12, ...points.map(p => Math.abs(p[field])))
   const width = 640, height = 170, pad = 24, mid = height / 2, minX = points[0].x, maxX = points[points.length-1].x
-  const coords = points.map(p => [pad + (p.x-minX) / (maxX-minX || 1) * (width - 2 * pad), mid - p[field] / max * (height * .39)])
+  const xAt = x => pad + (x-minX) / (maxX-minX || 1) * (width - 2 * pad)
+  const yAt = value => mid - value / max * (height * .39)
+  const coords = points.map(p => [xAt(p.x), yAt(p[field])])
   const path = coords.map((p, i) => `${i ? 'L' : 'M'} ${p[0].toFixed(2)} ${p[1].toFixed(2)}`).join(' ')
+  const peakIndex = points.reduce((best, point, index) => Math.abs(point[field]) > Math.abs(points[best][field]) ? index : best, 0)
+  const peakPoint = points[peakIndex]
+  const peakX = xAt(peakPoint.x), peakY = yAt(peakPoint[field])
   return <div className="rounded-xl border border-white/10 bg-black/20 p-3">
-    <div className="mb-2 flex items-center justify-between gap-2"><p className="text-sm font-semibold text-white">{label}</p><p className="text-xs text-slate-500">Peak magnitude: {max.toLocaleString(undefined,{maximumFractionDigits:5})} {unit}</p></div>
+    <div className="mb-2 flex items-center justify-between gap-2"><p className="text-sm font-semibold text-white">{label}</p><p className="text-xs text-slate-500">Peak sampled magnitude: {max.toLocaleString(undefined,{maximumFractionDigits:5})} {unit}</p></div>
     <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className="h-auto w-full">
-      <line x1={pad} y1={mid} x2={width-pad} y2={mid} stroke="currentColor" opacity=".35" strokeDasharray="4 4"/>
+      <line x1={pad} y1={mid} x2={width-pad} y2={mid} stroke="currentColor" opacity=".5"/>
+      <line x1={pad} y1={pad/2} x2={pad} y2={height-pad/2} stroke="currentColor" opacity=".18"/>
       <path d={path} fill="none" stroke="#22d3ee" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"/>
+      <circle cx={peakX} cy={peakY} r="4" fill="#22d3ee" stroke="#0f172a" strokeWidth="2"/>
+      <text x={pad+4} y={mid-5} fill="currentColor" opacity=".65" fontSize="10">0</text>
       <text x={pad} y={height-5} fill="currentColor" opacity=".6" fontSize="11">0 m</text>
       <text x={width-pad} y={height-5} fill="currentColor" opacity=".6" fontSize="11" textAnchor="end">{maxX.toFixed(2)} m</text>
+      <text x={Math.min(width-pad-4,Math.max(pad+4,peakX))} y={Math.max(12,peakY-8)} fill="#67e8f9" fontSize="10" textAnchor={peakX>width*.75?'end':'middle'}>{Math.abs(peakPoint[field]).toLocaleString(undefined,{maximumFractionDigits:4})} {unit}</text>
     </svg>
   </div>
 }
