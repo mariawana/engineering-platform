@@ -10,6 +10,7 @@ import ElectricalAnalysis from './ElectricalAnalysis'
 import GNSSBaseline from './GNSSBaseline'
 import EngineeringMath from './EngineeringMath'
 import { TrussSolver } from './EngineeringProblemSolver'
+import ConstructionMaterialsTestingLab from './ConstructionMaterialsTestingLab'
 
 const groups = [
   { name: 'Civil & Structural', tools: [
@@ -287,11 +288,12 @@ export default function ComputationCenter() {
     setError('');setIntegralResult(null)
     try{const a=Number(intA),b=Number(intB),n=Number(intervals);if(![a,b,n].every(Number.isFinite)||!Number.isInteger(n)||n<2||n>100000)throw new Error('Use finite bounds and 2–100,000 intervals.');if(integrationMethod==='Simpson'&&n%2)throw new Error('Simpson’s 1/3 rule requires an even number of intervals.');const fn=x=>parseExpression(integrand,x),h=(b-a)/n;let sum=fn(a)+fn(b);for(let i=1;i<n;i++)sum+=(integrationMethod==='Simpson'?(i%2?4:2):2)*fn(a+i*h);const value=integrationMethod==='Simpson'?sum*h/3:sum*h/2;if(!Number.isFinite(value))throw new Error('Integral is not finite.');const refinedN=n*2,refinedH=(b-a)/refinedN;let refinedSum=fn(a)+fn(b);for(let i=1;i<refinedN;i++)refinedSum+=(integrationMethod==='Simpson'?(i%2?4:2):2)*fn(a+i*refinedH);const refined=integrationMethod==='Simpson'?refinedSum*refinedH/3:refinedSum*refinedH/2;const errorEstimate=Math.abs(refined-value)/(integrationMethod==='Simpson'?15:3);setIntegralResult({value:refined,errorEstimate});recordCalculation({name:'Numerical integration · '+integrationMethod,formula:integrand,value:refined,unit:'integral',inputs:{a,b,intervals:refinedN},errorEstimate})}catch(e){setError(e.message)}
   }
-  const nav=['Engineering Calculators','2D Truss Solver','Formula Reference','Numerical Methods','Advanced Analysis','Unit Converter','Engineering Analysis','Beam Analysis','Surveying Analysis','Geodetic Coordinates','GNSS Baseline','Hydraulic Analysis','Electrical Analysis','History']
+  const nav=['Engineering Calculators','2D Truss Solver','Materials Testing Lab','Formula Reference','Numerical Methods','Advanced Analysis','Unit Converter','Engineering Analysis','Beam Analysis','Surveying Analysis','Geodetic Coordinates','GNSS Baseline','Hydraulic Analysis','Electrical Analysis','History']
   return <section className="eh-computation-center">
     <header><p className="text-xs uppercase tracking-[.18em] text-cyan-300">Engineering tools</p><h1 className="mt-1 text-2xl font-bold text-white">Computation Center</h1><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">A unified workspace for engineering formulas, numerical computation, unit conversion and preliminary analysis. Every result includes its governing relationship and important assumptions.</p></header>
     <div className="eh-computation-tabs">{nav.map(item=><button key={item} onClick={()=>{setSection(item);setError('')}} className={`rounded-xl px-4 py-2 text-sm ${section===item?'bg-cyan-400 font-semibold text-slate-950':'border border-white/10 bg-[#101827] text-slate-300'}`}>{item}</button>)}</div>
     {section==='2D Truss Solver'&&<TrussSolver />}
+    {section==='Materials Testing Lab'&&<ConstructionMaterialsTestingLab />}
      {section==='Engineering Calculators'&&<div className="space-y-4">
       <div className="eh-computation-categories">{groups.map(g=><button key={g.name} onClick={()=>{setGroup(g.name);setSelected(g.tools[0].name);setResult(null);setError('')}} className={`rounded-lg px-3 py-2 text-xs ${group===g.name?'bg-cyan-400/15 text-cyan-200 border border-cyan-400/30':'bg-[#101827] text-slate-400 border border-white/10'}`}>{g.name}</button>)}</div>
       <div className="grid gap-4 lg:grid-cols-[260px_1fr]"><aside className="eh-computation-sidebar space-y-2 rounded-2xl border border-white/10 bg-[#101827] p-3">{activeGroup.tools.map(t=><button key={t.name} onClick={()=>{setSelected(t.name);setResult(null);setError('')}} className={`w-full rounded-lg px-3 py-3 text-left text-sm ${selected===t.name?'bg-cyan-400/10 text-cyan-200':'text-slate-300 hover:bg-white/5'}`}>{t.name}</button>)}</aside>
