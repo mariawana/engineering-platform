@@ -72,7 +72,14 @@ export default function BeamAnalysis() {
       const RB = loads.reduce((s,p)=>s+p.P*p.a/L,0)
       loads.sort((left, right) => left.a - right.a)
       const points = buildSeries({kind,span:L,loads})
-      const peakShear = Math.max(...points.map(p=>Math.abs(p.shear)))
+      // Shear is piecewise constant; evaluate both sides of every load
+      // instead of relying on the diagram's display sampling grid.
+      let runningShear = RA
+      let peakShear = Math.abs(runningShear)
+      for (const pointLoad of loads) {
+        peakShear = Math.max(peakShear, Math.abs(runningShear - pointLoad.P))
+        runningShear -= pointLoad.P
+      }
       // For point loads, moment is linear between load positions. Its interior
       // extrema occur where shear crosses zero, so evaluate those locations exactly.
       const candidateXs = new Set([0, L, ...loads.map(p => p.a)])
