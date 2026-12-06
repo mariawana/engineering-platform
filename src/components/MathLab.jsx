@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, PencilLine, Calculator, CheckCircle2, RotateCcw, Sigma } from 'lucide-react'
+import EngineeringMath from './EngineeringMath'
 function FormulaText({ value, className = '' }) {
-  return <span className={`block w-full max-w-full whitespace-pre-wrap break-words [overflow-wrap:anywhere] ${className}`}>{value}</span>
+  return <EngineeringMath value={value} className={`block w-full max-w-full whitespace-pre-wrap break-words [overflow-wrap:anywhere] ${className}`} />
 }
 
 const lessons = [
