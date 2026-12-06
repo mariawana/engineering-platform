@@ -657,3 +657,58 @@ button {
   .app-shell.theme-light { color: #252a31; }
   .app-shell:not(.theme-light) { color: #eef1f5; }
 }
+
+
+/* Clear, textbook-style equation layout: stacked fractions and breathing room */
+.eh-formula-copy {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  line-height: 2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.eh-formula-copy mfrac,
+.eh-engineering-math mfrac,
+.eh-engineering-math-block mfrac,
+.eh-shared-math mfrac,
+.eh-civil-fraction mfrac,
+.eh-inline-fraction mfrac,
+.eh-computation-fraction mfrac,
+.eh-analysis-fraction mfrac {
+  padding-inline: .18em;
+}
+.eh-engineering-math-block {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .85rem;
+  line-height: 2.15;
+  padding: .8rem 1rem;
+}
+.eh-engineering-math-block > * {
+  max-width: 100%;
+  margin-block: .12rem;
+}
+.eh-engineering-math {
+  column-gap: .32em;
+  row-gap: .5em;
+  line-height: 2;
+}
+.eh-inline-fraction,
+.eh-civil-fraction,
+.eh-computation-fraction,
+.eh-analysis-fraction,
+.eh-shared-math {
+  margin-inline: .2em;
+}
+.eh-formula-copy + .eh-formula-copy {
+  margin-top: .8rem;
+}
+@media (max-width: 640px) {
+  .eh-formula-copy { line-height: 2.05; }
+  .eh-engineering-math-block {
+    gap: .75rem;
+    padding: .7rem .75rem;
+    line-height: 2.1;
+  }
+}
