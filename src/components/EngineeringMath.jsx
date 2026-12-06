@@ -67,13 +67,13 @@ function renderToken(token, key) {
 export default function EngineeringMath({ value, className = '', display = false }) {
   const source = String(value ?? '').trim()
   // Semicolons and explicit newlines separate complete equations in display mode.
-  const lines = source.split(/(?:\\s*;\\s*|\\n)+/).map(line => line.trim()).filter(Boolean)
+  const lines = source.split(/(?:\s*;\s*|\n)+/).map(line => line.trim()).filter(Boolean)
   const renderLine = (line, lineIndex) => {
-    const normalized = line.replace(/(\\S+)\\s*\\/\\s*(\\S+)/g, '$1/$2')
-    const tokens = normalized.split(/(\\s+)/)
+    const normalized = line.replace(/(\S+)\s*\/\s*(\S+)/g, '$1/$2')
+    const tokens = normalized.split(/(\s+)/)
     return <span className="eh-engineering-equation" key={lineIndex}>
       {tokens.map((token, index) => (
-        !token || /^\\s+$/.test(token)
+        !token || /^\s+$/.test(token)
           ? <span key={index}>{token}</span>
           : renderToken(token, index)
       ))}
