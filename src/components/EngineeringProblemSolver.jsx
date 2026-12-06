@@ -159,7 +159,7 @@ const additionalProblems = {
 }
 Object.entries(additionalProblems).forEach(([discipline, problems]) => problemBank[discipline].push(...problems))
 
-export default function EngineeringProblemSolver() {
+function FormulaSolver() {
   const disciplines = Object.keys(problemBank)
   const [discipline,setDiscipline] = useState(disciplines[0])
   const [problemIndex,setProblemIndex] = useState(0)
@@ -191,5 +191,110 @@ export default function EngineeringProblemSolver() {
       </section>
     </div>
     <div className="rounded-xl border border-white/10 p-4 text-xs leading-5 text-slate-500"><BookOpenCheck size={15} className="mr-2 inline text-cyan-300"/>Educational reference only. Confirm assumptions, significant figures, material properties, boundary conditions, local codes, and safety standards before applying results in practice.</div>
+  </div>
+}
+
+
+const TRUSS_NODES = [
+  {id:'A',x:0,y:0, support:'pin'},
+  {id:'B',x:6,y:8},
+  {id:'C',x:6,y:0},
+  {id:'D',x:6,y:-8, support:'roller-y'},
+  {id:'E',x:9,y:4},
+  {id:'F',x:9,y:0, loadY:-40},
+  {id:'G',x:12,y:0, loadY:-50}
+]
+const TRUSS_MEMBERS = [
+  ['AB','A','B'],['AD','A','D'],['BC','B','C'],['CD','C','D'],
+  ['AC','A','C'],['CF','C','F'],['FG','F','G'],['BF','B','F'],
+  ['BE','B','E'],['EG','E','G'],['EF','E','F']
+]
+function solveLinearSystem(matrix, rhs) {
+  const a = matrix.map((row,i)=>[...row,rhs[i]])
+  const n = rhs.length
+  for(let col=0;col<n;col++){
+    let pivot=col
+    for(let row=col+1;row<n;row++) if(Math.abs(a[row][col])>Math.abs(a[pivot][col])) pivot=row
+    if(Math.abs(a[pivot][col])<1e-9) throw new Error('The truss is unstable or statically indeterminate for this solver.')
+    ;[a[col],a[pivot]]=[a[pivot],a[col]]
+    const divisor=a[col][col]
+    for(let j=col;j<=n;j++) a[col][j]/=divisor
+    for(let row=0;row<n;row++){
+      if(row===col) continue
+      const factor=a[row][col]
+      for(let j=col;j<=n;j++) a[row][j]-=factor*a[col][j]
+    }
+  }
+  return a.map(row=>row[n])
+}
+function analyzeTruss(loadF,loadG,tensionLimit,compressionLimit){
+  const nodes=TRUSS_NODES.map(node=>({...node,loadY:node.id==='F'?-loadF:node.id==='G'?-loadG:(node.loadY||0)}))
+  const unknowns=[...TRUSS_MEMBERS.map(m=>m[0]),'RAx','RAy','RDy']
+  const equations=nodes.flatMap(node=>['x','y'].map(axis=>{
+    const row=Array(unknowns.length).fill(0)
+    TRUSS_MEMBERS.forEach(([name,from,to],index)=>{
+      if(node.id!==from&&node.id!==to) return
+      const a=nodes.find(n=>n.id===from),b=nodes.find(n=>n.id===to)
+      const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)
+      const component=(axis==='x'?dx:dy)/L
+      row[index]=node.id===from?component:-component
+    })
+    if(node.id==='A') row[unknowns.indexOf(axis==='x'?'RAx':'RAy')]=1
+    if(node.id==='D'&&axis==='y') row[unknowns.indexOf('RDy')]=1
+    return {row,load:-(axis==='y'?node.loadY:0)}
+  }))
+  const values=solveLinearSystem(equations.map(e=>e.row),equations.map(e=>e.load))
+  return {forces:Object.fromEntries(TRUSS_MEMBERS.map(([name],i)=>[name,values[i]])),reactions:{RAx:values[unknowns.indexOf('RAx')],RAy:values[unknowns.indexOf('RAy')],RDy:values[unknowns.indexOf('RDy')]},areas:Object.fromEntries(TRUSS_MEMBERS.map(([name],i)=>{const force=values[i];return [name,Math.abs(force)*1000/(force>=0?tensionLimit:compressionLimit)]}))}
+}
+function TrussSolver(){
+  const [loadF,setLoadF]=useState('40')
+  const [loadG,setLoadG]=useState('50')
+  const [tension,setTension]=useState('100')
+  const [compression,setCompression]=useState('80')
+  const [steps,setSteps]=useState(true)
+  const parsed=[loadF,loadG,tension,compression].map(Number)
+  const valid=parsed.every(Number.isFinite)&&parsed[0]>=0&&parsed[1]>=0&&parsed[2]>0&&parsed[3]>0
+  let result=null,error=''
+  if(valid){try{result=analyzeTruss(parsed[0],parsed[1],parsed[2],parsed[3])}catch(e){error=e.message}}
+  return <div className="space-y-5">
+    <header><p className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">Civil engineering · Structural analysis</p><h2 className="mt-2 text-2xl font-bold text-white">2D Truss Analysis & Member Sizing</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">Analyze the textbook example using joint equilibrium, calculate support reactions and axial member forces, classify tension or compression, and size each member against allowable stress.</p></header>
+    <div className="grid gap-4 rounded-2xl border border-white/10 bg-[#101827] p-4 sm:grid-cols-2 lg:grid-cols-4">
+      <label className="text-xs text-slate-400">Downward load at F (kN)<input type="number" min="0" step="any" value={loadF} onChange={e=>setLoadF(e.target.value)} className="field-input mt-2 w-full"/></label>
+      <label className="text-xs text-slate-400">Downward load at G (kN)<input type="number" min="0" step="any" value={loadG} onChange={e=>setLoadG(e.target.value)} className="field-input mt-2 w-full"/></label>
+      <label className="text-xs text-slate-400">Allowable tension (MPa)<input type="number" min="0" step="any" value={tension} onChange={e=>setTension(e.target.value)} className="field-input mt-2 w-full"/></label>
+      <label className="text-xs text-slate-400">Allowable compression (MPa)<input type="number" min="0" step="any" value={compression} onChange={e=>setCompression(e.target.value)} className="field-input mt-2 w-full"/></label>
+    </div>
+    <div className="grid gap-5 xl:grid-cols-[1fr_1fr]">
+      <section className="rounded-2xl border border-white/10 bg-[#101827] p-4">
+        <h3 className="font-semibold text-white">Truss geometry used</h3>
+        <svg viewBox="0 0 440 360" role="img" aria-label="Seven-joint truss geometry" className="mt-3 w-full rounded-xl bg-slate-950/50 p-2">
+          <g stroke="#64748b" strokeWidth="2" fill="none"><path d="M55 180 L205 40 L205 180 L205 320 L55 180 M205 40 L280 180 L355 180 L430 180 M205 40 L355 110 L430 180 M355 110 L355 180 M55 180 L205 180"/></g>
+          <g fill="#22d3ee">{TRUSS_NODES.map(n=><circle key={n.id} cx={55+n.x*31.25} cy={180-n.y*17.5} r="4"/>)}</g>
+          <g fill="currentColor" fontSize="12">{TRUSS_NODES.map(n=><text key={n.id} x={60+n.x*31.25} y={175-n.y*17.5}>{n.id}</text>)}</g>
+          <g fill="#f59e0b" fontSize="12"><text x="286" y="208">40 kN ↓</text><text x="365" y="208">50 kN ↓</text></g>
+          <g fill="#94a3b8" fontSize="10"><text x="55" y="345">A pin</text><text x="205" y="345">D roller support below C</text></g>
+        </svg>
+        <p className="mt-3 text-xs leading-5 text-slate-400">Coordinates (m): A(0,0), B(6,8), C(6,0), D(6,−8), E(9,4), F(9,0), G(12,0). A is a pin; D is a vertical roller. Positive member force means tension.</p>
+      </section>
+      <section className="space-y-4">
+        <div className="rounded-2xl border border-cyan-300/20 bg-cyan-300/5 p-4"><p className="text-xs font-semibold uppercase tracking-wider text-cyan-200">Support reactions</p>{result&&Object.entries(result.reactions).map(([k,v])=><p key={k} className="mt-2 text-sm text-white">{k} = <strong>{v.toFixed(3)} kN</strong></p>)}</div>
+        <div className="rounded-2xl border border-white/10 bg-[#101827] p-4"><div className="flex items-center justify-between gap-3"><h3 className="font-semibold text-white">Member forces and required areas</h3><span className="text-xs text-slate-500">A = |P| / σallow</span></div>
+          {result?<div className="mt-3 overflow-x-auto"><table className="w-full text-left text-xs"><thead className="text-slate-400"><tr><th className="py-2">Member</th><th className="py-2">Force (kN)</th><th className="py-2">Action</th><th className="py-2">Area (mm²)</th></tr></thead><tbody>{Object.entries(result.forces).map(([name,force])=><tr key={name} className="border-t border-white/10 text-slate-200"><td className="py-2 font-semibold">{name}</td><td className="py-2">{Math.abs(force).toFixed(3)}</td><td className="py-2">{Math.abs(force)<1e-7?'Zero':force>0?'Tension':'Compression'}</td><td className="py-2">{result.areas[name].toFixed(1)}</td></tr>)}</tbody></table></div>:<p className="mt-3 text-sm text-rose-300">{error||'Enter valid positive allowable stresses and nonnegative loads.'}</p>}
+        </div>
+      </section>
+    </div>
+    <section className="rounded-2xl border border-white/10 bg-[#101827] p-4">
+      <button type="button" onClick={()=>setSteps(v=>!v)} className="flex w-full items-center justify-between text-left font-semibold text-white"><span>Method and calculation steps</span><span className="text-xs text-cyan-300">{steps?'Hide':'Show'}</span></button>
+      {steps&&<div className="mt-3 space-y-3 text-sm leading-6 text-slate-300"><p><strong className="text-cyan-200">1. Model the joints.</strong> Each pin-connected member is a two-force member, so its force acts along its centerline.</p><p><strong className="text-cyan-200">2. Apply joint equilibrium.</strong> At every joint, ΣFx = 0 and ΣFy = 0. The solver assembles all joint equations and solves the simultaneous linear system for member forces and reactions.</p><p><strong className="text-cyan-200">3. Classify the force.</strong> A positive axial force is tension; a negative axial force is compression.</p><p><strong className="text-cyan-200">4. Size each member.</strong> For tension, Areq = |P| / σallow,t. For compression, Areq = |P| / σallow,c. With P in kN and stress in MPa (N/mm²), multiply force by 1000 to obtain area in mm².</p><p><strong className="text-cyan-200">5. Verify the structure.</strong> Confirm support idealization, member connectivity, geometry, stability, buckling, slenderness, connection strength, and applicable design codes. This basic sizing check does not replace compression-member buckling design.</p></div>}
+    </section>
+    <p className="rounded-xl border border-amber-300/10 bg-amber-300/5 p-3 text-xs leading-5 text-amber-100/80">Model limitation: this is a preconfigured, statically determinate planar truss example. Loads and allowable stresses are editable; node coordinates, member connectivity, and support types are currently fixed. Compression areas use the stated allowable compressive stress only and do not independently check Euler buckling.</p>
+  </div>
+}
+
+export default function EngineeringProblemSolver(){
+  const [mode,setMode]=useState('formula')
+  return <div className="space-y-5">
+    <div className="flex flex-wrap gap-2"><button type="button" onClick={()=>setMode('formula')} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode==='formula'?'bg-cyan-300 text-slate-950':'border border-white/10 text-slate-300'}`}>Formula problem solver</button><button type="button" onClick={()=>setMode('truss')} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode==='truss'?'bg-cyan-300 text-slate-950':'border border-white/10 text-slate-300'}`}>2D truss solver</button></div>
+    {mode==='truss'?<TrussSolver/>:<FormulaSolver/>}
   </div>
 }
