@@ -146,7 +146,9 @@ export default function BeamAnalysis() {
         x,
         moment: RA * x - loads.reduce((sum, p) => sum + (x >= p.a ? p.P * (x - p.a) : 0), 0)
       })).reduce((best, point) => Math.abs(point.moment) > Math.abs(best.moment) ? point : best)
-      const EI=E*I*10
+      // E: GPa to kN/m² (×1,000,000); I: cm⁴ to m⁴ (×1e-8).
+      // Therefore EI in kN·m² equals E × I × 0.01.
+      const EI = E * I * 0.01
       const deflectionAt=x=>loads.reduce((sum,p)=>{const a=p.a,b=L-a,Pn=p.P*1000;const delta=x<=a?Pn*b*x*(L*L-b*b-x*x)/(6*L*EI):Pn*a*(L-x)*(L*L-a*a-(L-x)*(L-x))/(6*L*EI);return sum+delta},0)
       const peakDeflection = findPeakDeflection(deflectionAt, L)
       setSolved({kind,load:0,span:L,loads,reactions:RA,rightReaction:RB,maxShear:peakShear,maxMoment:Math.abs(peakMomentPoint.moment),maxMomentAt:peakMomentPoint.x,deflectionMm:peakDeflection.delta*1000,maxDeflectionAt:peakDeflection.x})
@@ -156,8 +158,9 @@ export default function BeamAnalysis() {
     const rightReaction = kind === 'Point load' ? P*a/L : reactions
     const maxShear = Math.max(reactions,rightReaction)
     const maxMoment = kind === 'Point load' ? P*a*(L-a)/L : P*L*L/8
-    const EI = E * I * 10
-    const deflectionM = kind === 'Point load' ? (P*1000)*a*a*Math.pow(L-a,2)/(3*EI*L) : 5*(P*1000)*Math.pow(L,4)/(384*EI)
+    // E: GPa to kN/m² and I: cm⁴ to m⁴; EI = E × I × 0.01 kN·m².
+    const EI = E * I * 0.01
+    const deflectionM = kind === 'Point load' ? P*a*a*Math.pow(L-a,2)/(3*EI*L) : 5*P*Math.pow(L,4)/(384*EI)
     setSolved({kind,load:P,span:L,position:a,reactions,rightReaction,maxShear,maxMoment,deflectionMm:deflectionM*1000})
   }
   function exportCsv() {
