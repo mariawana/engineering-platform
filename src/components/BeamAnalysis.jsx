@@ -70,9 +70,23 @@ export default function BeamAnalysis() {
       } catch(e) { setError(e.message); return }
       const RA = loads.reduce((s,p)=>s+p.P*(L-p.a)/L,0)
       const RB = loads.reduce((s,p)=>s+p.P*p.a/L,0)
+      loads.sort((left, right) => left.a - right.a)
       const points = buildSeries({kind,span:L,loads})
       const peakShear = Math.max(...points.map(p=>Math.abs(p.shear)))
-      const peakMomentPoint = points.reduce((best,p)=>Math.abs(p.moment)>Math.abs(best.moment)?p:best,points[0])
+      // For point loads, moment is linear between load positions. Its interior
+      // extrema occur where shear crosses zero, so evaluate those locations exactly.
+      const candidateXs = new Set([0, L, ...loads.map(p => p.a)])
+      const boundaries = [0, ...loads.map(p => p.a), L]
+      for (let i = 0; i < boundaries.length - 1; i++) {
+        const left = boundaries[i], right = boundaries[i + 1]
+        const mid = (left + right) / 2
+        const shearAtMid = RA - loads.reduce((sum, p) => sum + (p.a <= mid ? p.P : 0), 0)
+        if (Math.abs(shearAtMid) < 1e-12) candidateXs.add(mid)
+      }
+      const peakMomentPoint = [...candidateXs].map(x => ({
+        x,
+        moment: RA * x - loads.reduce((sum, p) => sum + (x >= p.a ? p.P * (x - p.a) : 0), 0)
+      })).reduce((best, point) => Math.abs(point.moment) > Math.abs(best.moment) ? point : best)
       const EI=E*I*10
       const deflectionAt=x=>loads.reduce((sum,p)=>{const a=p.a,b=L-a,Pn=p.P*1000;const delta=x<=a?Pn*b*x*(L*L-b*b-x*x)/(6*L*EI):Pn*a*(L-x)*(L*L-a*a-(L-x)*(L-x))/(6*L*EI);return sum+delta},0)
       const deflectionSamples=Array.from({length:201},(_,i)=>({x:L*i/200,delta:deflectionAt(L*i/200)}))
