@@ -35,6 +35,37 @@ function buildSeries(solved, samples = 100) {
   return Array.from({ length: samples + 1 }, (_, i) => { const x = span * i / samples; return { x, shear: load * (span / 2 - x), moment: load * x * (span - x) / 2 } })
 }
 
+function findPeakDeflection(deflectionAt, span) {
+  const derivative = x => {
+    const h = Math.max(span * 1e-6, 1e-9)
+    const left = Math.max(0, x - h), right = Math.min(span, x + h)
+    return (deflectionAt(right) - deflectionAt(left)) / (right - left)
+  }
+  const candidates = [{ x: 0, delta: deflectionAt(0) }, { x: span, delta: deflectionAt(span) }]
+  const divisions = 1000
+  let previousX = 0
+  let previousSlope = derivative(0)
+  for (let i = 1; i <= divisions; i++) {
+    const x = span * i / divisions
+    const slope = derivative(x)
+    if (previousSlope * slope < 0) {
+      let low = previousX, high = x
+      let lowSlope = previousSlope
+      for (let j = 0; j < 60; j++) {
+        const mid = (low + high) / 2
+        const midSlope = derivative(mid)
+        if (lowSlope * midSlope <= 0) high = mid
+        else { low = mid; lowSlope = midSlope }
+      }
+      const peakX = (low + high) / 2
+      candidates.push({ x: peakX, delta: deflectionAt(peakX) })
+    }
+    previousX = x
+    previousSlope = slope
+  }
+  return candidates.reduce((best, point) => Math.abs(point.delta) > Math.abs(best.delta) ? point : best)
+}
+
 function Diagram({ points, field, label, unit }) {
   const max = Math.max(1e-12, ...points.map(p => Math.abs(p[field])))
   const width = 640, height = 170, pad = 24, mid = height / 2, minX = points[0].x, maxX = points[points.length-1].x
@@ -117,8 +148,7 @@ export default function BeamAnalysis() {
       })).reduce((best, point) => Math.abs(point.moment) > Math.abs(best.moment) ? point : best)
       const EI=E*I*10
       const deflectionAt=x=>loads.reduce((sum,p)=>{const a=p.a,b=L-a,Pn=p.P*1000;const delta=x<=a?Pn*b*x*(L*L-b*b-x*x)/(6*L*EI):Pn*a*(L-x)*(L*L-a*a-(L-x)*(L-x))/(6*L*EI);return sum+delta},0)
-      const deflectionSamples=Array.from({length:201},(_,i)=>({x:L*i/200,delta:deflectionAt(L*i/200)}))
-      const peakDeflection=deflectionSamples.reduce((best,p)=>Math.abs(p.delta)>Math.abs(best.delta)?p:best,deflectionSamples[0])
+      const peakDeflection = findPeakDeflection(deflectionAt, L)
       setSolved({kind,load:0,span:L,loads,reactions:RA,rightReaction:RB,maxShear:peakShear,maxMoment:Math.abs(peakMomentPoint.moment),maxMomentAt:peakMomentPoint.x,deflectionMm:peakDeflection.delta*1000,maxDeflectionAt:peakDeflection.x})
       return
     }
@@ -149,7 +179,7 @@ export default function BeamAnalysis() {
           <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Support reactions</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><EngineeringMath display value="RA = RB = wL/2"/></div></div>
           <div className="rounded-lg bg-black/20 p-3"><p className="text-xs text-slate-400">Maximum bending moment</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><EngineeringMath display value="Mmax = wL²/8"/></div></div>
           <div className="rounded-lg bg-black/20 p-3 sm:col-span-2"><p className="text-xs text-slate-400">Maximum deflection</p><div className="mt-1 text-lg leading-relaxed text-cyan-200"><EngineeringMath display value="δmax = 5wL⁴/(384EI)"/></div></div>
-        </> : <div className="rounded-lg bg-black/20 p-3 sm:col-span-2 text-sm leading-6 text-slate-300">Multiple point-load reactions, shear, bending moments and elastic deflection are calculated by superposition. The peak combined deflection is estimated from 201 evenly spaced positions along the span.</div>}
+        </> : <div className="rounded-lg bg-black/20 p-3 sm:col-span-2 text-sm leading-6 text-slate-300">Multiple point-load reactions, shear, bending moments and elastic deflection are calculated by superposition. The peak combined deflection is located by numerically solving for stationary points of the superposed deflection curve.</div>}
       </div>
       <p className="mt-3 text-xs leading-5 text-slate-500">P is a point load, w is a uniformly distributed load, L is span, a and b are distances from the load to the left and right supports, E is elastic modulus, and I is the second moment of area. Equations assume a simply supported, prismatic, linearly elastic Euler–Bernoulli beam.</p>
     </div>
@@ -163,7 +193,7 @@ export default function BeamAnalysis() {
         <label className="block text-xs text-slate-400">Second moment of area I (cm⁴)<input type="number" min="0" step="any" value={inertia} onChange={e=>setInertia(e.target.value)} className="field-input mt-1 w-full"/></label>
         <button onClick={solve} className="flex items-center gap-2 rounded-xl bg-cyan-400 px-4 py-3 text-sm font-bold text-slate-950"><Calculator size={16}/> Analyze beam</button>
         {error&&<p role="alert" className="rounded-lg border border-red-400/20 bg-red-400/5 p-3 text-sm text-red-300">{error}</p>}
-        <div className="flex gap-2 rounded-lg border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-200"><Info size={16} className="shrink-0"/>Deflection assumes linear-elastic Euler–Bernoulli behavior, constant EI, small displacement and ideal simple supports. For multiple point loads, deflection is calculated by superposition and the reported peak is estimated from 201 equally spaced span positions; a finer grid may be needed to locate the exact peak. Not a code design check.</div>
+        <div className="flex gap-2 rounded-lg border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-200"><Info size={16} className="shrink-0"/>Deflection assumes linear-elastic Euler–Bernoulli behavior, constant EI, small displacement and ideal simple supports. For multiple point loads, deflection is calculated by superposition and the reported peak is located using numerical stationary-point search and may have small numerical tolerance. Not a code design check.</div>
       </article>
       <div className="space-y-3">
         {solved ? <>
